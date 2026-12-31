@@ -2,13 +2,10 @@
 
 [中文论文与英文摘要](paper.pdf) · [证明正文](paper/body.tex) · [Lean 入口](LargeFactors.lean) · [积分与顶点复算](checks/certificate.py)
 
-令 $`P^+(w)`$ 表示整数 $`w\ge 2`$ 的最大素因子。对每个充分大的偶数 $`N`$，都有
+令 $`P^+(w)`$ 表示整数 $`w\ge 2`$ 的最大素因子。对每个充分大的偶数 $`N`$，有超过 $`N/50000`$ 个不同的整数 $`N/3\lt n\lt N/2`$ 同时满足
 
 ```math
-\#\left\lbrace n\in\mathbb Z:
- \frac N3\lt n\lt\frac N2,\quad
- \min\bigl(P^+(n),P^+(N-n)\bigr)\gt N^{389/500}
-\right\rbrace \gt \frac{N}{50000}.
+P^+(n)\gt N^{389/500},\qquad P^+(N-n)\gt N^{389/500}.
 ```
 
 每个入选位置都给出 $`N=ap+bq`$，其中 $`ap=n`$，$`p,q`$ 是大于 $`N^{0.778}`$ 的素数，$`a,b`$ 是小于 $`N^{0.222}`$ 的正整数。计数单位是不同的较小加数。余因子允许大于一。

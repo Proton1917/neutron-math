@@ -7,18 +7,22 @@ Ross 在 [*Sifted Symmetry and Sieve Structures of Primorial Goldbach Complement
 记 $`p_1=2,p_2=3,\ldots`$ 为依次排列的素数。固定实数 $`\lambda\gt 1`$，令
 
 ```math
-y=p_{k+1},\qquad P=\prod_{\ell\lt y,\ \ell\ \mathrm{prime}}\ell=p_k\#,\qquad
- S=\lbrace p\ \mathrm{prime}: y\lt p\le\lambda y\rbrace,\qquad s=|S|.
+\begin{gathered}
+y=p_{k+1},\qquad P=\prod_{\ell\lt y,\ \ell\ \mathrm{prime}}\ell=p_k\#,\\[4pt]
+S=\lbrace p\ \mathrm{prime}: y\lt p\le\lambda y\rbrace,\qquad s=|S|.
+\end{gathered}
 ```
 
 下文乘积中的 $`\ell`$ 均为素数。对正整数 $`d`$ 和整数 $`a`$ 记
 $`\pi_S(d,a)=\#\{p\in S:p\equiv a\pmod d\}`$。在 $`s\gt 0`$ 时定义
 
 ```math
-V_y(M)=\frac1{s^2}\sum_{\substack{d\mid P\\d\gt 1}}
-       \left(\pi_S(d,M)-\frac{s}{\varphi(d)}\right)^2,\qquad
- \mathcal E_P=\lbrace M\in\mathbb N:P\lt M\le 2P,\ 2\mid M\rbrace.
- \tag{1}
+\begin{aligned}
+V_y(M)&=\frac1{s^2}\sum_{\substack{d\mid P\\d\gt 1}}
+       \left(\pi_S(d,M)-\frac{s}{\varphi(d)}\right)^2,\\[4pt]
+\mathcal E_P&=\lbrace M\in\mathbb N:P\lt M\le 2P,\ 2\mid M\rbrace.
+\end{aligned}
+\tag{1}
 ```
 
 比较不同的 $`M`$ 时，$`S`$、$`P`$ 和所有参照项保持不变。特别是即使 $`(M,d)\gt 1`$，仍减去 $`s/\varphi(d)`$。这一约定与 Ross 的命题 6.4 一致。记 $`\mathbb{E}_P`$ 和 $`\Pr_P`$ 为 $`\mathcal E_P`$ 上的均匀平均与比例。记
@@ -34,8 +38,8 @@ A=\prod_{\ell}\left(1+\frac1{(\ell-1)^2}\right),\qquad
 \begin{aligned}
  V_y(P)&\longrightarrow A-1,\\[2pt]
  \mathbb{E}_P V_y(M)&\longrightarrow A-B,\\[2pt]
- V_y(P)-\mathbb{E}_P V_y(M)&\longrightarrow
- B-1=\frac{2\zeta(2)\zeta(3)}{3\zeta(6)}-1\gt 0,\\[2pt]
+ V_y(P)-\mathbb{E}_P V_y(M)&\longrightarrow B-1\\[2pt]
+ &=\frac{2\zeta(2)\zeta(3)}{3\zeta(6)}-1\gt 0,\\[2pt]
  \Pr_P\lbrace V_y(M)\lt V_y(P)\rbrace&\longrightarrow1 .
  \end{aligned}
  \tag{2}
@@ -50,9 +54,11 @@ A=\prod_{\ell}\left(1+\frac1{(\ell-1)^2}\right),\qquad
 设 $`y\ge3`$ 且 $`s\gt 0`$。令
 
 ```math
-f_d(a)=\frac{\pi_S(d,a)}{s},\qquad
- e_d(a)=\left(f_d(a)-\frac1{\varphi(d)}\right)^2,\qquad
- A_y=\sum_{d\mid P}\frac1{\varphi(d)^2}.
+\begin{aligned}
+f_d(a)&=\frac{\pi_S(d,a)}{s},\\[2pt]
+e_d(a)&=\left(f_d(a)-\frac1{\varphi(d)}\right)^2,\\[2pt]
+A_y&=\sum_{d\mid P}\frac1{\varphi(d)^2}.
+\end{aligned}
 ```
 
 所有 $`p\in S`$ 与 $`P`$ 互素。若 $`(M,d)\gt 1,\ d\mid P`$，则 $`f_d(M)=0`$。模一项 $`e_1(M)=0`$，故可以在 (1) 中补入。定义
@@ -65,7 +71,10 @@ U_y(M)=\sum_{\substack{d\mid P\\(d,M)=1}}\frac1{\varphi(d)^2},
 直接拆分同一个平方和，得到
 
 ```math
-V_y(M)=A_y-U_y(M)+D_y(M),\qquad V_y(P)=A_y-1 .
+\begin{aligned}
+V_y(M)&=A_y-U_y(M)+D_y(M),\\[2pt]
+V_y(P)&=A_y-1 .
+\end{aligned}
  \tag{3}
 ```
 
@@ -76,8 +85,8 @@ V_y(M)=A_y-U_y(M)+D_y(M),\qquad V_y(P)=A_y-1 .
  B_y\mathrel{:=}\mathbb{E}_P U_y(M)
    &=\sum_{\substack{d\mid P\\d\ \mathrm{odd}}}\frac1{d\varphi(d)},\\[2pt]
  \overline{D}_y\mathrel{:=}\mathbb{E}_P D_y(M)
-   &=\sum_{\substack{d\mid P\\d\ \mathrm{odd}}}T_y(d),\qquad
- T_y(d)=\frac1d\sum_{\substack{0\le a\lt d\\(a,d)=1}}e_d(a).
+   &=\sum_{\substack{d\mid P\\d\ \mathrm{odd}}}T_y(d),\\[4pt]
+ T_y(d)&=\frac1d\sum_{\substack{0\le a\lt d\\(a,d)=1}}e_d(a).
  \end{aligned}
  \tag{4}
 ```
@@ -92,9 +101,11 @@ V_y(P)-\mathbb{E}_P V_y(M)=B_y-1-\overline{D}_y .
 对 $`d\mid P`$，所有既约类的 $`f_d(a)`$ 之和为一。展开平方即得
 
 ```math
-0\le T_y(d)=\frac1d\left(\sum_{\substack{0\le a\lt d\\(a,d)=1}}f_d(a)^2-
-     \frac1{\varphi(d)}\right)
- \le\frac1d\max_{\substack{0\le a\lt d\\(a,d)=1}} f_d(a).
+\begin{aligned}
+0\le T_y(d)&=\frac1d\left(\sum_{\substack{0\le a\lt d\\(a,d)=1}}f_d(a)^2-
+     \frac1{\varphi(d)}\right)\\[4pt]
+ &\le\frac1d\max_{\substack{0\le a\lt d\\(a,d)=1}} f_d(a).
+\end{aligned}
  \tag{6}
 ```
 
@@ -119,8 +130,10 @@ V_y(P)-\mathbb{E}_P V_y(M)=B_y-1-\overline{D}_y .
 对整数 $`z\ge1`$，记
 
 ```math
-\mathcal F=\lbrace 1\le m\le z:m\text{ 平方自由},\ (m,d)=1\rbrace,\qquad
- G=\sum_{m\in\mathcal F}\frac1m .
+\begin{aligned}
+\mathcal F&=\lbrace 1\le m\le z:m\text{ 平方自由},\ (m,d)=1\rbrace,\\[2pt]
+G&=\sum_{m\in\mathcal F}\frac1m .
+\end{aligned}
 ```
 
 其中 $`1\in\mathcal F`$。把每个 $`1\le n\le z`$ 写成 $`n=t^2u`$，其中 $`u`$ 平方自由。令 $`g=(u,d)`$ 和 $`m=u/g`$。此时 $`(m,d)=1,\ g\le d,\ t\le z,\ m\in\mathcal F`$。每个三元组只给出一个 $`n`$，扩大求和范围得到
@@ -175,9 +188,11 @@ c_m(n)=\sum_{\substack{t\mid m\\t\mid n}}\mu(m/t)t,\qquad
 $`\varphi(m)/m^2\le1/m`$。误差至多为 $`z^2\cdot z^4`$，于是
 
 ```math
-\sum_{n\in\mathcal A} W(n)^2\le\frac Xd G+z^6,\qquad
- \#\lbrace p\in\mathcal A:p\gt z,\ p\text{ 为素数}\rbrace
- \le\frac X{dG}+z^6 .
+\begin{aligned}
+\sum_{n\in\mathcal A} W(n)^2&\le\frac Xd G+z^6,\\[4pt]
+\#\lbrace p\in\mathcal A:p\gt z,\ p\text{ 为素数}\rbrace
+ &\le\frac X{dG}+z^6 .
+\end{aligned}
  \tag{10}
 ```
 
