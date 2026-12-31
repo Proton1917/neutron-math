@@ -17,7 +17,7 @@ How much larger is the squared discrepancy at a primorial than at a typical even
 Let $`P`$ be the product of the first $`k`$ primes. Fix $`\lambda\gt 1`$ and let $`S`$ be the primes in $`(p_{k+1},\lambda p_{k+1}]`$. For each divisor $`d\gt 1`$ of $`P`$, let $`f_d(M)`$ be the proportion of primes in $`S`$ congruent to $`M`$ modulo $`d`$. Put
 
 ```math
-V(M)=\sum_{d\mid P,\,d>1}\left(f_d(M)-\frac{1}{\varphi(d)}\right)^2.
+V(M)=\sum_{d\mid P,\,d\gt 1}\left(f_d(M)-\frac{1}{\varphi(d)}\right)^2.
 ```
 
 Choose $`M`$ uniformly among the even integers in $`(P,2P]`$, keeping $`S`$ and the divisors fixed. As $`k\to\infty`$,

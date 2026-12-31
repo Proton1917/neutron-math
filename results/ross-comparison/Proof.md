@@ -7,17 +7,17 @@ Ross 在 [*Sifted Symmetry and Sieve Structures of Primorial Goldbach Complement
 记 $`p_1=2,p_2=3,\ldots`$ 为依次排列的素数。固定实数 $`\lambda\gt 1`$，令
 
 ```math
-y=p_{k+1},\qquad P=\prod_{\ell<y,\ \ell\ \mathrm{prime}}\ell=p_k\#,\qquad
- S=\{p\ \mathrm{prime}: y<p\le\lambda y\},\qquad s=|S|.
+y=p_{k+1},\qquad P=\prod_{\ell\lt y,\ \ell\ \mathrm{prime}}\ell=p_k\#,\qquad
+ S=\lbrace p\ \mathrm{prime}: y\lt p\le\lambda y\rbrace,\qquad s=|S|.
 ```
 
 下文乘积中的 $`\ell`$ 均为素数。对正整数 $`d`$ 和整数 $`a`$ 记
 $`\pi_S(d,a)=\#\{p\in S:p\equiv a\pmod d\}`$。在 $`s\gt 0`$ 时定义
 
 ```math
-V_y(M)=\frac1{s^2}\sum_{\substack{d\mid P\\d>1}}
+V_y(M)=\frac1{s^2}\sum_{\substack{d\mid P\\d\gt 1}}
        \left(\pi_S(d,M)-\frac{s}{\varphi(d)}\right)^2,\qquad
- \mathcal E_P=\{M\in\mathbb N:P<M\le 2P,\ 2\mid M\}.
+ \mathcal E_P=\lbrace M\in\mathbb N:P\lt M\le 2P,\ 2\mid M\rbrace.
  \tag{1}
 ```
 
@@ -25,7 +25,7 @@ V_y(M)=\frac1{s^2}\sum_{\substack{d\mid P\\d>1}}
 
 ```math
 A=\prod_{\ell}\left(1+\frac1{(\ell-1)^2}\right),\qquad
- B=\prod_{\ell>2}\left(1+\frac1{\ell(\ell-1)}\right).
+ B=\prod_{\ell\gt 2}\left(1+\frac1{\ell(\ell-1)}\right).
 ```
 
 **定理。** 对每个固定的 $`\lambda\gt 1`$，当 $`k\to\infty`$ 时，$`S`$ 最终非空，且
@@ -35,8 +35,8 @@ A=\prod_{\ell}\left(1+\frac1{(\ell-1)^2}\right),\qquad
  V_y(P)&\longrightarrow A-1,\\[2pt]
  \mathbb{E}_P V_y(M)&\longrightarrow A-B,\\[2pt]
  V_y(P)-\mathbb{E}_P V_y(M)&\longrightarrow
- B-1=\frac{2\zeta(2)\zeta(3)}{3\zeta(6)}-1>0,\\[2pt]
- \Pr_P\{V_y(M)<V_y(P)\}&\longrightarrow1 .
+ B-1=\frac{2\zeta(2)\zeta(3)}{3\zeta(6)}-1\gt 0,\\[2pt]
+ \Pr_P\lbrace V_y(M)\lt V_y(P)\rbrace&\longrightarrow1 .
  \end{aligned}
  \tag{2}
 ```
@@ -77,7 +77,7 @@ V_y(M)=A_y-U_y(M)+D_y(M),\qquad V_y(P)=A_y-1 .
    &=\sum_{\substack{d\mid P\\d\ \mathrm{odd}}}\frac1{d\varphi(d)},\\[2pt]
  \overline{D}_y\mathrel{:=}\mathbb{E}_P D_y(M)
    &=\sum_{\substack{d\mid P\\d\ \mathrm{odd}}}T_y(d),\qquad
- T_y(d)=\frac1d\sum_{\substack{0\le a<d\\(a,d)=1}}e_d(a).
+ T_y(d)=\frac1d\sum_{\substack{0\le a\lt d\\(a,d)=1}}e_d(a).
  \end{aligned}
  \tag{4}
 ```
@@ -92,9 +92,9 @@ V_y(P)-\mathbb{E}_P V_y(M)=B_y-1-\overline{D}_y .
 对 $`d\mid P`$，所有既约类的 $`f_d(a)`$ 之和为一。展开平方即得
 
 ```math
-0\le T_y(d)=\frac1d\left(\sum_{\substack{0\le a<d\\(a,d)=1}}f_d(a)^2-
+0\le T_y(d)=\frac1d\left(\sum_{\substack{0\le a\lt d\\(a,d)=1}}f_d(a)^2-
      \frac1{\varphi(d)}\right)
- \le\frac1d\max_{\substack{0\le a<d\\(a,d)=1}} f_d(a).
+ \le\frac1d\max_{\substack{0\le a\lt d\\(a,d)=1}} f_d(a).
  \tag{6}
 ```
 
@@ -119,7 +119,7 @@ V_y(P)-\mathbb{E}_P V_y(M)=B_y-1-\overline{D}_y .
 对整数 $`z\ge1`$，记
 
 ```math
-\mathcal F=\{1\le m\le z:m\text{ 平方自由},\ (m,d)=1\},\qquad
+\mathcal F=\lbrace 1\le m\le z:m\text{ 平方自由},\ (m,d)=1\rbrace,\qquad
  G=\sum_{m\in\mathcal F}\frac1m .
 ```
 
@@ -158,7 +158,7 @@ c_m(n)=\sum_{\substack{t\mid m\\t\mid n}}\mu(m/t)t,\qquad
 事实上，展开两份约数和后，对 $`t\mid m,\ u\mid l`$，最小公倍数 $`[t,u]`$ 与 $`d`$ 互素。中国剩余定理给出
 
 ```math
-\left|\#\{n\in\mathcal A:[t,u]\mid n\}-\frac X{d[t,u]}\right|\le1 .
+\left|\#\lbrace n\in\mathcal A:[t,u]\mid n\rbrace -\frac X{d[t,u]}\right|\le1 .
 ```
 
 每项误差的系数绝对值至多 $`tu\le z^2`$，至多有 $`z^2`$ 项。主项除去 $`X/d`$ 后为
@@ -176,7 +176,7 @@ $`\varphi(m)/m^2\le1/m`$。误差至多为 $`z^2\cdot z^4`$，于是
 
 ```math
 \sum_{n\in\mathcal A} W(n)^2\le\frac Xd G+z^6,\qquad
- \#\{p\in\mathcal A:p>z,\ p\text{ 为素数}\}
+ \#\lbrace p\in\mathcal A:p\gt z,\ p\text{ 为素数}\rbrace
  \le\frac X{dG}+z^6 .
  \tag{10}
 ```
@@ -235,7 +235,7 @@ H_n^2\le2\bigl(n+\mathbf1_{n\ \mathrm{odd}}\bigr).
 在 $`n=1,2`$ 处直接验证。遇到合数时乘积不变，右端不减。若 $`n`$ 为奇素数，归纳假设给出 $`H_n^2\le 2(n-1)(1+1/n)^2\le2(n+1)`$。因此 $`\sum_{d\mid P}1/d=H_{y-1}\le 2\sqrt y`$。由 (6)、(11)，
 
 ```math
-0\le\sum_{\substack{d\mid P,\ d\ \mathrm{odd}\\ d>y}}T_y(d)
+0\le\sum_{\substack{d\mid P,\ d\ \mathrm{odd}\\ d\gt y}}T_y(d)
  \le 2(\lfloor\lambda\rfloor+1)\frac{\sqrt y}{s}\longrightarrow0 .
  \tag{13}
 ```
@@ -249,8 +249,8 @@ H_n^2\le2\bigl(n+\mathbf1_{n\ \mathrm{odd}}\bigr).
 由于 $`P`$ 平方自由，$`\varphi`$ 在互素整数上可乘，
 
 ```math
-A_y=\prod_{\ell<y}\left(1+\frac1{(\ell-1)^2}\right),
- \qquad B_y=\prod_{2<\ell<y}\left(1+\frac1{\ell(\ell-1)}\right).
+A_y=\prod_{\ell\lt y}\left(1+\frac1{(\ell-1)^2}\right),
+ \qquad B_y=\prod_{2\lt \ell\lt y}\left(1+\frac1{\ell(\ell-1)}\right).
 ```
 
 两个乘积均绝对收敛。由 (3)、(4) 和 $`\overline{D}_y\to0`$ 得到 (2) 的前两式。用 (5) 得到差值极限 $`B-1`$。在每个素数处都有
@@ -275,7 +275,7 @@ D_y(M)\ge U_y(M)-1\ge\frac1{\varphi(q)^2}.
 区间中恰有 $`1/q`$ 的偶数被 $`q`$ 整除。对其余的偶数应用上式与非负性，得
 
 ```math
-\Pr_P\{V_y(M)\ge V_y(P)\}
+\Pr_P\lbrace V_y(M)\ge V_y(P)\rbrace
  \le\frac1q+\varphi(q)^2 \overline{D}_y .
  \tag{14}
 ```

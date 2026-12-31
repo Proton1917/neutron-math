@@ -3,7 +3,7 @@
 **主定理**　固定 $`\lambda\gt 1`$，令 $`P=p_k\#`$ 为前 $`k`$ 枚素数的乘积，$`S`$ 为 $`(p_{k+1},\lambda p_{k+1}]`$ 内的素数。对每个 $`d\mid P,\ d\gt 1`$，比较 $`S`$ 中落在 $`M\bmod d`$ 的素数比例与 $`1/\varphi(d)`$，把差的平方相加，记为 $`V(M)`$。当 $`k\to\infty`$ 时，$`V(P)`$ 与 $`(P,2P]`$ 内所有偶数的平均值之差趋于
 
 ```math
-\boxed{\displaystyle\frac{2\zeta(2)\zeta(3)}{3\zeta(6)}-1>0.}
+\boxed{\displaystyle\frac{2\zeta(2)\zeta(3)}{3\zeta(6)}-1\gt 0.}
 ```
 
 同一区间内满足 $`V(M)\lt V(P)`$ 的偶数比例趋于一。比较时固定素数窗口和模数集。这里的“比例趋于一”以每个区间的全部偶数为分母。
