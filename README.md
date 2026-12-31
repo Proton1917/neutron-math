@@ -9,6 +9,9 @@ Each directory in [results/](results/) contains one result or a closely related 
 | Result | Paper | Mathematical inputs | Lean coverage |
 | --- | --- | --- | --- |
 | [The excess of a sieve discrepancy at primorials](results/ross-comparison/) | [PDF](results/ross-comparison/paper.pdf) · [TeX](results/ross-comparison/paper/) | Unconditional | [Full](results/ross-comparison/Ross.lean) |
+| [Chen representations in every admissible residue class](results/chen-progressions/) | [PDF](results/chen-progressions/paper.pdf) · [TeX](results/chen-progressions/paper/) | Unconditional, uses ERH | [Partial](results/chen-progressions/Chen.lean) |
+
+ERH refers to the [extended Riemann hypothesis for Dedekind zeta functions, proved in OpenAI’s family 384](https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis). The relevant papers cite its consequences for the Riemann zeta function and Dirichlet $`L`$-functions. The [MIT verification record](https://math.mit.edu/~drew/erh/) covers the upstream theorems. The Lean projects here use their own pinned environments.
 
 ### The excess of a sieve discrepancy at primorials
 
@@ -30,6 +33,21 @@ The proportion of sampled even integers with $`V(M) \lt V(P)`$ tends to one.
 
 This gives a quantitative answer to the third question in [Ross, Section 8](https://doi.org/10.5281/zenodo.23026131) for the full set of smooth squarefree moduli and the sampling convention above. The [web proof](results/ross-comparison/Proof.md) and [numerical bounds](results/ross-comparison/checks/constants.py) accompany the paper. The Lean theorem [`Ross.quantitative_comparison`](results/ross-comparison/Ross.lean) includes both individual limits and the strict positivity of their difference.
 
+### Chen representations in every admissible residue class
+
+Fix a sufficiently large even integer $`N`$. For **every** positive modulus $`m\le N^{0.02685}`$ and **every** class $`b\bmod m`$ with $`\gcd(b(N-b),m)=1`$, each of the following forms occurs with $`N/3\lt n\lt N/2`$ and $`n\equiv b\pmod m`$.
+
+```math
+\begin{aligned}
+(n,N-n)&=(p,eq),\\[2pt]
+(n,N-n)&=(e'p',q').
+\end{aligned}
+```
+
+The primes $`p,q,p',q'`$ exceed $`N^{0.50001}`$. Each of $`e,e'`$ is either $`1`$ or a prime greater than $`N^{0.094}`$. The two forms may occur at different positions. The [paper](results/chen-progressions/paper.pdf) gives uniform lower bounds for each count, including on fixed subintervals.
+
+[`Chen.all_moduli`](results/chen-progressions/Chen.lean) uses four asymptotic sieve bounds for the full central interval. [`Chen.Quadrature.positive_integrals`](results/chen-progressions/Chen/Integrals.lean) certifies the strict numerical margins directly for the real integrals.
+
 ## Reproduce a result
 
 Install [Elan](https://github.com/leanprover/elan), Git and Python 3. Each result is a standalone Lean project. To check the primorial result from the repository root, run
@@ -40,7 +58,7 @@ lake exe cache get
 ./check.sh
 ~~~
 
-Skip the cache command if the pinned dependencies are already built. Each check compiles the library, inspects theorem statements and axiom dependencies, runs the accompanying computation and replays the imported modules in a fresh Lean kernel environment.
+Use the same commands in the other result directories. Skip the cache command if the pinned dependencies are already built. Each check compiles the library, inspects theorem statements and axiom dependencies, runs the accompanying computation and replays the imported modules in a fresh Lean kernel environment.
 
 To rebuild a paper, run `./paper/build.sh` from the result directory with XeLaTeX, Chinese fonts and ReportLab installed. The paper build is independent of the Lean check.
 

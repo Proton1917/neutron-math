@@ -1,0 +1,803 @@
+\section{问题与主定理}\label{sec:main}
+
+陈景润证明了每个充分大的偶数都能写成一个素数与一个至多含两枚素因子的整数之和，素因子按重数计算\cite{chen}。
+下面同时指定较小加数的位置和同余类。给定 $N$ 后，先选一个模数 $m$，再选一个余类 $b\bmod m$。
+在 $n\equiv b\pmod m$ 的位置中，能否要求 $n$ 本身是素数？
+若改为要求 $N-n$ 是素数，同一余类中又有多少选择？
+
+设 $I$ 是包含在 $(1/3,1/2)$ 内的固定非空开区间，允许 $I=(1/3,1/2)$。
+取偶数 $N$，记 $L=\log N$，并令
+\[
+  \alpha=0.094,\qquad \nu=0.50001,\qquad
+  \mathcal E_N=\{1\}\cup\{\ell:\ell\text{ 为素数},\ \ell>N^\alpha\}.
+\]
+在 $n/N\in I$ 且 $n\equiv b\pmod m$ 的整数位置中，分别定义
+\begin{equation}\label{eq:directions}
+\begin{aligned}
+ T_+(N,m,b)&=\#\{n:(n,N-n)=(p,eq),\ e\in\mathcal E_N,\ p,q>N^\nu\},\\
+ T_-(N,m,b)&=\#\{n:(n,N-n)=(e'p',q'),\ e'\in\mathcal E_N,\ p',q'>N^\nu\}.
+\end{aligned}
+\end{equation}
+两行都要求两个加数互素、各自平方自由，$p,q,p',q'$ 为素数。
+由于 $2\nu>1$，一个小于 $N$ 的整数至多有一枚超过 $N^\nu$ 的素因子。
+因此每一行按位置计数与按分解计数相同。
+
+称满足 $\gcd(b(N-b),m)=1$ 的 $b\bmod m$ 为允许余类。令
+\begin{equation}\label{eq:unit}
+\begin{aligned}
+ \mathfrak S(N)&=\prod_{\ell\mid N}(1-1/\ell)^{-1}
+       \prod_{\ell\nmid N}\bigl(1-1/(\ell-1)^2\bigr),\\
+ R_m&=\varphi(m)\prod_{\substack{\ell\mid m\\ \ell\nmid N}}
+                         \left(1-\frac1{\ell-1}\right),&
+ \mathcal M&=\frac{|I|N\mathfrak S(N)}{R_mL^2}.
+\end{aligned}
+\end{equation}
+各积遍及符合条件的素数。$R_m$ 恰为允许余类的个数。
+对 $\ell^a\Vert m$，模 $\ell$ 要排除 $0,N$ 两类，在 $\ell\mid N$ 时两类合一。
+每个保留类有 $\ell^{a-1}$ 个模 $\ell^a$ 的提升，乘起来即得 $R_m$。
+在下面的范围内 $m<N^\alpha$，两加数的每枚素因子都大于 $m$，故允许条件也是必要的。
+
+\begin{theorem}\label{thm:chen}
+采用文献\cite{erh}的零点定理。对表中每一组 $(\delta,c)$，存在 $N_0(I,\delta,c)$，使得对每个偶数 $N\ge N_0$、
+每个正整数 $m\le N^\delta$、每个允许的 $b\bmod m$，有
+\[
+                \min\{T_+(N,m,b),T_-(N,m,b)\}>c\,\mathcal M .
+\]
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+模数指数 $\delta$ & 筛水平指数 $h$ & 下界系数 $c$\\
+\midrule
+$0.02685$ & $0.4731$ & $0.001$\\
+$0.02000$ & $0.4799$ & $0.10$\\
+$0.00001$ & $0.4990$ & $0.35$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+取整个区间时 $\mathcal M=N\mathfrak S(N)/(6R_mL^2)$。
+两个方向可以在不同的 $n$ 上实现。只有 $n,N-n$ 都是素数时，同一个 $n$ 才会同时计入两行。
+定理没有给出交集的下界。
+
+\subsection{与等差数列上已有结果的比较}
+
+Li 的第七版预印本\cite[第 3 页，定理 1.4、1.5]{li}讨论更一般的 $ap+bP_2$，其中 $P_2$ 至多含两枚素因子。
+为避免同名字母混淆，只在其两个乘数均为一的情形作比较。
+Li 的模数 $c$ 在这里写成 $m$，其指定类 $d$ 是单素数所在的类。
+在\eqref{eq:directions}中这两类分别为 $b$ 和 $N-b$。
+取符合该文式 (13) 互素条件的余类，其式 (3) 给出 $C(N)=\mathfrak S(N)/2$，故两个定理中的计数单位为
+\[
+ \prod_{\substack{\ell\mid m\\\ell\nmid N}}\frac{\ell-1}{\ell-2}
+          \frac{C(N)N}{\varphi(m)L^2}
+       =\frac{\mathfrak S(N)N}{2R_m L^2}.
+\]
+Li 在全长范围内计单素数和平方自由的 $P_2$。
+定理 1.4 在 $m\le L^C$ 时给出上述单位的 $0.8671$ 倍，定理 1.5 对 $m\le N^{0.028}$ 给出同量级下界，
+允许 $O(N^{0.028}L^{-A})$ 个例外模数。两条陈述均未要求这里的两个素因子门槛。
+本文在较短的区间内分别指定哪一端为素数，在 $m\le N^{0.02685}$ 内保留全部模数和全部允许余类。
+两种下界的区间和乘数范围不同。下文独立推导定理 \ref{thm:chen}，不使用 Li 的计数估计。
+
+\subsection{模数怎样限制筛水平}
+
+把单素数端记为 $P$，另一端记为 $k=N-P$。
+若在 $P$ 的指定类上再要求 $d\mid k$，合并后的模数通常是 $md$。
+即使只有少量模数上的误差偏大，这些模数也可能恰好包括所给 $m$ 的许多倍数。
+这里需要固定 $m$ 后，在筛模 $d\le D=N^h$ 上得到相对于 $N/m$ 的节省。
+
+对一列素数，临界线定理给出每个既约类上 $\sqrt N$ 乘固定对数幂的误差。
+若只发生这类误差，求绝对值之和以后，略去对数因子，相对于 $N/m$ 的误差上界为
+\begin{equation}\label{eq:budget}
+              \frac{mD\sqrt N}{N}\le N^{h+\delta-1/2}.
+\end{equation}
+这说明为什么要在 $h+\delta<1/2$ 内工作。还有一个问题。
+为消去 $k$ 含三枚素因子的情形，要先列出三素数乘积 $w$，再对 $N-w$ 作上筛。
+若只估计最后一枚素数的误差，把其余素数逐个相加，\eqref{eq:budget} 的节省便会消失。
+关键是固定一枚非主狄利克雷特征以后，乘积的每个因子都带有这同一枚非主特征。
+分开乘积与大小次序的约束，便能把各因子的平方根界相乘。
+下一节给出这个估计和主特征的单独处理。
+
+\section{指定余类上的素数乘积}\label{sec:dist}
+
+固定 $\eta>0$，取 $j=1,2,3$。
+令 $\mathcal D$ 由以下条件给定。各 $x_i$ 分别在 $[N^\eta,N]$ 的某个子区间内，
+$w=x_1\cdots x_j$ 在 $[N/3,2N/3]$ 的某个子区间内，还可规定至多两条大小次序 $x_i<x_k$ 或 $x_i\le x_k$。
+区间端点允许开闭。记
+\[
+ \begin{aligned}
+ V_{\mathcal D}&=\int_{\mathcal D}\prod_{i=1}^j\frac{dx_i}{\log x_i},\\
+ P_{\mathcal D}(Q,a)&=\#\{(p_1,\ldots,p_j)\in\mathcal D:
+                 p_i\text{ 均为素数},\ \prod_i p_i\equiv a\pmod Q\}.
+ \end{aligned}
+\]
+这里按有序元组计数。
+
+\begin{proposition}\label{prop:dist}
+对 $1\le Q\le N$ 及 $\gcd(a,Q)=1$，有
+\begin{equation}\label{eq:dist}
+ P_{\mathcal D}(Q,a)=\frac{V_{\mathcal D}}{\varphi(Q)}
+  +O_\eta\left(L^{24}\left(\sqrt N+\frac{N^{1-\eta/2}}{\varphi(Q)}\right)\right).
+\end{equation}
+常数对所有上述区域、模数、余类一致。$j=1$ 时误差可直接取 $O(\sqrt N L^4)$。
+\end{proposition}
+
+\subsection{临界线定理与带频率的素数和}
+
+所需的零点结论是 $\zeta(s)$ 与所有本原非主狄利克雷 $L(s,\xi)$ 在 $\Re s>1/2$ 无零点，$\zeta$ 在 $s=1$ 处有单极点。
+文献\cite[定理 1.1、推论 1.2]{erh}给出数域 Dedekind $\zeta$ 函数和有限阶 Hecke $L$ 函数在开临界带的零点位置。
+取有理数域及分圆域 $\mathbb Q(\zeta_f)$ 即得本题的带内结论。
+事实上分圆扩张的群为 $(\mathbb Z/f\mathbb Z)^\times$，在 $p\nmid f$ 处 Frobenius 作用为取 $p$ 次幂。
+Dedekind $\zeta$ 函数分解为一维特征对应的本原 $L$ 函数的乘积，其中各因子在开带内全纯。
+有限个省略的欧拉因子在 $\Re s>0$ 无零点。
+第 \ref{sec:lean} 节列出的两个专门化声明直接涵盖上述半平面，包括直线 $\Re s=1$ 上的非消失。
+本文对实特征也只用这一结论，无须为近一实零另减主项。
+
+\begin{lemma}\label{lem:twist}
+设 $\chi$ 为模 $Q\le N$ 的狄利克雷特征，$\chi_0$ 为主特征。
+当 $\chi\ne\chi_0$ 时容许任意 $|t|\le4N^4$，当 $\chi=\chi_0$ 时只取 $t=0$。
+对 $2\le Y\le N$ 和任意区间 $U\subset[2,Y]$，一致地有
+\begin{equation}\label{eq:twist}
+ \sum_{p\in U}\chi(p)p^{it}
+    =\mathbf1_{\chi=\chi_0}\int_U\frac{dx}{\log x}
+                +O(\sqrt Y L^4).
+\end{equation}
+\end{lemma}
+
+\begin{proof}[\normalfont 证明]
+先取诱导出 $\chi$ 的本原特征 $\xi$，记其导子为 $f\mid Q$，令 $\epsilon_0=\mathbf1_{f=1}$。
+将可能的极点消去，写
+\[
+       G(s)=L(s,\xi)\left(\frac{s-1}{s+1}\right)^{\epsilon_0}.
+\]
+当 $f=1$ 时，按解析延拓取 $G(1)=1/2$。
+在 $\Re s>1/2$ 上，$G$ 全纯无零点，且 $|G(s)|\ll f(1+|s|)$。
+对 $f>1$，这由
+\[
+ L(s,\xi)=s\int_1^\infty\biggl(\sum_{n\le u}\xi(n)\biggr)u^{-s-1}\,du,
+ \qquad \left|\sum_{n\le u}\xi(n)\right|\le f
+\]
+得到，因为完整周期的和为零。$f=1$ 时用
+$\zeta(s)=s/(s-1)-s\int_1^\infty\{u\}u^{-s-1}\,du$。
+在 $\Re s=2$ 上，欧拉积的绝对收敛给出 $|G(2+iv)|\gg1$。
+
+在以 $s_0=2+iv$ 为心、半径 $R=3/2$ 的开圆盘内，取
+$H(s)=\log(G(s)/G(s_0))$ 的全纯分支，满足 $H(s_0)=0$。
+当 $|v|\le2N^6$ 时，前述两界给出 $\Re H\le C L$，$C$ 为绝对常数。
+把 Schwarz 引理用于 $H/(2CL-H)$，在半径 $r=R-1/(2L)$ 的闭圆盘内得到
+\[
+                  |H|\le 2CL\,\frac{r}{R-r}\le 6CL^2.
+\]
+若 $1/2+1/L\le\sigma\le2$，以 $\sigma+iv$ 为心、半径 $1/(2L)$ 的圆仍在该闭盘内。
+Cauchy 估计给出 $|H'(\sigma+iv)|\le12CL^3$。于是
+\begin{equation}\label{eq:logder}
+     -\frac{L'}L(s,\xi)=\frac{\epsilon_0}{s-1}
+                  -\frac{\epsilon_0}{s+1}+O(L^3),\qquad s=\sigma+iv ,
+\end{equation}
+在 $s=1$ 处按去掉极部后理解。此处把所有导子与频率的影响都吸收到 $\log N$ 的幂中。
+
+对 $2\le y\le Y$，令 $x=\lfloor y\rfloor+1/2,\ c_0=1+1/L,\ T=N^6$。
+由截断 Perron 积分，
+\begin{equation}\label{eq:perron}
+ \sum_{n\le y}\Lambda(n)\xi(n)n^{it}
+   =\frac{1}{2\pi i}\int_{c_0-iT}^{c_0+iT}
+       -\frac{L'}L(s-it,\xi)\frac{x^s}{s}\,ds
+      +O(N^2L^2/T).
+\end{equation}
+这里 $\Lambda$ 为冯·曼戈尔特函数。为核对截断误差，对 $u>0,\ u\ne1$，
+将 $e^{-c_0 v}\mathbf1_{v>0}$ 在 $v=\log u$ 处作 Fourier 反演。
+直线上的全积分核 $u^s/s$ 除以 $2\pi i$ 得 $\mathbf1_{u>1}$。
+两端尾积分各分部积分一次，误差为 $O(u^{c_0}/(T|\log u|))$。
+取 $u=x/n$，半整数截点保证 $|\log(x/n)|\gg1/N$，
+再用 $x^{c_0}\ll N$ 和 $\sum_{n\ge2}(\log n)n^{-c_0}\ll L^2$ 即得\eqref{eq:perron}。
+
+将积分线移到 $\sigma_0=1/2+1/L$。
+因为 $T+|t|\le2N^6$，\eqref{eq:logder}适用于所用矩形。
+上下两边的贡献为 $O(NL^3/T)$，新竖边由 $\int_{-T}^T|\sigma_0+iv|^{-1}dv\ll L$ 得 $O(\sqrt y L^4)$。
+仅在 $f=1$ 时经过单极点，此时 $t=0$，留数为 $x=y+O(1)$。
+换回 $\chi$ 时只涉及底素数整除 $Q$ 的幂，每个底素数至多贡献 $\log y$，合计 $O(L^2)$。
+所有指数至少为二的素数幂又至多贡献
+$\sum_{p\le\sqrt y}\log y\le\sqrt y\log y$。
+故
+\[
+       \sum_{p\le y}\chi(p)p^{it}\log p=\epsilon_0 y+O(\sqrt y L^4).
+\]
+以 $1/\log y$ 分部求和再作两端之差即得\eqref{eq:twist}，每个端点的开闭至多改变一项。
+\end{proof}
+
+\subsection{将乘积和次序条件分开}
+
+\begin{proof}[\normalfont 命题 \ref{prop:dist} 的证明]
+特征正交性给出
+\begin{equation}\label{eq:orthogonal}
+ P_{\mathcal D}(Q,a)=\frac1{\varphi(Q)}
+      \sum_{\chi\bmod Q}\overline{\chi(a)}
+            \sum_{\mathbf p\in\mathcal D}\prod_{i=1}^j\chi(p_i).
+\end{equation}
+$j=1$ 时直接用引理 \ref{lem:twist}。
+其余情形把每个坐标区间与二进区间 $(Y_i/2,Y_i]$ 相交，只保留与 $\mathcal D$ 相交的长方体。
+共有 $O(L^j)$ 个长方体，每个满足
+\[
+        Y_i\ge N^\eta,\qquad \prod_iY_i\le 2^jN .
+\]
+最后一段的实际右端不超过 $N$。
+
+先看主特征。逐个将不整除 $Q$ 的素数上的单位点质量换为 $dx_i/\log x_i$。
+固定其他坐标，无论它们是实数还是素数，第 $i$ 个坐标的截面都是区间或空集。
+因此\eqref{eq:twist}给出该处误差 $O(\sqrt{Y_i}L^4)$。
+其他各测度的总质量为 $O(Y_k)$，单次替换的误差为
+\[
+             O\left(\frac{\prod_kY_k}{\sqrt{Y_i}}L^4\right)
+                            \ll N^{1-\eta/2}L^4 .
+\]
+求和后主特征内和为 $V_{\mathcal D}+O(N^{1-\eta/2}L^7)$。
+此误差只出现一次，所以在\eqref{eq:orthogonal}中仍有分母 $\varphi(Q)$。
+
+现在固定非主 $\chi$。各坐标的区间条件已由长方体给出，剩下至多四个不等式。
+在整数元组上把每个不等式写成 $\mathbf1_{v>0}$，令 $v$ 为常数和各 $\log p_i$ 的线性组合，系数为 $0,1,-1$。
+若乘积 $w=\prod_i p_i$ 的区间允许的整数为 $a_1,\ldots,b_1$，上下端分别用
+\[
+       v=\log\frac{b_1+1/2}{w},\qquad v=\log\frac{w}{a_1-1/2}.
+\]
+这里按原端点的开闭取 $a_1,b_1$，没有整数的区间在本步可略去。
+对于 $p_i<p_k$，取 $v=\log((1-1/(2N))p_k/p_i)$。
+若 $p_i\le p_k-1$，则 $(1-1/(2N))p_k\ge p_i+1/2$，若 $p_i\ge p_k$，则比值至多为 $1-1/(2N)$。
+对 $p_i\le p_k$ 改用 $1+1/(2N)$，同样留有间隔。
+因为长方体内所有元组均满足 $w\le2^jN$，各个 $v$ 都有 $1/(4\cdot 2^jN)\le |v|\ll L$，故一致地有
+\begin{equation}\label{eq:sine}
+ \mathbf1_{v>0}
+    =\frac12+\frac1\pi\int_{N^{-4}}^{N^4}\frac{\sin(tv)}{t}\,dt
+       +O(N^{-3}).
+\end{equation}
+事实上插入 $e^{-\varepsilon t}$ 后，从零到无穷的积分为 $\arctan(v/\varepsilon)$。
+令 $\varepsilon\downarrow0$ 即得 $\frac\pi2\operatorname{sgn}(v)$，高端的积分尾由分部积分一致控制。
+低端截断误差至多为 $N^{-4}|v|$，高端至多为 $2N^{-4}/|v|$。
+
+每个截断式一致有界，至多四式相乘，再对长方体内 $O(N)$ 个整数元组求和，总替换误差为 $O(N^{-2})$。
+把正弦写成两个指数。频率固定后，除一个模为一的常数外，内和化为
+\[
+           \prod_{i=1}^j\sum_{p_i\in U_i}\chi(p_i)p_i^{it_i},
+                 \qquad |t_i|\le 4N^4 ,
+\]
+其中 $U_i$ 为各坐标区间。每一列仍带非主特征 $\chi$。
+由\eqref{eq:twist}，此积为 $O(\sqrt N L^{4j})$。
+每个积分的绝对系数总量为 $O(L)$，再计长方体的个数，得
+\[
+       \left|\sum_{\mathbf p\in\mathcal D}\prod_i\chi(p_i)\right|
+               \ll \sqrt N L^{5j+4}\le\sqrt N L^{19}.
+\]
+在\eqref{eq:orthogonal}中至多 $\varphi(Q)$ 项与其分母相抵，合并主特征部分便得\eqref{eq:dist}。
+\end{proof}
+
+\begin{corollary}\label{cor:sum}
+固定 $h,\delta\ge0$ 满足 $h+\delta<1/2$。对 $m\le N^\delta$，取 $Q=md$，令 $E_d$ 为\eqref{eq:dist}的误差。
+允许区域和既约类随 $m,d$ 改变。若每个 $d$ 对应的权的绝对值之和至多为 $N^{o(1)}$，则对任意固定 $B>0$，
+\begin{equation}\label{eq:summed}
+ \sum_{d\le N^h}|\lambda_d E_d|
+    \ll N^{1/2+h+o(1)}+\frac{N^{1-\eta/2+o(1)}}{\varphi(m)}
+    =o\left(\frac{N}{m L^B}\right).
+\end{equation}
+有多项对应同一个 $d$ 时，左端也对这些项逐项取绝对值再相加。
+\end{corollary}
+\begin{proof}[\normalfont 证明]
+写 $H_D=\sum_{n\le D}1/n$。因 $(1-1/p)^{-1}\le(1+1/p)^2$ 对所有素数成立，$d\le D$ 时
+\[
+ \frac d{\varphi(d)}
+ \le\prod_{p\mid d}(1+1/p)^2
+ =\left(\sum_{\substack{u\mid d\\u\text{ 平方自由}}}\frac1u\right)^2
+ \le H_D^2,\qquad
+ \sum_{d\le D}\frac1{\varphi(d)}\le H_D^3.
+\]
+取 $D=N^h$，用 $\varphi(md)\ge\varphi(m)\varphi(d)$ 得\eqref{eq:summed}的第一步。
+第二步分别由\eqref{eq:budget}和 $m/\varphi(m)\le (1+\log m)^2$ 得到。
+\end{proof}
+
+\section{如何只留下一个额外素因子}\label{sec:combinatorics}
+
+令 $P$ 表示\eqref{eq:directions}中单独的素数，$k=N-P$。
+对第一方向取 $(J,b_0)=(NI,b)$，对第二方向取 $(J,b_0)=(N(1-I),N-b)$，
+其中 $1-I=\{1-x:x\in I\}$。于是统一要求
+\begin{equation}\label{eq:base}
+          P\in J,\qquad P\equiv b_0\pmod m,\qquad k\in J^*=N-J.
+\end{equation}
+两种情形的 $N/P$ 分别属于 $(2,3)$ 和 $(3/2,2)$，因而 $P\nmid N$。
+所以 $\gcd(P,k)=1$，并且 $\gcd(k,Nm)=1$。严格开区间在这里同时排除了 $P=N/2$。
+
+若将 $k$ 筛到平方根，线性下筛所需的水平会超过现有分布范围。
+陈氏权的作用是先在低得多的截点得到足够大的正项，再按剩余素因子的个数决定扣多少。
+取
+\begin{equation}\label{eq:thresholds}
+ z=N^\alpha,\qquad \beta=\frac{1-\alpha}{3}=0.302,\qquad
+ y=N^\beta,\qquad \lambda=0.49998.
+\end{equation}
+以 $P^-(k)$ 表示 $k>1$ 的最小素因子。先要求 $P^-(k)>z$，
+将整除 $k$ 且不超过 $y$ 的每个不同素数称为一个标记，记总数为 $j(k)$。
+选择 $\beta$ 的依据是 $zy^3=N$。
+若平方自由的 $k$ 有至少四枚素因子而只有至多一个标记，则其余至少三枚均大于 $y$，从而 $k>N$。
+故每个标记扣去半权就足以排除所有这些行。
+另一方面，$y^3<N$，三枚素因子全都大于 $y$ 仍有可能，这类行必须另扣全权。
+
+下表列出还需单独扣除的三类乘积。每个乘积都须落在 $J^*$ 内，各元组中的坐标均为素数。
+\begin{center}
+\begin{tabular}{@{}cllc@{}}
+\toprule
+集合 & 乘积 & 因子范围 & 扣除的权\\
+\midrule
+$\mathcal T_1$ & $\ell u v$ & $z<\ell\le y<u<v$ & $1/2$\\
+$\mathcal T_0$ & $\ell u v$ & $y<\ell<u<v$ & $1$\\
+$\mathcal B$ & $\ell v$ & $N^\lambda<\ell<N^{1/2},\quad\ell<v\le N^\nu$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+有序分解唯一。对于集合 $\mathcal D$，用 $\mathbf1_{\mathcal D}(k)$ 表示 $k$ 是其中某个元组的乘积。
+
+\begin{lemma}\label{lem:row}
+在\eqref{eq:base}的行上，令
+\[
+ W(k)=1-\frac{j(k)}2-\frac{\mathbf1_{\mathcal T_1}(k)}2
+             -\mathbf1_{\mathcal T_0}(k)-\mathbf1_{\mathcal B}(k).
+\]
+则在相应方向上有
+\begin{equation}\label{eq:weighted}
+ T_\pm(N,m,b)\ \ge\
+      \sum_{\substack{P\in J,\ P\equiv b_0\bmod m\\ P^-(N-P)>z}} W(N-P)
+                  -\frac{2N}{z}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}[\normalfont 证明]
+先考虑平方自由的 $k$。四枚或更多因子的情形已由 $zy^3=N$ 排除。
+若有三枚因子，两个标记便使权非正，恰有一个或没有标记时分别由 $\mathcal T_1,\mathcal T_0$ 把权扣到零。
+若 $k=\ell v$，其中 $\ell<v\le N^\nu$，则 $\ell<\sqrt N$，又有
+\[
+          \ell>\tfrac13N^{1-\nu}>N^\lambda
+\]
+对充分大 $N$ 成立，因为 $1-\nu-\lambda=0.00001$。
+这解释了 $\mathcal B$ 只须覆盖平方根附近的窄段。
+其余半素数都满足所需范围，而素数 $k$ 本身大于 $N/3>N^\nu$。
+每个保留位置的权至多为一。
+
+若 $k$ 含平方因子，其正权也至多为一。
+由 $P^-(k)>z$，所有这样的整数合计至多
+$\sum_{z<r\le\sqrt N}\lfloor N/r^2\rfloor\le N/\lfloor z\rfloor\le2N/z$，
+其中用到了 $1/r^2\le 1/(r-1)-1/r$。
+由于 $\delta<\alpha$、$R_m\le m$ 且 $\mathfrak S(N)\ge\mathfrak S(2)>0$，
+对固定 $I$，该项一致为 $o(\mathcal M)$。
+\end{proof}
+
+\section{线性筛与换序}\label{sec:sieve}
+
+\subsection{所用的线性筛}
+
+对有限整数列 $\mathcal A$，按重数记 $\mathcal A_d$ 为其中被 $d$ 整除的项。
+给定筛素数集合 $\mathcal P$，令
+\[
+     \Pi(t)=\prod_{\substack{\ell<t\\\ell\in\mathcal P}}\ell,\qquad
+     S(\mathcal A,t)=\#\{a\in\mathcal A:\gcd(a,\Pi(t))=1\}.
+\]
+我们采用 Rosser--Iwaniec 线性筛在 Wu \cite[第 5--6 页，引理 2.2]{wu} 中的形式。
+为明确筛限与余项的关系，列出实际用到的结论。
+
+\begin{lemma}[线性筛]\label{lem:linear}
+设 $\#\mathcal A_d=X_0g(d)+r_d$，其中 $X_0>1$，
+$g$ 在筛素数组成的平方自由数上乘性，$0\le g(\ell)<1$。若
+\[
+ V(t)=\prod_{\ell\mid\Pi(t)}(1-g(\ell)),\qquad
+ \frac{V(t_1)}{V(t_2)}
+      \le\frac{\log t_2}{\log t_1}\left(1+\frac K{\log t_1}\right)
+                  \quad(2\le t_1\le t_2)
+\]
+对某个绝对常数 $K>1$ 成立，则在 $2\le t\le\sqrt Q$，$s=\log Q/\log t$ 时，
+对于固定的 $0<\varepsilon<1/8$，有
+\begin{align*}
+ S(\mathcal A,t)&\ge X_0V(t)\bigl(f(s)-E\bigr)
+                 -C_\varepsilon\sum_{\substack{d\mid\Pi(t)\\d\le Q}}|r_d|,\\
+ S(\mathcal A,t)&\le X_0V(t)\bigl(F(s)+E\bigr)
+                 +C_\varepsilon\sum_{\substack{d\mid\Pi(t)\\d\le Q}}|r_d|.
+\end{align*}
+可取 $0\le E\ll\varepsilon+\varepsilon^{-8}e^K(\log Q)^{-1/3}$。
+记 $\gamma$ 为欧拉常数，上下筛函数满足
+\begin{equation}\label{eq:linear}
+ \begin{aligned}
+    sF(s)&=2e^\gamma,\qquad sf(s)=0 &&(0<s\le2),\\
+    (sF(s))'&=f(s-1),\qquad (sf(s))'=F(s-1) &&(s>2).
+ \end{aligned}
+\end{equation}
+\end{lemma}
+这里 $g(d)$ 是所引引理的 $w(d)/d$。
+原文式 (2.4)、(2.5) 中的余项只有依赖 $\varepsilon$ 的有限份，
+每份的权支撑在 $d\le Q$ 且绝对值不超过一，逐项取绝对值即为上述形式。
+
+\subsection{局部因子}
+
+取 $\mathcal P=\{\ell:\ell\nmid Nm\}$，$g(\ell)=1/(\ell-1)$。
+因为 $N$ 为偶数，$2\notin\mathcal P$。
+去掉对 $Nm$ 的限制、把所有奇素数放回筛中只会增大 $V(t_1)/V(t_2)$。
+对奇素数用
+\[
+           1-\frac1{\ell-1}
+              =\left(1-\frac1\ell\right)\left(1-\frac1{(\ell-1)^2}\right).
+\]
+第二个因子的逆积在 $\ell\ge t_1$ 的部分为 $1+O(1/t_1)$。
+配合 Mertens 乘积公式
+\begin{equation}\label{eq:mertens}
+       \prod_{\ell<t}(1-1/\ell)
+          =\frac{e^{-\gamma}}{\log t}\left(1+O(1/\log t)\right)
+\end{equation}
+即得引理 \ref{lem:linear} 所需的乘积界。
+对 $t\ge N^{0.07}$，把所有 $\ell\mid Nm,\ \ell\ge t$ 的局部因子补齐至多引入相对误差 $O(L/t)$。
+因此一致地有
+\begin{equation}\label{eq:density}
+ \frac{V(t)}{\varphi(m)}
+   =(1+o(1))\frac{e^{-\gamma}\mathfrak S(Nm)}{\varphi(m)\log t}
+   =(1+o(1))\frac{e^{-\gamma}\mathfrak S(N)}{R_m\log t}.
+\end{equation}
+最后一步在每个 $\ell\mid m,\ \ell\nmid N$ 处把 $\mathfrak S(N)$ 乘以 $(\ell-1)/(\ell-2)$。
+素数幂的指数已由 $\varphi(m)$ 计入。
+
+为说明\eqref{eq:mertens}中的常数，可由\eqref{eq:twist}取模一、令 $N$ 等于所求端点后分部求和。
+这给出 $\sum_{p\le x}1/p=\log\log x+B_1+O(1/\log x)$。
+由于二次以上各项绝对收敛且尾部为 $O(e^{-v})$，
+\[
+  H(v)=\sum_{p\le e^v}-\log(1-1/p)=\log v+B_2+O(1/v)\qquad(v\to\infty).
+\]
+令 $\sigma\downarrow0$，有
+\[
+ \sigma\int_0^\infty H(v)e^{-\sigma v}\,dv
+       =\log\zeta(1+\sigma)+o(1)=-\log\sigma+o(1).
+\]
+第一步中一次项相同，高次项之差由绝对收敛趋零。
+把 $H$ 的渐近式代入积分，常数项为 $B_2+\int_0^\infty e^{-v}\log v\,dv=B_2-\gamma$。
+最后这个积分可将 $e^{-v}$ 换成 $(1-v/j)_+^j$ 后取极限，
+相应的积分是 $j(\log j-\sum_{i=1}^{j+1}1/i)/(j+1)$。
+故 $B_2=\gamma$，从而得到\eqref{eq:mertens}。
+
+\subsection{同余条件在换序前后怎样传递}
+
+令 $D=N^h,\ z_0=\lfloor z\rfloor+1$，以及
+\[
+ X_J=\int_J\frac{dx}{\log x}=(1+o(1))\frac{|I|N}{L}.
+\]
+现在把引理 \ref{lem:row} 中的权分成三组处理。
+
+\paragraph{原始列。}
+从\eqref{eq:base}所给的素数 $P$ 列出 $k=N-P$，记所得列为 $\mathcal A$。
+对仅由筛素数组成的平方自由 $d$，条件 $d\mid k$ 等价于
+\[
+                   P\equiv b_0\pmod m,\qquad P\equiv N\pmod d .
+\]
+因 $\gcd(d,Nm)=1$，这两式合成模 $md$ 的一个既约类。
+主项为 $X_J/\varphi(md)=X_Jg(d)/\varphi(m)$。
+取水平 $D$，下筛至 $z_0$。由 $\gcd(k,Nm)=1$ 以及引理 \ref{lem:linear} 的严格筛限，
+这样恰好保留 $P^-(k)>z$ 的行。
+
+\paragraph{单枚标记。}
+将 $j(k)$ 展开为对 $z<\ell\le y,\ \ell\nmid Nm$ 的和。
+固定 $\ell$，在 $\mathcal A_\ell$ 中再筛 $k$。从筛素数中删去 $\ell$。
+由于 $\ell\ge z_0$，在以下各个截点处 $V$ 不变。
+条件 $\ell d\mid k$ 对应的主项为 $X_Jg(\ell)g(d)/\varphi(m)$。
+这次要上估扣项，取
+\begin{equation}\label{eq:mark-cut}
+        Q_\ell=D/\ell,\qquad t_\ell=\min\{z_0,\sqrt{D/\ell}\}.
+\end{equation}
+固定 $\ell$ 用去了模数的一部分，所以水平必须降低。
+当 $\sqrt{D/\ell}<z_0$ 时，放宽粗度条件只会增大扣项的上界。
+余项中的每个 $d$ 只含小于 $z_0$ 的素数，
+合并后的 $d'=\ell d\le D$ 只有一枚不小于 $z_0$ 的素因子，故 $d'$ 唯一决定 $\ell,d$。
+这样对全部标记取绝对值之和时，\eqref{eq:summed}只用一次。
+
+\paragraph{列出素数乘积，再筛另一端。}
+对表中 $\mathcal D=\mathcal T_1,\mathcal T_0,\mathcal B$ 分别取满足 $w\equiv N-b_0\pmod m$ 的所有素数元组，
+$w$ 为其乘积。列出整数 $P=N-w$，记为 $\mathcal A(\mathcal D)$，这时尚未要求 $P$ 为素数。
+若 $d\mid P$，须合并
+\[
+                    w\equiv N-b_0\pmod m,\qquad w\equiv N\pmod d.
+\]
+仍是模 $md$ 的一个既约类，所用的正是允许条件的另一半。
+将表中的域按实变量解释，主项为 $V_{\mathcal D}g(d)/\varphi(m)$。
+取水平 $D$ 上筛 $P$ 至 $\sqrt D$。每个真素数 $P\in J$ 都大于这个筛限，
+即使有合数因省略 $\ell\mid Nm$ 而留在列中，也只会增大上界。
+
+这一步解释了换序的必要性。例如，在 $\mathcal T_1$ 中若先固定 $\ell u$ 再要求 $\ell u\mid N-P$，
+两枚因子可能已经用尽全部水平 $D$。
+改从 $\ell u v$ 的完整区域出发，固定的是它们的取值范围，附加模数只有筛 $P$ 所需的 $d$。
+命题 \ref{prop:dist} 正好适用于保留乘积和次序条件的整个区域。
+
+\subsection{余项的一致性}
+
+三组列都可取 $\eta=0.09$。在各行参数下 $h+\delta<1/2$，
+从而\eqref{eq:summed}使全部余项合计为 $o(\mathcal M)$。
+各筛限均至少为 $N^{(0.4731-0.302)/2}>N^{0.07}$，且 $2\alpha<h$。
+因此\eqref{eq:density}与引理 \ref{lem:linear} 的筛限要求同时满足。
+原始列和标记列的 $X_0$ 至少为常数乘 $N^{1-\beta-\delta}/L$。
+下一节给出 $V_{\mathcal D}\asymp_I N/L$，故交换列的 $X_0$ 也大于一。
+
+以下用 $\mathcal M$ 作单位。固定 $\varepsilon$ 后令 $N\to\infty$，再令 $\varepsilon\downarrow0$。
+因为 $\sum_{z<\ell\le y}1/(\ell-1)=O(1)$，标记列的筛函数误差在合并后仍为
+$O_I(\varepsilon)+o_{I,\varepsilon}(1)$。其他各列也有同一误差界。
+所以在最终的统一下极限中只须保留主系数。
+
+\section{主系数与定量下界}\label{sec:coeff}
+
+\subsection{下筛主列与上筛标记列的差}
+
+令 $s=h/\alpha$，三组参数都满足 $4<s<6$ 且 $(h-\beta)/\alpha<3$。
+为了在相减时保留筛函数的修正，定义
+\[
+  B(v)=\begin{cases}
+       0,&v\le3,\\
+       \displaystyle\int_3^v\frac{\log(u-2)}{u-1}\,du,& v>3.
+       \end{cases}
+\]
+由\eqref{eq:linear}，$vF(v)=2e^\gamma$ 直到 $v=3$，
+再由 $(vf(v))'=F(v-1)$ 得 $vf(v)=2e^\gamma\log(v-1)$，$2\le v\le4$。
+继续积分给出
+\[
+ \begin{aligned}
+      vF(v)&=2e^\gamma(1+B(v)) &&(0<v\le5),\\
+      sf(s)&=2e^\gamma\left(\log(s-1)+\int_3^{s-1}\frac{B(v)}v\,dv\right).
+ \end{aligned}
+\]
+
+由\eqref{eq:density}，$S(\mathcal A,z_0)$ 的下筛主项除以 $\mathcal M$，系数为 $e^{-\gamma}f(s)/\alpha$。
+对标记素数写 $t=\log\ell/L$。考虑\eqref{eq:mark-cut}后，单个标记的半权扣项系数为
+\[
+       g(\ell)\left(\frac{1+B((h-t)/\alpha)}{h-t}+o(1)\right),
+\]
+其中 $o(1)$ 对标记一致。确实，当 $(h-t)/\alpha<2$ 时，筛到 $\sqrt{D/\ell}$，
+参数二给出 $F(2)=e^\gamma$，所得正是上式中 $B=0$ 时的系数。
+把 $z_0$ 换成 $z$ 的对数相对误差一致趋零，两个表达式在过渡点相接。
+由素数倒数和的分部求和，$g(\ell)=1/\ell+O(1/\ell^2)$ 在对数坐标中给出 $dt/t$，
+忽略 $\ell\mid Nm$ 的代价为 $O(L/z)$。所以标记列的半权扣项合计系数为
+\begin{equation}\label{eq:single}
+          \int_\alpha^\beta \frac{1+B((h-t)/\alpha)}{t(h-t)}\,dt .
+\end{equation}
+
+把下筛系数与\eqref{eq:single}相减。常数部分用 $1/(t(h-t))=(1/t+1/(h-t))/h$ 积分。
+含 $B$ 的部分作代换 $v=(h-t)/\alpha$，得到
+\[
+         \frac1h\int_3^{s-1} B(v)\left(\frac1v-\frac1{s-v}\right)\,dv.
+\]
+括号内为 $\log(v(s-v)/(s-1))$ 的导数，且这个对数在右端点为零。
+分部积分后，直接两项相减所得主系数为
+\begin{equation}\label{eq:direct}
+ D_0=\frac1h\left(
+      \log\frac{(s-1)(h-\beta)}{\beta}
+       -\int_3^{s-1}\frac{\log(v-2)}{v-1}
+                    \log\frac{v(s-v)}{s-1}\,dv\right).
+\end{equation}
+在本参数范围中积分为正，略去它就会高估下界。
+
+\subsection{两类三素数乘积与平衡半素数}
+
+在 $V_{\mathcal T_1},V_{\mathcal T_0}$ 中，将三个实变量记为 $l,u,v$，
+令 $x=\log l/L,\ t=\log u/L,\ w=luv,\ r=\log w/L$。
+改变变量给出
+\[
+        \frac{dl\,du\,dv}{\log l\log u\log v}
+          =\frac{dw}{L}\frac{dx\,dt}{x t(r-x-t)} .
+\]
+这里 $w\in J^*$，故 $1-O(1/L)\le r<1$。
+次序 $u<v$ 使 $t<(r-x)/2$，而 $r-x-t>t>\beta$。
+因此用 $1-x-t$ 代替末分母至多引入因子 $1+O(1/L)$，并可将 $t$ 的上限放宽为 $(1-x)/2$。
+在 $\mathcal T_1$ 中下限为 $\beta$，在 $\mathcal T_0$ 中下限为 $x$。内层积分为
+\[
+      \int_a^{(1-x)/2}\frac{dt}{t(1-x-t)}
+              =\frac{1}{1-x}\log\frac{1-x-a}{a}.
+\]
+将这两个下限分别代入，得到两个区域的体积上界
+\begin{equation}\label{eq:triple}
+\begin{aligned}
+     A&=\int_\alpha^\beta \frac{\log((1-x-\beta)/\beta)}{x(1-x)}\,dx,
+    & V_{\mathcal T_1}&\le(1+o(1))\frac{|I|N}{L}A,\\
+     B_0&=\int_\beta^{1/3}\frac{\log((1-2x)/x)}{x(1-x)}\,dx,
+    & V_{\mathcal T_0}&\le(1+o(1))\frac{|I|N}{L}B_0.
+\end{aligned}
+\end{equation}
+积分已按因子大小排序，每个乘积只计一次。
+\resultfigure{三素数乘积的两个积分域。横、纵坐标依次为最小和次小素因子的对数指数。直线 $x+2t=1$ 来自后两个素因子的次序。左侧每行还需扣去半份，右侧需扣去一整份。}{fig:triple}
+
+在 $\mathcal B$ 中，$w=lv$，积分元为 $dw\,dx/(Lx(r-x))$。
+因为 $\lambda<x<1/2$ 且 $r-x\ge1/2-O(1/L)$，
+\begin{equation}\label{eq:balanced}
+            V_{\mathcal B}\le(1+o(1))\frac{|I|N}L C,\qquad
+            C=\frac{1/2-\lambda}{\lambda/2}.
+\end{equation}
+这三个体积也都 $\gg_I N/L$。事实上对充分大的 $N$，
+前两个域分别含有 $(x,t)=(0.15,0.36),(0.31,0.32)$ 的固定邻域，
+第三个域含有 $x=0.499995$ 的固定邻域，均可对 $w\in J^*$ 一致选取。
+
+交换列上筛的参数为二，由 $F(2)=e^\gamma$ 和\eqref{eq:density}，上筛系数为 $2/h$。
+以 $\mathcal M$ 为单位，$\mathcal T_1$ 的半权扣项的主系数至多为 $A/h$，
+$\mathcal T_0,\mathcal B$ 的全权扣项的主系数分别至多为 $2B_0/h,2C/h$。
+结合引理 \ref{lem:row}、推论 \ref{cor:sum} 和\eqref{eq:direct}，得到
+\begin{equation}\label{eq:liminf}
+ \liminf_{\substack{N\to\infty\\2\mid N}}
+ \ \min_{\substack{m\le N^\delta,\ b\bmod m\\\gcd(b(N-b),m)=1}}
+        \frac{\min(T_+,T_-)}{\mathcal M}
+        \ \ge\ D_0-\frac Ah-\frac{2B_0}h-\frac{2C}h.
+\end{equation}
+这里的下极限只让偶数 $N$ 趋于无穷。
+在取下极限之前已对每个 $N$ 的全部允许参数取最小值。
+
+\subsection{有限积分界与证明的完成}
+
+\begin{proof}[\normalfont 定理 \ref{thm:chen} 的证明]
+下表给出\eqref{eq:liminf}右端的有理界，最后一列直接用表中各项相减。
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$h$ & $D_0$ 下界 & $A/h$ 上界 & $2B_0/h$ 上界 & $2C/h$ 上界 & 差的下界\\
+\midrule
+$0.4731$ & $1.678401$ & $1.591982$ & $0.084616$ & $0.000339$ & $0.001464$\\
+$0.4799$ & $1.760762$ & $1.569424$ & $0.083417$ & $0.000334$ & $0.107587$\\
+$0.4990$ & $1.956448$ & $1.509352$ & $0.080224$ & $0.000321$ & $0.366551$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+以下说明用有理数复算各列的方法。
+将\eqref{eq:direct}的积分和\eqref{eq:triple}的两个积分分别分成 $4096$ 个等宽小段。
+$A,B_0$ 的被积函数非负递减，故在每段用左端值。
+对\eqref{eq:direct}扣项中的每小段 $[x,y]$，用
+\[
+          \frac{\log(y-2)}{x-1}\log\frac{x(s-x)}{s-1}
+\]
+作被积函数的上界，因为第二个对数在 $x\ge3>s/2$ 时递减，且全段非负。
+
+所有对数的自变量 $w$ 都至少为一。写 $u=(w-1)/(w+1)$，将 $2/(1-u^2)$ 的几何级数从零积分到 $u$，得
+\begin{equation}\label{eq:logs}
+      0\le\log w-2\sum_{i=0}^{15}\frac{u^{2i+1}}{2i+1}
+                       \le\frac{2u^{33}}{33(1-u^2)} .
+\end{equation}
+每项向下取整到 $10^{-14}$。求上界时加回十六个这样的单位，尾项向上取整后加入。
+每段的上界乘段长，再向上取整到同一单位。
+直接项的首个对数用下界，扣去积分上界以后除以 $h$ 并向下取到六位小数。
+其余三项向上取到六位小数。所得即为表中各界。
+三个差值分别严格大于 $0.001,0.10,0.35$，代入\eqref{eq:liminf}便得到对全部充分大偶数的断言。
+\end{proof}
+
+\section{求积复核与形式化范围}\label{sec:lean}
+
+\subsection{用四十八段求积复核主系数}
+
+另一个有理数计算只需 $n=48$ 个等宽小段，可以直接在 Lean 内核中求值。
+两种分段法给出相同方向的界，第二种利用了被积函数的凹凸性。
+
+在\eqref{eq:direct}的积分中写
+\[
+  a(v)=\frac{\log(v-2)}{v-1},\qquad r(v)=\log\frac{v(s-v)}{s-1}.
+\]
+在 $3\le v\le s-1$ 上二者均非负，且
+\[
+   a'(v)=\frac{(v-1)/(v-2)-\log(v-2)}{(v-1)^2}.
+\]
+因 $v-2\le s-3<2.31<e$，分子为正且递减，故 $a'>0,\ a''<0$。
+同时 $r'\le0,\ r''<0$。所以 $(ar)''\le0$，每段用中点值乘段长给出积分上界。
+
+在\eqref{eq:triple}中写 $w(x)=1/(x(1-x))$，将相应的对数记为 $a(x)$。
+有 $w''>0,\ a\ge0$。
+在 $A$ 的区间，$2a'w'+a''w$ 与
+\[
+       2(1-\beta-x)(1-2x)-x(1-x)
+           \ge 2(1-2\beta)^2-\beta(1-\beta)>0
+\]
+同号。在 $B_0$ 的区间，相应表达式与 $(1-3x)(3-4x)\ge0$ 同号。
+因而两个被积函数均凸，每段用端点均值乘段长即得上界。
+
+取 $S_0=10^{10}$，$H=10000h$。对 $A,B_0$，
+把节点写成分母 $1500n$ 的分数，首点分子分别为 $141n,453n$，分子步长为 $312,47$。
+对\eqref{eq:direct}的扣项取中点
+\[
+          v_i=3+\frac{(H-3760)(2i+1)}{1880n},\qquad 0\le i<n.
+\]
+这些公式与 $s=H/940$ 使所有对数的自变量成为有理数。
+在三个 $H$ 上，自变量 $w$ 都满足 $1\le w\le37/13$，故\eqref{eq:logs}中的 $u$ 满足 $0\le u\le12/25$。
+将前十六项各自乘 $S_0$ 再取整数部分。求上界时加 $17$ 个单位即可，
+其中 $16$ 个补偿取整，另一个覆盖 $2S_0 u^{33}/(1-u^2)<1$。
+节点函数值和加权积分均向上取到 $1/S_0$ 的整数倍，最后对 $D_0$ 向下取整，对三项费用向上取整。
+所得四个整数除以 $S_0$ 后逐项蕴含上一节的六位小数界。
+
+\subsection{引用的外部零点定理}
+
+本文采用与 Sutherland 在 MIT 公布的核验记录\cite{verify}一致的源码版本\cite{erh}。
+三条相关声明的全名为
+\begin{itemize}
+\item \nolinkurl{OAI.NumberTheory.ERH.extended_riemann_hypothesis}，
+\item \nolinkurl{OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis}，
+\item \nolinkurl{OAI.NumberTheory.GRH.generalized_riemann_hypothesis}。
+\end{itemize}
+第一条为数域的开带结论。第二条排除 $\zeta$ 的负偶数零点和极点。
+第三条对任意正模数、本原狄利克雷特征和不在指定平凡零点集内的零点给出实部 $1/2$。
+其平凡零点集只含非正整数。取诱导源的导子为模数，正好满足引理 \ref{lem:twist} 对 $\xi$ 的需要。
+比较题和证明的对应见该版本的 \nolinkurl{ComparatorChallenges/ExtendedRiemannHypothesis.json}，
+分圆专门化见解答目录的 \nolinkurl{FormalConjectures.lean} 第 59--155、176--208 行，
+有理数域的声明见 \nolinkurl{Main.lean} 第 14--25 行。
+
+文献\cite{verify}的核验使用 Lean 4.34.1，逐名比较题面与解答，并有独立的内核复核记录。
+该记录证明的是所列上游声明通过核验。本文将这些零点结论作为已知定理引用，未在本地重新编译上游库。
+
+\subsection{本文所附的 Lean 证明}
+
+所附本地模块使用 Lean 4.36.0。以下按证明中用到的数学步骤说明范围。
+
+\begin{itemize}
+\item \nolinkurl{Chen/Distribution.lean} 中的声明位于 \nolinkurl{Chen.Distribution}。
+\nolinkurl{disk_logDerivative} 与 \nolinkurl{strip_logDerivative}
+从全纯无零点和圆盘增长界推出对数导数界。
+\nolinkurl{classCount}、\nolinkurl{classCount_error} 证明特征正交与主、非主两项误差的合并。
+\nolinkurl{strictOrder}、\nolinkurl{weakOrder}、\nolinkurl{productCut}
+处理整数截点和次序的对数间隔。
+\nolinkurl{twoFactors}、\nolinkurl{threeFactors} 在频率固定后将单列界相乘。
+\nolinkurl{markedInjective} 证明合并标记的唯一性。
+\nolinkurl{uniformDistribution} 与 \nolinkurl{normalizedDistribution}
+从主、非主特征和的界推出筛模求和不等式及归一化误差趋零。
+
+\item \nolinkurl{Chen/Weights.lean} 中的 \nolinkurl{Chen.chen_row}、\nolinkurl{Chen.chen_sum}
+以递增的素因子对数指数列表为输入，证明逐行权不等式和有限和不等式。
+\nolinkurl{Chen/IntegerRows.lean} 在整个 $(1/3,1/2)$ 上从实际整数分解得到这一列表。
+条件 $\log N>100000\log 3$ 确保 $\log k/\log N>0.99999$。
+\nolinkurl{Chen.integerRow}、\nolinkurl{Chen.weightSum_le_card}
+把粗平方自由行上的权和控制在整数表示数以内。
+\nolinkurl{Chen.split_badRows}、\nolinkurl{Chen.rawWeightSum_le}
+将未删平方时的权和分开，并给出 $2N/z$ 的损失界。
+\nolinkurl{Chen.bothDirections_of_raw} 在两份原始权和都超过给定非负下界加 $2N/z$ 时，
+推出两个方向各自的计数与存在性。
+
+\item 在 \nolinkurl{Chen.Quadrature} 中，
+\nolinkurl{log_enclosure} 证明定点对数的上下界，
+\nolinkurl{arguments} 与 \nolinkurl{table} 在内核中核验节点范围和整数表。
+\nolinkurl{encloses_of_nodes} 将实数节点和与各步取整后的有理数界相接。
+\nolinkurl{midpoint_sum} 和 \nolinkurl{trapezoid_sum} 在每一小段把函数值和关于中点的反射值相加，
+从凹凸性证明两种求积上界。
+\nolinkurl{first_convex}、\nolinkurl{second_convex} 和 \nolinkurl{correction_concave}
+核验这三个被积函数的导数和符号。
+\nolinkurl{integral_nodes} 把式~\eqref{eq:direct}、\eqref{eq:triple}、\eqref{eq:balanced}
+中的系数与节点表对应，\nolinkurl{positive_integrals} 直接证明三组实积分的不等式。
+\nolinkurl{checks/weights.py} 用分数运算复算两套界。
+\end{itemize}
+
+从零点定理到圆盘假设、Perron 积分与素数幂处理、\eqref{eq:sine}的积分分离、
+主特征的逐坐标替换、线性筛的应用和各列的主项渐近均由正文给出。
+在入口 \nolinkurl{Chen.lean} 中，\nolinkurl{Chen.SieveBounds} 的前提是直接列与三项扣减
+分别满足正文给出的四个含实积分的渐近界。\nolinkurl{Chen.mainTerm_lower} 从欧拉积给出主项下界，
+\nolinkurl{Chen.transfer} 则用严格余量吸收平方因子和渐近误差。
+\nolinkurl{Chen.all_moduli}、\nolinkurl{Chen.positive_proportion} 和
+\nolinkurl{Chen.larger_margin} 分别对应定理的三组常数，均取 $I=(1/3,1/2)$，保留这一解析前提。
+任意固定子区间的情形由书面证明覆盖。
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{chen}
+J.~R. Chen.
+On the representation of a larger even integer as the sum of a prime and the product of at most two primes.
+\emph{Scientia Sinica} \textbf{16} (1973), 157--176.
+
+\bibitem{li}
+Runbo Li.
+\emph{Remarks on additive representations of natural numbers}.
+\href{https://arxiv.org/abs/2309.03218v7}{arXiv:2309.03218v7}, 2025 年 8 月 19 日。
+参见第 1 节式 (3)、(13)、定理 1.4、1.5 及第 8 节。
+
+\bibitem{wu}
+Jie Wu.
+Chen's double sieve, Goldbach's conjecture and the twin prime problem.
+\emph{Acta Arithmetica} \textbf{114} (2004), 215--273.
+本文使用\href{https://arxiv.org/pdf/0705.1652v1\#page=5}{arXiv:0705.1652v1} 第 5--6 页引理 2.2 及式 (2.1)--(2.6)。
+
+\bibitem{erh}
+OpenAI.
+\emph{The extended Riemann hypothesis for Dedekind zeta functions}.
+2026 年 12 月 11 日。
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/build/main.tex}{定理 1.1、推论 1.2 及其证明}，
+\href{https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis}{Lean 解答}。
+固定提交 \nolinkurl{0a7d702ba75db81ba09de7600adeefcd637588c1}。
+
+\bibitem{verify}
+Andrew V. Sutherland.
+\emph{Verification files for a Lean proof of the Riemann Hypothesis for Dedekind zeta functions}.
+MIT，2026 年 12 月 12 日，12 月 24 日增补隔离构建和复核记录。
+\url{https://math.mit.edu/~drew/erh/}。
+另见\href{https://math.mit.edu/~drew/erh/logs/ExtendedRiemannHypothesis.targets.txt}{核验目标}和
+\href{https://math.mit.edu/~drew/erh/logs/ExtendedRiemannHypothesis.olean-compare.log}{比较日志}。
+
+\end{thebibliography}
