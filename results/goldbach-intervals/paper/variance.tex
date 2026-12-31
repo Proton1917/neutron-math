@@ -1,0 +1,438 @@
+\section{从全轴估计到真素数的局部方差}\label{sec:variance}
+
+反射 $y\mapsto x-y$ 只用到 $J$ 上的素数窗，而 \eqref{sp:main} 的积分从
+$x^{b-c}$ 延伸到 $x^{b+c}$。要把方差上界用在 $J$ 上，关键在于算出
+$J$ 以外至少占去多少积分。两侧可以观察到不同的现象。远低于 $x$ 时，
+窗长不足一，每枚素数造成的跳跃都能单独计量。远高于 $x$ 时，同一窗内
+已可容纳许多素数，但素数避开非既约剩余类的规律仍会在有理频率上留下
+可测的振荡。两者都给出正的下界。
+
+\begin{lemma}[局部方差]\label{var:lemma}
+固定 $0<\alpha<1/2$、$C>0$ 和 $\lambda>0$。当实数 $x\to\infty$ 时，
+\begin{equation}\label{var:main}
+ \begin{aligned}
+ E_J F_{\lambda a}&=1+O\!\left(\frac{L^4}{\sqrt x}\right),\\
+ E_J\!\left[(F_{\lambda a}-1)^2\right]
+ &\le \frac{k}{\rho\lambda C}
+       +O\!\left(\frac{\log L}{L}\right),
+ \qquad k<0.76322330 .
+ \end{aligned}
+\end{equation}
+这里 $k$ 是下文 \eqref{var:k} 中的绝对常数，误差常数可依赖于
+$\alpha,C,\lambda$。对
+\[
+ (\alpha,C)=\left(10^{-5},\frac23\right)
+ \quad\text{或}\quad
+ (\alpha,C)=\left(\frac13+10^{-5},2\right)
+\]
+以及任意预先固定的有限组 $\lambda>0$，每个充分大的实数 $x$ 都同时满足
+\begin{equation}\label{var:widths}
+ E_J\!\left[(F_{\lambda a}-1)^2\right]<\frac{1.14491}{\lambda},
+ \qquad E_J[F_{\lambda a}^2]<1+\frac{1.14491}{\lambda}.
+\end{equation}
+这包括下文所需的 $\lambda=1.11065$ 和 $\lambda=2$。
+\end{lemma}
+
+本节取
+\[
+ r=\lambda a,\qquad D=\lambda C,\qquad
+ \delta=e^r-1=\frac{DL^2}{x}\left(1+O\!\left(\frac{L^2}{x}\right)\right).
+\]
+在上一节的余弦核中选取
+\[
+ c=\frac79,\qquad s_0=\frac1{22},\qquad b=1-cs_0=\frac{191}{198}.
+\]
+于是 $0<c<b<2-c$，可以应用 \eqref{sp:main}。由核的公式
+\cite[第~2~节，式~(1) 及引理~4]{Vynohradov}，
+$0\le w\le1$，在 $[0,1]$ 上 $w'(v)=-\pi(1-v)\sin(\pi v)$。
+沿用上一节的非负测度 $\mathcal V$。将要扣去的两个常数为
+\begin{equation}\label{var:sides}
+ A_-=c\int_{-1}^{s_0}(b+cv)w(v)\,dv,\qquad
+ A_+=\int_1^{3/2}\left(\frac32-u\right)w\!\left(\frac{u-b}{c}\right)du .
+\end{equation}
+第一个积分中的 $b+cv$ 来自素数的对数权。第二个积分中的
+$3/2-u$ 将由可用的分母范围决定。
+\resultfigure{用 $u=\log y/L$ 作横坐标。黑线表示余弦核。两块阴影的面积分别是低侧的 $A_-$ 和高侧的 $A_+$，都可从全轴方差上界中扣除。目标区间 $J$ 在这个尺度上收缩到 $u=1$。}{fig:variance}
+
+\subsection{对模数和端点一致的素数特征和}
+
+先记录两侧都能用到的素数估计。低侧只需模一的情形，高侧要对一个分母的
+所有特征同时应用该估计。
+
+\begin{lemma}\label{var:char-lemma}
+设 $Y\ge3$，$1\le q\le Y$，$\chi$ 为模 $q$ 的狄利克雷特征，$\chi_0$ 为主特征。
+对 $Y\le z\le2Y$ 一致有
+\begin{equation}\label{var:char}
+ \sum_{p\le z}\chi(p)\log p
+ =\mathbf 1_{\chi=\chi_0}z+O\!\left(\sqrt Y\log^4 Y\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+设 $\xi$ 为诱导 $\chi$ 的本原特征，导子为 $f\mid q$，并令
+$\varepsilon=\mathbf 1_{f=1}$。把扩展黎曼定理
+\cite[定理~1.1 及其推论]{ERH} 用于分圆域 $\mathbb Q(\zeta_f)$。
+其 Dedekind $\zeta$ 函数在开临界带分解为全纯的狄利克雷 $L$ 函数之积，
+其中含有 $L(s,\xi)$。故这个因子的带内零点也在临界线上。
+结合实部不小于一处的经典非消失定理，有
+\[
+ P(s)=(s-1)^\varepsilon L(s,\xi)
+\]
+在 $\Re s>1/2$ 全纯无零点。这里 $f=1$ 时取 $P(1)=1$。
+
+为看清误差对 $f$ 的依赖，记 $\ell=\log Y$。非主特征的部分和绝对值
+不超过 $f$，主特征则用 $\lfloor u\rfloor=u+O(1)$。对相应级数分部
+求和，得 $|P(s)|\ll f(2+|s|)^2$，而欧拉积给 $|P(2+it)|\gg1$。
+当 $|t|\le Y^4$ 时，在以 $2+it$ 为心、半径 $3/2-1/(4\ell)$ 的圆盘中，
+取 $g(s)=\log(P(s)/P(2+it))$ 在圆心为零的支。由上述两界有
+$\Re g\le C_0\ell$，其中 $C_0$ 为绝对常数。对
+$g/(2C_0\ell-g)$ 应用 Schwarz 引理，得在半径 $3/2-1/(2\ell)$ 内
+$|g|\ll\ell^2$。再用半径 $1/(4\ell)$ 的 Cauchy 估计，得
+\[
+ -\frac{L'}{L}(s,\xi)=\frac{\varepsilon}{s-1}+O(\ell^3),
+ \qquad s=\sigma+it,\quad \frac12+\frac1\ell\le\sigma\le2 ,
+\]
+在 $s=1$ 按去掉极部后理解。
+
+令 $Z=\lfloor z\rfloor+1/2$，$\sigma_1=1+1/\ell$，$T_0=Y^4$。
+截断的 Perron 公式给出
+\[
+ \sum_{n\le z}\Lambda(n)\xi(n)
+ =\frac1{2\pi i}\int_{\sigma_1-iT_0}^{\sigma_1+iT_0}
+     -\frac{L'}{L}(s,\xi)\frac{Z^s}{s}\,ds
+   +O\!\left(\frac{Y^2\ell^2}{T_0}\right).
+\]
+事实上，对 $(Z/n)^s/s$ 的两段尾积分各分部积分一次，误差为
+$O((Z/n)^{\sigma_1}/(T_0|\log(Z/n)|))$。半整数截点保证
+$|\log(Z/n)|\gg1/Y$，而 $\sum_n(\log n)n^{-\sigma_1}\ll\ell^2$。
+移线至 $\Re s=1/2+1/\ell$，只在 $\varepsilon=1$ 时得到留数 $Z$。
+两条横边共为 $O(Y\ell^3/T_0)$，新竖边为 $O(\sqrt Y\ell^4)$。
+指数至少为二的素数幂贡献至多
+$\sum_{p\le\sqrt{2Y}}\log(2Y)\ll\sqrt Y\ell$。
+从 $\xi$ 换回 $\chi$，剩下的素数中只有 $p\mid q$ 可能改变，所失
+不超过 $\log q$。这就证明了 \eqref{var:char}。
+\end{proof}
+
+\subsection{低侧的单次跳跃}
+
+令 $Y_0=Xe^{-V}=x^{b-c}$，$U=x/L^3$。我们先证
+\begin{equation}\label{var:low}
+ \mathcal V((0,U])\ge A_- - O\!\left(\frac{\log L}{L}\right).
+\end{equation}
+在 $y\le U$ 上有 $\delta y<1$。写
+$\Theta(y)=\theta((1+\delta)y)-\theta(y)$，则每个 $\Theta(y)$
+至多含一枚素数的权。对 $(1+\delta)Y_0<p\le U$，该权出现的整个区间
+$[p/(1+\delta),p)$ 都落在 $[Y_0,U]$ 内，且
+\[
+ \int_{p/(1+\delta)}^p\frac{dy}{y^2}=\frac{\delta}{p}.
+\]
+展开 $\Delta(y)^2=(\Theta(y)-\delta y)^2$。在 $L^2\mathcal V((0,U])$
+中，交叉项的绝对值至多为
+\[
+ 2\int_0^U\Theta(y)\,\frac{dy}{y}
+ \le 2r\theta((1+\delta)U)\ll L^{-1}.
+\]
+在平方项中仅保留上述贡献完整的素数。由于 $|W'|\le\pi/V$，把
+$W(\log(X/y))$ 换成 $W(\log(X/p))$ 的总误差至多为
+$O((r/V)\sum_{p\le U}(\log p)^2/p)=o(1)$。于是
+\[
+ L^2\mathcal V((0,U])
+ \ge\sum_{(1+\delta)Y_0<p\le U}
+       \frac{(\log p)^2}{p}W(\log(X/p))-O(1).
+\]
+以 \eqref{var:char} 的模一情形对
+$g(y)=(\log y)W(\log(X/y))/y$ 分部求和。由
+$|g(y)|\ll L/y$、$|g'(y)|\ll L/y^2$，用 $dy$ 代替 $d\theta(y)$
+所致误差为 $O(L^5Y_0^{-1/2})$。再将积分下限移至 $Y_0$、上限移至
+$x$，改变量为 $O(Lr+L\log L)$。代入 $v=(\log y-bL)/(cL)$，利用偶性得
+\[
+ \int_{Y_0}^{x}(\log y)W(\log(X/y))\,\frac{dy}{y}
+ = cL^2\int_{-1}^{s_0}(b+cv)w(v)\,dv .
+\]
+这就得到 \eqref{var:low}。
+
+\subsection{高侧的有理频率}
+
+现在证明
+\begin{equation}\label{var:high}
+ \mathcal V((2x,\infty))\ge A_+ - O\!\left(\frac{\log L}{L}\right).
+\end{equation}
+设 $y$ 接近 $Y$，一枚素数出现的区间长约为 $H=\delta Y/(1+\delta)$。
+若用频率 $j/q$ 与这段区间配对，则 $|j|$ 大于 $q/H$ 很多时，正负相位
+会相互抵消。因此要在一个分母下看到许多有效分子，须取 $q$ 大于 $H$。
+另一方面，分母过大会使素数在既约类上的分布误差盖过主项。
+下面用两次 Parseval 恒等式把分母上限推到 $\sqrt{Y/H}$ 除以一个对数幂。
+
+\subsubsection{区间与频率的选取}
+
+从 $xL^{10}$ 开始，按公比 $1+L^{-2}$ 分段，只取完整落在
+$[xL^{10},x^{3/2}L^{-40}]$ 中的段。固定其中一段 $[Y,Y+R]$，令
+\[
+ R=Y/L^2,\qquad H=\frac{\delta Y}{1+\delta},\qquad
+ Q_0=HL^{10},\qquad Q=L^{-10}\sqrt{Y/H}.
+\]
+在这个范围内 $H\gg L^{12}$、$Q/Q_0\gg L^{17}$、$Q<Y$。
+取分子可正可负的既约分数，范围为
+\begin{equation}\label{var:frequencies}
+ \frac jq,\qquad Q_0\le q\le Q,\quad \mu^2(q)=1,\qquad
+ 0<|j|\le Lq/H,\quad (j,q)=1.
+\end{equation}
+同一 $q$ 下的分子模 $q$ 互异，因为 $2L/H<1$。本小节的误差都对
+这些区间一致。约定 $e(z)=\exp(2\pi i z)$，令
+\[
+ I_{j/q}=\int_Y^{Y+R}\Delta(y)e(-jy/q)\,dy .
+\]
+为计算这个积分，引入两个函数
+\[
+ k_0(z)=\int_0^1e(zv)\,dv,\qquad
+ K(z)=L^2\int_1^{1+L^{-2}} v k_0(zv)\,dv .
+\]
+这里 $K$ 计入了窗长随位置的变化。我们将证明
+\begin{equation}\label{var:fourier}
+ I_{j/q}=\frac{\mu(q)}{\varphi(q)}HR K(jH/q)+E_{j/q},
+ \qquad \sum_{q,j}|E_{j/q}|^2\ll HR^2L^{-8},
+\end{equation}
+求和范围为 \eqref{var:frequencies}。
+
+\subsubsection{每枚素数的贡献和两次正交}
+
+令 $h(z)=Hz/Y$。素数 $p$ 在未截断的区间上贡献的相位积分恰为
+\[
+ \int_{p/(1+\delta)}^p e(-jy/q)\,dy
+ = e(-jp/q)h(p)k_0(jh(p)/q).
+\]
+若将 $\Theta$ 的积分换成对 $Y<p\le Y+R$ 的完整贡献求和，只会改变
+两端各长 $O(H)$ 内的素数项，每个频率的误差为 $O(H^2L)$。
+另由分部积分，$\delta\int_Y^{Y+R}y e(-jy/q)\,dy\ll Hq/|j|$。
+频率数为 $O(LQ^2/H)$。分别平方求和，并用 $\sum_{j\ne0}j^{-2}<\infty$，
+这两项合计为
+\[
+ O(H^3L^3Q^2+H^2Q^3)=O(HR^2L^{-8}).
+\]
+
+对既约类 $d\bmod q$ 和 $Y\le z\le Y+R$ 记
+\[
+ U_d(z)=\sum_{\substack{Y<p\le z\\p\equiv d\bmod q}}\log p
+             -\frac{z-Y}{\varphi(q)},\qquad
+ U_j^*(z)=\sum_{d\bmod q}^{*}U_d(z)e(-jd/q).
+\]
+星号表示只对既约类求和。由于 $p>q$，每枚素数都落在这些类中。
+把 \eqref{var:char} 用在两个端点，可知对每个特征
+$\sum_d^*\chi(d)U_d(z)\ll\sqrt Y L^4$。先在单位群上用乘法特征正交，
+再将 $U_d$ 在非单位类上补零，用加性特征正交，得到
+\begin{equation}\label{var:parseval}
+ \sum_{j\bmod q}|U_j^*(z)|^2
+ =q\sum_d^*|U_d(z)|^2
+ =\frac{q}{\varphi(q)}\sum_{\chi\bmod q}
+       \left|\sum_d^*\chi(d)U_d(z)\right|^2
+ \ll qYL^8 .
+\end{equation}
+
+实际的分部求和还带有依赖 $j$ 的权
+\[
+ B_j(z)=h(z)k_0(jh(z)/q)=\int_0^{h(z)} e(jv/q)\,dv .
+\]
+这个表示给出 $|B_j|\le 2H$ 和 $|B_j'|=H/Y$。用 $j$ 标记
+\eqref{var:frequencies} 中同一分母的分子，取这些坐标的欧氏范数。
+由 \eqref{var:parseval} 及积分三角不等式，
+\[
+ \left\|\left(\int_{(Y,Y+R]} B_j(z)\,dU_j^*(z)\right)_j\right\|_2
+ \ll (2H+RH/Y)\sqrt{qY}\,L^4.
+\]
+这里端点项用 $U_j^*(Y)=0$，积分项只需要每个 $z$ 上的平方和界。
+因此，全部分母的误差平方和为
+\[
+ O(H^2YQ^2L^8)=O(HY^2L^{-12})=O(HR^2L^{-8}).
+\]
+这一步解释了 $Q$ 的选取。由 $R=Y/L^2$，要使
+$H^2YQ^2L^8$ 相比 $HR^2$ 小一个对数幂，只需令
+$Q^2$ 比 $Y/H$ 小足够多的对数因子。
+
+剩下的类平均给出
+\[
+ \frac1{\varphi(q)}\sum_d^* e(-jd/q)\int_Y^{Y+R} B_j(z)\,dz
+   =\frac{\mu(q)}{\varphi(q)}HR K(jH/q).
+\]
+事实上，展开 $\mathbf 1_{(d,q)=1}=\sum_{l\mid(d,q)}\mu(l)$ 后，
+内层几何和要求 $q/l\mid j$，故只有 $l=q$ 一项。积分中代入
+$z=Yv$ 便得到 $K$。至此证明了 \eqref{var:fourier}。
+
+\subsubsection{主项平方和中的分母权重}
+
+由 $v k_0(zv)=\int_0^v e(zt)\,dt$，有 $K(z)=k_0(z)+O(L^{-2})$
+及 $|K(z)|+|K'(z)|\ll1$。函数 $k_0$ 是单位区间示性函数的傅里叶变换，
+且 $|k_0(z)|\ll\min(1,|z|^{-1})$。由 Plancherel 恒等式得
+\[
+ \int_{-L}^L|K(z)|^2\,dz=1+O(1/L).
+\]
+截断函数 $|K|^2\mathbf 1_{[-L,L]}$ 的总变差为 $O(L)$。对每个 $l\mid q$，
+在 $l\mid j$ 的格点上，步长为 $lH/q$，格点和与积分除以步长的差至多
+为总变差。因而对 $(j,q)=1$ 作 Möbius 展开，得到
+\[
+ \sum_{\substack{0<|j|\le Lq/H\\(j,q)=1}}|K(jH/q)|^2
+   =\frac{\varphi(q)}{H}\int_{-L}^L|K(z)|^2\,dz+O(L\tau(q)).
+\]
+由于 $q>1$，展开中 $j=0$ 的各项之和为零。这里 $\tau$ 是正约数个数。
+用 $q/\varphi(q)\le\zeta(2)\sum_{d\mid q}1/d\ll\log(2q)$ 与
+$\sum_{q\le z}\tau(q)\ll z\log(2z)$ 按二倍区间求和，误差的总贡献满足
+\[
+ HL\sum_{Q_0\le q\le Q}\frac{\tau(q)}{\varphi(q)^2}
+ \ll HL^4/Q_0=L^{-6}.
+\]
+
+再用
+\begin{equation}\label{var:harmonic}
+ \sum_{Q_0\le q\le Q}\frac{\mu^2(q)}{\varphi(q)}
+     =\log(Q/Q_0)+O(1).
+\end{equation}
+为证此式，把 $\mu^2/\varphi$ 写成 $n\mapsto 1/n$ 与乘法函数 $g$ 的
+狄利克雷卷积，其中
+$g(p)=-g(p^2)=1/(p(p-1))$，$k\ge3$ 时 $g(p^k)=0$。
+逐个素数的因子给出 $\sum g(n)=1$ 和 $\sum|g(n)|\log(2n)<\infty$。
+于是截至 $z$ 的卷积和为
+$\sum_{d\le z}g(d)(\log(z/d)+O(1))=\log z+O(1)$。
+
+这样，\eqref{var:fourier} 中每个分母给出的主项平方和，除以 $HR^2$ 后为
+\[
+ \frac{\mu^2(q)}{\varphi(q)}\bigl(1+O(1/L)\bigr)
+      +O\!\left(\frac{HL\tau(q)}{\varphi(q)^2}\right).
+\]
+对分母求和并用 \eqref{var:harmonic}，得到 $\log(Q/Q_0)+O(1)$。
+由于 $\log(Q/Q_0)\ll L$，
+误差与主项的交叉项由 Cauchy 不等式至多为 $O(HR^2 L^{-7/2})$。
+因此
+\begin{equation}\label{var:mass}
+ \sum_{q,j}|I_{j/q}|^2=HR^2\big(\log(Q/Q_0)+O(1)\big).
+\end{equation}
+
+\subsubsection{投影给出的方差下界}
+
+将 \eqref{var:frequencies} 中的 $m$ 个分数依次排为
+$\beta_1<\cdots<\beta_m$。相邻分数通分后，分子之差为非零整数，
+故 $\beta_{i+l}-\beta_i\ge l/Q^2$。在 $[Y,Y+R]$ 上取
+$f_i(y)=e(\beta_i y)$。Gram 矩阵的对角元为 $R$，其余元满足
+\[
+ |\langle f_i,f_{i+l}\rangle|
+ \le\frac1{\pi|\beta_{i+l}-\beta_i|}\le\frac{Q^2}{\pi l}.
+\]
+每行绝对值之和至多为
+$B=R+2Q^2(1+\log m)/\pi$。这里 $m\ll LQ^2/H$，
+故 $B=R(1+O(L^{-17}/H))$。内积对第一项取共轭，令
+$z_i=\langle f_i,\Delta\rangle$。将
+$2|z_i z_j|\le |z_i|^2+|z_j|^2$ 用于平方展开，得到
+$\|\sum_i z_i f_i\|_2^2\le B\sum_i|z_i|^2$。
+再展开 $\|\sum_i z_i f_i-B\Delta\|_2^2\ge0$，便得
+\[
+ B\int_Y^{Y+R}\Delta(y)^2\,dy\ge\sum_{q,j}|I_{j/q}|^2 .
+\]
+取 $u=(\log Y)/L$。注意
+\[
+ \frac Q{Q_0}
+ =L^{-20}\frac{\sqrt Y}{H^{3/2}},\qquad
+ \log(Q/Q_0)=\left(\frac32-u\right)L-23\log L+O_D(1).
+\]
+这说明了为何只在 $1<u<3/2$ 内使用这些频率。由 \eqref{var:mass} 得
+\begin{equation}\label{var:block}
+ \int_Y^{Y+R}\Delta(y)^2\,dy
+ \ge HR\left(\left(\frac32-u\right)L-O_D(\log L)\right).
+\end{equation}
+
+在每段上，$W(\log(X/y))=w((u-b)/c)+O(L^{-3})$，
+且 $Y^2/y^2\ge (1+L^{-2})^{-2}$。取非负权 $W(\log(X/y))/y^2$
+的下确界，利用 \eqref{var:block} 和 $HR/(\delta Y^2)=L^{-2}/(1+\delta)$，
+得到
+\[
+ \mathcal V([Y,Y+R])\ge L^{-3}
+ \left(\left(\frac32-u\right)w\!\left(\frac{u-b}{c}\right)
+      -O_D\!\left(\frac{\log L}{L}\right)\right).
+\]
+相邻两段的 $u$ 之差为 $L^{-1}\log(1+L^{-2})=L^{-3}(1+O(L^{-2}))$。
+共有 $O(L^3)$ 段，故误差之和为 $O_D((\log L)/L)$。
+主项是一个 Lipschitz 函数的黎曼和，网格误差为 $O(L^{-3})$，
+而从 $1$ 到 $3/2$ 两端未覆盖的总长为 $O((\log L)/L)$。
+相加就得到 \eqref{var:high}。
+
+\subsection{目标区间的方差与数值常数}
+
+\begin{proof}[\normalfont 引理~\ref{var:lemma} 的证明]
+先看一阶矩。每枚素数 $p$ 在 $[e^{-r}p,p)$ 中出现，这一段若整个落在
+$J$ 内，对积分的贡献就是 $(1-e^{-r})\log p/r$。在 $J$ 的两个端点，
+只有长 $O(L^2)$ 的两段中的素数可能被截断。直接数整数可得
+\[
+ \int_J F_r(y)\,dy
+  =\frac{1-e^{-r}}r\bigl(\theta((1-\alpha)x)-\theta(\alpha x)\bigr)+O(L^3).
+\]
+由 \eqref{var:char} 的模一情形及 $(1-e^{-r})/r=1+O(r)$，除以 $\rho x$
+即得 \eqref{var:main} 的第一式。
+
+为证第二式，记
+\[
+ T=1+\frac{2c^2}{\pi^2},\qquad G(y)=\frac{\Theta(y)}{\delta y}.
+\]
+当 $x$ 充分大时，$(0,x/L^3]$ 和 $(2x,\infty)$ 都与 $J$ 不交。
+由 \eqref{sp:main}、\eqref{var:low} 和 \eqref{var:high}，
+\[
+ \frac{\delta}{L^2}\int_J W(\log(X/y))(G(y)-1)^2\,dy
+ =\mathcal V(J)
+ \le T-A_- - A_+ + O\!\left(\frac{\log L}{L}\right).
+\]
+在 $J$ 上一致有 $W(\log(X/y))=w(s_0)+O_\alpha(1/L)$，且 $w(s_0)>0$。
+因 $\delta x/L^2=D(1+O(L^2/x))$，得到
+\begin{equation}\label{var:k}
+ E_J[(G-1)^2]\le\frac{k}{\rho D}+O\!\left(\frac{\log L}{L}\right),
+ \qquad k=\frac{T-A_- - A_+}{w(s_0)} .
+\end{equation}
+还需把 $G$ 中的权 $1/y$ 换为 $F_r$ 中的 $1/p$。在每个窗内
+$1/(1+\delta)\le y/p<1$，因而
+\[
+ \frac{\delta}{r(1+\delta)}G\le F_r\le\frac{\delta}{r}G.
+\]
+由 $1+r\le e^r$ 和 $1-r\le e^{-r}$，可得 $|F_r-G|\le\delta G$。
+当 $0<\delta\le1$ 时，
+\[
+ (F_r-1)^2\le(1+\delta)(G-1)^2+2\delta G^2
+             \le(1+5\delta)(G-1)^2+4\delta .
+\]
+所以 \eqref{var:k} 给出 \eqref{var:main} 所需的方差上界。
+
+最后计算 $k$。置 $t_0=s_0+1/(2c)=53/77$。利用偶性和
+$\int_0^1w(v)\,dv=4/\pi^2$、$\int_0^1vw(v)\,dv=1/\pi^2$，可将
+\eqref{var:sides} 写成
+\[
+ \begin{aligned}
+ A_-&=\frac{c(4b-c)}{\pi^2}+c\int_0^{s_0}(b+cv)w(v)\,dv,\\
+ A_+&=c^2\int_{s_0}^{t_0}(t_0-v)w(v)\,dv .
+ \end{aligned}
+\]
+两个基本积分直接分部积分可得。余下两个积分都只有非负一次权，
+可用同一对多项式从两面估算核。在 $0\le v\le1$ 上有
+\[
+ w(v)=\sum_{j\ge0}
+  \frac{(-\pi^2)^j v^{2j}}{(2j)!}\left(1-\frac{2j}{2j+1}v\right).
+\]
+从 $j=1$ 起，括号中的非负因子递减，其余因子的相邻绝对值之比至多为
+$\pi^2/12<1$。因此截至 $j=12$ 和 $j=13$ 的部分和分别为上界和下界。
+用 $3.141592653589793<\pi<3.141592653589794$，对正项取右端、
+负项取左端给出上界，下界则对调。这个圆周率区间可由
+$\pi=16\arctan(1/5)-4\arctan(1/239)$ 核得，在反正切交错级数中分别
+取前 $12,13$ 项和前 $4,5$ 项。逐项积分并向外舍入，结果如下。
+\begin{center}
+\begin{tabular}{@{}crr@{}}
+\toprule
+量 & 下界 & 上界\\
+\midrule
+$T$      & 1.122586123419 & 1.122586123420\\
+$A_-$    & 0.277396542664 & 0.277396542665\\
+$A_+$    & 0.089499476441 & 0.089499476442\\
+$w(s_0)$ & 0.990129778132 & 0.990129778133\\
+$k$      & 0.763223287495 & 0.763223287496\\
+\bottomrule
+\end{tabular}
+\end{center}
+其中 $k$ 由未舍入的分数区间代入 \eqref{var:k} 后再行舍入。
+于是 $k<0.76322330$。引理中的两组参数均满足
+$0.76322330/(\rho C)<1.14491$。由
+$E_J[F_r^2]=E_J[(F_r-1)^2]+2E_JF_r-1$，
+对每个固定 $\lambda$ 都有严格余量，取有限个起点中的最大者即得
+\eqref{var:widths}。
+\end{proof}

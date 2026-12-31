@@ -1,0 +1,115 @@
+\section{素数对上筛与两个二阶矩}\label{sec:sieve}
+
+令 $L=\log x$，$\theta(y)=\sum_{p\le y}\log p$，其中 $p$ 只取素数。对正偶数 $k$ 记
+\[
+C_2=\prod_{\ell>2}\left(1-\frac1{(\ell-1)^2}\right),\qquad
+ \mathfrak S(k)=2C_2\prod_{\substack{\ell\mid k\\\ell>2}}\left(1+\frac1{\ell-2}\right).
+\]
+乘积中的 $\ell$ 均为素数。奇数处置 $\mathfrak S(k)=0$。下文先给出同一条上筛，同时用于短位移的素数对与指定和值的表示数。
+
+\subsection{在素数上筛掉一个剩余类}
+
+固定 $0<u<v\le 1$，令 $I=(ux,vx]$。取 $1\le k\le 2x$ 和符号 $\pm$。只数 $p\in I$ 和 $k\pm p$ 同为素数且 $k\pm p>x^{1/4}$ 的位置。对 $k$ 一致地，计数上界为
+\begin{equation}\label{sieve:pair}
+(4+o_{u,v}(1))\,\mathfrak S(k)(v-u)x/L^2.
+\end{equation}
+对奇数 $k$ 计数为零。以下设 $k$ 为偶数。这里可以预先取任意接近四分之一次幂的筛限。为让平方展开的总误差小于主项，取 $z=x^{1/4}/L^{10}$，$\mathcal R$ 为所有 $\le z$ 且与 $k$ 互素的平方自由正整数。每个 $r\in\mathcal R$ 也表示它的素因子集。用实际素数 $p\in I$ 作样本，在奇素数 $\ell\nmid k$ 上令
+\[
+B_\ell(p)=\mathbf1_{\ell\mid k\pm p},\quad
+ g_\ell=\frac1{\ell-1},\quad h_\ell=\frac{g_\ell}{1-g_\ell}=\frac1{\ell-2},
+ \qquad X=\int_I\frac{dt}{\log t}.
+\]
+对任意 $r,s\in\mathcal R$ 和 $t\subseteq r\cup s$，对应的模数为 $\prod_{\ell\in t}\ell\le z^2$。所有事件 $B_\ell=1$ 的交集就是模这个数的一个既约类，空集给全部样本。由特征和估计~\eqref{var:char}和特征正交、分部求和，
+\begin{equation}\label{sieve:intersection}
+\left|\sum_{p\in I}\prod_{\ell\in t} B_\ell(p)
+               -X\prod_{\ell\in t}g_\ell\right|\le E,\qquad
+ E\ll_{u,v}\sqrt x\, L^4.
+\end{equation}
+具体地，把 $I$ 切为固定个数的区间 $(Y,Y']$，$Y\asymp x,\ Y'\le 2Y$。记交集的模数为 $d$，则 $d$ 小于各个 $Y$。特征展开中的 $\varphi(d)$ 个误差有共同上界，外面的 $1/\varphi(d)$ 正好抵消这一项数。级数中没有高次素数幂。
+
+在这一节中，$r$ 用作筛模下标。写 $h(r)=\prod_{\ell\mid r}h_\ell$，
+\[
+Z_r(p)=\prod_{\ell\mid r}(1-B_\ell(p)/g_\ell),\qquad
+ G_k(z)=\sum_{r\in\mathcal R}h(r),\qquad
+ W(p)=\sum_{r\in\mathcal R}h(r)Z_r(p).
+\]
+若 $k\pm p$ 为大于 $x^{1/4}$ 的素数，便有 $W(p)=G_k(z)$。在 $\sum_p W(p)^2$ 中用 \eqref{sieve:intersection} 展开。每个事件只出现一次时，主项因子为零。出现两次时由 $B_\ell^2=B_\ell$ 得主项因子为 $(1-g_\ell)/g_\ell$。于是两份下标不同的主项消失，相同的主项为 $Xh(r)$。逐次展开取绝对值，单份下标的系数绝对值之和至多
+\[
+h(r)\prod_{\ell\mid r}(1+1/g_\ell)
+   =\prod_{\ell\mid r}\frac{\ell}{\ell-2}\le3^{\omega(r)},
+\]
+其中 $\omega(r)$ 是不同素因子个数。平方自由的 $r$ 恰有 $3^{\omega(r)}$ 个有序三因子分解，因子允许为一。先枚举其中两个因子，得 $\sum_{r\in\mathcal R}3^{\omega(r)}\le z(1+\log z)^2$。将所求的素数对个数乘以 $G_k(z)^2$ 后至多为
+\begin{equation}\label{sieve:square}
+XG_k(z)+E z^2(1+\log z)^4 .
+\end{equation}
+由于 $1\in\mathcal R$，$G_k(z)\ge1$，故第二项除以 $G_k(z)^2$ 后仍是 $O(x/L^{12})$。
+
+\subsubsection{分母的统一下界}
+
+把 $G_2(z)$ 中每个整数的素因子按是否整除 $k$ 分开，去掉乘积的长度限制一次，得
+\[
+G_2(z)\le G_k(z)\prod_{\substack{\ell\mid k\\\ell>2}}(1+1/(\ell-2)).
+\]
+对固定 $w\ge3$ 取 $P_w=\prod_{\ell\le w}\ell$。对每个奇因子 $a\mid P_w$，考虑 $m\le z/a$ 且 $(m,P_w)=1$ 的所有正整数。按不同素因子之积 $d=\operatorname{rad}m$ 分组，组内的 $1/m$ 总和至多
+$\prod_{\ell\mid d}\sum_{j\ge1}\ell^{-j}=\prod_{\ell\mid d}1/(\ell-1)\le h(d)$。
+此时 $ad\le z$ 且每个 $ad$ 唯一决定 $a,d$。因此
+\[
+G_2(z)\ge\sum_{\substack{a\mid P_w\\a\ \mathrm{odd}}} h(a)
+       \sum_{\substack{m\le z/a\\(m,P_w)=1}}\frac1m .
+\]
+固定 $w$ 后，内和由容斥为 $\varphi(P_w)\log z/P_w+O_w(1)$。先令 $z\to\infty$，再令 $w\to\infty$，得到
+\[
+\liminf_{z\to\infty}\frac{G_2(z)}{\log z}
+ \ge\lim_{w\to\infty}\frac{\varphi(P_w)}{P_w}
+             \prod_{2<\ell\le w}\left(1+\frac1{\ell-2}\right)=\frac1{2C_2}.
+\]
+从而 $G_k(z)\ge(1-o(1))\log z/\mathfrak S(k)$，误差来自与 $k$ 无关的 $G_2$。由 $X\sim (v-u)x/L$、$\log z\sim L/4$、$\mathfrak S(k)\ge2C_2>0$ 和 \eqref{sieve:square}，即得 \eqref{sieve:pair}。
+
+\subsection{短窗的二阶矩}
+
+沿用第~\ref{sec:variance}~节的 $J=[\alpha x,(1-\alpha)x]$ 和 $F_b(t)=b^{-1}\sum_{t<p\le e^bt}\log p/p$。对每个固定 $D>0$，若 $b\sim DL^2/x$，则
+\begin{equation}\label{sieve:micro}
+\frac1{|J|}\int_J F_b(t)^2\,dt\le4+o(1).
+\end{equation}
+特别地，$b$ 可以取 $\log(1+CL^2/x)/10^9$。常数 $D$ 可以很小，始终在 $x$ 趋于无穷之前固定。
+
+对 $H>0$ 展开 $\mathfrak S(k)$ 的非负乘积。每个奇平方自由 $d$ 对应至多 $H/(2d)$ 个正偶倍数，故
+\[
+\sum_{1\le k\le H}\mathfrak S(k)
+ \le C_2 H\prod_{\ell>2}\left(1+\frac1{\ell(\ell-2)}\right)= H.
+\]
+逐项积分给出 $\sum_{1\le k<H}(H-k)\mathfrak S(k)\le H^2/2$。
+
+固定 $[ux,vx]\subseteq J$，令 $H=(e^b-1)vx$，于是 $H\sim vDL^2$。展开 $\int_{ux}^{vx}(\theta(t+H)-\theta(t))^2\,dt$。同一枚素数覆盖的长度至多 $H$，对角贡献为 $O(HxL)$。不同素数相差 $k$，共同覆盖长度至多 $(H-k)_+$。较小者在 $(ux,vx]$ 时用 \eqref{sieve:pair} 加号，两枚对数权的乘积至多 $(1+o(1))L^2$。较小者在 $(vx,vx+H]$ 时，直接数整数给总误差 $O(H^3L^2)$。两种次序合计
+\[
+\int_{ux}^{vx}F_b^2
+ \le\frac{O(HxL)+(4+o(1))(v-u)xH^2+O(H^3L^2)}{(bux)^2}
+ \le4(v/u)^2(v-u)x+o_{u,v,D}(x).
+\]
+先固定有限分割求和，令 $x\to\infty$，再让所有段的 $v/u$ 一致趋于一，即得 \eqref{sieve:micro}。在 $b=a/10^9$ 使用时并未让分段数随 $x$ 增长。
+
+\subsection{一个和值的重数与短区间内的平方和}
+
+令 $h=CL^2$，$C=2/3$ 或 $2$。取 $R_*(M)=R(M)$ 或 $R_*(M)=R_{\mathrm c}(M)$。两种计数都有
+\begin{equation}\label{sieve:second}
+\sum_{\substack{x<M\le x+h\\ 2\mid M}}R_*(M)^2\le 200\,x^2/L^2
+ \quad\text{对所有充分大的 }x.
+\end{equation}
+先说明单个 $M$ 上的上界。对 $x/L^4<p\le x/2+h$ 可以直接在 \eqref{sieve:square} 中取 $I=(x/L^4, x/2+h]$，取 $k=M$ 和减号。这里区间左端随 $x$ 变化，需要核对 \eqref{sieve:intersection}。在模数 $d\le z^2$ 下，$d<x/L^4$。将该区间切为 $O(\log L)$ 个二倍段，各段贡献的 $\sqrt Y$ 构成几何级数，故总误差仍为 $O(\sqrt x L^4)$。此时 $X\le(1+o(1))x/(2L)$，每枚右端素数 $q>x/2$ 自动大于筛限。更小的 $p$ 直接数整数，至多有 $x/L^4$ 个。由此在整个窗中一致有
+\begin{equation}\label{sieve:single}
+R_*(M)\le5\mathfrak S(M)\,x/L^2 .
+\end{equation}
+
+最后，令 $Y=L^3$，在 $\mathfrak S(M)^2$ 中截去大于 $Y$ 的素因子。被截因子至多有 $\log(2x)/\log Y$ 个，故总相对误差是 $o(1)$。置 $c_\ell=((\ell-1)/(\ell-2))^2-1$。展开保留的乘积，每个奇平方自由 $d$ 对应的偶倍数有 $h/(2d)+O(1)$ 个。取整总误差为 $O(\prod_{2<\ell\le Y}(1+c_\ell))=O((\log Y)^2)$，由 $c_\ell=2/\ell+O(\ell^{-2})$ 及素数倒数和公式即得。局部因子满足
+\[
+\left(1-\frac1{(\ell-1)^2}\right)^2(1+c_\ell/\ell)
+                  =1+\frac1{(\ell-1)^3}.
+\]
+于是
+\[
+\sum_{x<M\le x+h}\mathfrak S(M)^2
+   =2h\prod_{\ell>2}\bigl(1+(\ell-1)^{-3}\bigr)+o(h)
+   \le6L^2 .
+\]
+这里 $\sum_{\ell>2}(\ell-1)^{-3}\le\sum_{j\ge1}(2j)^{-3}<1/4$，
+$2e^{1/4}<8/3$，且 $h\le2L^2$。代入 \eqref{sieve:single} 得到 \eqref{sieve:second}，还留有常数余量。

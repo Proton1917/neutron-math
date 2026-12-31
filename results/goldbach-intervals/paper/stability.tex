@@ -1,0 +1,326 @@
+\section{三个窗宽与反射乘积的稳定性}\label{sec:stability}
+
+\begin{proposition}\label{st:prop}
+对 $(\alpha,C)=(10^{-5},2/3)$ 或 $(1/3+10^{-5},2)$，
+当实数 $x$ 充分大时，均有
+\begin{equation}\label{st:conclusion}
+ E_J\bigl[F_a(t)F_a(x-t)\bigr]>10^{-31}.
+\end{equation}
+\end{proposition}
+
+若反射乘积很小，每对反射点只保留密度较大的一端，就能把几乎全部质量放进至多一半的区间。
+原窗的二阶矩估计允许这种集中。
+例如，若密度在一半位置取 $2$，其余位置取 $0$，它的均值和方差都是 $1$。
+但是，若隔一个窗宽的两处经常同时取 $2$ 或同时取 $0$，倍宽窗的方差就会偏大。
+要使两处经常取不同的值，平移原窗时，进入和离开两端的质量又必须经常相差很大。
+
+下面把原窗分成许多小段。倍宽窗的方差给出对首末两段密度之差的要求，
+略加宽的窗给出对两段密度之和的要求。两者共用同一个小段二阶矩上界。
+关键还在于，向前或向后平移略少于一个窗宽，恰好保留一段重叠。
+如果相邻的窗几乎没有质量，这一段也不能有很大质量。
+
+\subsection{平移下的集中程度}
+
+以下段数与步长的记号只在本节使用。有限小数均表示确切有理数。固定
+\[
+ s=0.11065,\qquad v=1.14498,\qquad n=10^9,\qquad
+ k=sn,\qquad \delta=1/n,\qquad \eta=10^{-8}.
+\]
+在概率空间上取保测变换，记 $T$ 为相应的函数平移，$E$ 为期望。
+对非负平方可积函数 $U$，令
+\[
+ X_j=\delta\sum_{i=0}^{j-1}T^iU,\qquad
+ f=X_n,\qquad S=T^{n-1},\qquad V=SU.
+\]
+各 $X_j$ 都用原窗的段数 $n$ 作分母。原窗首末两段的读数为 $U,V$。
+记 $W=U+V$，$Q=|U-V|$，$\mu=EU$，$P=E(U^2)$。
+
+\begin{lemma}\label{st:mass}
+设 $\mu\ge 1-\eta$，$P\le4+\eta$，且
+\begin{equation}\label{st:variance}
+ E\left[\left(\frac{X_{\lambda n}}{\lambda}-1\right)^2\right]
+       \le\frac v\lambda+\eta\qquad(\lambda=1+s,\ 2).
+\end{equation}
+则任意满足 $EA\le1/2+\eta$ 的指示函数 $A$ 都有
+\begin{equation}\label{st:discard}
+ B=(1-A)f,\qquad EB>9\cdot10^{-16}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\textbf{加宽时的二阶矩增量。}
+从 $X_{j+1}$ 中去掉首段得到 $TX_j$，去掉末段得到 $X_j$。
+当 $j\ge n$ 时，$X_{j+1}$ 分别不小于 $f$ 和 $T^{j+1-n}f$。
+分别从两端计算同一个增量，得到
+\begin{align*}
+ E(X_{j+1}^2)-E(X_j^2)
+ &=2\delta E(X_{j+1}U)-\delta^2P
+   \ge 2\delta E(fU)-\delta^2P,\\
+ E(X_{j+1}^2)-E(X_j^2)
+ &=2\delta E(X_{j+1}T^jU)-\delta^2P
+   \ge 2\delta E(fV)-\delta^2P .
+\end{align*}
+第二行中，末 $n$ 段与末段的乘积平移回去正是 $fV$。
+取两行的平均，从 $j=n$ 加到 $n+k-1$，得
+\begin{equation}\label{st:widen}
+ E(f^2)+sE(fW)\le E(X_{n+k}^2)+s\delta P .
+\end{equation}
+
+\textbf{隔开 $n-1$ 段的两个窗。}
+为了把两端的差引入估计，取一个在 $0$ 和 $2$ 处分别为 $0$ 和 $1$ 的函数。
+希望它在 $2$ 附近变化慢，使得从高密度区移到低密度区的变化不能集中在高密度区内完成。
+取 $z=0.05312$，以 $u_+=\max(u,0)$ 表示正部，置
+\[
+ \Phi(u)=\frac{(2+z)^2-(2+z-u)_+^2}{4(1+z)},\qquad
+ \Phi'(u)=\frac{(2+z-u)_+}{2(1+z)}.
+\]
+在非负轴上 $0\le\Phi'\le1$。令 $G=X_{n-1}$，于是
+$G=f-\delta V$，$TG=f-\delta U$。
+这两个表达式使得单步平移正好用到 \eqref{st:widen} 中的同一对端点。
+两正部之差的绝对值至多为 $\delta Q$，其和至多为
+$2(2+z-f)_++\delta W$。由 $WQ\le U^2+V^2$，
+\[
+ |\Phi(G)-\Phi(TG)|\le\delta\Phi'(f)Q+\delta^2(U^2+V^2).
+\]
+将 $f,Sf$ 换成 $G,SG$ 的期望损失至多为 $2\delta\mu$。
+在中间的 $n-1$ 步用三角不等式和保测性，得
+\begin{equation}\label{st:osc}
+ E|\Phi(f)-\Phi(Sf)|\le E[\Phi'(f)Q]+2\delta(\mu+P).
+\end{equation}
+
+这对窗比倍宽窗的两半多重叠一段。由
+$T^nf=Sf+\delta(T^nV-V)$ 和 $X_{2n}=f+T^nf$，
+\begin{equation}\label{st:twice}
+ E\left[\left(\frac{f+Sf}{2}-1\right)^2\right]
+ \le E\left[\left(\frac{X_{2n}}2-1\right)^2\right]+\delta(4P+1).
+\end{equation}
+事实上，写 $D=(f+Sf)/2-1$，展开平方后，左边减右边的期望项至多为
+$\delta E[D(V-T^nV)]$。被积函数满足
+$D(V-T^nV)\le(f+Sf)V/2+T^nV$。
+用 $2uv\le u^2+v^2$ 及 $E(f^2)\le P$ 即得。
+
+\textbf{以同一不等式处理两处的选择。}
+若两处都被选中，用平方函数在 $1-h$ 处的切线作为下界。
+若只选中一处，保留该处密度离 $2$ 的平方偏差，同时计入 $\Phi$ 的变化。
+取 $h=0.21843$，$\gamma=1-h^2/2$，定义
+\begin{align*}
+ D_1(d)&=d^2/4-(1-h)d+\gamma\bigl(\Phi(2+d)-1\bigr),\\
+ R(c,e;u)&=-h^2c/2+(1-h)c(u-2)+c(1-e)D_1(u-2)-2(1-c)u.
+\end{align*}
+对 $c,e\in\{0,1\}$ 和 $u,y\ge0$，有
+\begin{equation}\label{st:edge}
+ 1+R(c,e;u)+R(e,c;y)
+ \le \left(\frac{u+y}2-1\right)^2+\gamma|\Phi(u)-\Phi(y)|.
+\end{equation}
+当 $c=e=1$ 时，右边的平方减去左边等于 $((u+y)/2-2+h)^2$。
+当 $c=e=0$ 时，该平方至少为 $1-u-y$。
+当 $c=1,e=0$ 时，左边为 $(u-2)^2/4+\gamma\Phi(u)-2y$，
+用 $\Phi(y)\le y$ 和 $((u+y)/2-1)^2\ge (u-2)^2/4-y$ 即可。
+另一种情形由对称性得到。
+
+\textbf{重叠段的限制。}
+考察起点依次相隔 $n-1$ 段的三个窗。下标 $-,+$ 分别表示前后两个窗，
+无下标表示中间窗。设 $m=2-A_--A_+$，$d=f-2$。
+中间窗的首段也是前窗的末段，末段也是后窗的首段，故
+\begin{equation}\label{st:overlap}
+ (1-A_-)U\le nB_-,\qquad (1-A_+)V\le nB_+.
+\end{equation}
+先将首末两段换成 $A_-U,A_+V$，记它们的和与差的绝对值为 $w,q$。
+当 $m=1$ 时，$w=q$。当 $m=2$ 时，$w=q=0$。
+
+将 \eqref{st:edge} 乘以 $\ell$ 后与 \eqref{st:widen} 合用。
+对选中的中间窗，两个方向的 $R$ 合计含有 $mD_1(d)$。
+为了利用已知的一阶矩以及 $W^2+Q^2=2(U^2+V^2)$，
+再引入两个线性项和一个平方项。除以二并把常数项移出后，考虑分段二次式
+\begin{equation}\label{st:poly}
+ \begin{aligned}
+ \mathcal P(d,w,q,m)={}&d^2/2+a_1d+(b_1+sd/2)w+g(w^2+q^2)\\
+ &-q_0(z-d)_+q+m\ell D_1(d)/2 .
+ \end{aligned}
+\end{equation}
+取
+\[
+ \begin{gathered}
+ \ell=0.5194,\qquad a_1=-0.30886,\qquad b_1=-0.08405,\\
+ g=0.0087737,\qquad q_0=\ell\gamma/(4(1+z)),\qquad K=0.20248.
+ \end{gathered}
+\]
+这里 $q_0$ 由 $\ell\gamma\Phi'(2+d)/2=q_0(z-d)_+$ 确定。
+增大 $g$ 可以提高配方后的下界，取平均后的代价 $8gP$ 也随之增加。
+这些参数需要同时使 $\mathcal P\ge-K$ 和下文 \eqref{st:gap} 中的余量为正。
+前一条件的配方计算列在本引理之后。
+
+现在恢复原来的 $W,Q$。由于 $Q-q\le W-w$，$W^2+Q^2\ge w^2+q^2$，
+而 $d\ge-2$ 时 $b_1+sd/2-q_0(z-d)_+\ge-1/2$，
+由 \eqref{st:overlap} 得
+\[
+ 2\mathcal P(d,W,Q,m)\ge-2K-(W-w)\ge-2K-n(B_-+B_+).
+\]
+令
+\[
+ c_f=4+2\ell(1-h)-2a_1,\qquad c_A=4-2K-2c_f-\ell h^2,\qquad
+ c_U=2s-2b_1 .
+\]
+当 $A=1$ 时，展开上式便得
+\begin{equation}\label{st:row}
+\begin{aligned}
+ c_A A+c_f f+c_U W
+ &\le f^2+sfW+\ell\bigl[R(A,A_-;f)+R(A,A_+;f)\bigr]\\
+ &\quad-\ell\gamma\Phi'(f)Q+4g(U^2+V^2)\\
+ &\quad+n(B_-+B_+)+(2n+10)B .
+\end{aligned}
+\end{equation}
+当 $A=0$ 时，$B=f$，两项 $R$ 的和为 $-4f$。
+利用 $Q\le W\le2nf$、$\Phi'(f)\le1$、
+$c_U+\ell\gamma\le1$ 和 $c_f+4\ell\le10$，仍得 \eqref{st:row}。
+
+\textbf{合并。}
+依次在原位置、平移 $n-1$ 段和平移 $2(n-1)$ 段后读取三个窗。
+对 \eqref{st:row} 取平均。由保测性，两项 $R$ 的平均之和为
+$E[R(A,SA;f)+R(SA,A;Sf)]$，可直接应用 \eqref{st:edge}。
+因此 \eqref{st:osc} 中的 $E[\Phi'(f)Q]$ 与 \eqref{st:row} 中的相应项抵消。
+再用 \eqref{st:widen} 和 \eqref{st:twice} 得
+\begin{equation}\label{st:combined}
+\begin{aligned}
+ c_A EA+(c_f+2c_U)\mu+\ell
+ &\le E(X_{n+k}^2)+\ell E[(X_{2n}/2-1)^2]+8gP\\
+ &\quad+\delta\bigl[sP+\ell(4P+1)+2\ell\gamma(\mu+P)\bigr]\\
+ &\quad+(4n+10)EB.
+\end{aligned}
+\end{equation}
+由 $EX_{n+k}=(1+s)\mu$ 和 \eqref{st:variance}，
+\[
+ E(X_{n+k}^2)\le(1+s)^2\bigl(v/(1+s)+\eta+2\mu-1\bigr).
+\]
+代入两项方差上界后，所得 $(4n+10)EB$ 的下界随 $EA,P$ 递减，随 $\mu$ 递增。
+因此可取 $EA=1/2+\eta,\ P=4+\eta,\ \mu=1-\eta$。
+常数项为
+\begin{equation}\label{st:gap}
+ \Delta=1+2s-s^2+\ell\gamma-4b_1-32g-K-(1+s+\ell/2)v
+ >4.115\cdot10^{-6}.
+\end{equation}
+选择 $n$ 和 $\eta$ 的依据是使有限分段和矩估计的误差合计小于这一余量。
+具体地，$\eta$ 和 $\delta$ 的损失系数分别满足
+\begin{align*}
+ -c_A+c_f+2c_U-(1+s)^2+\ell+8g&<13,\\
+ s(4+\eta)+\ell(17+4\eta)+10\ell\gamma&<15 .
+\end{align*}
+故 $(4n+10)EB>\Delta-13\eta-15\delta>3.97\cdot10^{-6}$，
+即得 \eqref{st:discard}。
+\end{proof}
+
+\subsection{二次式的下界}
+
+这里核对 \eqref{st:poly} 在上述重叠条件下的下界。记
+\[
+ B_1=b_1+sd/2,\qquad
+ R_j=(1/2+j\ell/8)d^2+\bigl(a_1-j\ell(1-h)/2\bigr)d .
+\]
+当 $-2\le d\le0$ 时，
+\[
+ \ell D_1(d)/2=(\ell/8-q_0/2)d^2+
+             \bigl(q_0z-\ell(1-h)/2\bigr)d\ge0 .
+\]
+当 $d\ge0$ 时，$\Phi(2+d)\ge1$，且 $d\ge z$ 时等于 $1+z^2/(4(1+z))$。
+对于 $m=1,d\ge0$，用 $w=q\ge0$ 将 $-q_0(z-d)_+q$ 降为 $-q_0zq$。
+于是对 $w,q$ 配方给出下列五个一元二次式。
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+范围 & $\mathcal P$ 的二次下界 & 数值下界\\
+\midrule
+$d\le0$ 或 $m=0,\ 0\le d\le z$
+ & $R_0-(B_1^2+q_0^2(z-d)^2)/(4g)$ & $-0.202460$\\
+$m=0,\ d\ge z$ & $R_0-B_1^2/(4g)$ & $-0.202460$\\
+$m=1,\ d\ge0$ & $R_1-(B_1-q_0z)^2/(8g)$ & $-0.181929$\\
+$m=2,\ 0\le d\le z$ & $R_2$ & $-0.036194$\\
+$m=2,\ d\ge z$ & $R_2+q_0z^2$ & $-0.202467$\\
+\bottomrule
+\end{tabular}
+\end{center}
+各行的二次项系数都为正。第一行的系数在
+$(0.00000825,0.00000826)$ 内，顶点横坐标在 $(0.392,0.394)$ 内。
+第四行的顶点横坐标大于 $0.56$。这两行代入 $d=z$。
+其余三行对 $ud^2+wd+r$ 取 $r-w^2/(4u)$。
+最后一栏均向下取整到小数点后六位，故各行都大于 $-K$。
+
+\subsection{从平移不变的平均回到给定区间}
+
+\begin{proof}[\normalfont 命题 \ref{st:prop} 的证明]
+取 $b=a/n$，记 $f_*(t)=F_a(t)$，$r_*(t)=F_a(x-t)$。
+令 $I=\mathbf 1_{\{f_*>r_*\}}$。由反射保长及 $I(t)+I(x-t)\le1$，
+有 $E_J I\le1/2$，并且
+\begin{equation}\label{st:select}
+ \bigl((1-I)f_*\bigr)^2\le f_*r_* .
+\end{equation}
+因而只须给出舍弃质量的下界。
+
+乘法平移不保持 $J$ 上的平均。先在 $J$ 外将函数延拓为零，
+再令 $K_iG(t)=G(e^{ib}t)$，其中 $i$ 为非负整数，$t\in J$。
+一旦平移越过右端就不再返回，故 $K_{i+j}=K_iK_j$。
+每个 $K_i$ 保持乘积，且对 $G\ge0$，
+\[
+ E_J K_iG=\frac{e^{-ib}}{|J|}\int_{J\cap e^{ib}J}G(y)\,dy\le E_J G.
+\]
+这使所有二阶矩上界在截断后仍成立。需要另行控制的只有小段的一阶矩。
+
+固定 $H=2\cdot10^{18}$，使 $2n/H=\delta$。因 $b\to0$，
+\[
+ E_JK_{H-1}1
+ =\frac{\bigl((1-\alpha)e^{-(H-1)b}-\alpha\bigr)_+}{1-2\alpha}
+ \longrightarrow 1.
+\]
+在 \eqref{var:main} 中取 $\lambda=1/n$ 得小段均值。
+结合 \eqref{sieve:micro} 和 \eqref{var:widths}，对每个充分大的实数 $x$，
+\begin{equation}\label{st:inputs}
+\begin{aligned}
+ E_J F_b&\ge1-10^{-10},\qquad E_J(F_b^2)\le4+\eta,\\
+ E_J[(\lambda F_{\lambda a})^2]
+ &\le\lambda^2+\lambda v+\delta\qquad(\lambda=1+s,\ 2).
+\end{aligned}
+\end{equation}
+这里用到了 $1.14491<v$。
+同时，对所有 $0\le i<H$，有 $E_J K_i1\ge E_J K_{H-1}1\ge1-10^{-20}$。
+把正线性泛函 $E_J-E_JK_i$ 作用于
+$10^{-10}(F_b-5\cdot10^9)^2$，得
+\[
+ E_J F_b-E_J K_iF_b
+ \le10^{-10}(4+\eta)+2.5\cdot10^9\cdot10^{-20}.
+\]
+所以 $E_J K_iF_b\ge1-\delta$。
+
+为了恢复平移不变性，在 $J\times\mathbb Z/H\mathbb Z$ 上取归一化乘积测度，
+令 $T$ 对第二个坐标加一。用代表元 $0\le i<H$ 定义
+\[
+ A(t,i)=K_i I(t),\qquad
+ U(t,i)=
+ \begin{cases}
+ 0,&i<2n,\\
+ K_iF_b(t),&2n\le i<H .
+ \end{cases}
+\]
+由此 $EA\le1/2$，$P\le4+\eta$，且
+$\mu\ge(1-2n/H)(1-\delta)\ge1-2\delta$。
+将最初的 $2n$ 段置零，是为了使长度至多 $2n$ 的窗越过表尾后不再读入正项。
+因而对 $j\le2n$，由半开窗的分割，
+\begin{equation}\label{st:cut}
+ 0\le X_j(t,i)\le \delta\sum_{r=0}^{j-1}K_{i+r}F_b(t)
+ \le K_i\bigl((j/n)F_{jb}\bigr)(t).
+\end{equation}
+最后一步只补入了起点超出 $J$ 的小段。
+由 \eqref{st:inputs} 和 $EX_{\lambda n}=\lambda\mu$，
+\[
+ E\left[\left(\frac{X_{\lambda n}}\lambda-1\right)^2\right]
+ \le1+v/\lambda+\delta/\lambda^2-2\mu+1
+ \le v/\lambda+5\delta\le v/\lambda+\eta .
+\]
+故引理 \ref{st:mass} 适用。对 \eqref{st:cut} 取 $j=n$，
+利用 $K_i$ 保持乘积，便有
+\[
+ (1-A(t,i))X_n(t,i)\le K_i\bigl((1-I)f_*\bigr)(t).
+\]
+取平均后得 $E_J[(1-I)f_*]\ge EB>9\cdot10^{-16}$。
+由 \eqref{st:select} 和柯西不等式即得 \eqref{st:conclusion}。
+整个循环平均只改变窗的起点，始终保持同一个 $x$。
+\end{proof}

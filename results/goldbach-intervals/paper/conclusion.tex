@@ -1,0 +1,102 @@
+\section{由反射积分数出不同的和值}\label{sec:count}
+
+\begin{proof}[\normalfont 定理~\ref{th:main} 的证明]
+把 \eqref{st:conclusion} 乘以 $|J|=\rho x>x/4$，有
+\begin{equation}\label{count:integral}
+ \int_J F_a(t)F_a(x-t)\,dt>\frac{x}{4\cdot 10^{31}}.
+\end{equation}
+固定一对有序奇素数 $(p,q)$，它在上式中出现的 $t$ 恰属于
+\[
+ J\cap [e^{-a}p,p)\cap(x-q,x-e^{-a}q].
+\]
+因为 $x$ 充分大而 $\alpha$ 固定，所有参与的素数都大于二。
+只要交长为正，就有
+\[
+ x<M=p+q\le x+h,\qquad \min(p,q)>\alpha x.
+\]
+在中央情形下，由 $x+h<3\alpha x$ 得 $\min(p,q)>M/3$。
+交长至多为 $(1-e^{-a})\min(p,q)$。同一有序对的贡献至多为
+\[
+ \frac{(1-e^{-a})(\log p)(\log q)}{a^2\max(p,q)}
+ \le\frac{2\log^2(2x)}{ax}
+ =\frac2C+o(1)\le4
+\]
+对所有充分大的 $x$ 成立。这里用了 $1-e^{-a}\le a$ 和 $\max(p,q)>x/2$。
+
+记 $S$ 为 $(x,x+h]$ 中的偶数集，记 $R_*(M)$ 为所选情形的 $R(M)$ 或 $R_{\mathrm c}(M)$。
+每个 $M$ 至多有一对相等的加数。其余各对交换次序后恰有两种顺序。因此
+\[
+ \frac{x}{4\cdot 10^{31}}
+ <4\left(2\sum_{M\in S}R_*(M)+|S|\right).
+\]
+由 $|S|\le h+1\le3L^2\le x/10^{34}$ 得 $\sum_{M\in S}R_*(M)>10^{-33}x$。
+
+把 $S$ 中表示数至少为 $10^{-34}x/L^2$ 的点组成 $S_1$。
+其余所有点合计贡献不超过 $3\cdot 10^{-34}x$。合用柯西不等式和式~\eqref{sieve:second}，
+\[
+ (7\cdot10^{-34}x)^2
+ < \left(\sum_{M\in S_1}R_*(M)\right)^2
+ \le |S_1|\sum_{M\in S}R_*(M)^2
+ \le |S_1|\,\frac{200x^2}{L^2}.
+\]
+所以 $|S_1|>10^{-69}L^2$。对两组固定参数取较大的起点，即同时得到两个结论。
+\end{proof}
+
+\subsection{证明的适用范围}
+
+这里的 $\gg L^2$ 个不同和值是区间内的固定正比例。
+每对的中央条件只用它自己的和值，且等分已经在计数前单独扣除。
+式~\eqref{count:integral} 的下界不指定这些和值落在区间里的哪些位置。
+若要借此研究某个给定的偶数，仅缩小常数而仍保留对数平方增长的宽度，并不能直接消除例外。
+
+\subsection{形式化和计算}
+在 OpenAI 第 384 组的 Lean 解答中，
+\path{OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis}
+与 \path{OAI.NumberTheory.GRH.generalized_riemann_hypothesis}
+分别给出所需的两种零点位置。Sutherland 公布的记录\cite{MIT}核验了相应目标与解答。
+本文把这两个结论作为外部定理使用。
+
+随文的 Lean 4.36.0 文件核验了多项有限和实分析推论。
+文件 \path{Intervals/Spectrum.lean} 中的 \path{Intervals.cosine_autocorrelation}、
+\path{Intervals.short_spectrum}、\path{Intervals.short_integer_diagonal} 和
+\path{Intervals.cosine_schur} 分别处理余弦自相关、短窗核、整数分离和 Schur 估计。
+\path{Intervals.Variance} 中包括两次 Parseval、有理频率的投影、核积分和常数界。
+\path{Intervals.Sieve} 证明了给定交集误差时的有限筛上界。
+\path{Intervals.Stability.Mean.interval} 从分割上的均值、二阶矩和截断条件推出反射下界。
+
+为什么可以把连续区间交给这个有限引理？在 $J$ 中的每个 $t$ 处记录细窗、原窗、
+原窗的反射和两种较宽窗的值。每个值都来自有限素数集上的子集和。
+沿 $t,e^bt,e^{2b}t,\ldots$ 依次读出这一组值，离开 $J$ 后补空记号。
+因为 $\alpha x>0$ 且 $b>0$，所有轨道在一个共同的有限步数内都已离开。
+把记录相同的起点合为一类，便得到一个有限可测分割。每类的概率取其长度除以 $|J|$。
+向前一步只删去记录的首项，所以截断平移在这个分割上有确切定义。
+\path{Intervals.Orbit.finite} 与 \path{Intervals.Orbit.K_contract} 证明分割有限和平均不增。
+\path{Intervals.primeWindow_split} 通过相邻窗的端点相消来证明分段恒等式。
+\path{Intervals.reflection_from_prime_moments} 从四个实际积分的界推出式~\eqref{count:integral}。
+\path{Intervals.reflection_integral} 展开实际积分，
+\path{Intervals.reflection_le} 处理每对的覆盖长度与相等加数，
+\path{Intervals.many_large_values} 完成按和值的计数。
+
+总入口 \path{Intervals.short_intervals} 的前提为 \path{Intervals.AnalyticBounds}
+对两组参数分别最终成立。它只有式~\eqref{st:inputs} 的四个积分估计和式~\eqref{sieve:second}
+的表示数平方和上界。程序在窗内只取不超过 $x+h$ 的奇素数。对充分大的 $x$，
+$\alpha x>2$ 且 $e^{2a}(1-\alpha)x\le x+h$，所以这五项与正文相同。
+显式公式的收敛、高低两侧的方差求和、等差数列误差及筛分母渐近等导出这五项的步骤仍依赖书面证明。
+核常数另有随文程序 \path{checks/variance.py} 以有理数区间复算。
+
+\begin{thebibliography}{9}\small
+\bibitem{Vynohradov}
+A.~Vynohradov.
+\emph{Goldbach numbers in intervals of length $\log^2 x$ under the Riemann hypothesis}.
+Version 0.6.1, 25 November 2026.
+\href{https://hexagonmath.org/2611.00885v2}{Hexagon 2611.00885v2}.
+\bibitem{ERH}
+OpenAI.
+\emph{The extended Riemann hypothesis for Dedekind zeta functions}.
+11 December 2026, Theorem 1.1 and Corollary 1.2.
+\href{https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis}{Family 384, Lean sources at 0a7d702ba75d}.
+\bibitem{MIT}
+A.~V.~Sutherland.
+\emph{Verification files for a Lean proof of the Riemann Hypothesis for Dedekind zeta functions}.
+\href{https://math.mit.edu/~drew/erh/}{MIT, 24 December 2026}.
+\end{thebibliography}

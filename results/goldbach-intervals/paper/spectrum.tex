@@ -1,0 +1,433 @@
+\section{乘法短区间的全轴方差}\label{sec:spectrum}
+
+设 $\delta>0$，$r=\log(1+\delta)$。长度为 $\delta y$ 的区间 $(y,(1+\delta)y]$ 中，
+每个素数 $p$ 都满足 $e^{-r}\le y/p<1$。因而在估计 $F_r$ 的二阶矩时，
+可以先研究更容易写成零点和的量
+\[
+ \Delta(y)=\theta((1+\delta)y)-\theta(y)-\delta y .
+\]
+它与 $F_r$ 的关系是
+\[
+ e^{-r}\frac{\delta}{r}
+ \left(1+\frac{\Delta(y)}{\delta y}\right)
+ \le F_r(y)\le
+ \frac{\delta}{r}\left(1+\frac{\Delta(y)}{\delta y}\right).
+\]
+
+我们要控制的是 $y\in J$ 时的方差。把积分扩展到整个正半轴，
+有两个好处。首先，在对数坐标上，零点的贡献是一族实频率的指数函数。
+选择 Fourier 变换非负的权，便能用零点矩阵的行和估计加权平方积分。
+其次，在远离 $J$ 的地方，方差有一部分可以从素数的算术性质直接估计。
+例如，当 $y\le x/L^3$ 且 $\delta\asymp L^2/x$ 时，窗长小于一，
+每个素数引起的跳跃都可以单独计算。这部分方差可以从全轴上界中扣除。
+
+为使远处的区间得到足够的权重，取 $X=x^b$、$V=cL$，
+用 $W(v)=w(v/V)$ 作为对数轴上的积分权，其中
+\[
+ w(t)=
+ \begin{cases}
+ (1-|t|)\cos(\pi t)+\sin(\pi|t|)/\pi,& |t|\le1,\\
+ 0,& |t|>1.
+ \end{cases}
+\]
+权 $W(\log(X/y))$ 支撑在 $b-c\le(\log y)/L\le b+c$。
+区间 $J$ 对应于 $(\log y)/L=1+O_\alpha(1/L)$。
+调节 $b$ 可以改变左右两侧所占的权重，调节 $c$ 则改变两侧能伸到多远。
+对可测集 $B\subset(0,\infty)$，记
+\begin{equation}\label{sp:measure}
+ \mathcal V(B)=\frac1{\delta L^2}
+ \int_B W\left(\log\frac Xy\right)\Delta(y)^2\,\frac{dy}{y^2}.
+\end{equation}
+
+\begin{lemma}[全轴方差]\label{sp:lemma}
+固定 $D>0$，$0<c<1$ 及 $c<b<2-c$。若 $\delta\sim DL^2/x$，则
+\begin{equation}\label{sp:main}
+ \mathcal V((0,\infty))
+ \le 1+\frac{2c^2}{\pi^2}
+       -\frac{4\log L}{L}+O_{D,b,c}\left(\frac1L\right).
+\end{equation}
+特别地，对任意固定的 $\lambda>0$，取 $r=\lambda a$ 时可用 $D=\lambda C$。
+\end{lemma}
+
+余弦核和先求行和、再按短窗系数平均的办法来自
+Vynohradov~\cite[第~2、4--8~节]{Vynohradov}。
+他在第~8~节取 $X=x$、$V=3\sqrt L$、$\delta=L^2/x$。
+其中全轴方差的上界独立于区间内没有素数和的假设。
+在这里，$V$ 增至 $cL$，原来为 $O(V^2)$ 的算术项与 $L^2$ 同阶，
+正是它产生了式~\eqref{sp:main} 中的 $2c^2/\pi^2$。
+证明中要分别用到
+\begin{equation}\label{sp:scales}
+ Y_-:=Xe^{-V}\longrightarrow\infty,\qquad
+ \delta e^V=o(1),\qquad
+ \delta^2Y_+=o(1),\quad Y_+:=Xe^V .
+\end{equation}
+第一条使支撑离开 $y=1$，第二条用来区分显式公式中的相邻整数，
+第三条用于扣除高次素数幂。它们分别来自 $b>c$、$c<1$ 和 $b+c<2$。
+
+\subsection{一个适用于两种窗宽的显式公式}
+
+本节取角频率约定
+$\widehat g(t)=\int_{\mathbb R}g(u)e^{itu}\,du$。
+由扩展黎曼定理在 $\mathbb Q$ 上的情形~\cite{ERH}，
+将 $\zeta$ 的非平凡零点写成 $1/2+i\gamma$。
+下文对 $\gamma$ 的求和包括正负两侧，并按重数计算。
+令 $\Lambda$ 为冯·曼戈尔特函数，$\gamma_E$ 为欧拉常数。
+
+\begin{lemma}\label{sp:explicit}
+设 $g$ 为实值、连续、紧支撑的偶函数，支撑可分成有限段，
+在每一段的闭区间上 $g$ 为 $C^2$，端点处取单侧导数。则
+\begin{equation}\label{sp:formula}
+\begin{aligned}
+ \sum_\gamma \widehat g(\gamma)
+ ={}&-(\gamma_E+\log\pi)g(0)
+       -2\sum_{n\ge2}\frac{\Lambda(n)}{\sqrt n}g(\log n)\\
+ &+2\int_0^\infty
+   \left(e^{u/2}g(u)+\frac{g(0)-e^{-u/2}g(u)}{e^{2u}-1}\right)\,du .
+\end{aligned}
+\end{equation}
+零点和绝对收敛。
+\end{lemma}
+
+\begin{proof}[\normalfont 证明]
+写 $\xi(s)=\tfrac12s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)$。
+先说明所用的零点计数。由 Poisson 求和，
+$\vartheta(v)=\sum_{m\in\mathbb Z}e^{-\pi m^2v}$ 满足
+$\vartheta(v)=v^{-1/2}\vartheta(1/v)$。
+在 $\Re s>1$ 对 $\vartheta(v)-1$ 作 Mellin 变换，
+将积分在 $v=1$ 处分开，得到
+\[
+ \xi(s)=\frac12+\frac{s(s-1)}4
+ \int_1^\infty(\vartheta(v)-1)
+       \big(v^{s/2}+v^{(1-s)/2}\big)\,\frac{dv}{v}.
+\]
+故 $\xi$ 是满足 $\xi(s)=\xi(1-s)$ 的整函数。
+由 $\vartheta(v)-1\ll e^{-\pi v}$ 和 Stirling 公式，
+在 $|s|\le R$ 上有 $|\xi(s)|\le\exp(O(R\log R))$，$R\ge2$。
+其零点恰为 $\zeta$ 的非平凡零点。
+
+在阶至多为一的 Hadamard 乘积中，以 $z=s-1/2$ 为变量，
+将 $\pm i\gamma$ 配为 $1+z^2/\gamma^2$，中心若有零点则单独保留其幂因子。
+乘积中的指数一次项由偶性消失。
+取对数导数，再在 $s=2+it$ 处取实部，令 $\beta=3/2$，得到
+\begin{equation}\label{sp:poisson}
+ \mathcal D(t):=2\Re\frac{\xi'}{\xi}(2+it)
+   =\sum_\gamma\frac{2\beta}{\beta^2+(t-\gamma)^2}.
+\end{equation}
+这也就是文献~\cite[附录 \textit{Primes in short intervals}]{ERH}
+中取数域为 $\mathbb Q$ 时的配对公式。
+由 Stirling 公式及 $\zeta'/\zeta$ 在实部 $2$ 上的绝对收敛级数，
+$\mathcal D(t)\ll\log(2+|t|)$。式~\eqref{sp:poisson} 中每项非负，因而
+\begin{equation}\label{sp:count}
+ \#\{\gamma:|\gamma-t|\le1\}\ll\log(2+|t|).
+\end{equation}
+
+令 $P(u)=e^{\beta|u|}g(u)$。对 $P$ 和 $g$ 分段作两次分部积分。
+由连续性，第一次产生的内部边界项相消，第二次只多出有限个导数跳跃。
+故 $|\widehat P(t)|+|\widehat g(t)|\ll_g(1+|t|)^{-2}$。
+结合式~\eqref{sp:count} 即得所需的绝对收敛性。
+Poisson 核的 Fourier 变换为
+\[
+ \frac1{2\pi}\int_{\mathbb R}
+ \frac{2\beta e^{itu}}{\beta^2+(t-\gamma)^2}\,dt
+ =e^{-\beta |u|}e^{i\gamma u}.
+\]
+逐个 $\gamma$ 与 $P$ 配对，再用 $\int_{\mathbb R}|\widehat P|\mathcal D<\infty$
+交换求和和积分，得到
+\[
+ \sum_\gamma\widehat g(\gamma)
+   =\frac1{2\pi}\int_{\mathbb R}\widehat P(t)\mathcal D(t)\,dt .
+\]
+由 $\xi$ 的定义，
+\begin{align*}
+ \mathcal D(t)
+ ={}&\frac4{4+t^2}+\frac2{1+t^2}-\log\pi+
+       \Re\frac{\Gamma'}{\Gamma}(1+it/2)\\
+ &-2\sum_{n\ge2}\frac{\Lambda(n)}{n^2}\cos(t\log n).
+\end{align*}
+Gamma 函数的 Euler 乘积给出
+\[
+ \Re\frac{\Gamma'}{\Gamma}(1+it/2)
+  =-\gamma_E+2\int_0^\infty\frac{1-\cos(tu)}{e^{2u}-1}\,du.
+\]
+事实上，展开 $(e^{2u}-1)^{-1}=\sum_{k\ge1}e^{-2ku}$，
+逐项积分便得到对数导数的级数。
+由 $0\le 1-\cos(tu)\le\min(2,t^2u^2/2)$，
+这个积分为 $O(\log(2+|t|))$，故可与 $\widehat P$ 的积分交换次序。
+Fourier 反演将 $\cos(tu)$ 对应到 $P(u)$，
+两个有理函数则分别给出 $e^{-2|u|}$ 和 $e^{-|u|}$。
+在 $u>0$ 上合并
+\[
+ (e^{-2u}+e^{-u})P(u)+\frac{P(0)-P(u)}{e^{2u}-1}
+ =e^{u/2}g(u)+\frac{g(0)-e^{-u/2}g(u)}{e^{2u}-1}.
+\]
+又 $n^{-2}P(\log n)=n^{-1/2}g(\log n)$，
+从而得到式~\eqref{sp:formula}。
+\end{proof}
+
+\subsection{从素数窗到零点矩阵的行和}
+
+先把 $\theta$ 换为 $\psi(y)=\sum_{n\le y}\Lambda(n)$。
+这样短窗增量就能直接用引理~\ref{sp:explicit} 表示。
+由于最后要取平方，下面先在分布意义下写出公式，
+再证明它在所用权下均方收敛。
+
+在对数轴 $u>0$ 上，令 $\delta_v$ 表示 $v$ 处的单位点质量。则
+\begin{equation}\label{sp:distribution}
+ \sum_{n\ge2}\Lambda(n)\delta_{\log n}
+   =e^u-\frac1{e^{2u}-1}-\sum_\gamma e^{(1/2+i\gamma)u}.
+\end{equation}
+确实，对实测试函数 $f\in C_c^\infty((0,\infty))$，
+把 $e^{u/2}f(u)$ 偶延拓后代入式~\eqref{sp:formula}，再除以二。
+因为 $f$ 在零附近消失，$g(0)$ 项为零。
+将正负两侧的零点配对，就得到式~\eqref{sp:distribution} 对 $f$ 的作用。
+测试后的级数由反复分部积分和式~\eqref{sp:count} 绝对收敛。
+
+记
+\[
+ d(t)=\int_0^r e^{(1/2+it)v}\,dv,\qquad
+ |d(t)|\ll\min(\delta,|t|^{-1})\quad(t\ne0),\qquad d(0)\ll\delta .
+\]
+将式~\eqref{sp:distribution} 在 $[u,u+r]$ 上积分，即用
+$v\mapsto\int_0^r f(v-z)\,dz$ 代替其中的测试函数。
+取 $y=e^u$，得到
+\begin{equation}\label{sp:increment}
+ \begin{aligned}
+ \psi((1+\delta)y)-\psi(y)-\delta y&=A(y)+B_0(y),\\
+ A(y)&=-\sum_\gamma d(\gamma)y^{1/2+i\gamma},\\
+ B_0(y)&=-\int_0^r\frac{dz}{e^{2(u+z)}-1}.
+ \end{aligned}
+\end{equation}
+这里的等式仍按 $u$ 的分布解释。端点是否计入只影响零测集。
+
+为了估计 $A$，令
+\[
+ \|Z\|_*^2=\frac1\delta\int_0^\infty W\left(\log\frac Xy\right)
+                  |Z(y)|^2\,\frac{dy}{y^2}.
+\]
+这个权的关键性质是 $W$ 和 $\widehat W$ 同时非负。
+取 $\varphi(t)=\sqrt2\cos(\pi t)\mathbf1_{[-1/2,1/2]}(t)$，
+当 $0\le t\le1$ 时，
+\[
+ \int_{\mathbb R}\varphi(v)\varphi(v-t)\,dv
+ =\int_{t-1/2}^{1/2}\big(\cos(\pi t)+\cos(2\pi v-\pi t)\big)\,dv
+ =w(t).
+\]
+左边是偶函数，在 $|t|>1$ 时为零，故 $w$ 在整个实轴上都是 $\varphi$ 的自相关。
+由此 $0\le w\le w(0)=1$，$\widehat W(t)=V|\widehat\varphi(Vt)|^2\ge0$。
+
+记
+\begin{equation}\label{sp:rows}
+ R(t)=\sum_{\gamma'}\widehat W(t-\gamma'),\qquad
+ \mathcal T=\sum_\gamma |d(\gamma)|^2R(\gamma).
+\end{equation}
+固定 $x$ 时，由 $\widehat W(t)\ll_V(1+|t|)^{-2}$ 和式~\eqref{sp:count}，
+将 $\gamma'$ 按与 $t$ 的距离分到单位区间，可得
+\[
+ R(t)\ll_V\sum_{j\ge0}\frac{\log(2+|t|+j)}{(1+j)^2}
+      \ll_V\log(2+|t|).
+\]
+再用 $d$ 的衰减及式~\eqref{sp:count}，可知 $\mathcal T<\infty$。
+此处的常数允许依赖 $V$，后面要另求 $\mathcal T$ 对 $V$ 一致的上界。
+
+任取一组有限的零点指标 $S$，令 $A_S$ 为对应的部分和，
+$z_\gamma=d(\gamma)X^{i\gamma}$。重数大于一时，各次出现使用不同指标。
+换元 $v=\log(y/X)$ 并将交叉项对称配对，得到 Schur 估计
+\begin{equation}\label{sp:schur}
+\begin{aligned}
+ \delta\|A_S\|_*^2
+ &=\int_{\mathbb R} W(v)
+    \left|\sum_{\gamma\in S}z_\gamma e^{i\gamma v}\right|^2\,dv\\
+ &=\sum_{\gamma\in S}|z_\gamma|^2
+           \sum_{\gamma'\in S}\widehat W(\gamma-\gamma')\\
+ &\quad-\frac12\sum_{\gamma,\gamma'\in S}|z_\gamma-z_{\gamma'}|^2
+                  \widehat W(\gamma-\gamma')\\
+ &\le\sum_{\gamma\in S}|d(\gamma)|^2 R(\gamma).
+\end{aligned}
+\end{equation}
+删去含平方差的一项和把内层求和延伸到全部零点，都用到了 $\widehat W\ge0$。
+由于 $\mathcal T$ 收敛，取 $S$ 为任意有限尾段即知按高度截断的 $A_S$
+在加权 $L^2$ 中是柯西列。
+在权为正的开集内，每个紧子区间上的均方极限也是分布极限，
+故式~\eqref{sp:increment} 确定了这个极限。
+权为零处不影响积分，因而
+\begin{equation}\label{sp:energy}
+ \|A\|_*^2\le\mathcal T/\delta .
+\end{equation}
+
+\subsection{行和的算术项}
+
+式~\eqref{sp:schur} 消去了中心 $X$ 带来的相位。
+眼下只需估计式~\eqref{sp:rows} 中取决于 $V$ 和 $\delta$ 的量。
+先用显式公式把行和写成含 $\cos(t\log n)$ 的有限和。
+再对每个余弦按 $|d(\gamma)|^2$ 平均，算术部分就只剩相同整数之间的配对。
+
+在式~\eqref{sp:formula} 中取 $g(u)=W(u)\cos(tu)$。
+由 $W$ 的偶性及零点的对称性，左边恰为 $R(t)$。对 $V\ge1$ 及任意实 $t$，有
+\begin{equation}\label{sp:row}
+\begin{aligned}
+ R(t)={}&\log(2+|t|)+O(1)+O\left(\frac{e^{V/2}}{1+t^2}\right)\\
+ &-2\sum_{2\le n\le e^V}\frac{\Lambda(n)}{\sqrt n}W(\log n)\cos(t\log n).
+\end{aligned}
+\end{equation}
+为核对这里的常数，在 $0<u<1$ 处用
+$e^{-u/2}W(u)=1+O(u)$ 和 $2/(e^{2u}-1)=1/u+O(1)$。
+在 $u\ge1$ 处分式的积分有界，故这一项为
+\[
+ \int_0^1\frac{1-\cos(tu)}u\,du+O(1)=\log(2+|t|)+O(1).
+\]
+最后一步在 $|t|>1$ 时用 $\int_1^{|t|}(\cos v)\,dv/v=O(1)$。
+对于 $2\int_0^V e^{u/2}W(u)\cos(tu)\,du$，
+直接估计给出 $O(e^{V/2})$。
+当 $|t|\ge1$ 时，分部积分两次。第一次因 $W(V)=0$ 和 $\sin0=0$ 无边界项。
+由 $W^{(j)}(u)\ll V^{-j}$ 在 $[0,V]$ 上对 $j=0,1,2$ 成立，
+$e^{u/2}W(u)$ 的一阶导数在两个端点的绝对值和二阶导数的绝对积分
+均为 $O(e^{V/2})$，得到式~\eqref{sp:row} 中的第二个误差项。
+
+为平均式~\eqref{sp:row}，现在使用另一种自相关。设
+\[
+ H=\log(1/r),\qquad
+ \kappa(u)=
+ \begin{cases}
+ e^{r-|u|/2}-e^{|u|/2},& |u|\le r,\\
+ 0,& |u|>r .
+ \end{cases}
+\]
+这是 $e^{v/2}\mathbf1_{[0,r]}(v)$ 的自相关，故
+$\widehat\kappa(t)=|d(t)|^2$，$0\le\kappa\le\kappa(0)=\delta$。
+它的支撑宽度随 $x$ 增大而缩小。
+
+先在式~\eqref{sp:formula} 中取 $g=\kappa$。充分大时 $r<\log2$，
+素数幂项消失。对 $0\le u\le r$ 有
+$\delta-e^{-u/2}\kappa(u)=e^r(1-e^{-u})$，所以这段积分为 $O(\delta)$。
+剩下的部分为
+\[
+ 2\delta\int_r^\infty\frac{du}{e^{2u}-1}
+ =-\delta\log(1-e^{-2r})=\delta H+O(\delta).
+\]
+由此得到
+\begin{equation}\label{sp:mass}
+ \sum_\gamma |d(\gamma)|^2=\delta H+O(\delta).
+\end{equation}
+在 $|\gamma|\le1/r$ 上，$\log(2+|\gamma|)\le H+O(1)$。
+在 $2^j/r<|\gamma|\le2^{j+1}/r$ 上，$j\ge0$，
+此对数至多为 $H+O(j+1)$，由式~\eqref{sp:count} 及 $|d(\gamma)|\ll1/|\gamma|$
+可知这段的总权为 $O(r2^{-j}(H+j+1))$。
+将超出 $H$ 的部分逐段求和，再用式~\eqref{sp:mass}，得到
+\begin{equation}\label{sp:logmass}
+ \sum_\gamma |d(\gamma)|^2\log(2+|\gamma|)
+   \le\delta H^2+O(\delta H).
+\end{equation}
+
+再对 $2\le n\le e^V$ 取
+\[
+ g_n(u)=\frac12\big(\kappa(u-\log n)+\kappa(u+\log n)\big).
+\]
+其变换为 $|d(t)|^2\cos(t\log n)$。充分大时 $r<(\log2)/2$，
+故 $g_n(0)=0$，它在正半轴的支撑包含在
+$[\log n-r,\log n+r]$ 内。若整数 $m\ge2$ 满足 $g_n(\log m)\ne0$，
+则
+\[
+ \frac{n}{1+\delta}\le m\le n(1+\delta).
+\]
+由式~\eqref{sp:scales} 有 $\delta n\le\delta e^V<1$，所以只能有 $m=n$，
+且 $g_n(\log n)=\delta/2$。
+这一段上 $|g_n|\le\delta/2$，$e^{u/2}\ll\sqrt n$，$1/(e^{2u}-1)\ll1$。
+它的长度为 $2r\le2\delta$，故由式~\eqref{sp:formula} 一致得到
+\begin{equation}\label{sp:shift}
+ \sum_\gamma |d(\gamma)|^2\cos(\gamma\log n)
+  =-\frac{\delta\Lambda(n)}{\sqrt n}+O(\delta^2\sqrt n).
+\end{equation}
+这里的负号和式~\eqref{sp:row} 中的负号相乘，产生正的 $\Lambda(n)^2$ 项。
+
+将式~\eqref{sp:row} 乘以 $|d(t)|^2$，对 $t=\gamma$ 求和，再除以 $\delta$。
+由式~\eqref{sp:count}，$\sum_\gamma(1+\gamma^2)^{-1}<\infty$，
+故含 $e^{V/2}$ 的误差在除以 $\delta$ 后至多为 $O(\delta e^{V/2})$。
+式~\eqref{sp:shift} 的误差在求和后至多为 $O(\delta\psi(e^V))=O(\delta e^V)$，
+这里用了切比雪夫估计 $\psi(z)\ll z$。
+两项都由式~\eqref{sp:scales} 趋于零。结合式~\eqref{sp:mass}
+及~\eqref{sp:logmass}，有
+\begin{equation}\label{sp:primecost}
+ \frac{\mathcal T}{\delta}
+ \le H^2+O(H)+2\sum_{n\le e^V}\frac{\Lambda(n)^2}{n}W(\log n).
+\end{equation}
+
+最后一项可用初等估计求出。将 $\log m=\sum_{n\mid m}\Lambda(n)$
+对 $m\le z$ 求和得
+\[
+ \log(\lfloor z\rfloor!)
+ =\sum_{n\le z}\Lambda(n)\lfloor z/n\rfloor
+ =z\sum_{n\le z}\frac{\Lambda(n)}n+O(\psi(z)).
+\]
+Stirling 公式给出 $Q(v):=\sum_{n\le e^v}\Lambda(n)/n=v+O(1)$，$v\ge0$。
+分部求和于是给出
+\[
+ \sum_{n\le e^v}\frac{\Lambda(n)\log n}{n}
+ =vQ(v)-\int_0^v Q(u)\,du=\frac{v^2}{2}+O(v).
+\]
+把 $\Lambda(n)\log n/n$ 换为 $\Lambda(n)^2/n$，差额只出现在高次素数幂上。
+即使取遍所有这些幂，差额的总和也不超过
+\[
+ \sum_p(\log p)^2\sum_{k\ge2}\frac{k-1}{p^k}
+ =\sum_p\frac{(\log p)^2}{(p-1)^2}<\infty .
+\]
+因而对 $W$ 再作一次分部求和，得到
+\[
+ \sum_{n\le e^V}\frac{\Lambda(n)^2}{n}W(\log n)
+ =\int_0^V vW(v)\,dv+O(V)
+ =\frac{V^2}{\pi^2}+O(V).
+\]
+这里 $W$ 在 $[0,V]$ 上的总变差是 $1$，因为
+$w'(t)=-\pi(1-t)\sin(\pi t)$ 在 $0\le t\le1$ 上非正。
+为算出积分，注意 $t(1-t)\cos(\pi t)$ 关于 $1/2$ 反对称，
+而 $\int_0^1t\sin(\pi t)\,dt=1/\pi$。
+因此 $\int_0^1tw(t)\,dt=1/\pi^2$。
+将 $H=L-2\log L-\log D+o(1)$ 和 $V=cL$ 代回式~\eqref{sp:primecost}，
+得到
+\begin{equation}\label{sp:budget}
+ \frac{\mathcal T}{\delta}
+ \le \left(1+\frac{2c^2}{\pi^2}\right)L^2-4L\log L+O_{D,c}(L).
+\end{equation}
+
+\subsection{扣除高次素数幂}
+
+\begin{proof}[\normalfont 引理~\ref{sp:lemma} 的证明]
+在式~\eqref{sp:increment} 中，$B_0$ 来自平凡零点。
+由 $y\ge Y_-\to\infty$ 可知，权的支撑上有 $|B_0(y)|\ll\delta y^{-2}$，
+故 $\|B_0\|_*^2\ll\delta Y_-^{-5}=o(1)$。
+再记
+\[
+ P_k(y)=\sum_{y<p^k\le(1+\delta)y}\log p,\qquad
+ P_{\ge2}(y)=\sum_{k\ge2}P_k(y).
+\]
+在 $Y_-\le y\le Y_+$ 上，可能出现的指数至多为
+$K=\lfloor\log((1+\delta)Y_+)/\log2\rfloor=O(L)$。
+若 $k\ge2$，正整数 $m$ 满足 $m^k>y$，则
+\[
+ (m+1)^k-m^k\ge k m^{k-1}\ge2\sqrt y>\delta y .
+\]
+末步对整个支撑一致成立，因为 $\delta^2Y_+\to0$。
+所以固定 $k$ 后，同一窗至多含一个 $k$ 次幂。
+对指数用柯西不等式，再对每个 $p^k$ 使用
+$\int_{p^k/(1+\delta)}^{p^k}y^{-2}\,dy=\delta/p^k$，得到
+\[
+ \|P_{\ge2}\|_*^2
+ \le K\sum_{k=2}^K\|P_k\|_*^2
+ \le K\sum_{k=2}^K
+       \sum_{Y_-\le p^k\le(1+\delta)Y_+}\frac{\log^2p}{p^k}.
+\]
+内和中 $\log p=O(L)$。取 $z=Y_-^{1/k}$，由积分比较，
+\[
+ \sum_{m\ge z}m^{-k}
+ \le z^{-k}+\frac{z^{1-k}}{k-1}\le 2Y_-^{-1/2}.
+\]
+从而 $\|P_{\ge2}\|_*^2\ll K^2L^2Y_-^{-1/2}=o(1)$。
+由 $\Delta=A+B_0-P_{\ge2}$、式~\eqref{sp:energy} 和三角不等式，
+\[
+ L^2\mathcal V((0,\infty))
+   =\|\Delta\|_*^2
+   \le\left(\sqrt{\mathcal T/\delta}+o(1)\right)^2
+   \le\frac{\mathcal T}{\delta}+o(L).
+\]
+最后一步用到了式~\eqref{sp:budget} 中的 $\mathcal T/\delta=O(L^2)$。
+代入该式并除以 $L^2$，即得式~\eqref{sp:main}。
+\end{proof}
