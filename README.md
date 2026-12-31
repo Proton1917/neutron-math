@@ -10,6 +10,7 @@ Each directory in [results/](results/) contains one result or a closely related 
 | --- | --- | --- | --- |
 | [The excess of a sieve discrepancy at primorials](results/ross-comparison/) | [PDF](results/ross-comparison/paper.pdf) · [TeX](results/ross-comparison/paper/) | Unconditional | [Full](results/ross-comparison/Ross.lean) |
 | [Chen representations in every admissible residue class](results/chen-progressions/) | [PDF](results/chen-progressions/paper.pdf) · [TeX](results/chen-progressions/paper/) | Unconditional, uses ERH | [Partial](results/chen-progressions/Chen.lean) |
+| [Large prime factors on both sides of a prescribed sum](results/large-prime-factors/) | [PDF](results/large-prime-factors/paper.pdf) · [TeX](results/large-prime-factors/paper/) | Unconditional, uses the Assing–Blomer–Li estimate | [Partial](results/large-prime-factors/LargeFactors.lean) |
 
 ERH refers to the [extended Riemann hypothesis for Dedekind zeta functions, proved in OpenAI’s family 384](https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis). The relevant papers cite its consequences for the Riemann zeta function and Dirichlet $`L`$-functions. The [MIT verification record](https://math.mit.edu/~drew/erh/) covers the upstream theorems. The Lean projects here use their own pinned environments.
 
@@ -48,6 +49,18 @@ The primes $`p,q,p',q'`$ exceed $`N^{0.50001}`$. Each of $`e,e'`$ is either $`1`
 
 [`Chen.all_moduli`](results/chen-progressions/Chen.lean) uses four asymptotic sieve bounds for the full central interval. [`Chen.Quadrature.positive_integrals`](results/chen-progressions/Chen/Integrals.lean) certifies the strict numerical margins directly for the real integrals.
 
+### Large prime factors on both sides of a prescribed sum
+
+For every sufficiently large even integer $`N`$, more than $`N/50000`$ different integers $`n`$ in $`(N/3,N/2)`$ satisfy
+
+```math
+\min\bigl(P^+(n),P^+(N-n)\bigr)\gt N^{0.778},
+```
+
+where $`P^+`$ denotes the largest prime factor. Each side on its own qualifies at about a quarter of the positions. The [proof](results/large-prime-factors/paper.pdf) uses arithmetic information on the two summands at the same position to force an intersection.
+
+[`LargeFactors.central_splits`](results/large-prime-factors/LargeFactors.lean) takes moment, separation and integral estimates as inputs. Lean checks all 20,301 pairs of interpolation vertices. The [numerical certificate](results/large-prime-factors/checks/certificate.py) bounds the integrals using integer and rational arithmetic.
+
 ## Reproduce a result
 
 Install [Elan](https://github.com/leanprover/elan), Git and Python 3. Each result is a standalone Lean project. To check the primorial result from the repository root, run
@@ -58,7 +71,7 @@ lake exe cache get
 ./check.sh
 ~~~
 
-Use the same commands in the other result directories. Skip the cache command if the pinned dependencies are already built. Each check compiles the library, inspects theorem statements and axiom dependencies, runs the accompanying computation and replays the imported modules in a fresh Lean kernel environment.
+Use the same commands in the other result directories. The large-prime-factor calculation also requires NumPy. Skip the cache command if the pinned dependencies are already built. Each check compiles the library, inspects theorem statements and axiom dependencies, runs the accompanying computation and replays the imported modules in a fresh Lean kernel environment.
 
 To rebuild a paper, run `./paper/build.sh` from the result directory with XeLaTeX, Chinese fonts and ReportLab installed. The paper build is independent of the Lean check.
 
