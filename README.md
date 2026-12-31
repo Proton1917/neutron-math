@@ -1,16 +1,16 @@
 # neutron-math
 
-Mathematical research by Neutron, with proofs, Lean formalizations, and reproducible computations.
+Mathematical papers by Neutron, with Lean proofs and reproducible computations.
 
-Each directory in [`results/`](results/) contains a result or a closely related family of theorems. Start with its README for the statement, hypotheses, sources and verification instructions. Each result pins its own dependencies.
+Each directory in [results/](results/) contains one result or a closely related family of theorems. The papers are in Chinese with English abstracts. The title of each paper links to its statement, sources, and verification instructions.
 
-## Results
+## Analytic number theory
 
-| Result | Area | Hypotheses | Verification |
+| Result | Paper | Mathematical inputs | Lean coverage |
 | --- | --- | --- | --- |
-| [A comparison of sieve discrepancies at primorials](results/ross-comparison/) · [中文证明](results/ross-comparison/Proof.md) | Analytic number theory | Unconditional | [Full Lean proof](results/ross-comparison/Ross.lean) · [Numerical bounds](results/ross-comparison/checks/constants.py) |
+| [The excess of a sieve discrepancy at primorials](results/ross-comparison/) | [PDF](results/ross-comparison/paper.pdf) · [TeX](results/ross-comparison/paper/) | Unconditional | [Full](results/ross-comparison/Ross.lean) |
 
-### A comparison of sieve discrepancies at primorials
+### The excess of a sieve discrepancy at primorials
 
 How much larger is the squared discrepancy at a primorial than at a typical even integer of the same size?
 
@@ -28,11 +28,11 @@ V(P)-\mathbb{E}[V(M)]\longrightarrow \frac{2\zeta(2)\zeta(3)}{3\zeta(6)}-1\appro
 
 The proportion of sampled even integers with $`V(M) \lt V(P)`$ tends to one.
 
-This gives a quantitative answer to the third question in [Ross, Section 8](https://doi.org/10.5281/zenodo.23026131) for the full set of smooth squarefree moduli and the sampling convention above. The [written proof](results/ross-comparison/Proof.md) is in Chinese. The Lean theorem [`Ross.quantitative_comparison`](results/ross-comparison/Ross.lean) includes both individual limits and the strict positivity of their difference.
+This gives a quantitative answer to the third question in [Ross, Section 8](https://doi.org/10.5281/zenodo.23026131) for the full set of smooth squarefree moduli and the sampling convention above. The [web proof](results/ross-comparison/Proof.md) and [numerical bounds](results/ross-comparison/checks/constants.py) accompany the paper. The Lean theorem [`Ross.quantitative_comparison`](results/ross-comparison/Ross.lean) includes both individual limits and the strict positivity of their difference.
 
 ## Reproduce a result
 
-For the primorial result, install [Elan](https://github.com/leanprover/elan), Git and Python 3.8 or later. From the repository root, run
+Install [Elan](https://github.com/leanprover/elan), Git and Python 3. Each result is a standalone Lean project. To check the primorial result from the repository root, run
 
 ~~~sh
 cd results/ross-comparison
@@ -40,7 +40,9 @@ lake exe cache get
 ./check.sh
 ~~~
 
-The cache command obtains precompiled Mathlib dependencies. It can be skipped if the pinned dependencies are already built. The check builds the Lean library, inspects axiom dependencies, computes rigorous decimal bounds, and replays the proof and its imports in a fresh Lean kernel environment.
+Skip the cache command if the pinned dependencies are already built. Each check compiles the library, inspects theorem statements and axiom dependencies, runs the accompanying computation and replays the imported modules in a fresh Lean kernel environment.
+
+To rebuild a paper, run `./paper/build.sh` from the result directory with XeLaTeX, Chinese fonts and ReportLab installed. The paper build is independent of the Lean check.
 
 ## Reading the evidence
 

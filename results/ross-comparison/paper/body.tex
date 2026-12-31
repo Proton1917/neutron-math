@@ -1,0 +1,306 @@
+\section{一条不会消失的偏差}
+
+若要研究 $M$ 能否写成两个素数之和，一种做法是先固定较小的素数 $p$，
+再考察哪些小素数整除 $M-p$。对每个模数 $d$，这相当于数有多少个 $p$ 满足
+$p\equiv M\pmod d$。当 $M$ 是许多小素数的乘积时，这个问题有一个特别之处。
+只要 $d>1$ 是 $M$ 的一个小素数乘积，所指定的就是零类。
+若窗口中的每枚素数都大于 $d$ 的全部素因子，那么零类中一枚也没有。
+
+Ross 在文献~\cite[命题 6.4]{Ross} 中精确算出了这种缺失对一份误差平方和的贡献，
+并在第 8 节第三问中提出，能否把这个值与一般偶数上的相应量作严格的定量比较。
+问题中一个值得注意的细节是参照值的选择。即使所指定的类与模数不互素，
+定义中仍然减去既约类上的平均值。改动这一约定会使上面观察到的贡献完全消失。
+
+\subsection{把一般偶数放在哪个区间}
+
+以 $p_j$ 表示第 $j$ 个素数。固定 $\lambda>1$，令
+\[
+ y=p_{k+1},\qquad P=p_k\#=\prod_{\ell<y}\ell,\qquad
+ S=\{p\text{ 素数}:y<p\le\lambda y\},\qquad s=|S|.
+\]
+下文 $\ell$ 取素数。固定窗口 $S$ 和模数集，只改变 $M$。记
+\[
+ \pi_S(d,M)=\#\{p\in S:p\equiv M\pmod d\},\qquad
+ \mathcal E_P=\{M:P<M\le 2P,\ 2\mid M\}.
+\]
+原问没有指定一般偶数的取样方式。我们取 $\mathcal E_P$ 上的均匀平均，记为
+$\mathbb E_P$，相应比例记为 $\Pr_P$。选择这个区间有两个原因。
+一是其中每个数都与 $P$ 同阶。二是对每个奇因子 $d\mid P$，这些偶数恰好走过整数个完整的剩余类周期。
+因此样本的截断不产生误差，所有模数也都取自同一个偶数样本。
+
+只要 $s>0$，定义
+\begin{equation}\label{eq:V}
+ V_y(M)=\frac1{s^2}\sum_{\substack{d\mid P\\d>1}}
+           \left(\pi_S(d,M)-\frac{s}{\varphi(d)}\right)^2 .
+\end{equation}
+这里取文献~\cite{Ross} 中 $z=p_k$、$R\ge P$ 的完整光滑部分。
+计入的正是全部素因子不超过 $p_k$ 的平方自由模数 $d>1$。
+
+\begin{theorem}\label{thm:ross}
+令
+\[
+ A=\prod_{\ell}\left(1+\frac1{(\ell-1)^2}\right),\qquad
+ B=\prod_{\ell>2}\left(1+\frac1{\ell(\ell-1)}\right).
+\]
+对每个固定的 $\lambda>1$，当 $k\to\infty$ 时，$S$ 最终非空，且
+\begin{align}
+ V_y(P)&\longrightarrow A-1,\label{eq:P}\\
+ \mathbb E_P V_y(M)&\longrightarrow A-B,\label{eq:mean}\\
+ V_y(P)-\mathbb E_P V_y(M)&\longrightarrow
+  B-1=\frac{2\zeta(2)\zeta(3)}{3\zeta(6)}-1>0,\label{eq:gap}\\
+ \Pr_P\{V_y(M)<V_y(P)\}&\longrightarrow1.\label{eq:strict}
+\end{align}
+\end{theorem}
+
+均值的严格不等式本身不能推出最后一式。即使某些偶数上的差极大，
+其余偶数也可能都取与 $P$ 相同的值。另一方面，严格不等式不可能对每一个样本点成立，
+因为 $2P\in\mathcal E_P$，且 $2P$ 与 $P$ 在每个 $d\mid P$ 上同余。
+
+\subsection{一个可以手算的完整周期}
+
+取 $P=30$、$y=7$、$\lambda=3$。此时 $S=\{11,13,17,19\}$。
+看模三，两个既约类各有两枚素数。看模五，四个既约类各有一枚。
+因此这两个模数只会在 $3\mid M$ 或 $5\mid M$ 时分别贡献 $1/4$ 或 $1/16$。
+看模十五，八个既约类中恰有四个各含一枚素数。
+这四个类的频率为 $1/4$，其余四个类的频率为零，它们与 $1/8$ 的距离相同。
+模十五的平方误差于是恒为 $1/64$。每个偶模数的贡献也都固定。逐项相加得到
+\[
+ V_7(M)=\frac{43}{32}+\frac14\mathbf1_{3\mid M}
+                    +\frac1{16}\mathbf1_{5\mid M}.
+\]
+由此 $V_7(30)=53/32$，区间平均为 $691/480$，两者相差 $13/60$。
+图~\ref{fig:period} 中的每个点都可以直接用上式复核。
+\resultfigure{当 $P=30$ 时，横坐标为选取的偶数。虚线给出连乘处的值，实线给出这些偶数的平均值。}{fig:period}
+
+大模数时，很难分别估计每个类的素数个数。一个更合适的次序是，
+先精确扣除那些由于公因子而必为空的类，再问真正需要分布定理的部分还剩多少。
+
+\section{分离固定贡献和既约类误差}
+
+以下先把 $y\ge3$ 取为任意整数，仍记 $P=\prod_{\ell<y}\ell$，$s>0$。
+定义
+\[
+ f_d(a)=\pi_S(d,a)/s,\qquad e_d(a)=(f_d(a)-1/\varphi(d))^2,
+ \qquad A_y=\sum_{d\mid P}\frac1{\varphi(d)^2}.
+\]
+模一项 $e_1$ 为零，可以补进式~\eqref{eq:V}。由于每个 $p\in S$ 与 $P$ 互素，
+当 $d\mid P$ 且 $(d,M)>1$ 时，必有 $f_d(M)=0$。把仍可能含有素数的类单独取出，令
+\[
+ U_y(M)=\sum_{\substack{d\mid P\\(d,M)=1}}\frac1{\varphi(d)^2},
+ \qquad D_y(M)=\sum_{\substack{d\mid P\\(d,M)=1}}e_d(M).
+\]
+这给出逐点恒等式
+\begin{equation}\label{eq:split}
+ V_y(M)=A_y-U_y(M)+D_y(M),\qquad V_y(P)=A_y-1 .
+\end{equation}
+第二式用了 $U_y(P)=1$、$D_y(P)=0$。
+
+偶模数与每个 $M\in\mathcal E_P$ 都有公因子二。
+若 $d\mid P$ 为奇数，则 $d\mid P/2$。把 $M$ 写成 $P+2j$，其中 $1\le j\le P/2$，
+每个模 $d$ 的类恰好出现 $P/(2d)$ 次。于是
+\begin{align}
+ B_y:=\mathbb E_P U_y(M)
+   &=\sum_{\substack{d\mid P\\d\ {\rm odd}}}\frac1{d\varphi(d)},\label{eq:B}\\
+ \overline D_y:=\mathbb E_P D_y(M)
+   &=\sum_{\substack{d\mid P\\d\ {\rm odd}}} T_y(d),&
+ T_y(d)&=\frac1d\sum_{\substack{0\le a<d\\(a,d)=1}}e_d(a).
+ \label{eq:D}
+\end{align}
+特别地，
+\begin{equation}\label{eq:exactgap}
+ V_y(P)-\mathbb E_P V_y(M)=B_y-1-\overline D_y .
+\end{equation}
+
+因为 $\sum_a^* f_d(a)=1$，星号表示既约类，展开平方得到
+\begin{equation}\label{eq:variance}
+ 0\le T_y(d)=\frac1d\left(\sum_a^* f_d(a)^2-\frac1{\varphi(d)}\right)
+        \le \frac1d\max_a^* f_d(a).
+\end{equation}
+这一步把整个问题中尚未控制的量归结为一次概率的上界。
+对每个固定模数，等差数列素数定理足以给出 $T_y(d)\to0$。
+但 $\mathcal E_P$ 的长度和模数个数同时增长，不能立即把极限移入和号。
+
+假如只按整数计数，得到 $\max_a f_d(a)\ll_\lambda(\log y)/d$，其中 $d\le y$。
+右端多出的 $\log y$ 阻止了直接使用控制收敛。
+我们需要的其实很少。只要对某个固定 $c>0$ 将这个上界换成 $O_\lambda(d^{-c})$，
+式~\eqref{eq:variance} 就给出可求和的 $d^{-1-c}$。下一节直接证明 $c=1/2$ 可用。
+
+\section{每个余类上的有限平方筛}
+
+\begin{lemma}\label{lem:sieve}
+若 $y\ge2^{16}$，$1\le d\le y$，则每个 $a\bmod d$ 都满足
+\[
+ \pi_S(d,a)\le \bigl(128(\lambda+1)+32\bigr)
+                \frac{y}{\sqrt d\log y}.
+\]
+\end{lemma}
+
+\subsection{从调和和式中取出与模数互素的部分}
+
+对正整数 $z$，写
+\[
+ \mathcal F=\{1\le m\le z:m\text{ 平方自由},\ (m,d)=1\},\qquad
+ G=\sum_{m\in\mathcal F}\frac1m .
+\]
+每个 $1\le n\le z$ 都能写成 $n=t^2u$，其中 $u$ 平方自由。取 $g=(u,d)$、$m=u/g$，
+则 $(m,d)=1$。三元组 $(t,g,m)$ 决定 $n$，且 $g\le d$、$m\in\mathcal F$。
+扩大求和范围得
+\begin{equation}\label{eq:mass}
+ \log z\le\sum_{n=1}^z\frac1n
+ \le\left(\sum_{t=1}^z\frac1{t^2}\right)
+    \left(\sum_{g=1}^d\frac1g\right)G
+ \le 4\sqrt d\,G .
+\end{equation}
+末步使用 $1/t^2\le 2/t-2/(t+1)$，以及
+$1+\log d\le2\sqrt d$，后一式由 $\log\sqrt d\le\sqrt d-1$ 得到。
+
+\subsection{在大素数上同时取值的正交函数}
+
+令 $\mu$ 为 Möbius 函数。对 $m\in\mathcal F$ 取 Ramanujan 和
+\[
+ c_m(n)=\sum_{\substack{t\mid m\\t\mid n}}\mu(m/t)t,
+ \qquad W(n)=\sum_{m\in\mathcal F}\frac{\mu(m)}m c_m(n).
+\]
+若 $p>z$ 为素数，则 $c_m(p)=\mu(m)$。因 $m$ 平方自由，$W(p)=G$。
+我们希望在所有这类素数上把各项同号相加，同时在整数区间上让交叉项抵消。
+这正是选用 $c_m$ 的原因。
+
+设 $X$ 为正整数，$\mathcal A=\{0\le n<X:n\equiv a\bmod d\}$。若 $m,l\in\mathcal F$，则
+\begin{equation}\label{eq:corr}
+ \left|\sum_{n\in\mathcal A}c_m(n)c_l(n)
+       -\frac Xd\mathbf1_{m=l}\varphi(m)\right|\le z^4 .
+\end{equation}
+确实，展开两份约数和。对 $t\mid m$、$u\mid l$，其最小公倍数 $[t,u]$ 与 $d$ 互素。
+故同时满足 $\,[t,u]\mid n$ 和 $n\equiv a\bmod d$ 的整数在 $\mathcal A$ 中有
+$X/(d[t,u])$ 加绝对值至多一的误差。误差系数不超过 $tu\le z^2$，
+总共至多 $z^2$ 项。主项除以 $X/d$ 等于
+\[
+ \sum_{t\mid m}\sum_{u\mid l}\mu(m/t)\mu(l/u)(t,u).
+\]
+先用 $(t,u)=\sum_{r\mid t,\ r\mid u}\varphi(r)$，对 $t$ 求和得到
+$\mathbf1_{m\mid u}\varphi(m)$。再对 $u$ 求和便得到
+$\mathbf1_{m=l}\varphi(m)$，这就证明了式~\eqref{eq:corr}。
+
+乘上两份权 $\mu(m)/m$ 和 $\mu(l)/l$ 后求和。
+对角部分用 $\varphi(m)/m^2\le1/m$，误差部分用每个权的绝对值至多为一。
+总共至多有 $z^2$ 对下标，所以
+\[
+ \sum_{n\in\mathcal A}W(n)^2\le \frac Xd G+z^6 .
+\]
+每个大于 $z$ 的素数贡献 $G^2$，其余各项非负。因 $1\in\mathcal F$，$G\ge1$，
+从而
+\begin{equation}\label{eq:sieved}
+ \#\{p\in\mathcal A:p\text{ 为素数},\ p>z\}\le\frac X{dG}+z^6 .
+\end{equation}
+
+\begin{proof}[\normalfont 引理~\ref{lem:sieve} 的证明]
+取 $X=\lfloor\lambda y\rfloor+1$ 和 $z=\lfloor y^{1/16}\rfloor$，则 $z\ge2$，
+$z^{16}\le y<(z+1)^{16}\le z^{32}$。由式~\eqref{eq:mass}，
+\[
+ \log y\le32\log z\le128\sqrt d\,G .
+\]
+又有 $z^6\log y\sqrt d\le32z^7\sqrt y\le32y$。
+把式~\eqref{eq:sieved} 乘以 $\log y\sqrt d$，再用 $X\le(\lambda+1)y$ 即得所需界。
+\end{proof}
+
+\section{两个模数范围与极限}
+
+\begin{proof}[\normalfont 定理~\ref{thm:ross} 的证明]
+对固定 $d\ge1$ 和既约类 $a$，分别在 $\lambda y$ 和 $y$ 处使用等差数列素数定理~\cite{Mathlib}。
+由于 $\log(\lambda y)/\log y\to1$，
+\begin{equation}\label{eq:fixed}
+ \frac{\pi_S(d,a)\log y}{y}\longrightarrow\frac{\lambda-1}{\varphi(d)},
+ \qquad \frac{s\log y}{y}\longrightarrow\lambda-1 .
+\end{equation}
+第二式取 $d=1$。它保证 $s>0$ 最终成立。每个固定 $d$ 的既约类只有有限个，
+故 $f_d(a)\to1/\varphi(d)$，$T_y(d)\to0$。
+
+对 $d\le y$ 且 $d\mid P$，式~\eqref{eq:fixed} 的第二个极限、引理~\ref{lem:sieve}
+及式~\eqref{eq:variance} 同时给出
+\[
+ 0\le T_y(d)\le\frac{2(128(\lambda+1)+32)}{\lambda-1}d^{-3/2}.
+\]
+在其余的自然数下标处补零。右端可求和，故由控制收敛定理，
+\[
+ \sum_{\substack{d\mid P,\ d\ {\rm odd}\\d\le y}}T_y(d)\longrightarrow0 .
+\]
+这里应用素数定理的每一次，模数都已经固定。随 $y$ 变化的模数只用了统一的上筛。
+
+对 $d>y$，同一个类里的各个素数有不同的商 $\lfloor p/d\rfloor$，
+而这些商介于 $0$ 和 $\lfloor\lambda\rfloor$ 之间。故 $\pi_S(d,a)\le\lfloor\lambda\rfloor+1$。
+令 $H_n=\prod_{\ell\le n}(1+1/\ell)$。我们有
+$H_n^2\le2(n+\mathbf1_{n\ {\rm odd}})$。
+在 $n=1,2$ 处直接验证。合数处的乘积不变而上界不减。
+遇到奇素数 $n$ 时，归纳假设给
+$H_n^2\le 2(n-1)(1+1/n)^2\le2(n+1)$。因此
+$\sum_{d\mid P}1/d=H_{y-1}\le2\sqrt y$。式~\eqref{eq:variance} 给出
+\[
+ 0\le\sum_{\substack{d\mid P,\ d\ {\rm odd}\\d>y}} T_y(d)
+ \le\frac{2(\lfloor\lambda\rfloor+1)\sqrt y}{s}\longrightarrow0 .
+\]
+两段合起来就是 $\overline D_y\to0$。
+
+由平方自由性及欧拉函数的乘法性，
+\[
+ A_y=\prod_{\ell<y}\left(1+\frac1{(\ell-1)^2}\right),\qquad
+ B_y=\prod_{2<\ell<y}\left(1+\frac1{\ell(\ell-1)}\right).
+\]
+两个乘积都绝对收敛。由式~\eqref{eq:split}、\eqref{eq:B} 和 \eqref{eq:exactgap} 得到
+\eqref{eq:P}、\eqref{eq:mean} 及差的极限 $B-1$。
+在每枚素数处都有
+\[
+ 1+\frac1{\ell(\ell-1)}
+ =\frac{1-\ell^{-6}}{(1-\ell^{-2})(1-\ell^{-3})}.
+\]
+乘起来再除去 $\ell=2$ 的因子 $3/2$，得到式~\eqref{eq:gap}。
+只取 $\ell=3$ 的因子就已经给出 $B\ge7/6>1$。
+
+要证明式~\eqref{eq:strict}，固定任一奇素数 $q$。
+当 $y>q$ 且 $q\nmid M$ 时，$U_y(M)$ 至少含有 $d=1,q$ 两项。
+若此时 $V_y(M)\ge V_y(P)$，由式~\eqref{eq:split} 必有
+\[
+ D_y(M)\ge U_y(M)-1\ge \varphi(q)^{-2}.
+\]
+另一方面，$q\mid M$ 的偶数恰好占样本的 $1/q$。由 $D_y(M)$ 非负，得
+\[
+ \Pr_P\{V_y(M)\ge V_y(P)\}\le\frac1q+\varphi(q)^2\overline D_y .
+\]
+先让 $y\to\infty$，例外比例的上极限至多 $1/q$。
+再选任意大的奇素数，例外比例必趋于零。最后在上述极限中取子序列 $y=p_{k+1}$ 即可。
+\end{proof}
+
+\section{数值与形式化}
+
+对乘积截点 $X=2\,500\,000$，余下每个因子都不超过 $1+1/(\ell-1)^2$。令 $n=\ell-1$，
+则尾部乘积被下列望远乘积控制，
+\[
+ \prod_{n=X}^{\infty}(1-n^{-2})^{-1}=\frac X{X-1}.
+\]
+随文的 \path{checks/constants.py} 使用固定分母 $10^{18}$ 逐项向外取整。把低端与高端交叉相减，得到
+\[
+ \begin{array}{ccc}
+  1.82641992 &< A-1 <& 1.82642106,\\
+  1.53068848 &< A-B <& 1.53069014,\\
+  0.29573092 &< B-1 <& 0.29573145 .
+ \end{array}
+\]
+这些十进制区间仅用于展示。定理的正性直接由 $B\ge7/6$ 推出。
+
+定理~\ref{thm:ross} 的全部极限已在 Lean 4.36.0 中形式化。
+\path{Ross.quantitative_comparison} 仅要求 $\lambda>1$。
+在 \path{Ross} 命名空间中，\path{card_sq_mul_energy} 核对原平方和与归一化形式的等价，
+\path{modulus_nextPrime} 识别前 $k$ 枚素数之积。
+筛界使用 \mbox{\path{sieve_bound_explicit}}，换极限的关键为 \mbox{\path{error_sum_tendsto}}，
+严格比较由 \mbox{\path{strict_density}} 给出。验证命令和各项声明的位置列在随文说明中。
+
+\begin{thebibliography}{9}\small
+\bibitem{Ross}
+M.~M.~Ross.
+\emph{Sifted Symmetry and Sieve Structures of Primorial Goldbach Complements}.
+28 September 2026, Proposition 6.4 and Section 8.
+\href{https://doi.org/10.5281/zenodo.23026131}{Zenodo, DOI 10.5281/zenodo.23026131}.
+\bibitem{Mathlib}
+The Mathlib Community.
+\emph{The weak prime number theorem}, including primes in arithmetic progressions.
+\href{https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/NumberTheory/LSeries/WeakPNT.lean#L157-L164}{\path{Nat.tendsto_card_prime_modEq_mul_log_div_atTop}}, revision fc4f59e577fe.
+\end{thebibliography}
