@@ -14,22 +14,19 @@ Each directory in [`results/`](results/) contains a result or a closely related 
 
 How much larger is the squared discrepancy at a primorial than at a typical even integer of the same size?
 
-Let $P$ be the product of the first $k$ primes. Fix $\lambda>1$ and let $S$ be the primes in $(p_{k+1},\lambda p_{k+1}]$. For each divisor $d>1$ of $P$, let $f_d(M)$ be the proportion of primes in $S$ congruent to $M$ modulo $d$. Put
+Let $`P`$ be the product of the first $`k`$ primes. Fix $`\lambda\gt 1`$ and let $`S`$ be the primes in $`(p_{k+1},\lambda p_{k+1}]`$. For each divisor $`d\gt 1`$ of $`P`$, let $`f_d(M)`$ be the proportion of primes in $`S`$ congruent to $`M`$ modulo $`d`$. Put
 
-$$
- V(M)=\sum_{\substack{d\mid P\\d>1}}
-          \left(f_d(M)-\frac{1}{\varphi(d)}\right)^2 .
-$$
+```math
+V(M)=\sum_{d\mid P,\,d>1}\left(f_d(M)-\frac{1}{\varphi(d)}\right)^2.
+```
 
-Choose $M$ uniformly among the even integers in $(P,2P]$, keeping $S$ and the divisors fixed. As $k\to\infty$,
+Choose $`M`$ uniformly among the even integers in $`(P,2P]`$, keeping $`S`$ and the divisors fixed. As $`k\to\infty`$,
 
-$$
- V(P)-\mathbb{E}V(M)\ \longrightarrow
- \frac{2\zeta(2)\zeta(3)}{3\zeta(6)}-1
- \ \approx\ 0.29573,
- \qquad
- \Pr\{V(M)<V(P)\}\ \longrightarrow\ 1 .
-$$
+```math
+V(P)-\mathbb{E}[V(M)]\longrightarrow \frac{2\zeta(2)\zeta(3)}{3\zeta(6)}-1\approx 0.29573.
+```
+
+The proportion of sampled even integers with $`V(M) \lt V(P)`$ tends to one.
 
 This gives a quantitative answer to the third question in [Ross, Section 8](https://doi.org/10.5281/zenodo.23026131) for the full set of smooth squarefree moduli and the sampling convention above. The [written proof](results/ross-comparison/Proof.md) is in Chinese. The Lean theorem [`Ross.quantitative_comparison`](results/ross-comparison/Ross.lean) includes both individual limits and the strict positivity of their difference.
 
