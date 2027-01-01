@@ -3,6 +3,24 @@ import Lean.Util.CollectAxioms
 
 /-! 从库入口检查定理前提和公理依赖。 -/
 
+open Filter LargeFactors
+open scoped Topology
+
+example : Tendsto (fun N : ℕ => ((hits N).card : ℝ) / N)
+    atTop (𝓝 ((1:ℝ)/6 * (Real.log (500/389))^2)) :=
+  hits_limit
+
+example : ∀ᶠ N : ℕ in atTop,
+    N < 100 * (hits N).card ∧
+    ∀ n ∈ hits N, N < 3*n ∧ 2*n < N ∧
+      ∃ a b p q : ℕ, 0 < a ∧ 0 < b ∧ p.Prime ∧ q.Prime ∧
+        n = a*p ∧ N = a*p+b*q ∧ N^389 < p^500 ∧ N^389 < q^500 ∧
+        a^500 < N^111 ∧ b^500 < N^111 :=
+  central_splits_all
+
+example : ∀ᶠ N : ℕ in atTop, Even N → N < 50000 * (hits N).card :=
+  central_splits.mono fun _ h he => (h he).1
+
 #check LargeFactors.central_splits
 #print axioms LargeFactors.central_splits
 #check LargeFactors.central_splits_all
