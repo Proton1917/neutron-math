@@ -1,6 +1,6 @@
 # 固定和值的联合 Dickman 均值与下密度
 
-[Lean 库入口](PrescribedSum.lean) · [原命题](Law.lean) · [公理检查](Audit.lean) · [主定理检查](Goal.lean) · [中文说明与英文摘要](paper.pdf)
+[Lean 库入口](PrescribedSum.lean) · [原命题](Law.lean) · [公理检查](Audit.lean) · [主定理检查](Goal.lean) · [English paper](paper.pdf) · [中文论文](paper_zh.pdf) · [双语源码](paper/)
 
 对每个正整数 $`N`$，记 $`P^+(n)`$ 为最大素因子，约定 $`P^+(1)=1`$。固定 $`0\le u\lt v\le1`$ 和 $`a,b\gt0`$，定义
 
@@ -91,7 +91,7 @@ lake exe cache get
 FRESH=1 ./check.sh --lemmas
 ~~~
 
-[论文源码](paper/paper.tex) 使用 XeLaTeX、ctex、TeX Gyre Heros 和中文字体。支持 Noto CJK、宋体与黑体，或 TeX Live 的 Fandol。执行以下命令生成辅助说明。
+[英文源码](paper/paper.tex)与[中文源码](paper/paper_zh.tex)使用 XeLaTeX、ctex、TeX Gyre Heros 和中文字体。支持 Noto CJK、宋体与黑体，或 TeX Live 的 Fandol。在成果目录运行以下命令，生成[英文论文](paper.pdf)和[中文论文](paper_zh.pdf)。
 
 ~~~sh
 ./paper/build.sh

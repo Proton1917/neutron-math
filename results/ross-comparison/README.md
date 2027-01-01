@@ -18,7 +18,7 @@
 
 ## 阅读入口
 
-- [中文论文与英文摘要](paper.pdf) 从完整周期里哪些余类必定没有素数讲起，用 $`P=30`$ 的手算例子解释平均差与严格比较的区别。
+- [英文论文](paper.pdf)和[中文论文](paper_zh.pdf) 从完整周期里哪些余类必定没有素数讲起，用 $`P=30`$ 的手算例子解释平均差与严格比较的区别。
 - [完整证明](Proof.md) 从有限恒等式出发，用 Ramanujan 和建立单一余类的筛上界，配合固定模数的等差数列素数定理，证明所有既约类的平均误差趋零。
 - [Lean 主定理](Ross.lean) 为 `Ross.quantitative_comparison`。唯一的参数条件是实数 `L` 满足 `1 < L`。`Ross.modulus_nextPrime` 说明 `modulus (nextPrime k)` 等于前 $`k`$ 枚素数的乘积。
 - [题目出处](https://doi.org/10.5281/zenodo.23026131) 为 Michael M. Ross 于 2026 年 9 月 28 日的预印本 *Sifted Symmetry and Sieve Structures of Primorial Goldbach Complements*，[第 8 节第三问](https://zenodo.org/records/23026131/files/Sifted_Symmetry_and_Sieve_Structures_of_Primorial_Goldbach_Complements.pdf#page=12)。原问没有指定一般偶数的取样方式。这里选同尺度完整周期，取命题 6.4 的全部光滑平方自由模数。证明不要求黎曼假设、广义黎曼假设或二元哥德巴赫猜想。
@@ -69,7 +69,7 @@ lake env leanchecker --fresh -v Ross
 
 ## 重建论文
 
-[论文源码](paper/paper.tex)与[制图程序](paper/figure.py)独立于 Lean 核验。程序按定义枚举完整周期，逐个核对图中的 15 个值和均值。重建 PDF 需要 XeLaTeX、`ctex`、TeX Gyre Heros、中文字体和 Python 的 ReportLab。可用 Noto CJK、宋体与黑体，或 TeX Live 的 Fandol 字体。制图在 Python 3.12 和 ReportLab 4.4.9 下测试过。若使用虚拟环境，可将 `PYTHON` 设为解释器路径。
+[英文源码](paper/paper.tex)、[中文源码](paper/paper_zh.tex)与[制图程序](paper/figure.py)独立于 Lean 核验。程序按定义枚举完整周期，逐个核对图中的 15 个值和均值。重建 PDF 需要 XeLaTeX、`ctex`、TeX Gyre Heros、中文字体和 Python 的 ReportLab。可用 Noto CJK、宋体与黑体，或 TeX Live 的 Fandol 字体。制图在 Python 3.12 和 ReportLab 4.4.9 下测试过。若使用虚拟环境，可将 `PYTHON` 设为解释器路径。
 
 ~~~sh
 ./paper/build.sh

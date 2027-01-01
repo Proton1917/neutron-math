@@ -1,0 +1,702 @@
+\documentclass[UTF8,fontset=none,zihao=-4,a4paper]{ctexart}
+\usepackage{neutron}
+\newcommand{\lean}[1]{{\small\color{accent}\nolinkurl{#1}}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\begin{document}
+\articletitle{固定和值的联合 Dickman 均值与下密度}
+{A Cesàro joint Dickman law and a density bound}
+{固定和值与最大素因子}
+{对每个和值沿用自身的阈值和开区间，证明联合计数的 Cesàro 极限。在中央区间的双端 $0.778$ 问题中，超过 $1.5\%$ 的和值达到 $1\%$ 的计数门槛。逐点极限等价于第 5 节的单侧条件，仍待证明。}
+{We prove the joint Cesàro limit with sum-dependent thresholds and a positive density bound for the exponent $0.778$. The pointwise limit remains open.}
+
+\section{题面与等价刻画}
+令 $N$ 为正整数。固定实数 $0\le u<v\le 1$，在开区间
+$W_N=\{n\in\mathbb N:uN<n<vN\}$ 中取样。令 $P^+(n)$ 为最大素因子，
+$P^+(1)=1$。对 $0<a\le1$ 定义
+\[
+ S_a(N,n)=\ind_{\{P^+(n)\le N^a\}},\qquad R(a)=\rho(1/a).
+\]
+\lean{Law.lean} 用逐段积分定义 Dickman 函数。
+令 $f_0(x)=1$，并递推
+\[
+ f_{k+1}(x)=1-\int_1^{\max(1,x)}
+ \frac{f_k(t-1)}{\max(1,t)}\,\mathrm{d}t,\qquad \rho(x)=f_{\lceil x\rceil}(x)\quad(x>0).
+\]
+目标 \lean{FixedSum.JointLaw} 要求对 $0<a,b<1$，沿全体整数 $N$ 都有
+\[
+ \frac1N\sum_{n\in W_N} S_a(N,n) S_b(N,N-n)
+ \longrightarrow (v-u)R(a)R(b).
+\]
+\textbf{已验证的等价关系。}
+\lean{FixedSum.joint_iff_cancellation} 将目标与下式互相推出。这里允许 $a=1$，仍取 $0<b<1$。
+\[
+ \frac1N\sum_{n\in W_N} S_a(N,n)\bigl(S_b(N,N-n)-R(b)\bigr)\longrightarrow 0 .
+\]
+当 $a=1$ 时，第一项在区间内恒为一，于是上式直接给出右端的边缘分布。
+反射 $n\mapsto N-n$ 后取区间 $(1-v,1-u)$ 即得左端的边缘分布，
+加回中心化时减去的项便得到联合极限。逆向证明用 $t\uparrow1$ 时
+$R(t)\to1$，以两端阈值均为 $t$ 时漏掉的总质量控制边缘误差。
+
+\newpage
+\section{一维 Dickman 极限的统一估计}
+记 $\Psi(x,y)=\#\{1\le m\le x:P^+(m)\le y\}$。当 $x,y$ 为正整数、$y>1$ 时，
+记 $r(x,y)=\log x/\log y$。
+
+\begin{theorem}
+固定非负整数 $d$。对每个 $\epsilon>0$，当 $x$ 充分大时，所有满足
+$y>1$、$x\le y^d$ 的整数 $y$ 都满足
+\[
+ \left|\Psi(x,y)/x-f_d(r(x,y))\right|\le\epsilon .
+\]
+\end{theorem}
+\lean{Buchstab.dickman_uniform} 对 $d$ 归纳。$y\ge x$ 时两边的函数值均为一。
+当 $y<x\le y^{d+1}$ 时，按最大素因子 $p$ 剥去一个因子，得到
+\[
+ \Psi(x,y)=x-\sum_{y<p\le x}\Psi(\lfloor x/p\rfloor,p),\qquad
+ \lfloor x/p\rfloor\le p^d .
+\]
+本节的 $p$ 均指素数。给定 $e>0$，\lean{Buchstab.cofactor_step}
+利用归纳假设与 $f_d$ 在紧区间上的一致连续性，给出常数 $C\ge0$，使
+\[
+ \left|\frac{p}{x}\Psi(\lfloor x/p\rfloor,p)-f_d(r(x,p)-1)\right|\le e+Cp/x .
+\]
+取整损失按 $1/p$ 加权后，每个素数贡献至多 $C/x$。这一项允许 $p$ 接近 $x$。
+
+\subsection{用素数倒数和逼近积分}
+对每个 $\delta>0$，\lean{Buchstab.uniform_mertens} 在上述范围内给出
+$1/y\le\delta$、$\#\{y<p\le x\}\le\delta x$，且对所有整数 $y\le z\le x$ 都有
+\[
+ \left|\sum_{y<p\le z}\frac1p-\log\frac{\log z}{\log y}\right|\le\delta .
+\]
+这是 \lean{Mertens.second} 的推论。设 $Q_d=1+3(d+1)^{d+1}$。
+\lean{Buchstab.prime_quadrature_bound} 给出
+\[
+ \left|\sum_{y<p\le x}\frac{f_d(r(x,p)-1)}p-
+ \int_1^{r(x,y)} \frac{f_d(t-1)}{\max(1,t)}\,\mathrm dt\right|
+ \le Q_d(\delta+1/y).
+\]
+取 $\delta\le1$，总误差至多 $e(d+1)+(C+2Q_d)\delta$。
+先选 $e$，再定 $\delta$，即得归纳步。迭代在对应区间稳定，由此得到 $\rho$。
+
+\newpage
+\section{两个幂阈值下的联合均值}
+记 $F_N$ 为第 1 节联合计数除以 $N$，$c=(v-u)R(a)R(b)$。
+\begin{theorem}
+对 $0\le u<v\le1$ 和 $a,b>0$，有
+\[
+ \frac{1}{X^2}\sum_{N=1}^{X}N F_N\longrightarrow\frac{c}{2},
+ \qquad \frac1X\sum_{N=1}^{X}F_N\longrightarrow c .
+\]
+\end{theorem}
+这两式分别对应 \lean{Average.weighted_joint} 与 \lean{Average.joint_cesaro}。
+每个 $F_N$ 中都用 $N^a,N^b$，且 $X$ 沿全部正整数取极限。
+
+\subsection{先统一阈值，再交换两个求和次序}
+固定 $b>0$。\lean{dickman_interval} 将第 2 节的结论应用于所有整数端点，
+得到对任意 $\epsilon>0$，充分大的 $X$ 满足
+\[
+ \left|\sum_{U<m\le V}(S_b(X,m)-R(b))\right|\le\epsilon X
+ \qquad(0\le U\le V\le X).
+\]
+将 $N\le X$ 的各条对角线改用 $X^a,X^b$，记计数为 $T_N(X)$。
+因标记随阈值增大而单调，$0\le T_N(X)-NF_N$。
+\lean{Average.gap} 将总差除以 $X^2$ 后，以上述替换在两个单端计数中产生的归一化差额之和控制。
+第二端使用反射区间 $(1-v,1-u)$。两条单端差额都趋于零。
+
+固定第一坐标 $n$。满足 $N=n+m\le X$ 和 $u(n+m)<n<v(n+m)$ 的正整数 $m$
+组成一个整数区间，允许为空。于是 \lean{Average.diagonal_bound} 给出
+\[
+ \left|\sum_{N\le X}\sum_{n\in W_N}
+ S_a(X,n)\big(S_b(X,N-n)-R(b)\big)\right|\le\epsilon X^2 .
+\]
+第一坐标再用一次单端极限，配合 $\sum_{N\le X}|W_N|/X^2\to(v-u)/2$，得第一式。
+
+\subsection{由一次权返回普通平均}
+令 $A_j=\sum_{N\le j}NF_N$，则对 $j\ge1$，
+\[
+ F_{j+1}=\frac{A_{j+1}}{j+1}-\frac{A_j}{j}+\frac{A_j}{j(j+1)} .
+\]
+前两项相消后给出 $c/2$，末项的平均也趋向 $c/2$。见 \lean{Average.of_weighted}。
+
+\newpage
+\section{中央区间中达标和值的下界}
+对每个正整数 $N$，记 $H_N$ 为满足以下三个严格不等式的整数 $n$ 的个数。
+\[
+ \frac N3<n<\frac N2,\qquad P^+(n)>N^{0.778},\qquad P^+(N-n)>N^{0.778}.
+\]
+
+\begin{theorem}
+存在 $X_0$，使对所有整数 $X\ge X_0$ 都有
+\[
+ \#\{1\le N\le X:H_N>N/100\}>\frac{3X}{200}.
+\]
+\end{theorem}
+\lean{Average.central_778_density} 的结论直接以这两个有限集的基数表述。
+$3/200$ 是和值中达到门槛者的比例下界，$1/100$ 是每个入选和值自身的计数门槛。
+定理没有给出有效的 $X_0$。
+
+\subsection{平均值与单端上界}
+设 $G_N=H_N/N$，令 $B_N$ 为同一开区间内只保留第一端条件的计数除以 $N$。
+写 $\lambda=\log(1000/778)$。由容斥、一维边缘分布及联合均值，
+\[
+ \frac1X\sum_{N\le X}G_N\longrightarrow L=\frac{\lambda^2}{6},
+ \qquad 0\le G_N\le B_N,\qquad B_N\longrightarrow M=\frac{\lambda}{6}.
+\]
+\lean{Average.upper_cesaro} 也给出一般开区间和任意正阈值下的上尾均值
+$(v-u)(1-R(a))(1-R(b))$。
+
+令 $r=1/100$。对所有 $N$，
+\[
+ G_N-|B_N-M|\le r+(M-r)\ind_{\{G_N>r\}}.
+\]
+左侧的平均趋向 $L$。因此对任意满足 $r+(M-r)p<L$ 的 $p$，
+当 $X$ 充分大时，有超过 $pX$ 个和值达到门槛。
+此步在 \lean{Average.density} 中对一般实序列证明。
+
+\subsection{对数常数的有理数认证}
+取 $z=1-0.2508/256$。Lean 用有理数运算验证 $0.778\le z^{256}$，
+再用 $\log z\le z-1$ 证明 $\lambda\ge0.2508$。
+代入上式，$M>r$ 且
+\[
+ \frac1{100}+\left(\frac{\lambda}{6}-\frac1{100}\right)\frac3{200}
+ <\frac{\lambda^2}{6}.
+\]
+这就给出所述下界。关于每个充分大和值的更强结论仍以联合极限为前提。
+
+\newpage
+\section{逐点联合极限的单侧判据}
+把阈值和被分拆的整数分开。对正整数 $N,M$ 定义
+\[
+ C_N(M)=\frac1M\sum_{n\in W_M}S_a(N,n)S_b(N,M-n).
+\]
+这里 $C_N(N)=F_N$。向右改变和值 $M$ 时，阈值始终取 $N^a$ 和 $N^b$。
+
+\begin{theorem}
+给定窗口和两个正阈值指数，$F_N\to c$ 当且仅当对每个 $\epsilon>0$，
+存在 $\delta>0$，使所有充分大的 $N$ 以及每个 $N\le M\le(1+\delta)N$ 都满足
+\[
+ C_N(N)\le C_N(M)+\epsilon.
+\]
+\end{theorem}
+\lean{Average.limit_iff_noDrop} 给出逐组参数的等价关系，
+\lean{Average.joint_iff_noDrop} 将其用于原命题的全称量词。
+
+\subsection{充分性}
+由标记的单调性，$C_N(M)\le F_M$。因此判据蕴含 $F_N\le F_M+\epsilon$。
+在普通平均已知收敛时，这个单侧控制足以恢复逐点收敛。
+\lean{Average.tendsto_iff_slow} 取整数 $k\ge\max(2,2/\delta)$，设 $h=\lfloor N/k\rfloor$。
+当 $N$ 足够大，$N$ 右侧 $h$ 项的平均加 $\epsilon$ 给出 $F_N$ 的上界，
+左侧 $h$ 项的平均减 $\epsilon$ 给出下界。两段的长度与 $N$ 成正比，
+故由第 3 节的普通均值，两个局部平均都趋向 $c$。
+
+\subsection{必要性}
+由 \lean{dickman_threshold_variation}，当 $\log M/\log N$ 充分接近一时，
+在 $1\le m\le M$ 上，把光滑阈值 $M^b$ 改为 $N^b$ 的标记改变量绝对值之和至多为 $\epsilon M$。
+对第一坐标做同样的比较。\lean{Average.threshold_close} 因而给出
+\[
+ 0\le F_M-C_N(M)\le\epsilon \qquad(N\le M\le2N)
+\]
+对充分大的 $N$ 一致成立。若 $F_N\to c$，再用三角不等式即得判据。
+
+\paragraph{余下的相关估计。}
+两个阈值的改变量均已受控。仍需控制第二个整数从 $N-n$ 变到 $M-n$ 时，
+它的光滑标记与第一端标记的联合变化。第 6 节起给出通过反射图处理这一相关的另一条路径。
+
+\newpage
+\section{反射换元与整除和值的素数}
+\subsection{同一行中的两项}
+固定正整数 $c,m$，取两个正整数系数 $a_1,a_2$，要求
+$c\mid N-a_1m$、$c\mid N-a_2m$，且两个差均为正。写
+$a_1-a_2=jc$，则两个反射后的位置为
+\[
+ z=a_2\frac{N-a_1m}{c},\qquad
+ z^{\prime}=a_1\frac{N-a_2m}{c},\qquad z^{\prime}-z=jN .
+\]
+\lean{Reflected.reindex} 在 $\gcd(a_1,j)=1$ 时，由
+$a_2\mid z$ 和 $a_1\mid z+jN$ 唯一恢复整数 $m$ 及两个商。
+\lean{Reflected.inverse} 给出反向唯一性。
+
+在自然数计数中，\lean{FixedSum.Active} 要求 $\gcd(c,N)=1$、
+$0<a_i<2Tc$，并要求 $c$ 与 $a_i$ 的最大素因子均不超过 $N^b$。
+\lean{FixedSum.same_residue} 和 \lean{FixedSum.label_eq}
+分别保证两点模 $N$ 同余，且换元保持两端的光滑数标记。
+以 $r=(z-1)\bmod N$ 为行号，位置写为 $r+1+iN$，有 $0\le i<3T$。
+\lean{FixedSum.sum_identity} 给出有序非对角和与按行求图核双和的精确等式。
+落在同一位置对的多条边按重数相加。
+
+\subsection{异常素数的总影响}
+对 $Y>0$ 记 $\mathcal D=\{p:p\mid N,\ p>Y,\ p\ \text{为素数}\}$。
+坏行集合 $E_N(Y)$ 由 $1\le r\le N$ 中能被某个 $p\in\mathcal D$ 整除的 $r$ 组成。
+因为 $p\mid N$，整行的每个 $r+iN$ 都与 $r$ 同余。
+\lean{FixedSum.BadPrimes.fraction} 和 \lean{reciprocal} 给出
+\[
+ \frac{|E_N(Y)|}{N}\le\sum_{p\in\mathcal D}\frac1p
+ \le\frac{\log N}{Y\log 2}.
+\]
+令 $B>0$，取 $Y=B^{1000}$。当 $\log N\le B^{100}$ 时，
+\lean{FixedSum.BadPrimes.scale_bound} 给出
+\[
+ B^{899}\frac{|E_N(B^{1000})|}{N}\le\frac{1}{B\log 2}.
+\]
+\lean{FixedSum.BadPrimes.negligible} 进一步证明，只要
+$B=B(N)\ge(\log N)^{1/100}$ 最终成立，左端就趋于零。
+这里控制的是实际整数中的坏行比例。辅助系数本身含有这些素数时，
+恢复独立模型的边权仍需额外估计。
+
+\newpage
+\section{多尺度权与图核的归约}
+\subsection{由一阶和二阶矩保存相关}
+固定有限非空尺度集 $J$，以 $\E$ 表示在同一非空有限样本上均匀取平均。
+设 $D_i$ 是第 $i$ 个尺度的实值权，$d,\epsilon\ge0$，
+$\E D_i\ge d-\eta$，$\E D_i^2\le V$，
+且 $i\ne j$ 时 $\E D_iD_j\le d^2+\epsilon$。
+\lean{Amplification.variance} 证明
+\[
+ \E\left(\frac{1}{|J|}\sum_{i\in J}D_i-d\right)^2
+ \le \epsilon+2d\eta+\frac{V}{|J|}.
+\]
+\lean{Amplification.preserve} 表明，若 $|\E X|\ge\delta>0$、
+$\E X^2\le P$，上式右端乘 $P$ 至多为 $(d\delta/2)^2$，
+则某个尺度满足 $|\E XD_i|\ge d\delta/2$。
+在实际窗口内取
+\[
+ X(n)=\frac{|W_N|}{N} S_a(N,n)(S_b(N,N-n)-R(b)),
+\]
+则 $\E X$ 恰为第 1 节的中心化相关。对非负行权的展开，若总行质量至多为 $CB/T$，$B,T,C>0$，
+且行标记的绝对值至多为一，则
+\lean{Amplification.positive} 在相同尺度上得到平方能量下界
+\[
+ \frac{I_2}{BT}\ge\frac{(d\delta/2)^2}{C}.
+\]
+其中 $I_2$ 是各行内和的平方按行权加权求和。行列的支撑和标记保持条件见
+\lean{Amplification.Scale.Valid}。
+
+\subsection{由矩形逼近控制平方能量}
+\lean{FixedSum.Kernel.Approximable} 要求对任意精度，
+能找到固定有限个矩形核，使平均割范数误差最终至多为 $\xi$ 加该精度。
+矩形系数可随 $N$ 变化且最终有界。每个矩形两侧的函数均需满足
+\lean{FixedSum.Kernel.AP} 中的等差数列均方条件。
+\lean{FixedSum.Blocks.rectangle_tendsto} 将两侧均方趋零传递到矩形双和。
+割范数按 $3T$ 归一化，双和按 $T$ 归一化，替换误差带因子三。
+
+当 $T\to\infty$ 且对角部分除以 $BT$ 后趋于零时，
+\lean{FixedSum.Kernel.energy_upper} 在标记、支撑和逼近条件下，
+对任意 $\epsilon^{\prime}>0$ 给出最终上界
+\[
+ \frac{I_2}{BT}<3\xi+\epsilon^{\prime}.
+\]
+若 $3\xi<(d\delta/2)^2/C$，取足够小的 $\epsilon^{\prime}$，
+两个界不能同时成立。\lean{FixedSum.Model.small} 由此得到实际中心化相关的绝对值最终小于 $\delta$。
+
+\newpage
+\section{长公差均方中的三个估计}
+\subsection{保留最大公因数较小的余类}
+设 $D$ 为固定正整数，$q=DN$，$T=T(N)$ 为趋于无穷的正整数。
+在 $1\le n\le3TN$ 上取绝对值至多为一的权 $h_N(n)$，
+可再乘上 $n/(TN)$ 的固定半开区间示性函数。令
+\[
+ A_N(r)=\frac{1}{T}\sum_{\substack{1\le n\le3TN\\ n\equiv r\pmod q}} h_N(n)
+ \qquad (1\le r\le q).
+\]
+\lean{FixedSum.Progressions.gcd_log_bound} 对任意正整数 $M$ 给出
+\[
+ \frac{1}{q}\sum_{r=1}^{q}\log\gcd(r,q)
+ \le\log M+\frac{\log q}{M}.
+\]
+取 $M=\lfloor(\log N)^2\rfloor$，对充分大的 $N$ 可将右端界为 $4\log\log N$。
+因 $|A_N(r)|\le3$，在均方中舍去 $\gcd(r,q)>(\log N)^R$ 的项，
+代价至多为 $36/R$。\lean{FixedSum.Kernel.ap_iff_small} 证明全体余类的
+均方趋零等价于对每个固定 $R>0$ 保留下来的部分趋零，分母始终取 $q$。
+
+\subsection{短素数段的整除计数}
+设 $\mathcal R$ 是任意有限素数集，$H=\sum_{p\in\mathcal R}1/p$，
+$\nu(n)$ 是其中整除 $n$ 的素数个数。对任意非负整数 $Y$，
+\lean{FixedSum.Progressions.hits_fourth} 给出
+\[
+ \sum_{n=1}^{Y}(\nu(n)-H)^4
+ \le Y(3H^2+H)+15(|\mathcal R|+1)^4.
+\]
+先把下降阶乘展开成互异素数的整除条件，再用递推计算中心矩。
+\lean{FixedSum.Progressions.insertion_bound} 将该界用于乘入一枚短素因子
+保持取值的序列，给出余类投影误差。
+
+\subsection{素数特征和的偶数阶矩}
+设 $s$ 为正整数，$k$ 为正整数，$a_p$ 为复系数。若从有限素数集
+$S$ 中可重复选取的每个 $k$ 项乘积都小于 $s$，则
+\lean{FixedSum.Orthogonality.prime_moment} 给出
+\[
+ \sum_{\chi\bmod s}\left|\sum_{p\in S}a_p\chi(p)\right|^{2k}
+ \le\varphi(s)\,k!\left(\sum_{p\in S}|a_p|^2\right)^k .
+\]
+同余的乘积必相等，唯一分解把每个乘积的重数限制在 $k!$ 以内。
+\lean{FixedSum.Orthogonality.product_bound} 合并此界和另一因子的二阶矩。
+另一因子在指定特征集合上的第四矩仍为前提。
+
+\newpage
+\section{两轮自适应采样}
+\subsection{观测与完整周期}
+取正整数 $N,L,B$，满足 $B\ge100$、$B^{50}\le\log N$ 和 $N\le L^2$。
+在 $z,z+1,\ldots,z+L-1$ 上均匀取整数 $x$，其中 $z$ 为任意非负整数。
+令 $S$ 为不超过 $\mathrm{e}^{4B}$ 的素数构成的任意有限集。
+对每个 $p\in S$，第一轮指定至多 $B^5$ 个模 $p$ 的余类。
+若 $x$ 命中，就记录 $(p,x\bmod p^2)$。记全部命中的集合为 $s$。
+
+第二轮按 $s$ 为每个 $p$ 重新指定至多 $B^5$ 个余类。
+将新命中记为 $t$，重复查询的结果由 $s$ 恢复。
+令 $P_{z,L}(s,t)$ 表示得到这份记录的概率。
+取 $K_S=\prod_{p\in S}p^2$。在完整周期上，中国剩余定理给出独立均匀的各个模 $p^2$ 坐标。
+
+\begin{theorem}
+在上述条件下，\lean{FixedSum.Adaptive.prime_distance} 给出
+\[
+ \Delta=\sum_{s,t}|P_{z,L}(s,t)-P_{0,K_S}(s,t)|\le 4\mathrm{e}^{-B}.
+\]
+若参数随 $N$ 改变，条件最终成立且 $B\to\infty$，则对每个固定非负整数 $k$，
+有 $B^k\Delta\to0$。对绝对值至多为 $B^k$ 的记录函数，两种取样下的期望之差趋于零。
+\end{theorem}
+
+\subsection{合并所有可能记录}
+设 $Q=\lfloor\mathrm{e}^{4B}\rfloor$，$M=Q^3$，$H=B^7$，
+$F(h)=(h+1)(M+1)^h$。一次查询展开成模 $p^2$ 的原子条件。
+两轮沿任一记录所查原子的概率之和至多为
+\[
+ U=2B^5\sum_{p\in S}1/p\le10B^6 .
+\]
+一组相容原子的联合命中概率与完整周期相比，误差至多为 $1/L$。
+\lean{Adaptive.two_rounds} 先对低阶记录作截断容斥，再用总概率相等控制其余记录。
+\lean{Adaptive.prime_two_rounds} 和 \lean{Sampling.lean} 给出
+\[
+ \Delta\le2\left(F(H)^2F(H+1)/L+\mathrm{e}^{4U}/2^{H+1}\right)
+ \le4\mathrm{e}^{-B}.
+\]
+这里 $L\ge\exp(B^{50}/2)$。恢复重复查询后，\lean{Adaptive.mean_gap}
+把期望误差界为 $B^k\Delta$，\lean{Adaptive.mean_limit} 给出极限。
+应用到某个图统计量时，还需证明它能由上述查询恢复，并核对查询次数与取值上界。
+
+\newpage
+\section{模数随和值增长时的特征分解}
+\subsection{所有公因数组的有限恒等式}
+沿用第 8 节的 $q=DN$ 与 $A_N(r)$，令 $X=3TN$。
+对每个 $d\mid q$ 取 $s=q/d$。对模 $s$ 的狄利克雷特征 $\chi$，令
+\[
+ M_d(\chi)=\frac1T\sum_{1\le m\le X/d} h_N(dm)\chi(m).
+\]
+当 $\gcd(m,s)>1$ 时令 $\chi(m)=0$。在 $\gcd(r,q)=d$ 的一组中，
+$r/d$ 遍历模 $s$ 的可逆余类。\lean{FixedSum.Spectrum.group_parseval} 证明
+\[
+ \sum_{\substack{1\le r\le q\\ \gcd(r,q)=d}} |A_N(r)|^2
+ =\frac1{\varphi(s)}\sum_{\chi\bmod s}|M_d(\chi)|^2.
+\]
+代码中数组下标从零开始，\lean{intervalWeight} 的第 $n$ 项表示整数 $n+1$。
+上式已包括 $s=1$ 以及与 $q$ 不互素的各组。
+
+令 $L=\log N$，固定 $R>0$。记 $\chi_0$ 为对应模数的主特征，定义
+\[
+ E_0=\frac1q\sum_{\substack{d\mid q\\d\le L^R}}\frac{|M_d(\chi_0)|^2}{\varphi(q/d)},
+ \qquad
+ E_1=\frac1q\sum_{\substack{d\mid q\\d\le L^R}}
+ \frac{\sum_{\chi\ne\chi_0}|M_d(\chi)|^2}{\varphi(q/d)} .
+\]
+在第 8 节的有界性与增长条件下，\lean{Spectrum.ap_iff_limits}
+将原等差数列均方趋零等价地拆为每个固定 $R>0$ 下 $E_0,E_1\to0$。
+\lean{Spectrum.ap_of_approx} 允许两部分分别选取均方逼近。
+
+\subsection{非主特征需要的精度}
+令 $T=\lfloor B^{8/25}\rfloor$，$B\ge L^{1/100}$，$C\ge0$ 为常数。
+\lean{Spectrum.other_limit} 给出一个充分条件。若最终对每个保留的 $d$ 有
+\[
+ \sum_{\chi\ne\chi_0}|M_d(\chi)|^2
+ \le \varphi(s)\frac{q}{d}F,\qquad
+ F=\frac{C L^{1/1000}(\log L)^2}{T},
+\]
+则 $E_1\to0$。这里先用 $\sum_{d\le L^R}1/d\le(2+R)\log L$，
+得到 $E_1\le F(2+R)\log L$，再利用 $T$ 的下界吸收对数因子。
+对实际长因子证明上式中的特征和估计仍是一个缺口。
+
+\newpage
+\section{主特征的区间比较}
+取 $1\le M\le N^b$、$0<b<1$，令 $\mathcal A$ 为 $(M,N^b]$ 内的有限素数集，
+$w$ 为实系数，$k$ 为非负整数。考虑
+\[
+ f(n)=(S_b(N,n)-R(b))
+ \sum_{\substack{A\subseteq\mathcal A,\ |A|\le k\\ \prod_{p\in A}p\mid n}}
+ \prod_{p\in A}w(p).
+\]
+在 $1\le n\le Y$ 内，将 $S_b$ 按素数 $N^b<p\le Y$ 容斥展开。
+\lean{Principal.sequence_expansion} 给出 $f(n)=\sum_{\ell_i\mid n}\beta_i$。
+指标 $i=(E,A)$ 由大素数子集 $E$ 与辅助素数子集 $A$ 组成，
+$\ell_i=\prod_{p\in E\cup A}p$，
+$\beta_i=((-1)^{|E|}-R(b)\ind_{\{E=\varnothing\}})\prod_{p\in A}w(p)$。
+
+\subsection{保留半开区间的两个端点}
+用 $h_N(n)=f(n)\ind_{\{l\le n/(TN)<u\}}$，其中 $l\le u$。
+对 $d\mid DN$、$d\le M$，有 $f(dm)=f(m)$。令
+\[
+ c_d(v)=\min\{\lfloor3TN/d\rfloor,\max(0,\lceil vTN/d\rceil-1)\},
+ \qquad U=c_d(l),\quad Y=c_d(u).
+\]
+\lean{Spectrum.column_eq} 得到 $TM_d(\chi_0)=\sum_{U<m\le Y,\ (m,s)=1}f(m)$。
+取 $L>1$，$\log L\ge1$，$\log(DN)\le L^2$，并固定 $H>0$。
+令 $c_0=\mathrm{e}^2(3+1/\log2)$，对 $\ell>Y$ 取 $g_s(\ell)=0$，对 $\ell\le Y$ 取
+\[
+ g_s(\ell)=
+ \begin{cases}
+ 1 & (\ell,s)>1,\\
+ 40\log L/L^H & (\ell,s)=1,\ \log\lfloor Y/\ell\rfloor\ge(c_0+H)(\log L)^2,\\
+ 40\log L & \text{其余情形}.
+ \end{cases}
+\]
+\lean{Principal.normalized_comparison} 通过计数可逆余类控制互素限制的代价。
+若对每个 $Y>0$ 的保留组均有
+\[
+ \left|\frac1Y\sum_{U<m\le Y}f(m)\right|+
+ 2\sum_i\frac{|\beta_i|}{\ell_i}g_s(\ell_i)\le\epsilon ,
+\]
+则 \lean{Spectrum.actual_principal} 给出 $E_0\le(3\epsilon/D)^2$，此处取截断 $M$。
+空区间贡献为零。该界利用 $\sum_{d\mid q}\varphi(q/d)=q$，避免乘上模数的除数个数。
+
+若 $N>1$、$b\log N\ge1$ 且 $Y\le N^2$，\lean{EulerBand.coefficient_mass_le} 还给出
+\[
+ \sum_i\frac{|\beta_i|}{\ell_i}\le
+ (1+|R(b)|)\frac{160}{b}\prod_{p\in\mathcal A}(1+|w(p)|/p).
+\]
+
+\newpage
+\section{截断双除数权与统一行质量}
+对实数 $B>1$ 取 $T=\lfloor B^{8/25}\rfloor$，$Z=B^{1000}$，
+$R_B=B/\log Z$，$\mathcal P_B=\{p\ \text{为素数}:Z<p\le\mathrm{e}^{4B}\}$。
+记 $\omega_B(n)$ 为其中整除 $n$ 的素数个数，$\omega(n)$ 为全部不同素因子的个数。
+只保留满足某个指定筛选条件且 $\omega_B(n)\ge0.499\log R_B$ 的正整数。
+在保留的整数上定义
+\[
+ K(n)=\frac{\sqrt{R_B}}{2^{\omega_B(n)}},\qquad
+ A(n)=\frac{\log Z\sqrt{R_B}}{2^{\omega(n)}}
+ \ind_{\{n\,\text{平方自由且所有素因子均大于}\,Z\}} .
+\]
+其余整数取 $K=A=0$。给定 $0\le r(x)\le D_0$、$0\le\psi(x)\le M_0$，
+且 $x>2$ 时 $r(x)=0$。令 $W(c)=\ind_{\{(N,c)=1\}}A(c)r(\log c/B)$。
+\lean{DivisorWeights.Weights.weight_eq} 将窗口内的行权精确写成
+\[
+ D_B(n)=\frac1B\sum_{c\mid N-n}
+  \sum_{\substack{j\mid n,\ (j,N)=1\\Tc<j<2Tc}}
+  W(c)K(n/j)A(j)K((N-n)/c)\psi(j/(Tc)).
+\]
+按 $n=jm$ 分行即得行号 $(c,m)$，行权为 $W(c)K(m)/N$，其中 $m\le N/(Tc)$。
+
+\subsection{消去行质量假设}
+\lean{EulerBand.band_eventually} 对充分大的 $B$ 证明
+\[
+ R_B/20\le \prod_{p\in\mathcal P_B}(1+1/p)\le320R_B .
+\]
+证明对两个端点分别用阶乘作模数，把素数乘积同约数倒数和及欧拉函数比较。
+\lean{EulerHalf.lean} 控制半权乘积。\lean{Mass.lean} 取容斥阶数 $\lfloor B^2\rfloor$，
+在 $W(c)\ne0$ 的支撑上利用 $c\le\mathrm{e}^{2B}$ 吸收取整与截断误差。
+
+令 $U_0=\sqrt{320}+640$，$V_0=D_0\sqrt{640}$。当 $B$ 充分大且 $B^{50}\le\log N$，
+\lean{Truncated.uniform_means} 对任意上述筛选与权函数给出
+\[
+ \sum_{m\le Y_c}K(m)\le U_0Y_c\quad(W(c)\ne0),\qquad
+ \sum_{c=1}^{N} W(c)/c\le V_0B,\qquad Y_c=\lfloor N/(Tc)\rfloor .
+\]
+第一式取 $1\le c\le N$，求和从 $1$ 开始。由此总行质量至多为 $U_0V_0B/T$。
+\lean{Truncated.coefficients} 给出 $0\le A,K\le B^{0.159}$。
+在权的二阶矩有界时，\lean{Sizes.diagonal} 利用 $2\cdot0.159<8/25$
+得到对角项除以 $BT$ 后趋于零。
+
+\newpage
+\section{反射图的局部比较与剩余估计}
+\subsection{同一条边的三个商}
+设 $Q$ 与 $N$ 互素，$r\equiv Nw\pmod Q$。固定整数 $a_1,a_2,c,i,k$，
+满足 $a_1,a_2\mid Q$、$a_1a_2$ 平方自由，且 $a_1-a_2=(k-i)c$。
+取有限素数集 $S$，对每个 $p\in S$ 要求 $p^2\mid Q$。
+边的端点条件 $a_2\mid r+iN$、$a_1\mid r+kN$ 等价于
+$a_2\mid w+i$、$a_1\mid w+k$。
+
+\lean{LocalGraph.period_edge} 进一步证明，在这些整除条件下，下表中每行的两个整数
+被 $S$ 中完全相同的一组素数整除。
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & 实际整数 & 周期模型\\
+\midrule
+第一端 & $(r+iN)/a_2$ & $(w+i)/a_2$\\
+第二端 & $(r+kN)/a_1$ & $(w+k)/a_1$\\
+第三个商 & $(a_2N-c(r+iN))/(a_1a_2)$ & $(c(w+i)-a_2)/(a_1a_2)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+若 $p$ 整除分母，平方自由条件使分母只含一个 $p$，模 $p^2$ 的信息足以判断商是否仍被 $p$ 整除。
+当 $p\nmid c$ 时，\lean{LocalGraph.one_root} 表明 $c(w+i)\equiv a_2\pmod p$
+至多指定一个模 $p$ 的余类。
+
+\subsection{两端的整除记录}
+令 $S$ 为有限素数集。对 $z\le n<z+L$，记录 $n,N-n$ 各自被 $S$ 中哪些素数整除。
+将实际观测平均与两份独立均匀周期下的期望比较，记两份记录为 $s,t$。
+设 $|F(s,t)|\le V$，整数 $B\ge100$，满足 $B^{50}\le\log N$、$N\le L^2$，
+区间内 $0<n<N$，且所有 $p\in S$ 均不超过 $\mathrm e^{4B}$。
+\lean{Twin.observed_gap} 证明
+\[
+ \left|\E_{\rm obs}F-\E_{\rm ind}F\right|\le
+ V\bigl(4\mathrm e^{-B}+4\Lambda_N(S)\bigr),\qquad
+ \Lambda_N(S)=\sum_{p\in S}\left(\frac1{p^2}+\frac{\ind_{\{p\mid N\}}}{p}\right).
+\]
+第一项来自两轮采样。第二项取决于 $p$ 与 $N$ 的整除关系。若 $p\nmid N$，两个命中余类互斥。
+若 $p\mid N$，两个余类重合。对 $B\to\infty$，若还满足 $\log N\le B^{100}$
+及 $p>B^{500}$，则 \lean{Twin.loss_limit} 给出 $B^{399}\Lambda_N(S)\to0$。
+
+\newpage
+\section{独立分拆与多尺度矩}
+\subsection{由双除数和得到随机子集}
+令 $s,t$ 分别记录 $n,N-n$ 在 $\mathcal P_B$ 中的素因子。若命中的素数均不整除 $N$，
+且在对应整数中的重数为一，\lean{Truncated.divisorSum_eq_model}
+给出 $D_B(n)$ 的分拆公式。从 $s,t$ 中各自独立地均匀抽取子集 $J,C$，
+记 $j=\prod_{p\in J}p$、$c=\prod_{p\in C}p$。令 $G$ 表示
+$J,s\setminus J,C,t\setminus C$ 都通过给定筛选和命中数下界。
+由 \lean{Truncated.model_eq_expect}，
+\[
+ D_B(n)=B\,\E\left[\ind_G\ind_{\{Tc<j<2Tc\}}\,
+ r(\log c/B)\psi(j/(Tc))\mid s,t\right].
+\]
+异常点上仍有 $|D_B(n)|\le BD_0M_0$。令各实尺度 $B_i$ 由同一个整数尺度 $B$ 控制，
+$B_i\le B$、$\log N\le B_i^{100}$ 且 $B^{50}\le\log N$ 最终成立。
+第 13 节的比较适用于两个尺度的素数并集，故一阶、二阶及异尺度乘积的窗口平均
+与其独立模型期望之差都趋于零。异尺度时使用同一对记录，再各自限制到相应的素数集。
+\lean{HitTail.pair_trim} 还允许在两尺度最终有序时截去命中数过大的尾部。
+
+\subsection{从独立模型得到联合极限的充分条件}
+给定窗口、指数和精度 $\delta>0$，取非空有限尺度集 $I$。在独立模型中记分拆权为 $D_i^*$。
+对每个 $\sigma>0$，要求当 $N$ 充分大时，对 $i\ne j$ 有
+\[
+ \E D_i^*\ge d-\eta-\sigma,\quad
+ \E (D_i^*)^2\le P+\sigma,\quad
+ \E D_i^*D_j^*\le d^2+\epsilon+\sigma.
+\]
+这里 $d>0$、$\epsilon\ge0$。还要求对实际反射图核证明第 7 节的矩形逼近，使
+\[
+ (1+|R(b)|)^2(\epsilon+2d\eta+P/|I|)<(d\delta/2)^2,\qquad
+ 3\xi<\frac{(d\delta/2)^2}{U_0V_0}.
+\]
+\lean{Truncated.joint_of_independent} 由这些条件和尺度支撑条件推出原命题。
+满足全部条件的尺度与筛选函数仍待构造。
+
+\newpage
+\section{非主特征的统一四阶矩}
+取正整数 $s$、非负整数 $Y$，令 $\mathcal J$ 为任意一组模 $s$ 的非主 Dirichlet 特征。
+给定复数列 $a(n)$ 和 $V\ge0$，对每个正整数 $d$ 置 $H=\lfloor Y/d\rfloor$，
+$g(m)=a(dm)$。要求对 $1\le m\le H$ 有 $|g(m)|\le V$，且
+\[
+ |g(1)|+|g(1+H)|+\sum_{m=1}^{H}|g(m+1)-g(m)|\le V .
+\]
+\begin{theorem}
+在上述条件下，
+\[
+ \sum_{\chi\in\mathcal J}\left|\sum_{n=1}^{Y}a(n)\chi(n)\right|^4
+ \le 64\varphi(s)(1+\log s)^{22} Y^2V^4 .
+\]
+\end{theorem}
+\lean{LongFourth.uniform_fourth} 对一般复合模数成立。常权取 $V=2$，
+常数成为 $1024$。对正整数上的 $a(n)=n^{-\mathrm it}$，
+\lean{LongFourth.regular_twist} 允许取 $V=2+|t|\log(2Y+1)$。
+
+\subsection{证明的三个环节}
+短和用特征正交性按真实乘积求和。乘积的表示次数由除数函数 $\tau$ 控制，
+再按模数分段，对较长的乘积区间保留调和权。
+相应结果在 \lean{LongFourth.lean} 和 \lean{ShortEnergy.lean}。
+
+对本原非主特征，较长区间通过有限 Fourier 变换和 Gauss 和转到频率变量。
+利用端点与相邻差的上界控制频率系数，再调用乘积估计。
+见 \lean{PrimitiveFourth.lean}、\lean{Variation.lean} 和 \lean{IntervalMoment.lean}。
+
+对一般特征，按导子 $u\mid s$ 分组，利用容斥处理提升后消失的非可逆余类。
+这一步会出现 $a(dm)$。由 \lean{ConductorMass.lean}，
+\[
+ \sum_{u\mid s}\varphi(u)\tau(s/u)^4
+ \le 2\varphi(s)(1+\log s)^{17}.
+\]
+合并得到定理。变差假设对光滑标记的乘积权未必给出足够小的 $V$，
+下一节改为估计除数系数的特征部分和。
+
+\newpage
+\section{从除数系数到长因子}
+沿用第 11 节的 $f$、$\ell_i$ 和 $\beta_i$，对 $1\le d\le Y$ 定义
+\[
+ B_\chi(d)=\sum_{\ell_i\le d}\beta_i\chi(\ell_i),\qquad
+ T_\chi=\sum_{n\le Y}(1-n/Y)f(n)\chi(n).
+\]
+假设 $Y\ge1$、$N^b\ge1$，辅助素数不超过 $N^b$。
+\lean{LongFourth.abel_identity} 用离散分部求和得到
+\[
+ YT_\chi=\sum_{d=1}^Y B_\chi(d)
+ \sum_{m\le Y/d}\min\{m,\max(0,Y-dm)\}\chi(m).
+\]
+内层的折线权满足第 15 节的变差条件，$V=4\lfloor Y/d\rfloor$。
+两次加权 Cauchy 不等式给出
+\[
+ \left|\sum_{d\le Y}x_d\right|^4\le
+ (1+\log Y)^3\sum_{d\le Y}d^3|x_d|^4 .
+\]
+若 $\chi\in\mathcal J$ 时所有 $d\le Y$ 均满足 $|B_\chi(d)|^2\le Rd$，
+则 \lean{LongFourth.taper_bound} 给出
+\[
+ \sum_{\chi\in\mathcal J}|T_\chi|^4\le
+ 16384\varphi(s)(1+\log s)^{22}(1+\log Y)^4 R^2Y^2 .
+\]
+
+\subsection{只在短素数和较大的特征上要求部分和界}
+令 $P_\chi=\sum_{p\in S}a_p\chi(p)$，$|a_p|\le1$，$|S|\le2P$，$P>0$。
+取 $1\le Y\le s$、$1+\log s\le L$、$P\le L^F$。取非负整数 $D,k$，
+使 $F+13+D\le k/2000$，$S$ 中任意 $k$ 个素数的乘积均小于 $s$，允许重复。
+设
+\[
+ E=(1+|R(b)|)^2\prod_{p\in\mathcal A}
+ \left(1+\frac{(1+2|w(p)|)^4-1}{p}\right).
+\]
+只要在 $|P_\chi|^2>PL^{1/1000}$ 的特征上有上述部分和界，$R=CL^D$，则
+\[
+ \sum_{\chi\in\mathcal J}|P_\chi T_\chi|^2
+ \le\varphi(s)PY\left(2EL^{1/1000}+4\sqrt{k!\,2^k}\sqrt{16384C^2}\right).
+\]
+此为 \lean{LongFourth.product_taper}。实际除数系数所需的部分和界仍待证明。
+
+\newpage
+\section{主特征误差与逐点问题}
+\subsection{主特征中的三个误差来源}
+沿用第 11 节的记号，令 $0<b\le1$、$s>0$、$0\le U\le Y\le N^2$、$Y>0$。
+取 $0<V\le N^b$、$W\ge0$，辅助素数满足 $V<p\le N^b$、$|w(p)|\le W$。
+设 $Z$ 为正整数，$L>1$，并要求
+\[
+ (c_0+H)(\log L)^2\le\log Z,\quad
+ Zm_A\le Y,\qquad m_A=\prod_{p\in A}p .
+\]
+这里 $A$ 遍历截断选取的辅助素数子集。记
+\[
+ \mathcal E=\frac{40\log L}{L^H}
+ +\frac{2(\log(2Z)+1)}{b\log N}\,40\log L
+ +(1+W)\frac{\log s}{V\log 2}.
+\]
+\lean{dickman_principal_error} 说明，对每个 $\epsilon>0$ 都存在 $\delta>0$，
+使所有充分大的 $N$ 满足以下结论。若每个辅助子集 $A$ 的余因子长度均满足
+\[
+ \left|\frac{\log\lfloor Y/m_A\rfloor}{\log N}-1\right|\le\delta,
+\]
+则第 11 节主特征比较中的误差至多为
+\[
+ \left(\epsilon+2(1+|R(b)|)\frac{160}{b}\mathcal E\right)
+ \prod_{p\in\mathcal A}(1+|w(p)|/p).
+\]
+其中 $\epsilon$ 来自一维光滑标记的区间均值。$\mathcal E$ 中的三项分别来自
+余类计数、短余因子和与模数不互素的情形。使用时仍须对具体参数验证该上界趋于零。
+
+\subsection{逐点极限的验证状态}
+OpenAI 第 012 项的
+\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/NumberTheory/JointDickman/PaperMain.lean}{Lean 主定理}
+处理相邻整数。本问题反射后的位置差为 $jN$，模数随 $N$ 增长。
+沿反射图路径，尚需构造第 14 节的独立模型矩界和实际图核逼近，
+并对实际权完成余类均方估计。第 16 节只处理带线性截断的长因子。
+
+第 5 节给出的单侧判据是另一条等价路径。判据本身仍需证明。
+\lean{Goal.lean} 要求 \lean{FixedSum.joint_law} 具有精确类型
+\lean{FixedSum.JointLaw}。\lean{Audit.lean} 对每个项目声明递归核验公理，
+允许 \lean{propext}、\lean{Classical.choice} 和 \lean{Quot.sound}。
+\end{document}

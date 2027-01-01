@@ -1,0 +1,242 @@
+\section{A discrepancy that persists}
+
+One way to look for a representation of $M$ as a sum of two primes is to vary the smaller prime $p$ and study the small prime divisors of $M-p$. For each modulus $d$, this leads to a count of the primes $p$ with $p\equiv M\pmod d$. When $M$ is a product of small primes, every divisor $d>1$ of $M$ selects the zero class. If the primes in our window exceed all prime factors of $d$, that class is empty.
+
+Ross~\cite[Proposition 6.4]{Ross} computes the contribution of these empty classes to a sum of squared discrepancies. The third question in Section 8 asks for a quantitative comparison with the corresponding sum for a typical even integer. The choice of reference value matters. Even when the specified class has a common factor with the modulus, Ross subtracts the average for a reduced residue class. Using zero as the reference value for such classes would erase their entire contribution.
+
+\subsection{Choosing a sample of even integers}
+
+Write $p_j$ for the $j$th prime. Fix $\lambda>1$ and put
+\[
+ y=p_{k+1},\qquad P=p_k\#=\prod_{\ell<y}\ell,\qquad
+ S=\{p\text{ prime}:y<p\le\lambda y\},\qquad s=|S|.
+\]
+Throughout, $\ell$ ranges over primes. We hold the window $S$ and the set of moduli fixed as $M$ varies. Write
+\[
+ \pi_S(d,M)=\#\{p\in S:p\equiv M\pmod d\},\qquad
+ \mathcal E_P=\{M:P<M\le 2P,\ 2\mid M\}.
+\]
+The question leaves the sampling convention open. We use the uniform distribution on $\mathcal E_P$, with expectation $\mathbb E_P$ and probability $\Pr_P$. This sample serves two purposes. Each integer in it has the same order of magnitude as $P$. Also, for every odd divisor $d$ of $P$, the sample covers an integral number of complete periods modulo $d$. Thus a single sample gives an exact average for every modulus, with no boundary error.
+
+For $s>0$, define
+\begin{equation}\label{eq:V}
+ V_y(M)=\frac1{s^2}\sum_{\substack{d\mid P\\d>1}}
+           \left(\pi_S(d,M)-\frac{s}{\varphi(d)}\right)^2 .
+\end{equation}
+This takes the entire smooth part in~\cite{Ross}, with $z=p_k$ and $R\ge P$. The sum includes all squarefree moduli $d>1$ whose prime factors are at most $p_k$.
+
+\begin{theorem}\label{thm:ross}
+Let
+\[
+ A=\prod_{\ell}\left(1+\frac1{(\ell-1)^2}\right),\qquad
+ B=\prod_{\ell>2}\left(1+\frac1{\ell(\ell-1)}\right).
+\]
+For each fixed $\lambda>1$, the window $S$ is eventually nonempty as $k\to\infty$, and
+\begin{align}
+ V_y(P)&\longrightarrow A-1,\label{eq:P}\\
+ \mathbb E_P V_y(M)&\longrightarrow A-B,\label{eq:mean}\\
+ V_y(P)-\mathbb E_P V_y(M)&\longrightarrow
+  B-1=\frac{2\zeta(2)\zeta(3)}{3\zeta(6)}-1>0,\label{eq:gap}\\
+ \Pr_P\{V_y(M)<V_y(P)\}&\longrightarrow1.\label{eq:strict}
+\end{align}
+\end{theorem}
+
+A strict gap in the mean alone would allow many ties. A small fraction of the sample could account for the entire gap. At least one tie is inevitable, since $2P$ belongs to $\mathcal E_P$ and is congruent to $P$ modulo every divisor of $P$. The last limit shows how rare the exceptions become.
+
+\subsection{A full period by hand}
+
+Take $P=30$, $y=7$ and $\lambda=3$. The window is $S=\{11,13,17,19\}$. Modulo three, each reduced class contains two primes. Modulo five, each contains one. Thus these moduli contribute $1/4$ when $3\mid M$ and $1/16$ when $5\mid M$, respectively, and zero otherwise.
+
+Modulo fifteen, four of the eight reduced classes contain one prime each. They have frequency $1/4$ and the others have frequency zero. Both values are equally far from $1/8$, so the squared discrepancy is always $1/64$, including in the non-reduced classes. The even moduli also give constant contributions. Summing gives
+\[
+ V_7(M)=\frac{43}{32}+\frac14\mathbf1_{3\mid M}
+                    +\frac1{16}\mathbf1_{5\mid M}.
+\]
+Hence $V_7(30)=53/32$, the mean is $691/480$ and the gap is $13/60$. This formula gives every point in Figure~\ref{fig:period}.
+\resultfigure{The fifteen even integers in $(30,60]$. The dashed line marks the value at the primorial. The solid line marks the sample mean.}{fig:period}
+
+With large moduli, estimating every class separately is difficult. We first extract the exact contribution of the classes forced to be empty by a common factor. Only the remaining part requires information about the distribution of primes.
+
+\section{Separating the contribution of reduced residue classes}
+
+For now let $y\ge3$ be any integer, with $P=\prod_{\ell<y}\ell$ and $s>0$. Define
+\[
+ f_d(a)=\pi_S(d,a)/s,\qquad e_d(a)=(f_d(a)-1/\varphi(d))^2,
+ \qquad A_y=\sum_{d\mid P}\frac1{\varphi(d)^2}.
+\]
+The term $e_1$ vanishes, so we can include it in~\eqref{eq:V}. Every $p\in S$ is coprime to $P$. Hence $f_d(M)=0$ whenever $d\mid P$ and $(d,M)>1$. To isolate the classes that can contain primes, set
+\[
+ U_y(M)=\sum_{\substack{d\mid P\\(d,M)=1}}\frac1{\varphi(d)^2},
+ \qquad D_y(M)=\sum_{\substack{d\mid P\\(d,M)=1}}e_d(M).
+\]
+We have the pointwise identities
+\begin{equation}\label{eq:split}
+ V_y(M)=A_y-U_y(M)+D_y(M),\qquad V_y(P)=A_y-1 .
+\end{equation}
+Here the second identity uses $U_y(P)=1$ and $D_y(P)=0$.
+
+Every even modulus shares a factor of two with every $M\in\mathcal E_P$. If $d$ is an odd divisor of $P$, then $d\mid P/2$. Writing $M=P+2j$, with $1\le j\le P/2$, we see each class modulo $d$ exactly $P/(2d)$ times. Consequently,
+\begin{align}
+ B_y:=\mathbb E_P U_y(M)
+   &=\sum_{\substack{d\mid P\\d\ {\rm odd}}}\frac1{d\varphi(d)},\label{eq:B}\\
+ \overline D_y:=\mathbb E_P D_y(M)
+   &=\sum_{\substack{d\mid P\\d\ {\rm odd}}} T_y(d),&
+ T_y(d)&=\frac1d\sum_{\substack{0\le a<d\\(a,d)=1}}e_d(a).
+ \label{eq:D}
+\end{align}
+In particular,
+\begin{equation}\label{eq:exactgap}
+ V_y(P)-\mathbb E_P V_y(M)=B_y-1-\overline D_y .
+\end{equation}
+
+An asterisk now restricts a sum or maximum to reduced residue classes. Expanding the square and using $\sum_a^* f_d(a)=1$ gives
+\begin{equation}\label{eq:variance}
+ 0\le T_y(d)=\frac1d\left(\sum_a^* f_d(a)^2-\frac1{\varphi(d)}\right)
+        \le \frac1d\max_a^* f_d(a).
+\end{equation}
+We have reduced the problem to bounding a single probability. For fixed $d$, the prime number theorem in arithmetic progressions gives $T_y(d)\to0$. The number of moduli grows with $y$, so passing to the limit under the sum requires a separate argument.
+
+For $d\le y$, counting all integers in a progression gives $\max_a f_d(a)\ll_\lambda (\log y)/d$. The extra logarithm prevents an immediate application of dominated convergence. Any estimate $O_\lambda(d^{-c})$ with a fixed $c>0$ would suffice, since~\eqref{eq:variance} would then give a summable bound of order $d^{-1-c}$. We prove such an estimate with $c=1/2$.
+
+\section{A finite upper-bound sieve in one residue class}
+
+\begin{lemma}\label{lem:sieve}
+For $y\ge2^{16}$, $1\le d\le y$ and every $a\bmod d$, we have
+\[
+ \pi_S(d,a)\le \bigl(128(\lambda+1)+32\bigr)
+                \frac{y}{\sqrt d\log y}.
+\]
+\end{lemma}
+
+\subsection{The part of a harmonic sum coprime to the modulus}
+
+For a positive integer $z$, write
+\[
+ \mathcal F=\{1\le m\le z:m\text{ squarefree},\ (m,d)=1\},\qquad
+ G=\sum_{m\in\mathcal F}\frac1m .
+\]
+Factor each $1\le n\le z$ as $n=t^2u$ with $u$ squarefree. Put $g=(u,d)$ and $m=u/g$. Then $(m,d)=1$. The triple $(t,g,m)$ determines $n$, with $g\le d$ and $m\in\mathcal F$. Enlarging the ranges gives
+\begin{equation}\label{eq:mass}
+ \log z\le\sum_{n=1}^z\frac1n
+ \le\left(\sum_{t=1}^z\frac1{t^2}\right)
+    \left(\sum_{g=1}^d\frac1g\right)G
+ \le 4\sqrt d\,G .
+\end{equation}
+In the last step we used $1/t^2\le 2/t-2/(t+1)$ and $1+\log d\le2\sqrt d$. The latter follows from $\log\sqrt d\le\sqrt d-1$.
+
+\subsection{Orthogonal functions that reinforce each other at large primes}
+
+With $\mu$ the Möbius function, use the Ramanujan sums and their weighted combination
+\[
+ c_m(n)=\sum_{\substack{t\mid m\\t\mid n}}\mu(m/t)t,
+ \qquad W(n)=\sum_{m\in\mathcal F}\frac{\mu(m)}m c_m(n).
+\]
+For every prime $p>z$, we have $c_m(p)=\mu(m)$. Since $m$ is squarefree, $W(p)=G$. This is why we choose the Ramanujan sums. At the primes of interest the terms add with the same sign, while on the whole progression the cross terms cancel to leading order.
+
+Let $X$ be a positive integer and $\mathcal A=\{0\le n<X:n\equiv a\bmod d\}$. For $m,l\in\mathcal F$ we claim
+\begin{equation}\label{eq:corr}
+ \left|\sum_{n\in\mathcal A}c_m(n)c_l(n)
+       -\frac Xd\mathbf1_{m=l}\varphi(m)\right|\le z^4 .
+\end{equation}
+Expand both divisor sums. For $t\mid m$ and $u\mid l$, their least common multiple $[t,u]$ is coprime to $d$. By the Chinese remainder theorem the number of $n\in\mathcal A$ divisible by $[t,u]$ differs from $X/(d[t,u])$ by at most one. Each error has a coefficient of absolute value at most $tu\le z^2$, and there are at most $z^2$ terms. The main term divided by $X/d$ is
+\[
+ \sum_{t\mid m}\sum_{u\mid l}\mu(m/t)\mu(l/u)(t,u).
+\]
+Use $(t,u)=\sum_{r\mid t,\ r\mid u}\varphi(r)$. The sum over $t$ gives $\mathbf1_{m\mid u}\varphi(m)$. Summing over $u$ then gives $\mathbf1_{m=l}\varphi(m)$, proving~\eqref{eq:corr}.
+
+Multiply by $\mu(m)/m$ and $\mu(l)/l$ and sum. On the diagonal use $\varphi(m)/m^2\le1/m$. In the error term use that each weight has absolute value at most one. There are at most $z^2$ pairs of indices, so
+\[
+ \sum_{n\in\mathcal A}W(n)^2\le \frac Xd G+z^6 .
+\]
+Every prime greater than $z$ contributes $G^2$, and the remaining terms are nonnegative. Since $1\in\mathcal F$, we have $G\ge1$ and therefore
+\begin{equation}\label{eq:sieved}
+ \#\{p\in\mathcal A:p\text{ prime},\ p>z\}\le\frac X{dG}+z^6 .
+\end{equation}
+
+\begin{proof}[Proof of Lemma~\ref{lem:sieve}]
+Take $X=\lfloor\lambda y\rfloor+1$ and $z=\lfloor y^{1/16}\rfloor$. Then $z\ge2$ and $z^{16}\le y<(z+1)^{16}\le z^{32}$. By~\eqref{eq:mass},
+\[
+ \log y\le32\log z\le128\sqrt d\,G .
+\]
+Also $z^6\log y\sqrt d\le32z^7\sqrt y\le32y$. Multiply~\eqref{eq:sieved} by $\log y\sqrt d$ and use $X\le(\lambda+1)y$ to obtain the asserted bound.
+\end{proof}
+
+\section{Two ranges of moduli and the limiting gap}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ross}]
+For fixed $d\ge1$ and a reduced class $a$, apply the prime number theorem in arithmetic progressions~\cite{Mathlib} at $\lambda y$ and $y$. Since $\log(\lambda y)/\log y\to1$,
+\begin{equation}\label{eq:fixed}
+ \frac{\pi_S(d,a)\log y}{y}\longrightarrow\frac{\lambda-1}{\varphi(d)},
+ \qquad \frac{s\log y}{y}\longrightarrow\lambda-1 .
+\end{equation}
+The second limit, obtained by taking $d=1$, ensures that $s>0$ eventually. Each fixed $d$ has only finitely many reduced classes. Thus $f_d(a)\to1/\varphi(d)$ and $T_y(d)\to0$.
+
+For $d\le y$ with $d\mid P$, the second limit in~\eqref{eq:fixed}, Lemma~\ref{lem:sieve} and~\eqref{eq:variance} give, for all sufficiently large $y$,
+\[
+ 0\le T_y(d)\le\frac{2(128(\lambda+1)+32)}{\lambda-1}d^{-3/2}.
+\]
+Extend the summands by zero at the other positive integers. The majorant is summable, so dominated convergence gives
+\[
+ \sum_{\substack{d\mid P,\ d\ {\rm odd}\\d\le y}}T_y(d)\longrightarrow0 .
+\]
+Each application of the prime number theorem here has a fixed modulus. The sieve provides the uniform estimate as the modulus varies.
+
+For $d>y$, distinct primes in the same class have distinct quotients $\lfloor p/d\rfloor$, all between $0$ and $\lfloor\lambda\rfloor$. Hence $\pi_S(d,a)\le\lfloor\lambda\rfloor+1$. Put $H_n=\prod_{\ell\le n}(1+1/\ell)$. We claim that $H_n^2\le2(n+\mathbf1_{n\ {\rm odd}})$. This holds directly for $n=1,2$. At a composite integer the product stays fixed and the bound does not decrease. At an odd prime $n$ the induction hypothesis gives $H_n^2\le 2(n-1)(1+1/n)^2\le2(n+1)$. Thus $\sum_{d\mid P}1/d=H_{y-1}\le2\sqrt y$, and~\eqref{eq:variance} gives
+\[
+ 0\le\sum_{\substack{d\mid P,\ d\ {\rm odd}\\d>y}} T_y(d)
+ \le\frac{2(\lfloor\lambda\rfloor+1)\sqrt y}{s}\longrightarrow0 .
+\]
+Combining the ranges yields $\overline D_y\to0$.
+
+Since $P$ is squarefree and the totient is multiplicative,
+\[
+ A_y=\prod_{\ell<y}\left(1+\frac1{(\ell-1)^2}\right),\qquad
+ B_y=\prod_{2<\ell<y}\left(1+\frac1{\ell(\ell-1)}\right).
+\]
+Both products converge absolutely. Equations~\eqref{eq:split}, \eqref{eq:B} and~\eqref{eq:exactgap} give~\eqref{eq:P}, \eqref{eq:mean} and the limit $B-1$ for the gap. At every prime,
+\[
+ 1+\frac1{\ell(\ell-1)}
+ =\frac{1-\ell^{-6}}{(1-\ell^{-2})(1-\ell^{-3})}.
+\]
+Multiplying and removing the factor $3/2$ at $\ell=2$ gives~\eqref{eq:gap}. The factor at $\ell=3$ alone gives $B\ge7/6>1$.
+
+To prove~\eqref{eq:strict}, fix any odd prime $q$. When $y>q$ and $q\nmid M$, the sum $U_y(M)$ includes at least the terms $d=1,q$. If also $V_y(M)\ge V_y(P)$, then~\eqref{eq:split} forces
+\[
+ D_y(M)\ge U_y(M)-1\ge \varphi(q)^{-2}.
+\]
+Exactly a fraction $1/q$ of the sample is divisible by $q$. Nonnegativity of $D_y$ therefore gives
+\[
+ \Pr_P\{V_y(M)\ge V_y(P)\}\le\frac1q+\varphi(q)^2\overline D_y .
+\]
+First let $y\to\infty$. The upper limit of the exceptional fraction is at most $1/q$. We may then take $q$ arbitrarily large, so the fraction tends to zero. Finally, take the subsequence $y=p_{k+1}$ in all the limits.
+\end{proof}
+
+\section{Numerical bounds and formal verification}
+
+Truncate the products at $X=2\,500\,000$. Every omitted factor is at most $1+1/(\ell-1)^2$. With $n=\ell-1$, the following telescoping product bounds the tail,
+\[
+ \prod_{n=X}^{\infty}(1-n^{-2})^{-1}=\frac X{X-1}.
+\]
+The accompanying \path{checks/constants.py} rounds outwards at each step with fixed denominator $10^{18}$. Subtracting opposite endpoints of the enclosing intervals gives
+\[
+ \begin{array}{ccc}
+  1.82641992 &< A-1 <& 1.82642106,\\
+  1.53068848 &< A-B <& 1.53069014,\\
+  0.29573092 &< B-1 <& 0.29573145 .
+ \end{array}
+\]
+These decimal intervals illustrate the size of the effect. The proof of positivity uses $B\ge7/6$ directly.
+
+All limits in Theorem~\ref{thm:ross} have been formalized in Lean 4.36.0. The only hypothesis of \path{Ross.quantitative_comparison} is $\lambda>1$. In the \path{Ross} namespace, \path{card_sq_mul_energy} identifies the normalization of the original sum of squares, and \path{modulus_nextPrime} identifies the product of the first $k$ primes. The sieve bound is \path{sieve_bound_explicit}. The key limit is \path{error_sum_tendsto}, and \path{strict_density} gives the strict comparison. The accompanying README lists the source files and verification commands.
+
+\begin{thebibliography}{9}\small
+\bibitem{Ross}
+M.~M.~Ross.
+\emph{Sifted Symmetry and Sieve Structures of Primorial Goldbach Complements}.
+28 September 2026, Proposition 6.4 and Section 8.
+\href{https://doi.org/10.5281/zenodo.23026131}{Zenodo, DOI 10.5281/zenodo.23026131}.
+\bibitem{Mathlib}
+The Mathlib Community.
+\emph{The weak prime number theorem}, including primes in arithmetic progressions.
+\href{https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/NumberTheory/LSeries/WeakPNT.lean#L157-L164}{\path{Nat.tendsto_card_prime_modEq_mul_log_div_atTop}}, revision fc4f59e577fe.
+\end{thebibliography}
