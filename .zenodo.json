@@ -1,7 +1,23 @@
 {
   "title": "Neutron-math: Mathematical papers and machine-checked proofs",
-  "creators": [{"name": "Neutron"}],
+  "creators": [
+    {
+      "name": "Neutron"
+    }
+  ],
   "upload_type": "software",
-  "description": "Mathematical preprints, Lean proof sources and reproducible calculations. The repository distinguishes complete formalized results from partial proofs and open conjectures. See the README at the archived revision for the precise scope, assumptions and verification instructions of each result.",
-  "keywords": ["analytic number theory", "Lean", "formal mathematics", "Goldbach", "reproducible research"]
+  "description": "Five papers in analytic number theory with English and Chinese editions, Lean 4.36.0 proof sources, and verification scripts. Topics include the joint Dickman law for a prescribed sum and the ordered smooth-sum count predicted by Erdős in 1976, large prime factors of both summands, Chen representations in admissible residue classes, Goldbach numbers in short intervals, and sieve discrepancy at primorials. All rights reserved for Neutron’s original papers and code. The originals are made public for archival access and scholarly citation. Third-party materials remain subject to their respective licenses.",
+  "keywords": [
+    "analytic number theory",
+    "Lean",
+    "formal mathematics",
+    "Goldbach",
+    "reproducible research",
+    "Dickman function",
+    "smooth numbers",
+    "Erdős"
+  ],
+  "version": "v1.0.0",
+  "access_right": "open",
+  "license": "other-closed"
 }
