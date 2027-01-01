@@ -1,5 +1,7 @@
 # neutron-math
 
+[![Lean verification](https://github.com/Proton1917/neutron-math/actions/workflows/lean-verification.yml/badge.svg?branch=main&event=push)](https://github.com/Proton1917/neutron-math/actions/workflows/lean-verification.yml)
+
 Mathematical papers by Neutron, with Lean proofs and reproducible computations.
 
 Each directory in [results/](results/) contains one result or a closely related family of theorems. The paper links identify the English and Chinese editions. The title of each paper links to its statement, sources, and verification instructions.
@@ -85,6 +87,8 @@ For every sufficiently large real $`x`$, write $`L=\log x`$. Each interval below
 The [proof](results/goldbach-intervals/paper.pdf) counts different sums and allows exceptions within each interval. [`Intervals.short_intervals`](results/goldbach-intervals/Intervals.lean) proves both counts. The proof compares [two centres of the variance integral](results/goldbach-intervals/paper/centres_en.tex), derives the prime-window moments and constructs the [finite partition](results/goldbach-intervals/Intervals/Orbits.lean) used in the reflection argument.
 
 ## Reproduce a result
+
+The [Lean verification workflow](.github/workflows/lean-verification.yml) automatically builds and checks the Ross comparison, Chen progressions, Goldbach intervals, and the proved Dickman mean and density results on Linux. It runs each project's verification script, including axiom audits, numerical checks and fresh kernel replay. The Dickman job checks the proved results; the open pointwise conjecture and the partial large-prime-factor proof are outside this badge's scope. A passing status applies to the tested revision.
 
 Install [Elan](https://github.com/leanprover/elan), Git and Python 3. Each result has a Lake project. Keep the directories together so Lake can resolve the shared libraries by their relative paths. To check the primorial result from the repository root, run
 

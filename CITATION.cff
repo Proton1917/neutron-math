@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite the relevant paper title, theorem or Lean declaration, and its exact repository revision."
+title: "Neutron-math: Mathematical papers and machine-checked proofs"
+type: software
+authors:
+  - family-names: Neutron
+repository-code: "https://github.com/Proton1917/neutron-math"
+url: "https://github.com/Proton1917/neutron-math"
+keywords:
+  - analytic number theory
+  - Lean
+  - formal mathematics
+  - Goldbach
+  - reproducible research
