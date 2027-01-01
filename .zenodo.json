@@ -1,0 +1,7 @@
+{
+  "title": "Neutron-math: Mathematical papers and machine-checked proofs",
+  "creators": [{"name": "Neutron"}],
+  "upload_type": "software",
+  "description": "Mathematical preprints, Lean proof sources and reproducible calculations. The repository distinguishes complete formalized results from partial proofs and open conjectures. See the README at the archived revision for the precise scope, assumptions and verification instructions of each result.",
+  "keywords": ["analytic number theory", "Lean", "formal mathematics", "Goldbach", "reproducible research"]
+}

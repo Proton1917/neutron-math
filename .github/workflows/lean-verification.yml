@@ -1,0 +1,65 @@
+name: Lean verification
+
+'on':
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-verification-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: ${{ matrix.result.name }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        result:
+          - name: Ross comparison (full)
+            directory: results/ross-comparison
+          - name: Chen progressions (full)
+            directory: results/chen-progressions
+          - name: Goldbach intervals (full)
+            directory: results/goldbach-intervals
+          - name: Dickman mean and density (proved lemmas)
+            directory: results/fixed-sum-dickman
+    env:
+      LEAN_NUM_THREADS: '2'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Check out the exact revision
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Install pinned Lean and retrieve Mathlib cache
+        uses: leanprover/lean-action@7a11232ed62ab94aa303df7ff411305f4e40e544 # v1.8.0
+        with:
+          lake-package-directory: ${{ matrix.result.directory }}
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'true'
+          use-github-cache: 'false'
+
+      - name: Build, audit axioms, recompute constants and replay in a fresh kernel
+        working-directory: ${{ matrix.result.directory }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          lake --version
+          if [[ "${{ matrix.result.directory }}" == "results/fixed-sum-dickman" ]]; then
+            FRESH=1 bash ./check.sh --lemmas
+          else
+            bash ./check.sh
+          fi
