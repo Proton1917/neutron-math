@@ -1,0 +1,301 @@
+\section{反射图候选边的取样}\label{app:samplegraph}
+
+取整数 $B\ge2$、$N\ge1$，满足 $B^{50}\le\log N\le B^{100}$。
+在含 $M$ 个位置的块内以 $s$ 为步长，对第 $r$ 行记
+\[
+ z_i=r+1+is,\qquad S_i=S_B(z_i)\qquad(0\le i<M).
+\]
+其中 $\mathcal P_B=\{p\text{ 为素数}:B^{1000}<p\le\exp(4B)\}$，
+$S_B(n)=\{p\in\mathcal P_B:p\mid n\}$。下文所引上游声明均位于
+\href{https://github.com/openai/math/tree/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/NumberTheory/JointDickman}{OpenAI 第 012 项}
+的 \lean{OAI.JointDickman} 名字空间。
+目标是把实际区间中步长为 $N$ 的观测与步长为 $1$ 的完整周期比较。
+周期长为 $Q=\prod_{p\in\mathcal P_B}p^2$。若 $p\mid N$，
+乘以 $N$ 不能置换模 $p^2$ 的余类，需要单独估计这些素数。
+
+\subsection{候选边及其标记}
+
+固定整数 $L\ge1$ 和 $0\le\tau\le1/1000$，另取实数 $C$。
+对 $S\subseteq\mathcal P_B$，令 $S_g=\{p\in S:\log p\le B^g\}$（$g<1$），
+$S_1=S$。沿用 $Z=B^{1000}$ 和 $R_B=B/\log Z$。
+\lean{Arithmetic/RegularPrimeSets.lean} 中的筛选条件 \lean{RegularPrimeSet} 为
+\[
+ \begin{aligned}
+ \left||S_g|-\tfrac g2\log R_B\right|&\le\tau\log R_B
+ &&(g=j/L,\ 1\le j\le L),\\
+ \#\{p\in S:\log p>2^h\log Z\}&\ge
+ \tfrac25\log\frac B{2^h\log Z}-C &&(h=0,1,\ldots).
+ \end{aligned}
+\]
+对 $i<k$，选取 $U\subseteq S_i$ 和 $V\subseteq S_k$，
+使 $U,V$ 与它们在各自端点内的补集都通过筛选。
+设 $b=\prod_{p\in U}p$、$a=\prod_{p\in V}p$、$j=k-i$，
+此处 $b$ 表示系数。\lean{Counting/BlockCandidates.lean} 中的
+\lean{blockCandidates} 保留恰好满足下述条件的 $e=(i,k,U,V)$。
+存在正整数 $c$ 使
+\[
+ H<j<T,\quad a=b+jc,\quad
+ B\le\log c\le2B,\quad Tc\le a,b\le2Tc .
+\]
+另要求 $a,b,c$ 两两互素，$c$ 等于 $S_B(c)$ 各素数的乘积，
+且 $S_B(c)$ 通过筛选。于是 $ab$ 平方自由。由两端整除条件及
+\lean{ReflectSample.edge_exact}，有 $ab\mid bs-cz_i$。定义
+\[
+ R_e=\{p\in\mathcal P_B:pab\mid bs-cz_i\}.
+\]
+未进入候选集的边取 $R_e=\varnothing$。这个定义允许分子取两种符号。
+
+\subsection{从候选边恢复实际算术矩阵}
+
+除非另有说明，以下取 $T=\lfloor B^{8/25}\rfloor$、$M=3T$。
+特别地，当 $B\ge10$ 时有 $M\le B$，见 \lean{ReflectSample.block_size}。
+若 $S$ 通过筛选，则置 $K(S)=\sqrt{R_B}\,2^{-|S|}$，否则置 $K(S)=0$。令
+\[
+ A(d)=\log Z\sqrt{R_B}\,2^{-\omega(d)}
+ \ind_{\{d\text{ 平方自由},\ p\mid d\Rightarrow p>Z,\ S_B(d)\text{ 通过筛选}\}},
+\]
+其中 $p$ 遍历素数。取 $g=1$ 可知通过筛选的集合都满足
+$|S|\ge0.499\log R_B$，故这正是双除数和中保留的权。
+
+给定系数函数 $0\le\chi(e)\le1$。步长为 $N$ 时，每个候选 $e$ 对对称矩阵
+$G_r^\chi$ 的 $(i,k)$ 和 $(k,i)$ 两个位置分别贡献
+\[
+ \frac{\chi(e)}B A(b)K(S_i\setminus U)A(a)K(S_k\setminus V)A(c)K(R_e).
+\]
+取 $\phi$ 为中心在 $11/8$、内半径 $1/8$、外半径 $1/4$ 的光滑截断函数
+\lean{amplificationBump}。对于实际开区间 $(uN,vN)$，置
+\[
+ x_i(r)=\frac{r+1+iN}{TN},\qquad y_e=\frac{b}{Tc},
+\]
+\[
+ \chi_r(e)=\phi(\log c/B)\phi(a/(Tc))\phi(y_e)
+ \ind_{\{(1-v)y_e<x_i(r)<(1-u)y_e-u j/T\}}.
+\]
+此系数即 \lean{ReflectSample.edgeCutoff}，
+矩阵 \lean{ReflectSample.graph} 即 $G_r^{\chi_r}$。
+
+先令 $H=0$，保留全部正位移。称第 $r$ 行满足条件 \lean{ReflectSample.Clean}，
+若没有辅助素数的平方整除任一 $z_i$，而且整除 $N$ 的辅助素数既不属于任一
+$S_i$，也不整除任何候选的 $c$。在双除数和中将两个光滑权都取为 $\phi$，
+记该块内的非对角算术矩阵 \lean{FixedSum.matrix} 为 $\mathcal M_r$。
+设第二端光滑指数为 $\beta$。中心化标记除过 $1+|R(\beta)|$，
+在矩阵中需要对两个标记分别补回这一因子。
+
+\begin{proposition}\label{prop:actualreflect}
+若 $0\le r<N$、$u\ge0$ 且该行满足 \lean{Clean}，则在 $H=0$ 时
+\[
+ \mathcal M_r=(1+|R(\beta)|)^2G_r^{\chi_r}.
+\]
+若只保留大于 $H$ 的位移，则在保留的候选集满足相应条件时，
+同一等式对 $|k-i|>H$ 的矩阵元成立。
+\end{proposition}
+
+\begin{proof}
+固定 $i<k$，一个非零项对应一个除数行 $(c,m)$ 及两列 $a,b$。
+交叉乘积所在的位置满足
+\[
+ z_i=b\frac{N-am}{c},\qquad z_k=a\frac{N-bm}{c}.
+\]
+两式相减得到 $a-b=(k-i)c$，故 $a>b$。
+截断函数的支撑要求 $B<\log c<2B$ 和 $Tc<a,b<2Tc$，因此 $k-i<T$。
+当 $B$ 充分大时，$a,b,c$ 均不超过 $\exp(4B)$。
+由于系数权非零，它们都是辅助素数的平方自由乘积。
+由 $(c,N)=1$、$c\mid N-am$ 和 $c\mid N-bm$ 得
+$(a,c)=(b,c)=1$。若 $a,b$ 有共同素因子，它将整除比每个辅助素数
+都小的正整数 $k-i$。取 $b,a$ 的素因子集为 $U,V$。
+因没有辅助素数的平方整除端点，有
+\[
+ S_B((N-am)/c)=S_i\setminus U,\qquad
+ S_B((N-bm)/c)=S_k\setminus V.
+\]
+这两个商的素因子集由余因子权非零而通过筛选，故得到所需候选。
+
+反过来，非零候选项唯一确定正整数
+\[
+ m=\frac{bN-cz_i}{ab}=\frac{aN-cz_k}{ab}.
+\]
+整性由端点的整除条件给出。因 $x_i(r)<(1-u)y_e-u j/T\le y_e$，分子为正。
+由 $am+c(z_i/b)=N$ 和 $bm+c(z_k/a)=N$ 恢复原来两列。
+该行满足 \lean{Clean}，故 $(abc,N)=1$。
+又因 $a>b$，条件 $am,bm\in(uN,vN)$ 只需检验 $am<vN$ 与 $bm>uN$。
+代入上式，正好得到 $\chi_r$ 定义中的两个严格不等式，且 $S_B(m)=R_e$。
+
+展开平方时，行权中的 $1/N$ 与换元产生的 $N$ 抵消。
+除以 $B$ 后，余下恰为上述六个算术权和三个光滑截断因子。
+\lean{ReflectSample.Exact.forward} 与 \lean{ReflectSample.Exact.inverse}
+给出非零项之间的互逆映射。两个矩阵均对称且对角为零，
+由此得到 \lean{ReflectSample.matrix_graph} 及 \lean{ReflectSample.matrix_graph_full}。
+逐个和值代入不同尺度的等式见 \lean{ReflectSample.amplifier_graph}。
+\end{proof}
+
+\subsection{两轮查询与完整周期}
+
+\begin{theorem}\label{thm:samplegraph}
+若非负整数参数满足 $B^{50}\le\log N\le B^{100}$、$M\le B$、$T,H,z\ge0$、$W^2\ge N$，
+则对所有充分大的 $B$，对这些整数参数、实数 $C$ 和满足 $|F(S,R)|\le B^{10}$
+的全部实值观测函数一致地有
+\[
+ \left|\frac1W\sum_{z\le r<z+W} F(S,R)_{s=N,r}-
+       \frac1Q\sum_{0\le r<Q} F(S,R)_{s=1,r}\right|
+ \le 4B^{10}\exp(-B)+2B^{-790}.
+\]
+起点只依赖 $L,\tau$。
+\end{theorem}
+
+\begin{proof}
+先将实际区间与步长同为 $N$ 的完整周期比较。对每个素数，
+第一轮查询 $z_i=0\bmod p$ 的根，至多 $M$ 个余类，得到各 $S_i$。
+若 $p\mid ab$，对应端点已经命中，因 $ab$ 平方自由，
+模 $p^2$ 的提升足以判断 $p\in R_e$。若 $p\nmid ab$，
+只需判断 $bN-cz_i=0\bmod p$。当 $p\mid c$ 时该判断与 $r$ 无关，
+否则只需查询一个根。由 \lean{blockCandidates_card}，
+对所有充分大的 $B$，任意第一轮记录确定的候选数均至多为 $M^2B^2\le B^4$，
+故第二轮对每个素数也至多查询 $B^5$ 个余类。
+由 \lean{Adaptive.prime_distance}，误差至多为 $4B^{10}\exp(-B)$，
+见 \lean{ReflectSample.interval_gap_from}。
+
+再比较两个完整周期。用中国剩余定理选取模 $Q$ 的单位 $m$，
+对 $p\nmid N$ 取 $m\equiv N\bmod p^2$，对 $p\mid N$ 取
+$m\equiv1\bmod p^2$。用 $r+1\equiv m(w+1)\pmod Q$ 置换行号。
+若某个整除 $N$ 的辅助素数命中步长为一的第 $w$ 行中某个位置，
+或整除某个候选的 $c$，或属于某个 $R_e$，称该行异常。
+在其余行上，两边的端点标记相等。事实上，对 $p\nmid N$，实际第 $i$ 个位置
+模 $p^2$ 同余于 $N(w+1+i)$。对 $p\mid N$，实际位置模 $p$ 同余于 $w+1$，
+两边均不命中。对 $p\nmid N$，商的整除标记由
+\lean{LocalGraph.period_edge} 保持。对 $p\mid N$，反射侧若命中，
+则 $p\mid c(r+1)$，与该行非异常矛盾。因此两边全部观测相同，
+见 \lean{ReflectSample.unit_value}。
+
+对一个整除 $N$ 的辅助素数，命中任一位置的概率至多为 $M/p$。
+固定两个端点及 $c,b$，于是 $a=b+jc$。若 $p\mid c$，
+模 $ab$ 的仿射同余条件成立的概率至多为 $1/(ab)$，此时写 $c=pn$。
+若 $p\nmid c$ 且 $p\in R_e$，模数为 $pab$，概率至多为 $1/(pab)$。
+两种情形的模数都整除 $Q$，即使其中有重复素因子也成立，
+且斜率 $c$ 与相应模数互素。先对 $Tc\le b\le2Tc$ 求和，
+再用上限为 $\exp(2B)$ 的调和和，得每对端点每种情形的代价至多为
+$2(1+2B)/p$。这是因为固定 $c$ 后至多有 $2Tc$ 个 $b$，且
+$ab\ge(Tc)^2$。对 $b$ 求和后，第一种情形的上界为 $2/(Tpn)$，
+第二种情形为 $2/(Tpc)$。当 $T=0$ 时无候选。对端点求和并利用
+$\sum_{p\in\mathcal P_B,\ p\mid N}1/p\le\log N/(B^{1000}\log2)$，
+由 \lean{ReflectSample.exceptional_bound}，异常行比例最终至多为 $B^{-800}$。每个异常行的观测差至多为
+$2B^{10}$，即得 \lean{ReflectSample.sampled_rate} 所用的估计。
+\end{proof}
+
+\subsection{异常行对算术矩阵的影响}
+
+取割范数
+\[
+ \|G\|_\square=M^{-1}
+ \max_{\alpha_i,\beta_k\in\{-1,1\}}
+ \left|\sum_{i,k}G(i,k)\alpha_i\beta_k\right|.
+\]
+当 $M=3T$ 时，这正是 \lean{Kernel.cut}。线性函数在立方体上可于顶点
+取到最大值，先除以 $T$ 再除以三即得分母 $M$，见 \lean{Feature.cut_eq}。
+
+步长为 $N$ 时，至少一个端点被辅助素数平方整除的行所占比例至多为
+\[
+ M\sum_{p\in\mathcal P_B}\frac2{p^2}
+ \le \frac{2M(1+4B)}Z\le B^{-800}
+\]
+对所有充分大的 $B$ 成立。事实上 $p^2\le\exp(8B)\le N$，且每组 $i,p$
+只指定 $r$ 模 $p^2$ 的一个余类。对素数倒数和用调和和上界即得
+\lean{ReflectSample.squareHit_bound}。
+其余违反 \lean{Clean} 的情形只依赖 $S_i$ 及候选集。在步长为一的周期中，
+这些事件均包含于前面证明中的异常事件。
+在定理~\ref{thm:samplegraph} 中取 $F$ 为相应示性函数的 $B^{10}$ 倍，
+再加上平方整除的代价，得到全部异常行所占比例乘以 $B^{10}$ 后至多为
+$4B^{10}\exp(-B)+4B^{-790}$，见 \lean{ReflectSample.bad_row_rate}。
+
+还须估计原算术矩阵在这些行上的大小。固定 $i<k$，即使有辅助素数平方整除端点，
+两个素因子子集仍唯一确定 $b,a$ 及相应的非零项。
+每个端点的素因子集为两个通过筛选的集合之并，
+由 \lean{regular_endpoint_subset_count} 知其子集总数至多为 $B$。
+故非零项至多 $B^2$ 个。由 \lean{six_regular_weights_small}，
+补回标记因子之前每项绝对值至多为一。于是 \lean{ReflectSample.matrix_bound} 给出
+\[
+ |\mathcal M_r(i,k)|\le(1+|R(\beta)|)^2 B^2 .
+\]
+另由 \lean{ReflectSample.graph_mass}，$G_r^{\chi_r}$ 全部矩阵元的绝对值之和至多为
+$2M^2B^2$。结合命题~\ref{prop:actualreflect} 得
+\[
+ \frac1N\sum_{r<N}\|\mathcal M_r-(1+|R(\beta)|)^2G_r^{\chi_r}\|_\square=o(1)
+ \qquad(H=0).
+\]
+这里矩阵绝对值之和除以 $M$ 后引入的因子 $MB^2$ 被异常行比例的衰减吸收。
+对应声明为 \lean{ReflectSample.matrix_graph_mean}。
+
+\subsection{根标记的波动}
+
+将 $G_r^\chi$ 中每个 $K(R_e)$ 换成 $\E K(R)$，得到 $\overline G_r^\chi$。
+其中 $R$ 对 $\mathcal P_B$ 中的每个素数独立地以概率 $1/p$ 取入。
+另外五个因子和候选集不变，两个矩阵仍共用第 $r$ 行的实际端点集合 $S_i$。
+
+\begin{theorem}\label{thm:rootcut}
+固定上述 $L,\tau$，当 $B\to\infty$ 时，
+\[
+ \frac1N\sum_{0\le r<N}\|G_r^\chi-\overline G_r^\chi\|_\square\longrightarrow0.
+\]
+该结论对上述范围内的 $N$、任意 $C,H$ 和所有不依赖行号且取值在
+$[0,1]$ 内的系数函数 $\chi$ 一致成立。对随行号变化的上述 $\chi_r$
+也有相同结论，误差对任意实端点 $u,v$ 一致。
+\end{theorem}
+
+\begin{proof}
+固定 $\chi$ 时，割范数只依赖端点集和商的素因子标记。
+由 \lean{candidate_root_error_cap}，当 $B$ 充分大时，此范数至多为 $B^{10}$。
+在步长为一的完整周期中，以 $w$ 表示周期下标，
+由 \lean{candidateArithmeticQuotient_equation}，算术商乘以 $ab$
+所得为 $c(w+1+i)-b$。分子变号保持整除标记，
+故 \lean{ReflectSample.one_mean} 将周期均值精确化为
+\lean{actualCandidateCutError} 的 \lean{arithmeticSquareMean}。
+
+此时最终有 $T\le\min(B^{1000},\exp(B/10))$ 及 $0<M\le\min(B^2,\exp B)$，
+满足 \lean{Amplification/ActualArithmeticLimit.lean} 中
+\lean{actual_arithmetic_fluctuation_decay} 的参数条件。
+所需筛法和素数倒数和估计分别由 \lean{fordUpperSieveInput}
+和 \lean{primeReciprocalMertensInput} 给出。记 $Z=B^{1000}$，
+由 \lean{actual_arithmetic_fluctuation_bound} 和 \lean{forced_cost_polynomial}
+得到上界
+\[
+ \begin{aligned}
+ E_B={}&K_0B^{-7/200}+
+ B^{10}\left(\frac{214B^{19}}Z+2B^8\exp(-B)\right)\\
+ &+\frac{72B^{17}}Z+\frac{10B^{19}}Z+\frac4B .
+ \end{aligned}
+\]
+其中 $K_0$ 及起点均与 $C,H,\chi$ 无关。第一项控制给定端点命中记录后
+的波动，接下来三项分别处理条件根分布、系数素数命中和由其他位置强制的根，
+最后一项覆盖剩余截断误差。各项都趋于零。由定理~\ref{thm:samplegraph}，
+这个极限适用于任意长度 $W$ 满足 $N\le W^2$ 的区间。
+特别地，取 $W=N$、$z=0$，即得 \lean{ReflectSample.reflected_cut_bound}。
+
+实际图中 $\chi_r$ 依赖行号。对每个固定起点 $z$，先在
+$z\le r<z+W$ 内取固定系数 $\chi_z$，其中 $W=\lfloor\sqrt N\rfloor+1$。
+上一步的估计对 $z$ 一致。要恢复 $\chi_r$，只需计数两端点比较结果的变化。
+
+令 $D_B=\lfloor\exp(2B)\rfloor$。所有行上的全部候选均满足
+$c\le D_B$、$b\le2TD_B$，因此对每组 $(i,k,b,c)$ 各考察两个端点，
+总共至多有 $J=2M^2(2TD_B+1)(D_B+1)$ 个比较。
+给定位移 $t$，每个比较在 $z$ 与 $z+t$ 之间发生变化的起点至多为 $t$ 个。
+若无变化，两个系数在平移后这一行的全部候选上相同。
+其余情形下，两个割范数均在 $[0,B^{10}]$ 内。
+平移原均值时，两端另有至多 $tB^{10}/N$ 的误差。
+对 $0\le t<W$ 平均，由 \lean{ReflectSample.moving_mean} 和
+\lean{ReflectSample.width_cost}，总的附加误差至多为
+\[
+ (J+1)WB^{10}/N\le4B^{10}\exp(-B).
+\]
+这是因为当 $B$ 充分大时，$J+1\le\exp(11B)$、$W\le2\sqrt N$
+且 $\sqrt N\ge\exp(12B)$。由此得到 \lean{ReflectSample.moving_cut_bound}。
+\end{proof}
+
+固定第二端光滑指数 $\beta$ 和允许的窗口，在 $H=0$ 时用三角不等式合并两个平均误差，得到
+\[
+ \frac1N\sum_{r<N}
+ \|\mathcal M_r-(1+|R(\beta)|)^2\overline G_r^{\chi_r}\|_\square=o(1).
+\]
+在 \lean{ReflectSample.matrix_latent_mean} 中令 $D=(1+|R(\beta)|)^2$。
+给定目标误差 $\epsilon$，对 \lean{ReflectSample.matrix_graph_mean} 取 $\epsilon/2$，
+对 \lean{ReflectSample.moving_cut_bound} 取 $\epsilon/(2D)$。
+得到的起始尺度对上述范围内的所有 $N$ 和实参数 $C$ 一致。
+所得矩阵元只依赖两个端点的记录、位置和窗口，同一行中各端点仍保留原有的算术相关性。

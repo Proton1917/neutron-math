@@ -1,34 +1,37 @@
 \documentclass[11pt,a4paper]{article}
 \PassOptionsToPackage{pdflang=en}{hyperref}
 \usepackage{neutron}
-\newcommand{\lean}[1]{{\small\color{accent}\nolinkurl{#1}}}
+\newcommand{\lean}[1]{{\small\nolinkurl{#1}}}
 \newcommand{\ind}{\mathbf 1}
 \newcommand{\E}{\mathbb E}
 \begin{document}
-\englisharticle{A joint Dickman law in Cesàro mean for two summands}
-{A joint Dickman law in Cesàro mean}
-{Fix an open interval of proportions and two positive exponents. For a sum $N$,
-count the decompositions $N=n+m$ in that interval for which the largest prime
-factors of $n$ and $m$ are at most the respective powers of $N$.
-The Cesàro mean of this count divided by $N$ converges to the product of the
-two Dickman factors times the interval length. As a consequence, for every
-sufficiently large $X$, more than $3X/200$ sums $N\le X$ have more than $N/100$
-positions $N/3<n<N/2$ at which both largest prime factors exceed $N^{0.778}$.
-We give a one-sided criterion equivalent to the pointwise law, which remains open.}
+\paperopening{A joint Dickman law for a prescribed sum}{Analytic number theory}
+\paperabstract{Abstract}{Let $N$ run through the positive integers. We count decompositions
+$N=n+m$ with $n/N$ in a fixed open subinterval of $(0,1)$ and with the
+largest prime factors of $n$ and $m$ at most $N^a$ and $N^b$, respectively.
+For fixed $a,b>0$ the count divided by $N$ tends to the length of the
+interval times $\rho(1/a)\rho(1/b)$. The proof reflects pairs of entries
+of a divisor sum into a common residue class modulo $N$. It combines
+a comparison of the resulting matrix with a finite sum of rectangles
+and a mean square estimate for weighted smooth numbers in progressions
+of common difference $DN$. In particular, every sufficiently large $N$
+has more than $N/100$ decompositions with $N/3<n<N/2$ in which both
+largest prime factors exceed $N^{0.778}$.}
 
-\section{Two largest prime factors at a fixed sum}\label{sec:law}
+\articlecontents
+\section{The two summands}\label{sec:law}
 
-The size of the largest prime factor of a single integer is governed by the
-Dickman function. What happens when we ask the same question about two
-positive integers whose sum is prescribed? Once $n$ is chosen, the other
-integer is determined. Knowing how often each condition holds separately
-gives no direct estimate for their overlap along $n+m=N$.
+How often can two smooth numbers add up to a prescribed integer?
+An estimate for one summand tells us how many choices of $n$ have a
+small largest prime factor. It also counts the choices for which $N-n$
+has that property. The two counts alone give little information about
+the size of the intersection. This additive question occurs in the
+classical literature on smooth numbers \cite[pp.~468--469]{HT}.
 
-Averaging over $N$ changes the geometry of the problem. With $n$ fixed,
-the admissible values of $m$ then form an interval. A uniform one-variable
-estimate on this interval will allow us to separate the two conditions.
-The thresholds also depend on $N$, so we must account for the effect of
-changing them before interchanging the sums.
+For example, in the interval $N/3<n<N/2$ each of the two strict upper-tail
+conditions $P^+(n)>N^{0.778}$ and $P^+(N-n)>N^{0.778}$ holds at about
+a quarter of the positions. Two sets of that size could be disjoint.
+The result below determines their intersection up to an error $o(N)$.
 
 Fix $0\le u<v\le1$. For a positive integer $N$ put
 \[
@@ -40,7 +43,7 @@ with $P^+(1)=1$. For $a>0$ write
  S_a(N,n)=\ind_{\{P^+(n)\le N^a\}},\qquad R(a)=\rho(1/a).
 \]
 For $a\ge1$ the indicator is one throughout the window and $R(a)=1$.
-The definition in \lean{Law.lean} constructs the Dickman function by successive
+The Dickman function \cite{Dickman,HT} is constructed in \lean{Law.lean} by successive
 integration. Start with $f_0(x)=1$ and put
 \[
  f_{k+1}(x)=1-\int_1^{\max(1,x)}
@@ -55,27 +58,99 @@ For $a,b>0$ set
  F_N=\frac1N\sum_{n\in W_N} S_a(N,n) S_b(N,N-n),
  \qquad c=(v-u)R(a)R(b).
 \]
-Our main result, Theorem~\ref{thm:average}, is that the Cesàro mean of $F_N$
-converges to $c$. Theorem~\ref{thm:density} applies the corresponding upper-tail
-law to the middle third of a sum. Both assertions are unconditional and include
-odd and even sums together.
+\begin{theorem}\label{thm:joint}
+Fix $0\le u<v\le1$ and $a,b>0$. Along the full sequence of positive
+integers $N$ we have
+\begin{gather}
+ F_N\longrightarrow (v-u)R(a)R(b),\label{eq:joint-lower}\\
+ \frac1N\#\{n\in W_N:P^+(n)>N^a,\ P^+(N-n)>N^b\}
+    \longrightarrow (v-u)(1-R(a))(1-R(b)).\label{eq:joint-upper}
+\end{gather}
+\end{theorem}
 
-\subsection{The pointwise question}
+The exponents are fixed before $N$ tends to infinity. The theorem
+includes both parities and makes no coprimality assumption on the sum.
+For $0<a,b<1$ the first assertion is \lean{FixedSum.joint_law}.
+The two statements for all positive exponents are
+\lean{joint_distribution} and \lean{upper_distribution}.
 
-The assertion \lean{FixedSum.JointLaw} asks whether for every such window and
-$0<a,b<1$ one has
+\begin{corollary}\label{cor:large}
+For every fixed $1/2\le a,b<1$ the limit in \eqref{eq:joint-upper} is
+$(v-u)\log(1/a)\log(1/b)$. In particular,
 \[
- \frac1N\sum_{n\in W_N} S_a(N,n) S_b(N,N-n)
- \longrightarrow (v-u)R(a)R(b)
+ \begin{gathered}
+ H_N=\#\left\{n:\frac N3<n<\frac N2,\
+     \min\bigl(P^+(n),P^+(N-n)\bigr)>N^{389/500}\right\},\\[3pt]
+ \frac{H_N}N \longrightarrow \frac16\log^2(500/389)>\frac1{100}.
+ \end{gathered}
 \]
-as $N$ runs through all positive integers. Section~\ref{sec:criterion} reduces
-this question to control of a change in the reflected summand at fixed
-thresholds. The appendices develop a second approach by divisor weights.
-Neither approach yet supplies the pointwise limit.
+For each fixed $0<\epsilon\le1/2$ both prime factors can exceed
+$N^{1-\epsilon}$ on the same central interval for every sufficiently
+large $N$.
+\end{corollary}
+\begin{proof}
+The first integration step gives $R(a)=1-\log(1/a)$ for $1/2\le a\le1$.
+For the numerical inequality use $389/500\le(9591/10000)^6$ and
+$\log x\le x-1$. Hence
+$\log(500/389)\ge2454/10000$ and $100\cdot2454^2>6\cdot10000^2$.
+For the last assertion put $a=b=1-\epsilon$ and use the positivity
+of the limiting proportion.
+\end{proof}
+
+\subsection{Why the common difference is the sum}
+
+If we average over $N$ first, fixing $n$ leaves an interval for the
+second summand. A one-dimensional smooth-number estimate on that
+interval gives the product law in Cesàro mean. Sections~\ref{sec:one}--%
+\ref{sec:density} give this independent argument. Section~\ref{sec:criterion}
+identifies the one-sided inequality that would upgrade such an average to
+a limit. To handle every prescribed $N$ we proceed directly by reflection.
+
+The joint law for consecutive integers \cite[Theorem~1.1]{OAI012}
+suggests multiplying a correlation by a weight built from small prime
+divisors. Multiplying either summand by a number composed of sufficiently
+small primes leaves its smoothness indicator unchanged. This freedom
+lets us group terms into rows and square each row. Here is the key
+calculation. Take two entries $dm,em$ in a row with $d-e=jc>0$ and
+$c$ dividing both reflected summands. Then
+\[
+ \begin{array}{c@{\qquad}c@{\qquad}c}
+ \text{first summand}&\text{second summand}&\text{new argument}\\[2pt]
+ dm&N-dm&z=e(N-dm)/c\\
+ em&N-em&z'=d(N-em)/c
+ \end{array}
+ \qquad z'-z=jN .
+\]
+The small prime factors of $c,d,e$ allow the last column to carry the
+same two smoothness labels as the middle one. Writing $z=r+1+iN$
+puts the two arguments at sites $i,i+j$ of the same row $r$.
+The shift is a multiple of $N$, even when $N$ has many small prime
+factors. This explains both the usefulness of the reflection and the
+specific estimates that a prescribed sum requires.
+
+Three steps turn this calculation into a proof.
+First, a finite family of separated scales makes the average divisor
+weight close to one in mean square. A correlation of fixed size must
+then survive on one of those scales
+(Sections~\ref{app:kernel}, \ref{app:weights}--\ref{app:splitting}
+and~\ref{app:amplifier}).
+Second, the off-diagonal matrix of the square is approximated by sums
+of products of a function of each site. The error is measured in a
+cut norm so it controls both labels simultaneously. We account for
+primes dividing $N$, short shifts and the moving endpoints of the
+window in Sections~\ref{app:samplegraph}--\ref{app:gate}.
+Finally, each product reduces to a mean square over the residue classes
+modulo $DN$ for a fixed integer $D$. Each progression contains only
+a small power of $\log N$ terms. Theorem~\ref{thm:power} uses the
+critical-line result for Dirichlet $L$-functions \cite{OAI384}
+to keep the loss below that length. The proof of
+Theorem~\ref{thm:joint} concludes in Section~\ref{app:gate}.
+
+\subsection{Centering one of the two indicators}
 
 \begin{proposition}\label{prop:cancellation}
-The pointwise assertion is equivalent to the following cancellation statement
-for all admissible windows and all $0<a\le1$, $0<b<1$,
+The limit \eqref{eq:joint-lower} for $0<a,b<1$ and all admissible windows
+is equivalent to the following cancellation statement for those windows and all $0<a\le1$, $0<b<1$,
 \[
  \frac1N\sum_{n\in W_N} S_a(N,n)\bigl(S_b(N,N-n)-R(b)\bigr)\longrightarrow 0 .
 \]
@@ -115,7 +190,7 @@ $x$, uniformly over integers $y>1$ satisfying $x\le y^d$, we have
 \end{theorem}
 
 \begin{proof}
-We follow the induction of \lean{Buchstab.dickman_uniform}.
+We use the largest-prime-factor recurrence \cite{Buchstab,HT} as in \lean{Buchstab.dickman_uniform}.
 The claim for $d=0$ is vacuous once $x>1$, and for $y\ge x$ both quantities
 being compared equal one. In the induction step assume $y<x\le y^{d+1}$.
 Classify each excluded integer by its largest prime factor $p$ and remove
@@ -145,7 +220,7 @@ $\#\{y<p\le x\}\le\delta x$ and, for every integer $y\le z\le x$,
 \[
  \left|\sum_{y<p\le z}\frac1p-\log\frac{\log z}{\log y}\right|\le\delta
 \]
-once $x$ is large enough. For example, \lean{Mertens.second} bounds the
+once $x$ is large enough. For example, \lean{Mertens.second} \cite{Mertens} bounds the
 last discrepancy by
 $2(4+\log M+\log z/M)/\log y$ for any positive integer $M$.
 First take $M$ large using $\log z/\log y\le d+1$, then let $x$ grow.
@@ -191,7 +266,7 @@ The same argument gives the marginal laws on open windows. Excluding an
 integer endpoint changes a count by at most one.
 \end{proof}
 
-\section{A joint law in Cesàro mean}\label{sec:average}
+\section{An independent proof of the Cesàro limit}\label{sec:average}
 
 \begin{theorem}\label{thm:average}
 Fix $0\le u<v\le1$ and $a,b>0$. With $F_N$ and $c$ as in
@@ -309,8 +384,8 @@ The difference between the right and left sides increases for
 $\lambda\ge0.2508$. This proves the claim.
 \end{proof}
 
-Under the pointwise law one could deduce $H_N>N/100$ for every sufficiently
-large $N$. This stronger statement is conditional.
+This argument uses only averages. Corollary~\ref{cor:large} gives
+$H_N>N/100$ for every sufficiently large $N$, with no exceptional sums.
 
 \section{A one-sided criterion for the pointwise limit}\label{sec:criterion}
 
@@ -368,12 +443,10 @@ If $F_N\to c$, the triangle inequality with smaller tolerances now
 gives the stated condition.
 \end{proof}
 
-The two threshold changes are controlled. What remains open is the
-change in the joint count when the reflected integer itself moves from
-$N-n$ to $M-n$. The appendices describe finite results and conditional
-reductions that address this correlation.
-
-\appendix
+By Theorem~\ref{thm:joint}, the one-sided inequality therefore holds for
+every fixed pair of positive exponents (\lean{no_drop}).
+The proof below establishes the joint limit directly and uses neither
+this inequality nor the Cesàro conclusion.
 
 \section{Reflection and the primes dividing the sum}\label{app:reflection}
 
@@ -381,7 +454,7 @@ The pointwise problem keeps $N$ fixed. One can try to detect a nonzero
 centered correlation by multiplying it by a divisor weight and then
 squaring a sum along each row of that weight. We first describe what
 becomes of two entries in the same row. Here and in the remaining
-appendices letters used for auxiliary integers and local constants,
+sections letters used for auxiliary integers and local constants,
 including $c$, are local to their respective arguments.
 
 \subsection{Reindexing a pair of entries}
@@ -437,8 +510,8 @@ Thus the left side tends to zero whenever
 $B=B(N)\ge(\log N)^{1/100}$ eventually, as proved by
 \lean{FixedSum.BadPrimes.negligible}. This controls the proportion of
 affected rows in the actual sample. If the auxiliary coefficients contain
-these primes, recovering the edge weights of an independent model requires
-a separate estimate.
+these primes, the independent model needs a further comparison.
+We give it in Section~\ref{app:samplegraph}.
 
 \section{Amplification and approximation by rectangles}\label{app:kernel}
 
@@ -493,7 +566,7 @@ Here the cut norm of a row matrix is the supremum of
 \]
 On each side of a rectangle the weighted sequence must satisfy
 \lean{FixedSum.Kernel.AP}, the mean square condition for arithmetic
-progressions in Appendix~\ref{app:progressions}.
+progressions in Section~\ref{app:progressions}.
 The lemma \lean{FixedSum.Blocks.rectangle_tendsto} passes the vanishing
 of the two mean squares to the rectangle double sum. Normalization by $T$
 in the double sum and by $3T$ in the cut norm introduces a factor of three.
@@ -623,15 +696,14 @@ difference of expectations by $B^k\Delta$, and \lean{Adaptive.mean_limit}
 gives the limiting conclusion.
 \end{proof}
 
-For any particular graph statistic, one still has to prove that the
-queries recover it and verify the bounds on the number of queries and
-the size of the statistic.
+Section~\ref{app:samplegraph} gives the queries that recover the
+reflected graph and bounds their number and the size of the statistic.
 
 \section{Characters for a modulus growing with the sum}\label{app:characters}
 
 \subsection{An identity for each greatest common divisor}
 
-Use $q=DN$ and $A_N(r)$ from Appendix~\ref{app:progressions}, and put $X=3TN$.
+Use $q=DN$ and $A_N(r)$ from Section~\ref{app:progressions}, and put $X=3TN$.
 For $d\mid q$ set $s=q/d$. For a Dirichlet character $\chi$ modulo $s$, write
 \[
  M_d(\chi)=\frac1T\sum_{1\le m\le X/d} h_N(dm)\chi(m).
@@ -655,7 +727,7 @@ of the relevant modulus. Put
  E_1=\frac1q\sum_{\substack{d\mid q\\d\le L^R}}
  \frac{\sum_{\chi\ne\chi_0}|M_d(\chi)|^2}{\varphi(q/d)} .
 \]
-Under the boundedness and growth assumptions of Appendix~\ref{app:progressions},
+Under the boundedness and growth assumptions of Section~\ref{app:progressions},
 \lean{Spectrum.ap_iff_limits} equates vanishing of the original mean square
 with $E_0,E_1\to0$ for every fixed $R>0$.
 The two parts may use separate mean square approximations, as shown in
@@ -673,8 +745,8 @@ eventually for every retained divisor $d$,
 \]
 Indeed $\sum_{d\le L^R}1/d\le(2+R)\log L$ gives
 $E_1\le F(2+R)\log L$. The lower bound for $T$ then absorbs the logarithms
-and gives $E_1\to0$. Establishing the displayed character sum estimate
-for the actual long factor remains an open step.
+and gives $E_1\to0$. Section~\ref{app:power} proves this rate for a
+mean square approximation to the multiplicative weights used there.
 
 \section{The principal character on a half-open interval}\label{app:principal}
 
@@ -870,7 +942,7 @@ On exceptional positions the bound $|D_B(n)|\le BD_0M_0$ still holds.
 
 Let all real scales $B_i$ be controlled by one integer scale $B$,
 with $B_i\le B$, $\log N\le B_i^{100}$ and $B^{50}\le\log N$
-eventually. Apply Appendix~\ref{app:graph} to the union of the prime sets
+eventually. Apply Section~\ref{app:graph} to the union of the prime sets
 for two scales. The window means of the first powers, the squares and the
 products across scales differ from their independent-model expectations
 by quantities tending to zero. For distinct scales the two weights share
@@ -892,7 +964,7 @@ third for $i\ne j$,
  \E D_i^*D_j^*\le d^2+\epsilon+\sigma.
 \]
 Here $d>0$ and $\epsilon\ge0$. Require also the approximation by rectangles
-from Appendix~\ref{app:kernel} for the actual reflected graph at each scale,
+from Section~\ref{app:kernel} for the actual reflected graph at each scale,
 with the margins
 \[
  (1+|R(b)|)^2(\epsilon+2d\eta+P/|I|)<(d\delta/2)^2,\qquad
@@ -903,8 +975,8 @@ comparison to be absorbed. The second puts the upper energy bound strictly
 below the lower bound forced by a surviving correlation.
 Together with the support and growth conditions on the scales,
 these hypotheses imply the original pointwise law by
-\lean{Truncated.joint_of_independent}. Constructing scales and tests meeting
-all of them remains open.
+\lean{Truncated.joint_of_independent}. Section~\ref{app:amplifier} constructs the scales and weights.
+Sections~\ref{app:samplegraph}--\ref{app:gate} prove the rectangle estimate.
 
 \section{A uniform fourth moment for nonprincipal characters}\label{app:fourth}
 
@@ -964,7 +1036,7 @@ sums of the divisor coefficients.
 \section{From divisor coefficients to the long factor}\label{app:taper}
 
 Use the sequence $f$ and the coefficients $\ell_i,\beta_i$ from
-Appendix~\ref{app:principal}. For $1\le d\le Y$ put
+Section~\ref{app:principal}. For $1\le d\le Y$ put
 \[
  B_\chi(d)=\sum_{\ell_i\le d}\beta_i\chi(\ell_i),\qquad
  T_\chi=\sum_{n\le Y}(1-n/Y)f(n)\chi(n).
@@ -976,7 +1048,7 @@ Discrete summation by parts in \lean{LongFourth.abel_identity} gives
  \sum_{m\le Y/d}\min\{m,\max(0,Y-dm)\}\chi(m).
 \]
 The inner piecewise linear weight satisfies the variation condition of
-Appendix~\ref{app:fourth} with $V=4\lfloor Y/d\rfloor$.
+Section~\ref{app:fourth} with $V=4\lfloor Y/d\rfloor$.
 Two applications of weighted Cauchy--Schwarz give
 \[
  \left|\sum_{d\le Y}x_d\right|^4\le
@@ -1010,14 +1082,121 @@ The result is \lean{LongFourth.product_taper},
  \sum_{\chi\in\mathcal J}|P_\chi T_\chi|^2
  \le\varphi(s)PY\left(2EL^{1/1000}+4\sqrt{k!\,2^k}\sqrt{16384C^2}\right).
 \]
-The required bound for the actual partial sums, expressed in
-\lean{LongFourth.PrefixBound}, is a hypothesis of this estimate.
+For the following class of coefficients this last hypothesis can be proved
+on the entire nonprincipal family. The product cutoff in $B_\chi(d)$ is
+important. Enforcing it separately on each prime would allow many products
+larger than $d$.
 
-\section{The principal error and the pointwise question}\label{app:status}
+\subsection{A bound for every prefix of the divisor sum}
+
+Call a finite set of primes a band if it contains every prime between any
+two of its members. The empty set is a band. In the notation of
+\lean{PrimeEstimates.Products.Variation}, a real weight $w$ has bound $W\ge1$
+on a band $\mathcal A$ if $|w(p)|\le W$ there and
+\[
+ \sum_{i=m}^{n-1}|w(i+1)-w(i)|\le W
+ \qquad(m,n\in\mathcal A,\ m\le n).
+\]
+The variation runs over consecutive integers. For the next statement use a
+fixed truncation order $K$ and write $\ell_{E,A}=\prod_{p\in E}p\prod_{p\in A}p$.
+This convention also defines the polynomial if the two prime bands overlap.
+
+\begin{theorem}\label{thm:prefix}
+Fix $b>0$, $K\ge0$ integral and $W\ge1$. Put
+$h=\lfloor2/b\rfloor+K$ and $\Delta=8h+2$. For $1\le s\le X$,
+$1\le Y\le\min(X,N^2)$, every nonprincipal $\chi\bmod s$, every band and
+weight as above, and every $1\le d\le Y$,
+\[
+ |B_\chi(d)|^2\le C_{b,K,W}\,d(1+\log X)^\Delta .
+\]
+Here $E$ ranges over subsets of the primes in $(N^b,Y]$ and $A$ over
+subsets of $\mathcal A$ of size at most $K$. The coefficients are the
+$\beta_{E,A}$ of Section~\ref{app:principal}.
+\end{theorem}
+
+\begin{proof}
+If $\ell_{E,A}\le d$, then $|E|\le\lfloor2/b\rfloor$ and every prime of
+$A$ is at most $Y$. This is the exact restriction in
+\lean{LongFourth.cutPairs_eq}. Put
+\[
+ H=(h+8)(1+\log X),\qquad e=1/H,\qquad z=\tfrac12+e+\mathrm it.
+\]
+Thus $s,Y+1,d+1\le\exp H$ and $(h+1)e\le1$. The analytic input,
+\lean{PrimeEstimates.log_polynomial}, is the uniform bound
+\[
+ \left|\sum_{p\le x}\chi(p)p^{-z}\right|
+ \ll H^4(1+|t|)^e\qquad (0\le x\le Y).
+\]
+
+We give the origin of the four powers of $H$. The critical-line theorem
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/FormalConjectures.lean}{OpenAI, family 384, \texttt{FormalConjectures.lean}},
+\lean{OAI.NumberTheory.GRH.generalized_riemann_hypothesis}, applies to
+primitive characters. In \lean{PrimeEstimates.dirichlet_line} the additional
+Euler factors have no zeros in $\Re z>0$, since $|\chi(p)p^{-z}|<1$ there.
+This is the primitive Dirichlet case of \cite[Corollary~1.2]{OAI384}.
+
+For a positive integer $x$ use the Mellin kernel
+\[
+ K_x(w)=\frac{(x+1)^{w+1}-x^{w+1}}{w(w+1)} .
+\]
+Its inverse is one up to $x$ and decreases linearly to zero at $x+1$.
+It therefore gives the exact integer prefix. For nonprincipal $\chi$,
+Mellin inversion against $-L'/L(z+w,\chi)$ gives the prefix weighted by
+$\Lambda(n)$. Move the line $\Re w=1$ to $\Re w=e$. In the intervening
+strip, $w=\sigma+\mathrm iu$, the distance to every zero in the right
+half-plane is at least $e$. The uniform logarithmic derivative bound in
+\lean{PrimeEstimates.log_shift} costs
+$O(H^2(1+|t|)^e(1+|u|)^e)$. Interpolating the kernel bounds with exponent
+$2e$ costs at most $8H(x+1)^{3e}$ on the new line and leaves the
+integrable factor $(1+|u|)^{-1-e}$ of mass $2/e\le3H$.
+Since $(x+1)^{3e}\le\exp 3$, this proves \lean{PrimeEstimates.log_weighted}.
+The files \lean{LogPolynomialKernel.lean} and \lean{LogPolynomialShift.lean}
+contain the kernel and shift estimates. The contribution of prime powers
+of exponent at least two is $O(\log(x+1))$, by applying
+$\psi(y)-\vartheta(y)\ll\sqrt y$ on dyadic blocks
+(\lean{PrimeEstimates.powers_logarithmic}). Partial summation removes
+$\log p$ and gives the prime bound in \lean{LogPolynomial.lean}.
+
+For a band $S$ and $a_p=w(p)\chi(p)p^{-z}$ let $e_j(S)$ denote the
+$j$th elementary symmetric sum in the $a_p$. Partial summation costs at
+most $3W$ in the first power sum, and $\sum_{p\in S}|a_p|^2\ll W^2 H$
+when $S\subseteq[1,Y]$. Repetitions can thus be estimated absolutely in
+\[
+ (j+2)e_{j+2}(S)=
+ \left(\sum_{p\in S}a_p\right)e_{j+1}(S)
+ -\sum_{p\in S}a_p^2e_j(S\setminus\{p\}).
+\]
+Deleting a prime increases the common bound for the first sum and the
+square root of the second moment by at most a factor of two. Induction
+gives \lean{PrimeEstimates.Products.truncated_log}, a bound
+$O_{j,W}(H^{4j}(1+|t|)^{je})$ for the sum of degrees $0$ through $j$.
+
+Form the Dirichlet polynomial with the restricted degrees, before imposing
+$\ell_{E,A}\le d$. By \lean{LongFourth.divisor_factorization} it is the
+product of the first truncated sum with weight $-1$ and constant term
+adjusted by $-R(b)$, and the second with weight $w$. Its absolute value
+is $O_{b,K,W}(H^{4h}(1+|t|)^{he})$. Use $K_d(z)$ once on this product.
+Interpolation with exponent $(h+1)e$ leaves $(1+|t|)^{-1-e}$, and
+$(d+1)^{(h+2)e}\le\exp(h+2)$. The integral is therefore
+$O_{b,K,W}(\sqrt d\,H^{4h+1})$. Squaring gives the assertion by
+\lean{PrimeEstimates.Products.finite_bound} and
+\lean{LongFourth.prefix_logarithmic}.
+\end{proof}
+
+For $v\ge0$, $B>0$ the weight $w(p)=(p^{-v/B}-1)/2$ is monotone
+and takes values in $[-1/2,0]$, so $W=1$ suffices uniformly
+(\lean{LongFourth.prefix_power}). When $Y\le s$, $Y\le N^2$ and the
+auxiliary primes are at most $N^b$, take $X=s$ and use $\Delta$ in place
+of $D$ in the product estimate. This proves
+\lean{LongFourth.product_taper_logarithmic} with all the stated size and
+moment conditions on the short prime sum, without a separate
+\lean{LongFourth.PrefixBound} assumption.
+
+\section{The principal character error}\label{app:status}
 
 \subsection{Three sources of error for the principal character}
 
-Keep the notation of Appendix~\ref{app:principal}, now allowing
+Keep the notation of Section~\ref{app:principal}, now allowing
 $0<b\le1$. Take $s>0$, $0\le U\le Y\le N^2$ and $Y>0$.
 Let $0<V\le N^b$ and $W\ge0$ with $V<p\le N^b$ and $|w(p)|\le W$
 for the auxiliary primes. Let $Z$ be a positive integer, $L>1$, and require
@@ -1038,7 +1217,7 @@ If every auxiliary subset satisfies
 \[
  \left|\frac{\log\lfloor Y/m_A\rfloor}{\log N}-1\right|\le\delta,
 \]
-then the principal error in Appendix~\ref{app:principal} is at most
+then the principal error in Section~\ref{app:principal} is at most
 \[
  \left(\epsilon+2(1+|R(b)|)\frac{160}{b}\mathcal E\right)
  \prod_{p\in\mathcal A}(1+|w(p)|/p).
@@ -1046,24 +1225,216 @@ then the principal error in Appendix~\ref{app:principal} is at most
 The term $\epsilon$ comes from the one-variable mean of the smoothness
 indicator over intervals. The three terms in $\mathcal E$ account for
 residue class counts, short cofactors and lack of coprimality with the
-modulus. Applications must still show that the displayed bound tends to
-zero for the specific parameters chosen.
+modulus. The three terms can be made small simultaneously. We now make the choices
+and return from the tapered sums to a sharp interval.
 
-\subsection{Scope of the pointwise reductions}
+\section{A mean square theorem for the rectangle weights}\label{app:power}
 
-The \href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/NumberTheory/JointDickman/PaperMain.lean}{Lean theorem for OpenAI problem 012}
-treats consecutive integers. After reflection at a prescribed sum, the
-separation here is $jN$ and the modulus grows with $N$.
-The reflected-graph approach still needs the independent-model moment
-bounds and the actual kernel approximation from Appendix~\ref{app:splitting},
-together with the progression mean squares for the actual weights.
-Appendix~\ref{app:taper} treats a long factor with a linear cutoff.
+Write $L=\log N$, $q=DN$, $T=\lfloor B^{8/25}\rfloor$, and let $l\le u$
+be any fixed real endpoints. Define
+\[
+ W_{\mathcal A,v}(n)=\prod_{\substack{p\in\mathcal A\\p\mid n}}
+ \frac{1+p^{-v/B}}2,\qquad
+ h_N(n)=\ind_{\{l\le n/(TN)<u\}}(S_b(N,n)-R(b))W_{\mathcal A,v}(n).
+\]
+The factor at a prime is the mean of $1$ and $p^{-v/B}$ under a fair
+choice of a subset. This is why such weights enter the rectangle expansion
+of a graph built from random splittings.
 
-Theorem~\ref{thm:nodrop} gives a separate equivalent criterion.
-The one-sided inequality itself remains to be proved in the full range.
-The file \lean{Goal.lean} requires a declaration \lean{FixedSum.joint_law}
-of exact type \lean{FixedSum.JointLaw}. The audit in \lean{Audit.lean}
-recursively checks the axioms of every project declaration, allowing only
-\lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}.
+\begin{theorem}\label{thm:power}
+Fix a positive integer $D$, $b>0$ and $v\ge0$. Suppose that for all large
+$N$ we have $L^{1/100}\le B=B(N)\le L^{1/50}$ and $\mathcal A=\mathcal A_N$
+is any band of primes at most $\exp(4B)$. Then
+\[
+ \frac1q\sum_{r=1}^q
+ \left|\frac1T\sum_{\substack{1\le n\le3TN\\ n\equiv r\pmod q}}
+ h_N(n)\right|^2\longrightarrow0.
+\]
+\end{theorem}
 
+This is \lean{Ramare.power_ap}. The empty band gives
+\lean{Ramare.plain_ap}. The limit is over $N$ itself. For each $N$ it
+averages over all classes, so it need not imply cancellation in a designated
+class. We give the details because each progression has only $O(T)$ terms,
+and an arbitrary fixed power of $\log N$ in its mean square would be too
+large.
+
+\subsection{Approximating the two character sums separately}
+
+If $b>1$ then $3TN<N^b$ eventually and $R(b)=1$, so assume $0<b\le1$.
+Fix $R>0$ for the cutoff $d\le L^R$ in Section~\ref{app:characters}.
+For either character family $j=0,1$ write $E_j(f)$ for its contribution
+with input $f$. Cauchy--Schwarz on each progression and Parseval give
+\[
+ E_j(f)\le 2E_j(g)+2\mathcal Q(f-g),\qquad
+ \mathcal Q(a)=\frac{3}{DTN}\sum_{1\le n\le3TN}|a(n)|^2 .
+\]
+Thus for every $\epsilon>0$ we may construct a different $g$ for each
+family, with $\mathcal Q(f-g)\le\epsilon$ eventually and $E_j(g)\to0$.
+
+Put $w(p)=(p^{-v/B}-1)/2$. Since $|w(p)|\le v\log p/(2B)$, the weighted
+Mertens bound gives
+\[
+ \sum_{p\in\mathcal A}\frac{|w(p)|}p\le V_0'=4v+1,\qquad
+ \sum_{\substack{p\in\mathcal A\\p<\exp(B/\log B)}}\frac{|w(p)|}p
+ \le\frac{v}{\log B}.
+\]
+Deleting these small primes changes $h_N$ by a function of $\mathcal Q$
+at most $9(1+|R(b)|)^2v/(D\log B)$. Indeed the product difference is at
+most one and at most the sum of the omitted $|w(p)|$ over $p\mid n$.
+Counting multiples gives \lean{Ramare.crop_error}. The remaining band
+lies above every fixed power of $L$ and below $N^b$ eventually. Use this
+band until the final comparison.
+
+Let $f_K$ be the truncated divisor sum $f$ in Section~\ref{app:principal}
+with $k=K$, and let $f_\infty=(S_b-R(b))W_{\mathcal A,v}$ on this band.
+The factor $E$ from Section~\ref{app:taper} satisfies
+$E\le(1+|R(b)|)^2\exp(80V_0')$. For all $X$,
+\[
+ \sum_{n\le X}|f_\infty(n)-f_K(n)|^2\le EX\,4^{-K},
+ \qquad \sum_{n\le X}|f_K(n)|^4\le(1+|R(b)|)^2 EX .
+\]
+A term of degree greater than $K$ gains $2^{-K}$ on replacing $|w|$ by
+$2|w|$. Expand the fourth power of the resulting product and count
+multiples to obtain the two moment estimates in \lean{RamareTruncation.lean}.
+The bound on $E$ uses $(1+2x)^4-1\le80x$ for $0\le x\le1$.
+
+\subsection{The principal limit}
+
+For fixed $K$ use $g=\ind_{\{l\le n/(TN)<u\}}f_K$. If $u\le0$ the interval
+is empty. Otherwise for each $d\mid q$, $d\le L^R$, take $Y=c_d(u)$,
+$U=c_d(l)$ as in Section~\ref{app:principal}. Uniformly for all retained
+$d$ and all $|A|\le K$, we have $\log m_A\le4KB$ and
+\[
+ \log\lfloor Y/m_A\rfloor=L+O_{u,R,K}(\log L+B).
+\]
+Indeed $Y\ge\min(u,3)TN/d-1$, while $Y\le3TN\le N^2$ eventually.
+The lower bound for $Y/m_A$ tends to infinity uniformly, so the final
+floor changes its logarithm by at most a constant. This proves the
+logarithmic ratio condition and also $Zm_A\le Y$ for the following choices,
+\[
+ H=1,\qquad V=L^2,\qquad W=1,\qquad
+ Z=\left\lceil\exp\big((c_0+1)(\log L)^2\big)\right\rceil .
+\]
+As $\log s\le2L$ eventually, \lean{Ramare.PrincipalScale.totalError_bound}
+gives
+\[
+ \mathcal E\le
+ \left(40+\frac{80(c_0+4)}b+\frac4{\log 2}\right)
+ \frac{(\log L)^3}{L}.
+\]
+The remaining product is at most $\exp V_0'$. Given $\epsilon>0$, use
+$\kappa=\epsilon\exp(-V_0')/(1+320(1+|R(b)|)/b)$ as the tolerance in
+\lean{dickman_principal_error}. Eventually $\mathcal E\le\kappa$, so
+$E_0(g)\le(3\epsilon/D)^2$. This proves \lean{Ramare.principal_fixed}.
+Choosing $K$ first so that $9E4^{-K}/D\le\epsilon$ uniformly gives
+\lean{Ramare.prime_approx} for the full product on the retained band.
+
+\subsection{Inserting a short prime and moving the endpoints}
+
+For the nonprincipal characters we use a variant of the decomposition
+of Ramaré \cite{FI,MR}. A prime $p$ below
+the band and below $N^b$ can be inserted or removed without changing $f_K$.
+We use many such primes so that the number dividing an integer is close
+to its mean in the fourth moment. Fix $C\ge1$ bounding both $E$ and
+$(1+|R(b)|)^2 E$. Given $\epsilon>0$, choose
+\[
+ 0<\tau<1,\qquad 9(75+12C)\tau\le\epsilon D,\qquad
+ 4^{-K}\le\tau,\qquad \eta=\tau^2 .
+\]
+Take an integer $m>2\exp(1/\tau+6)$, $F=m+1$, and set
+\[
+ S=\{p\text{ prime}:L^2<p\le L^F,\ p\nmid DN\},\qquad Z_S=\sum_{p\in S}1/p.
+\]
+By \lean{Ramare.prime_band}, $Z_S\ge1/\tau$ eventually. Mertens' estimate
+gives the needed mass before exclusions, and primes dividing $DN$ cost at
+most $\log(DN)/(L^2\log2)$. All these choices precede the limit in $N$.
+
+Split $S$ into bins $[P,Q)$ with $P=(1+\eta)^j$ and $Q=(1+\eta)P$.
+For each endpoint $t=l,u$ set $Y_t=\max(\eta,\min(3,t))TN/Q$ and use
+\[
+ C_Y(m)=(1-m/Y)_+,\qquad
+ H_Y(m)=\frac{C_Y(m)-(1-\eta)C_{(1-\eta)Y}(m)}{\eta}.
+\]
+For each $p\mid n$ in the bin use
+$(H_{Y_u}(n/p)-H_{Y_l}(n/p))f_K(n/p)/Z_S$ and sum over all bins and
+primes to form $g(n)$. The two endpoint differences produce four linear
+weights per bin, with coefficients bounded by $1/\eta$. Outside the bands
+of radius $6\eta TN$ about the endpoints clipped to $[0,3]$ and scaled by
+$TN$, the window difference is the sharp indicator. Indeed $p/Q$ lies
+between $1/(1+\eta)$ and $1$, and $H_Y$ changes only between $(1-\eta)Y$
+and $Y$. The exceptional bands contain at most $24\eta TN+2$ integers.
+
+Write $X=3TN$, $\nu(n)=\#\{p\in S:p\mid n\}$ and let $I(n)$ mark these
+exceptional bands. The error in the multiplier of $f_K$ is at most
+$|\nu(n)-Z_S|/Z_S+2I(n)$. With $h_N$ restricted to the retained band,
+squaring and using $2xy\le x^2+y^2$ gives
+\[
+ \begin{aligned}
+ |h_N(n)-g(n)|^2\le{}&3|f_\infty(n)-f_K(n)|^2+
+ 3\frac{(\nu(n)-Z_S)^4}{Z_S^3}\\
+ &+3\frac{|f_K(n)|^4}{Z_S}+\frac{6I(n)}\tau+6\tau|f_K(n)|^4 .
+ \end{aligned}
+\]
+Since $15(|S|+1)^4\le X$ eventually, Section~\ref{app:progressions}
+bounds the sum of the fourth powers of the centered hit counts by
+$5XZ_S^2$. Also $\tau^2 TN\ge1$ eventually. Summing gives
+$(75+12C)\tau X$ as an upper bound, hence $\mathcal Q(h_N-g)\le\epsilon$
+by \lean{Ramare.approximation_error}. The number of pieces is at most
+$4(F/\log(1+\eta)+1)\log L$ for large $N$
+(\lean{Ramare.fixed_approximation}).
+
+\subsection{The nonprincipal limit and the two rectangle sides}
+
+For a single bin $S_j$ and one of its four lengths $Y$, put
+\[
+ g_j(n)=\sum_{\substack{p\in S_j\\p\mid n}} C_Y(n/p)f_K(n/p).
+\]
+We have $pY\le3TN$, $PY\le3TN$ and $Y\le DN$ eventually since $p>L^2$
+and $T\le L$. For $d\mid q$, $d\le L^R$, every $p\in S_j$ is coprime
+to $d$, and $f_K(dm)=f_K(m)$. Thus \lean{Ramare.piece_twist} gives
+\[
+ M_d^{g_j}(\chi)=\frac1T
+ \left(\sum_{p\in S_j}\chi(p)\right)
+ \left(\sum_{m\le Y/d} C_{Y/d}(m)f_K(m)\chi(m)\right).
+\]
+The real length $y=Y/d$ is at most $s=q/d$. When $m=\lfloor y\rfloor\ge1$
+and $y$ is nonintegral, the weights of lengths $m,m+1$ combine to give
+$C_y$ with respective coefficients $m(m+1-y)/y$ and $(m+1)(y-m)/y$.
+Both lengths are at most $s$ and $2y$. For $y<1$ the sum vanishes.
+This is the passage from \lean{LongFourth.product_integer} to
+\lean{Ramare.product_real}.
+
+Take $k=2000(F+13+\Delta)$ in Section~\ref{app:taper}, using $3L$ for
+the logarithmic majorant since $s\le N^2$ eventually. The condition on
+prime products holds simultaneously for all retained groups because
+$(2L^F)^kL^R<N$ eventually. The product bound for this bin is
+$O(\varphi(s)P(Y/d)L^{1/1000})$ before division by $T^2$.
+Using $PY\le3TN$ and Cauchy--Schwarz over the $O(\log L)$ pieces gives
+\[
+ \sum_{\chi\ne\chi_0}|M_d^g(\chi)|^2
+ \ll\varphi(s)\frac qd\,\frac{L^{1/1000}(\log L)^2}{T}.
+\]
+The constant may depend on the tolerance but is independent of $N,d$.
+By \lean{Ramare.piece_bound}, \lean{Ramare.sum_bound} and
+\lean{Ramare.other_approx}, $E_1(g)\to0$, since
+$T\gg L^{8/2500}$ absorbs $L^{1/1000}(\log L)^3$.
+This proves \lean{Ramare.nonprincipal_approx}. Restore the omitted small
+primes by \lean{Ramare.extend_band}, let the approximation tolerance tend
+to zero for each fixed $R$, then let $R\to\infty$ in the discarded
+$36/R$ bound. This proves Theorem~\ref{thm:power}.
+
+Finally divide the centered label by $1+|R(b)|$. The mean square scales
+by its inverse square. For any two indices $0\le s,t<D$, one can use
+different fixed endpoints, bands and nonnegative exponents $v,v'$ on
+the two sides, with the same $B,b,D$. Thus \lean{Ramare.power_rectangle}
+proves \lean{Kernel.Rect.Valid} for these rectangles.
+
+\input{coarse}
+\input{amplifier}
+\input{reflection}
+\input{lagmass}
+\input{features}
+\input{gate}
+\input{sources}
 \end{document}

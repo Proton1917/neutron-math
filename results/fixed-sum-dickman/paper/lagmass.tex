@@ -1,0 +1,148 @@
+\section{Mean mass of short lags}\label{app:lagmass}
+
+The arithmetic approximation works away from zero lag. To remove this
+restriction we need a bound that remains summable down to lag one.
+We also need to sum the costs of many different boundary windows at
+the same lag. Both estimates follow by keeping the starting position
+out of the independent expectation.
+
+Use the candidate list and the notation $\overline G^\chi$ of
+Section~\ref{app:samplegraph}. Its last remainder factor is already
+averaged. We write $\overline G_r^\chi$ when the endpoint sets come
+from $r+1+iN$, and $\overline G^\chi(S)$ for an arbitrary family
+$S=(S_i)_{0\le i<M}$. A fixed coefficient $\chi$ can depend on
+$i,k,U,V$, but is held fixed as $r$ varies. Upstream names refer to
+\lean{OAI.JointDickman} in
+\href{https://github.com/openai/math/tree/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/NumberTheory/JointDickman}{OpenAI problem 012}.
+
+\begin{proposition}\label{prop:lagmass}
+There are absolute constants $K_1,K_2>0$ with the following property.
+Fix $L\ge1$, $0\le\tau\le1/1000$. For all sufficiently large $B$,
+uniformly for real $C$ and integers
+\[
+ 1\le M\le B,\quad N\ge1,\quad B^{50}\le\log N\le B^{100},
+ \quad H\ge0,\quad 1\le T\le e^{B/10},
+\]
+every $0\le\chi\le1$ satisfies, for $0\le i<k<M$ and $j=k-i$,
+\begin{equation}\label{eq:lag-edge}
+ \frac1N\sum_{r<N}\overline G_r^\chi(i,k)
+ \le \frac{K_1}{T}\Sigma(j)+\frac1{B^2},\qquad
+ \Sigma(j)=\prod_{p\mid j}(1+24/p).
+\end{equation}
+If also $T\le B^2$, then for every nonnegative integer $J$,
+\begin{equation}\label{eq:lag-total}
+ \frac1{MN}\sum_{r<N}\sum_{i<k,\ k-i\le J}\overline G_r^\chi(i,k)
+ \le K_2\frac JT.
+\end{equation}
+In particular, with $T=T_B$, $M=3T$, $H=0$, the mean forward mass
+per site for $j\le T/A$ is at most $K_2/A$ for any $A>0$. The full
+mass in both directions per site is at most $2K_2$.
+\end{proposition}
+
+\begin{proof}
+Write $\nu_B$ for the law of a subset of $\mathcal P_B$ formed with
+independent probabilities $1/p$. Put
+$\kappa=\E_{S\sim\nu_B}K(S)$, where $K(S)$ is the regular remainder
+weight. For the moment take independent $S_i\sim\nu_B$. If
+$\chi(e)=w(a,b,c)$, define
+\[
+ \begin{aligned}
+ \mathcal L_j(w)=\frac{\kappa}{B}\E_{S,R}\!
+ \sum_{\substack{U\subseteq S,\ V\subseteq R\\\text{admissible at lag }j}}
+ &A(b)K(S\setminus U) A(a)K(R\setminus V)\\[-2pt]
+ &{}\cdot A(c) w(a,b,c).
+ \end{aligned}
+\]
+Here $S,R$ are independent with law $\nu_B$, $b=m(U)$, $a=m(V)$,
+$c=(a-b)/j$, and only the admissible splits of
+Section~\ref{app:samplegraph} occur. The list is empty unless
+$H<j<T$. Restricting to the pair $(i,k)$ in the candidate matrix
+leaves exactly these splits. Neither the other sites nor the value of
+$i$ occurs in this sum. The two-coordinate marginal is $\nu_B\otimes\nu_B$,
+so $\E\overline G^\chi(S)(i,k)=\mathcal L_j(w)$.
+The precise identities are \lean{latentCandidateKernel_pair} in
+\lean{Amplification/CandidatePairSum.lean}, \lean{candidateMeanWeight_eq}
+in \lean{Amplification/IndependentRootMean.lean} and
+\lean{siteProduct_expectation_two} in \lean{Counting/SamplingMoments.lean}.
+Thus \lean{LagMass.independent_eq} gives a positive linear functional.
+In particular for a finite family of nonnegative weights,
+\begin{equation}\label{eq:lag-linear}
+ \sum_\ell \mathcal L_j(w_\ell)=\mathcal L_j\Bigl(\sum_\ell w_\ell\Bigr)
+ \le D\,\mathcal L_j(1)\quad\text{if}\quad \sum_\ell w_\ell\le D
+\end{equation}
+pointwise. This is why a count of boundary windows can be used before
+taking expectations.
+
+We give the inputs to the independent estimate explicitly.
+By \lean{independentRootMean_bounded} in
+\lean{Amplification/IndependentRootMean.lean},
+$\kappa\ll1$ uniformly in $L,\tau,C$. Indeed it is at most
+$\sqrt{R_B}\prod_{p\in\mathcal P_B}(1-1/(2p))$, bounded by the
+reciprocal-prime Mertens estimate. For a fixed first endpoint $S$,
+the sum of $A(b)K(S\setminus U)$ over admissible splits of that
+endpoint is at most $B$ since each surviving term is $B2^{-|S|}$.
+This is \lean{endpointSplitWeight_sum_le} in
+\lean{Amplification/EndpointRowEnvelope.lean}.
+
+For a fixed such $b$ all its prime factors exceed $Z$. If the row can
+contribute, set $q=\lceil b/(2T)\rceil$. The inequalities
+$Tc\le b\le2Tc$ give $q\le c<4q$ and $a\le2Tc\le e^{16B/5}$ for
+large $B$. Bound $A(c)$ by the coefficient weight $A_0(c)$ before
+the regularity test, and allow every quotient in this box. Thus for
+a given $a$ we can use the majorant
+\[
+ \sum_{q\le c'<4q}\ind_{\{a=b+jc',\,a\le e^{16B/5}\}}A_0(c').
+\]
+Set the majorant to zero if no $c$ can satisfy the size restrictions on
+$b,c$. By \lean{supportedEndpointTest_ge} and
+\lean{supportedEndpointTest_mean_bound} in
+\lean{Amplification/EndpointConditionalMean.lean}, its sum against
+$A(a)K(R\setminus V)$ over the regular splits at the second endpoint,
+averaged over $R$, is $\ll\Sigma(j)/T$. These estimates use
+\lean{fordUpperSieveInput} and \lean{primeReciprocalMertensInput}
+with $j\ne0$, $1\le T\le e^{B/10}$ and the roughness of $b$ just verified.
+Multiplying by $\kappa/B$ and summing over $U$ proves
+$\mathcal L_j(1)\le K_1\Sigma(j)/T$. Positivity extends the bound
+to all $\chi\le1$ by comparison with the constant one. This is
+\lean{latentCandidateKernel_forward_mean} in
+\lean{Amplification/CandidateConditionalMean.lean}.
+
+It remains to transfer this estimate to step $N$. The absolute sum
+of entries at any fixed configuration is at most $2M^2B^2$ by
+\lean{candidate_kernels_polynomial_mass} in
+\lean{Probability/CandidateKernelMass.lean}. Indeed the candidate count
+is at most $M^2B^2$, each term is at most one, and each contributes
+twice. Apply the sampling comparison to the single test
+$F(S)=B^2\overline G^\chi(S)(i,k)$. It depends only on the site sets
+and is bounded by $2B^6\le 2B^{10}$. The cost from the actual interval
+to a full period of step one is at most $1/2$ for large $B$ by
+\lean{Feature.site_gap}, or directly by Theorem~\ref{thm:samplegraph}
+after dividing $F$ by two. In the period every prime exceeds $M$,
+so the $M$ possible hits are disjoint. The independent-site replacement
+costs at most $4/B$ by \lean{arithmeticSquareMean_pattern_comparison}
+in \lean{Amplification/ArithmeticPatternMeans.lean}, with test bound
+$2B^{10}$ and $M\le B^2$. Dividing by $B^2$ gives
+\begin{equation}\label{eq:lag-gap}
+ \left|\frac1N\sum_{r<N}\overline G_r^\chi(i,k)
+       -\E\overline G^\chi(S)(i,k)\right|\le B^{-2}.
+\end{equation}
+This proves \eqref{eq:lag-edge}. In particular the independent term in
+\eqref{eq:lag-gap} is $\mathcal L_j(w)$ for the three-argument weight,
+even when a different fixed $w$ is used for each pair.
+
+Finally
+$\sum_{1\le j\le J}\Sigma(j)\le J\prod_{p\le J}(1+24/p^2)\le Je^{24}$
+by expanding over squarefree divisors and using
+$\sum_{n\ge2}n^{-2}\le1$. This is the first moment of
+\lean{singularFactor_nat_moment} in \lean{Amplification/SingularFactor.lean}.
+In a fixed row $i$ each positive lag occurs at most once. Summing
+\eqref{eq:lag-edge} costs at most
+$K_1 e^{24}J/T+J/B^2\le(K_1e^{24}+1)J/T$ per row.
+This proves \eqref{eq:lag-total}. The kernel is symmetric with zero
+diagonal and vanishes for $|k-i|\ge T$. Double the forward bound at
+$J=T$ for the last claim. The prescribed choice $3T_B\le B$ holds
+eventually, and the smooth weight
+$w(a,b,c)=\phi(\log c/B)\phi(a/(T_Bc))\phi(b/(T_Bc))$
+lies in $[0,1]$. These are \lean{LagMass.sample_gap},
+\lean{LagMass.total_le} and \lean{LagMass.amplifier_mass}.
+\end{proof}

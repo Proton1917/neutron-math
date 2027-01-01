@@ -1,6 +1,6 @@
-# 固定和值的联合 Dickman 均值与下密度
+# 固定和值的联合 Dickman 定律
 
-[Lean 库入口](PrescribedSum.lean) · [原命题](Law.lean) · [公理检查](Audit.lean) · [主定理检查](Goal.lean) · [English paper](paper.pdf) · [中文论文](paper_zh.pdf) · [双语源码](paper/)
+[English paper](paper.pdf) · [中文论文](paper_zh.pdf) · [双语源码](paper/) · [主定理](Joint.lean) · [题面](Law.lean) · [均值与归约](PrescribedSum.lean) · [核验](check.sh)
 
 对每个正整数 $`N`$，记 $`P^+(n)`$ 为最大素因子，约定 $`P^+(1)=1`$。固定 $`0\le u\lt v\le1`$ 和 $`a,b\gt0`$，定义
 
@@ -8,14 +8,54 @@
 F_N=\frac{1}{N}\#\lbrace n\in\mathbb N : uN\lt n\lt vN,\ P^+(n)\le N^a,\ P^+(N-n)\le N^b\rbrace .
 ```
 
-令 $`\rho`$ 为逐段积分递推定义的 Dickman 函数，记 $`c=(v-u)\rho(1/a)\rho(1/b)`$。沿所有正整数取平均，每一项保留自己的窗口和幂阈值。Lean 无条件证明了
+将两个条件都改为严格大于相应阈值，所得计数除以 $`N`$ 记为 $`G_N`$。令 $`\rho`$ 为逐段积分递推定义的 Dickman 函数，记 $`c=(v-u)\rho(1/a)\rho(1/b)`$。[定理 1.1](paper_zh.pdf) 沿全体正整数取极限，允许奇数和偶数，也允许和值有任意素因子。两个指数和区间端点先固定，再令 $`N`$ 趋于无穷。
+
+```math
+\begin{aligned}
+ F_N&\longrightarrow c,\\
+ G_N&\longrightarrow (v-u)(1-\rho(1/a))(1-\rho(1/b)).
+\end{aligned}
+```
+
+[Joint.lean](Joint.lean) 的 `FixedSum.joint_law` 具有 [`FixedSum.JointLaw`](Law.lean) 的确切类型，覆盖 $`0\lt a,b\lt1`$。`FixedSum.joint_distribution` 和 `FixedSum.upper_distribution` 给出上述两式，包括任一指数至少为一的情形。主定理没有附加解析前提。
+
+当 $`1/2\le a,b\lt1`$ 时，第二式的极限等于 $`(v-u)\log(1/a)\log(1/b)`$。取 $`u=1/3`$、$`v=1/2`$、$`a=b=389/500`$，得到
+
+```math
+\frac16\log^2(500/389)=0.0105025726\ldots\gt\frac1{100}.
+```
+
+因此每个充分大的正整数 $`N`$ 都有超过 $`N/100`$ 个不同的较小加数满足两端的严格下界。见 `FixedSum.central_778` 和[整数分解](../large-prime-factors/)。`FixedSum.near_one` 还允许两端都用 $`N^{1-\epsilon}`$，其中 $`0\lt\epsilon\le1/2`$ 固定，起点可依赖于它。结论没有给出数值起点。
+
+## 为什么能逐个处理和值
+
+取同一行的两个位置 $`dm,em`$，令 $`d-e=jc\gt0`$，且 $`c`$ 整除两个互补加数。给定阈值后，所选系数的素因子最终都在阈值以下。于是对互补加数乘除这些系数，光滑性不变，且
+
+```math
+ z=e\frac{N-dm}{c},\qquad z'=d\frac{N-em}{c},\qquad z'-z=jN.
+```
+
+两个位置落在模 $`N`$ 的同一余类上。证明对每个 $`N`$ 的这些余类求均方，整个过程中始终固定该和值。
+
+| 数学步骤 | Lean 入口 |
+|---|---|
+| 中心化相关与联合定律等价，按除数分行并展开平方 | [Equivalence](Equivalence.lean) · [Transfer](Transfer.lean) · [DivisorWeights](DivisorWeights.lean) |
+| 正则筛选对一阶矩的损失、二阶矩界及不同尺度的混合矩 | [AmplifierMoments](AmplifierMoments.lean) · [AmplifierCross](AmplifierCross.lean) · [AmplifierScales](AmplifierScales.lean) |
+| 模固定倍数 $`DN`$ 的余类均方，含非互素余类 | [ProofAP](ProofAP.lean) · [FeatureSite](FeatureSite.lean) |
+| 整除和值的素数、异常行和反射图的周期取样 | [ReflectedBad](ReflectedBad.lean) · [ReflectSample](ReflectSample.lean) · [ReflectLatent](ReflectLatent.lean) |
+| 短位移总质量、开区间端点和有限个矩形的平均割范数误差 | [LagMass](LagMass.lean) · [GateMean](GateMean.lean) · [GateTransfer](GateTransfer.lean) · [FeatureGrid](FeatureGrid.lean) |
+| 先选网格和正则参数，再选尺度数，推出主定理 | [Grid.amplifier_graph](GateApprox.lean) · [joint_of_amplifier](AmplifierJoint.lean) · [joint_law](Joint.lean) |
+
+[OpenAI 第 012 项](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/NumberTheory/JointDickman/PaperMain.lean) 处理相邻整数。此处反射后的步长为 $`N`$，需要另外控制整除和值的素数、移动窗口和增长模数。独立模型、割范数和抽样定理的上游版本、许可证及适配范围见 [DickmanModel](../../libraries/DickmanModel/)。非主特征估计使用 [PrimeEstimates](../../libraries/PrimeEstimates/) 和 [ERH](../../libraries/ERH/) 中已证明的狄利克雷临界线定理。
+
+## 一条独立的平均证明
+
+对所有正整数取平均时，每一项保留自己的窗口和幂阈值。先固定第一个加数，第二个加数就遍历一个整数区间。由一维光滑数定律可以独立推出
 
 ```math
 \lim_{X\to\infty}\frac1X\sum_{N=1}^{X}F_N=c,\qquad
 \lim_{X\to\infty}\frac1{X^2}\sum_{N=1}^{X}NF_N=\frac{c}{2}.
 ```
-
-## 联合均值与下密度
 
 | Lean 入口 | 结论 |
 |---|---|
@@ -32,24 +72,63 @@ F_N=\frac{1}{N}\#\lbrace n\in\mathbb N : uN\lt n\lt vN,\ P^+(n)\le N^a,\ P^+(N-n
 
 ## 逐点判据
 
-**逐点联合极限仍待证明。** [原命题](Law.lean) 要求对 $`0\lt a,b\lt1`$ 证明 $`F_N\to c`$。[主定理检查](Goal.lean) 要求存在类型恰为 `FixedSum.JointLaw` 的定理 `FixedSum.joint_law`，并递归核对其公理依赖。
+[FixedThreshold.lean](FixedThreshold.lean) 的 `Average.limit_iff_noDrop` 给出一个等价条件。令 $`C_N(M)`$ 的窗口、归一化和反射取 $`M`$，但阈值仍用 $`N^a,N^b`$。对每个 $`\epsilon\gt0`$，存在 $`\delta\gt0`$，使所有充分大的 $`N`$ 和所有 $`N\le M\le(1+\delta)N`$ 同时满足
 
-[FixedThreshold.lean](FixedThreshold.lean) 的 `Average.joint_iff_noDrop` 给出原命题的等价条件。记 C(N,M) 为阈值取 N 的幂、窗口和归一化取 M、两个坐标为 n 与 M−n 的联合比例。对每组参数及每个 $`\epsilon\gt0`$，需证明存在 $`\delta\gt0`$，使所有充分大的 N 和所有 N ≤ M ≤ (1+δ)N 同时满足 C(N,N) ≤ C(N,M)+ε。等价关系使用了联合均值、[单侧 Tauber 定理](SlowDecrease.lean) 和阈值变化的统一上界。第二坐标平移导致的相关变化仍待控制。
+```math
+ C_N(N)\le C_N(M)+\epsilon .
+```
 
-## 截断权与剩余条件
+等价关系使用联合均值、[单侧 Tauber 定理](SlowDecrease.lean) 和阈值变化的统一上界。[`FixedSum.no_drop`](Joint.lean) 将已证的逐点极限代入，得到任意固定正指数下的这条不等式。
+
+## 截断权与矩估计
 
 取实尺度 B 趋于无穷且最终满足 B 的 50 次方至多为 log N。用 B 的 0.32 次方下取整作为行长参数 T。筛选保留的整数由给定素数区间内的整除标记决定。截断函数 ρ、ψ 非负有界，ρ 在大于 2 处为零。这里的 ρ 是 Lean 结构内的字段名，区别于题面中的 Dickman 函数。记 ρ 的上界为 D₀。双除数和在 n 的除数 j 与 N−n 的除数 c 上求和，要求 j、c 均与 N 互素且 $`Tc\lt j\lt 2Tc`$。
 
 `Truncated.uniform_means` 给出统一行质量估计所需的两个上界，常数为 U₀ = √320 + 640、V₀ = D₀√640。`Scheme.cap` 给出截断系数上界 B 的 0.159 次方。`Estimates.arithmetic` 将它们代入实际行权，配合二阶矩假设得到对角项衰减。
 
-对每组阈值、窗口和精度 $`\delta\gt0`$，`Truncated.Estimates` 要求在 N 趋于无穷之前选定非空有限尺度集 J、权函数族与常数。[IndependentEstimates.lean](IndependentEstimates.lean) 的 `Truncated.joint_of_independent` 将实际窗口上的矩条件进一步转到独立模型。完整构造仍待完成。
+对每组阈值、窗口和精度 $`\delta\gt0`$，`Truncated.Estimates` 要求在 N 趋于无穷之前选定非空有限尺度集 J、权函数族与常数。[IndependentEstimates.lean](IndependentEstimates.lean) 的 `Truncated.joint_of_independent` 将实际窗口上的矩条件进一步转到独立模型。[AmplifierJoint.lean](AmplifierJoint.lean) 给出满足两项条件的构造。
 
 - **双除数矩。** 在独立周期模型中证明各尺度一阶矩的下极限至少为 d−η、二阶矩的上极限至多为 P，不同尺度乘积均值的上极限至多为 d²+ε。要求 $`d\gt0`$、ε ≥ 0，且 $`(1+|\rho(1/b)|)^2(\epsilon+2d\eta+P/|J|)\lt(d\delta/2)^2`$。
 - **反射图核逼近。** 对每个尺度证明 `Kernel.Approximable`，满足 $`3\xi\lt(d\delta/2)^2/(U_0V_0)`$。这包含实际图和矩形展开的平均割范数误差，以及每个矩形两侧带权序列的等差数列均方条件。
 
 [Twin.lean](Twin.lean)、[TwinLoss.lean](TwinLoss.lean) 量化两端记录与独立周期的偏差。[Splitting.lean](Splitting.lean)、[SplitMoments.lean](SplitMoments.lean) 把双除数权写成均匀分拆期望，并控制实际一阶、二阶和混合矩与独立模型的差。异尺度乘积共用相同的两份记录。[HitTail.lean](HitTail.lean) 证明命中数尾部的截断引起的误差趋于零。
 
-[AllCharacters.lean](AllCharacters.lean) 证明一般模数的非主特征四阶矩上界。对常权，四阶矩之和至多为 1024 φ(s)(1+log s)²² Y²。[TaperTransfer.lean](TaperTransfer.lean) 借助离散分部求和转到实际除数系数的特征部分和。[TaperProduct.lean](TaperProduct.lean) 中的 product_taper 只在素数特征和较大的子集上要求 PrefixBound。对实际系数证明该界及将线性截断估计用于完整图权仍待完成。
+[AllCharacters.lean](AllCharacters.lean) 证明一般模数的非主特征四阶矩上界。对常权，四阶矩之和至多为 1024 φ(s)(1+log s)²² Y²。[TaperTransfer.lean](TaperTransfer.lean) 借助离散分部求和转到实际除数系数的特征部分和。[TaperProduct.lean](TaperProduct.lean) 中的 product_taper 只在素数特征和较大的子集上要求 PrefixBound。[PrefixBound.lean](PrefixBound.lean) 在下述条件下对全体非主特征给出所需上界。
+
+## 固定公差倍数下的余类均方
+
+固定正整数 $`D`$、实数 $`l\le u`$、$`b\gt0`$、$`v\ge0`$。令 $`L=\log N`$，允许实尺度 $`B=B(N)`$ 随和值改变，最终满足 $`L^{1/100}\le B\le L^{1/50}`$。记 $`T=\lfloor B^{8/25}\rfloor`$、$`q=DN`$。对每个 $`N`$，取 $`p\le\exp(4B)`$ 中任一段连续的素数 $`\mathcal A_N`$，也可取空集。令
+
+```math
+h_N(n)=\left(\mathbf 1_{\lbrace P^+(n)\le N^b\rbrace}-\rho(1/b)\right)
+\prod_{\substack{p\in\mathcal A_N\\p\mid n}}\frac{1+p^{-v/B}}{2}.
+```
+
+[Ramare.power_ap](ProofAP.lean) 证明
+
+```math
+\lim_{N\to\infty}\frac1{DN}\sum_{r=1}^{DN}
+\left|\frac1T
+\sum_{\substack{1\le n\le3TN\\ n\equiv r\pmod{DN}\\ l\le n/(TN)\lt u}}
+h_N(n)\right|^2=0.
+```
+
+每个 $`N`$ 都平均全部余类，包含与模数不互素的余类。该式不保证指定余类上的消去。取空集即 [Ramare.plain_ap](ProofAP.lean)。将两端标记分别除以 $`1+|\rho(1/b)|`$，得到 [Ramare.power_rectangle](ProofAP.lean) 的 `Kernel.Rect.Valid`。两侧共用 $`B,b,D`$，可以使用不同的固定半开区间、素数区间及非负参数 $`v,v'`$，两个行指标可任取 $`0\le s,t\lt D`$。
+
+### 证明中的参数和依赖
+
+1. [Spectrum.ap_of_approx](APCriterion.lean) 允许对主特征和非主特征各自选择均方逼近。对每个固定 $`R\gt0`$，先保留 $`d=\gcd(r,DN)\le L^R`$ 的组，舍去部分代价最终至多为 $`36/R`$。由 [Ramare.crop_error](RamareSmallBand.lean)，暂删 $`p\lt\exp(B/\log B)`$ 在归一化误差中至多损失 $`9(1+|\rho(1/b)|)^2v/(D\log B)`$。
+2. [PrimeAPMainBand.lean](PrimeAPMainBand.lean) 给出乘积权的倒数和界。[RamareTruncation.lean](RamareTruncation.lean) 将辅助除数展开截到固定阶 $`K`$，均方损失为 $`O_{b,v}(4^{-K})`$。主特征按 [PrimeAPMainScale.lean](PrimeAPMainScale.lean) 检查各余因子长度，取 $`H=1`$、$`V=L^2`$、$`Z=\lceil\exp((c_0+1)(\log L)^2)\rceil`$，其中 $`c_0=\exp(2)(3+1/\log 2)`$。[PrimeAPMainErrors.lean](PrimeAPMainErrors.lean) 将三项误差统一控制为 $`O_b((\log L)^3/L)`$。由 [Ramare.principal_fixed](PrimeAPMainLimit.lean) 得固定阶的极限，再由 [Ramare.prime_approx](PrimeAPMain.lean) 处理整个乘积。
+3. 非主特征使用 [LongFourth.prefix_logarithmic](PrefixBound.lean)。若 $`b\gt0`$、$`K`$ 固定，辅助权在素数区间上的值和整数总变差由 $`W\ge1`$ 控制，$`1\le s\le X`$、$`1\le Y\le\min(X,N^2)`$，则模 $`s`$ 的每个非主特征和所有 $`1\le d\le Y`$ 满足
+
+```math
+\left|\sum_{\ell_i\le d}\beta_i\chi(\ell_i)\right|^2
+\le C_{b,K,W}\,d(1+\log X)^{8(\lfloor 2/b\rfloor+K)+2}.
+```
+
+这里 $`\ell_i,\beta_i`$ 是 [Principal.lean](Principal.lean) 的 `pairDivisor` 和 `pairCoeff`。解析输入来自 [OpenAI 第 384 项的固定版本](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/FormalConjectures.lean) 中的 `OAI.NumberTheory.GRH.generalized_riemann_hypothesis`。`PrimeEstimates.dirichlet_line` 通过导子推广到一般特征。`PrimeEstimates.LogPolynomialKernel`、`LogPolynomialShift`、`LogPolynomial` 中的移线、素数幂扣除及分部求和给出 `PrimeEstimates.log_polynomial`。[PrefixProducts.lean](PrefixProducts.lean) 用初等对称多项式分别处理两段素数，再对乘积作一次 Mellin 反演。[PrefixTaper.lean](PrefixTaper.lean) 将前缀估计代入线性截断的乘积界，无需另设 `PrefixBound`。
+
+4. 每条数列仅有 $`O(T)`$ 项。为控制对数损失，[RamarePrimes.lean](RamarePrimes.lean) 选取 $`L^2\lt p\le L^F`$、$`p\nmid DN`$ 的短素因子，再以 [Ramare.fixed_approximation](RamareAsymptotics.lean) 用 $`O(\log L)`$ 个线性截断项逼近原区间。精度给定后即固定 $`K,F`$ 和分段比例。[OtherTaper.lean](OtherTaper.lean) 处理实截断长度，[OtherPiece.lean](OtherPiece.lean) 分解单段特征和，[OtherSum.lean](OtherSum.lean) 合并各段。由 [Ramare.other_approx](OtherLimit.lean) 得逼近序列的非主特征贡献为 $`O(L^{1/1000}(\log L)^3/T)`$，其中常数可依赖精度。[Ramare.nonprincipal_approx](RamareAP.lean) 和 [APBridge.lean](APBridge.lean) 把极限转回原序列。最后令 $`R\to\infty`$。
 
 ## 反射图与余类均方
 
@@ -66,33 +145,21 @@ F_N=\frac{1}{N}\#\lbrace n\in\mathbb N : uN\lt n\lt vN,\ P^+(n)\le N^a,\ P^+(N-n
 | 主特征归一化比较、可逆余类计数、半开区间端点与截断权的主特征总界 | [Principal.lean](Principal.lean)、[Channel.lean](Channel.lean) 中的 normalized_comparison、column_eq、actual_principal。[ThresholdVariation.lean](ThresholdVariation.lean) 中的 dickman_principal_error 在余因子长度的对数比接近 1 时给出显式误差界 |
 | 实际双除数和、行权、标记与对角项 | [DivisorWeights.lean](DivisorWeights.lean) 中的 weight_eq、supported、diagonal。对角衰减以有效行权、系数界及二阶矩上界为前提 |
 | 素数区间的欧拉乘积双边界、截断权部分和与调和和估计 | [EulerHalf.lean](EulerHalf.lean)、[EulerBand.lean](EulerBand.lean)、[Mass.lean](Mass.lean)、[TruncatedModel.lean](TruncatedModel.lean) 中的 band_eventually、means、uniform_means |
-| 特征和二阶矩、素数特征和偶数阶矩、两因子乘积的截断估计 | [Orthogonality.lean](Orthogonality.lean)、[PrimeMoment.lean](PrimeMoment.lean)、[Moments.lean](Moments.lean)。product_bound 仍要求另一因子在指定特征子集上的第四矩上界 |
+| 特征和二阶矩、素数特征和偶数阶矩、两因子乘积的截断估计 | [Orthogonality.lean](Orthogonality.lean)、[PrimeMoment.lean](PrimeMoment.lean)、[Moments.lean](Moments.lean)。`product_bound` 采用 [AllCharacters](AllCharacters.lean) 和 [TaperProduct](TaperProduct.lean) 中的第四矩与截断估计 |
 | 由多尺度矩估计、支撑条件和图核逼近推出联合极限 | [Amplification.lean](Amplification.lean)、[Reduction.lean](Reduction.lean)、[Blocks.lean](Blocks.lean)、[Kernel.lean](Kernel.lean)、[Bridge.lean](Bridge.lean)、[Transfer.lean](Transfer.lean) |
-| 在中央区间，两端最大素因子同时超过 N 的 0.778 次方的位置最终超过 N/100 个 | [Tails.lean](Tails.lean) 中的 central_778_of_joint，前提是完整联合极限 |
-
-[OpenAI 第 012 项的 Lean 定理](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/NumberTheory/JointDickman/PaperMain.lean) 处理相邻整数。这里按固定和值反射后，行内两个位置相差 jN。矩形展开要求控制模 DN 的全部余类均方，其中 D 固定。由 ap_iff_limits，只需对每个固定 $`R\gt0`$ 控制最大公因数不超过 (log N) 的 R 次方的部分，分母仍取 DN。非主特征部分缺少实际长因子在指定特征集合上的第四矩估计。把采样界用于实际图时，还需验证候选边数量、查询限制、观测上界和异常边误差。外部论文及程序输出均未作为 Lean 前提引入。
+| 在中央区间，两端最大素因子同时超过 N 的 0.778 次方的位置最终超过 N/100 个 | [Tails.lean](Tails.lean) 中的 central_778_of_joint，将 [Joint.lean](Joint.lean) 的 `joint_law` 代入即得无条件推论 |
 
 ## 复核
 
-依赖为 [Lean 4.36.0](lean-toolchain)、[Mathlib fc4f59e577fe](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842)、Git 和 Python 3。传递依赖锁定在 [lake-manifest.json](lake-manifest.json)。安装 elan 后，在本目录运行
+使用 [Lean 4.36.0](lean-toolchain)、[Mathlib fc4f59e577fe](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842)、Git 和 Python 3。保留仓库的相对目录结构，[Lake 配置](lakefile.toml) 和[依赖清单](lake-manifest.json) 引用同仓库的三个库。安装 elan 后在本目录运行
 
-~~~sh
+```sh
 lake exe cache get
-./check.sh --lemmas
-~~~
+./check.sh
+```
 
-该命令编译全部项目模块，打印命题和前提，逐声明追溯公理依赖，运行独立的[小规模换元核对](checks/reflection.py)，再由 [replay.py](checks/replay.py) 为各模块分别启动独立的 leanchecker 进程，默认并行度为 3，可用 REPLAY_JOBS=1 串行运行。公理白名单仅含 `propext`、`Classical.choice`、`Quot.sound`。审计覆盖 82 个项目模块中的 2023 个声明，其中包括 1518 个定理声明及自动生成的证明。Python 的数值核对仅覆盖有限样例。
+已有编译缓存时可以省略第一行。[核验脚本](check.sh) 构建 `Joint` 及全部导入。[Goal.lean](Goal.lean) 直接在整数窗口上检查任意正指数的极限，同时核对 `FixedSum.joint_law` 的类型及公理。[Audit.lean](Audit.lean) 逐声明检查本项目及所导入的 `DickmanModel`、`PrimeEstimates`、`OAI`、`PEqualNP` 模块，公理只允许 `propext`、`Classical.choice` 和 `Quot.sound`。随后运行[换元样例](checks/reflection.py)，最后用 `leanchecker --fresh -v Joint` 从新环境重放入口及其导入。上游适配库可能给出弃用提示和模块制式警告。
 
-单独运行 `./check.sh` 还会检查逐点主定理。当前输出 `OPEN FixedSum.joint_law`，退出码为 3。
+`./check.sh --lemmas` 保留同样的题面和公理检查，改为用 [replay.py](checks/replay.py) 分别重放本项目的模块。可用 `REPLAY_JOBS=1` 串行运行，或用 `FRESH=1` 强制全依赖重放。
 
-需要从空环境重放库入口和所有导入的依赖时，可以运行
-
-~~~sh
-FRESH=1 ./check.sh --lemmas
-~~~
-
-[英文源码](paper/paper.tex)与[中文源码](paper/paper_zh.tex)使用 XeLaTeX、ctex、TeX Gyre Heros 和中文字体。支持 Noto CJK、宋体与黑体，或 TeX Live 的 Fandol。在成果目录运行以下命令，生成[英文论文](paper.pdf)和[中文论文](paper_zh.pdf)。
-
-~~~sh
-./paper/build.sh
-~~~
+[英文源码](paper/paper.tex)与[中文源码](paper/paper_zh.tex)使用 XeLaTeX、ctex、TeX Gyre Heros 和中文字体。支持 Noto CJK、宋体与黑体，或 TeX Live 的 Fandol。在成果目录运行 `./paper/build.sh`，生成[英文论文](paper.pdf)和[中文论文](paper_zh.pdf)。

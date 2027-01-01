@@ -1,12 +1,11 @@
 """Run each project's module in its own leanchecker process."""
 import os
-import re
 import subprocess
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-entry = Path("PrescribedSum.lean")
-modules = re.findall(r"^public import (\w+)$", entry.read_text(), re.M) + [entry.stem]
+modules = sorted(path.stem for path in Path(".").glob("*.lean")
+                 if path.stem not in {"Goal", "Audit"})
 env = dict(os.environ, LEAN_NUM_THREADS="1")
 
 

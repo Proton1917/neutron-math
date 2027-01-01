@@ -1,0 +1,54 @@
+\subsection{Coarse logarithmic intervals as rectangle weights}
+
+Here $B$ is an integer. Use $\mathcal P_B$ from Section~\ref{app:weights},
+and fix a positive integer $m$. Set $\lambda=5/(2m)$. For $0\le d<m$ let
+\[
+ J_d=(1/2+d\lambda,\,1/2+(d+1)\lambda].
+\]
+For a set $S\subseteq\mathcal P_B$ form $Y$ by retaining each prime of
+$S$ independently with probability $1/2$. Write
+\[
+ G_{B,d}(S)=\Pr\left\{\frac1B\sum_{p\in Y}\log p\in J_d\,\middle|\,S\right\},
+ \qquad S_B(n)=\{p\in\mathcal P_B:p\mid n\}.
+\]
+This probability is $\lambda$ times \lean{primeCoarseFeature} by
+\lean{primeCoarseFeature_eq_average}. Upstream names refer to \lean{OAI.JointDickman} in
+\href{https://github.com/openai/math/tree/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/NumberTheory/JointDickman}{OpenAI, family 012}.
+
+\begin{corollary}\label{cor:coarse}
+Under the conditions of Theorem~\ref{thm:power} with integer scales,
+the same mean square tends to zero when $W_{\mathcal A,v}(n)$ is replaced
+by $G_{B,d}(S_B(n))/(1+|R(b)|)$.
+\end{corollary}
+
+\begin{proof}
+Let $S$ include each $p\in\mathcal P_B$ independently with probability $1/p$.
+The upstream theorem \lean{primeCoarseFeature_laplace_approximation}
+in \lean{Analysis/CoarseLaplaceApproximation.lean} gives, for every
+$\delta>0$, one polynomial $P$ independent of $B$ such that, eventually,
+\[
+ \E_S\left|\lambda^{-1}G_{B,d}(S)-
+ \sum_{j=0}^{\deg P}P_j\prod_{p\in S}\frac{1+p^{-j/B}}2\right|^2<\delta.
+\]
+It uses the squarefree estimates \lean{squarefreeSelbergDelangeInput} and
+\lean{squarefreeCharacterEstimateInput}, together with
+\lean{primeReciprocalMertensInput} and \lean{primeProductMertensInput}.
+These are supplied as proved declarations in \lean{Feature.coarse_ap_bound}.
+
+The interval of length $3TN$ is generally much shorter than the full
+period. Query just the zero class at every prime, with no second round.
+By Section~\ref{app:sampling} and the exact CRT identity
+\lean{uniform_prime_site_mean}, \lean{Feature.site_mean_gap} gives
+\[
+ \left|\frac1X\sum_{n=1}^X f(S_B(n))-\E_S f(S)\right|\le4V\exp(-B)
+ \qquad (N\le X^2,\ |f|\le V).
+\]
+Apply this with $X=3TN$ to the squared error above, taking
+$V=(1/\lambda+\sum_j|P_j|)^2$. After multiplication by the normalized
+centered label and $\lambda$, the progression mean square of the error
+is at most $9\lambda^2(\delta+4V\exp(-B))/D$. Each term of the polynomial
+has vanishing progression mean square by Theorem~\ref{thm:power}. The
+finite sum has the same property by Cauchy--Schwarz. First take $N$ to
+infinity with $P$ fixed, then let $\delta$ decrease to zero. This proves
+the corollary via \lean{Feature.feature_ap}.
+\end{proof}

@@ -1,0 +1,224 @@
+\section{固定网格上的有限矩形逼近}\label{app:features}
+
+沿用第~\ref{app:samplegraph} 节的记号。固定整数 $L\ge10000$、$A\ge1$，令
+\[
+ T=\lfloor B^{8/25}\rfloor,\qquad H=\lfloor T/A\rfloor,\qquad M=3T.
+\]
+对 $w>0$、$|\sigma|\le3$ 定义
+\[
+ \rho_{w,\sigma}(y)=\frac{\min(\sigma+w,\max(\sigma,y))-\sigma}{w},
+ \qquad
+ \chi^\sigma(e)=\phi(\log c/B)\phi(a/(Tc))\phi(y_e)\rho_{w,\sigma}(y_e).
+\]
+记 $\overline G_r^\sigma$ 为根权已取均值、系数为 $\chi^\sigma$ 的矩阵，
+只保留 $H<j<T$ 的位移。这一截断函数就是
+\href{https://github.com/openai/math/tree/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/NumberTheory/JointDickman}{OpenAI 第 012 项}
+的 \lean{rampedCandidateCutoff}。本节所引上游声明均在该版本的
+\lean{OAI.JointDickman} 名字空间内。
+
+给定正整数 $m$，令 $\nu(i)=\lfloor mi/T\rfloor$。对两个函数
+$f,g\colon\mathbb N^2\to[-3,3]$，定义
+\[
+ \mathcal G_r^{f,g}(i,k)=
+ \overline G_r^{f(\nu(i),\nu(k))}(i,k)-
+ \overline G_r^{g(\nu(i),\nu(k))}(i,k),\qquad 0\le i,k<M.
+\]
+块外补零。网格坐标有序，两个函数都无须对称。
+
+\begin{theorem}\label{thm:grid}
+存在只依赖于 $L,A$ 的 $0<\tau\le1/1000$，使得对上述任意 $m,w$、
+任意 $\xi>0$ 及上述任意 $f,g$，存在 $C_0\ge0$，使以下结论对每个固定的
+$C\ge C_0$ 成立。若整数尺度 $B=B(N)$ 最终满足
+$B^{50}\le\log N\le B^{100}$，且 $\beta>0$，则 $\mathcal G^{f,g}$
+满足误差为 $\xi$ 的 \lean{Kernel.Approximable} 条件，两侧均用归一化标记
+$(S_\beta(N,n)-R(\beta))/(1+|R(\beta)|)$。
+\end{theorem}
+
+\subsection{实际位置上的单阈值估计}
+
+令 $X=(X_i)_{i<M}$ 为 $\mathcal P_B$ 的独立随机子集族，每个 $X_i$
+对各素数独立地以概率 $1/p$ 取入。将 $\overline G_r^\sigma$ 的端点集合
+换成 $X_i$，得到矩阵 $K^\sigma(X)$。在同一组集合上计算
+\lean{countingSiteModel}，记所得矩阵为 $J^\sigma(X)$。
+模型参数包括四元多项式 $P$，以及按多重指标 $d$ 编号的实数列
+$c_d$、非负整数 $D_d$ 和正整数 $m_d$。展开中只用到 $P$ 的支撑内的指标。
+在实际集合 $S_B(r+iN+1)$ 上求值得到的模型矩阵记为 $J_r^\sigma$。
+
+\begin{lemma}\label{lem:rampsample}
+可按定理~\ref{thm:grid} 选取 $\tau$，使得对任意 $w,\delta>0$，
+存在模型参数和 $C_0\ge0$，其中每个 $c_d(0)$ 都等于
+\lean{squarefreeLeadingConstant} 在 $1/2$ 处的值。对充分大的 $B$，
+所有 $C\ge C_0$、上述范围内的正整数 $N$ 和 $|\sigma|\le3$，均有
+\begin{equation}\label{eq:rampsample}
+ \frac1N\sum_{r<N}\|\overline G_r^\sigma-J_r^\sigma\|_\square\le\delta .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+在
+\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/NumberTheory/JointDickman/Counting/CountingSampling.lean}{\lean{Counting/CountingSampling.lean}}
+的 \lean{counting_sampling} 中取 $\eta=1/(2A)$，$\tau$ 的上限取
+$1/1000$。该定理先选 $\tau$，再指定 $w$ 和所需精度。精度取 $\delta/2$，
+并取 $c_1=3/2$、$U_1=3$。事实上，最终有
+\[
+ \eta T\le H,\quad T\le M,\quad
+ \tfrac32 B^{8/25}\le M\le3B^{8/25},\quad T\lceil B^{2/5}\rceil\le B .
+\]
+前三条分别由 \lean{counting_block_scale} 取参数 $A$ 和 $3$ 得到，
+最后一条由 \lean{countingMajorDenominator_valid} 得到。
+对辅助上界 $U,V$，分别将相应的有限个二进尺度截断值与
+$\prod_{p\in\mathcal P_B}p$、$\lfloor\exp(2B)\rfloor$ 一起取最大值即可。
+这两个上界对 $N$ 没有附加要求。
+
+说明这里独立取样的作用。记 $E=K^\sigma-J^\sigma$。
+由 \lean{counting_block_test}，对绝对值不超过一的检验函数有
+\[
+ \frac1M\left|\E\sum_{i,k} E(X)_{ik}v_i(X_i)t_k(X_k)\right|
+ \le 2\exp(24)\bigl(e_B+K_0\exp(-C/10)+s\bigr),\qquad e_B\to0 .
+\]
+绝对值由对 $v$ 和 $-v$ 分别应用单侧界得到。取
+$s=\delta/(24\exp(24))$，令括号内前两项各不超过 $s$，
+右侧即至多为 $\delta/4$。此处每个检验函数只读所在位置的集合。
+为了允许割范数中的最优符号依赖于整块观测，\lean{sampling_lag_model}
+用到 $K^\sigma$ 的条件行和均值有界，
+$\sum_{k\ne i}\E K^\sigma(X)_{ik}^2\ll B^{-21/100}$，以及
+\[
+ |J^\sigma(X)_{ik}|\le\frac{D_*}{T}
+ \prod_{p\mid j}(1+24/p),\qquad j=|k-i|,\quad 0<j<T ,
+\]
+其余位置为零。这三条估计分别见
+\lean{latentPrimeSiteKernel_row_mean}、
+\lean{latentPrimeSiteKernel_row_square_mass} 和
+\lean{countingSiteModel_uniform_envelope}。
+代入有界差分不等式~\cite{McDiarmid} 的有限版本 \lean{finiteMcDiarmidInput}，这一步再付出至多 $\delta/4$，
+故 $\E\|E(X)\|_\square\le\delta/2$。
+所用的五项算术输入为推论~\ref{cor:coarse} 中的四项及
+\lean{fordUpperSieveInput}。
+
+原作在完整周期内观测 $u+i+1$，本题观测 $r+iN+1$。
+根据 \lean{latent_model_cut_cap}，检验函数 $\|E(X)\|_\square$
+对 $C,\sigma$ 一致地不超过 $V_*B^{10}$，其中 $V_*=2+2D_*\exp(24)$。
+事实上，所有矩阵元的绝对值之和除以 $M$ 至多为
+$2MB^2+2D_*\exp(24)$。这里可由 \lean{countingPrimeKernel_bounded}
+和 \lean{independentRootMean_bounded} 固定 $D_*$。
+\lean{Counting/CountingArithmeticMean.lean} 中的
+\lean{arithmeticSiteCutMean_comparison} 表明，单位步长下的周期均值
+与独立期望相差至多 $2V_*/B$。
+
+变换步长时只用定理~\ref{thm:samplegraph} 的第一轮查询，无须查询边。
+在周期间的置换中，只有整除 $N$ 的辅助素数命中某个位置时才可能出现差异。
+由 \lean{Feature.site_period_loss}，此类行的比例 $p_{\rm bad}$ 最终满足
+\[
+ p_{\rm bad}\le M\sum_{\substack{p\in\mathcal P_B\\p\mid N}}\frac1p
+ \le\frac{M\log N}{B^{1000}\log 2}\le B^{-800}
+\]
+因此从单位步长的周期均值换到实际均值，误差至多为
+$V_*(4B^{10}\exp(-B)+2B^{-790})$。两次比较的总误差最终至多为
+$\delta/2$，由此得到式~\eqref{eq:rampsample}，见
+\lean{Feature.site_cut_comparison} 和 \lean{Feature.counting_sample}。
+\end{proof}
+
+\subsection{位移系数和周期因子}
+
+固定引理~\ref{lem:rampsample} 给出的模型，并按定理~\ref{thm:grid} 取尺度 $B(N)$。
+以下证明，将 $J_r^\sigma$
+限制在 $i/T,k/T$ 的任意两个固定半开区间上，便满足误差为零的矩形逼近条件。
+这里也允许整块共用的阈值 $\sigma=\sigma_N$ 随 $N$ 变化，只需最终有
+$|\sigma_N|\le3$。
+
+对每个 $d$ 令 $\lambda_d=5/(2m_d)$，记 $G_{d,h}$ 为推论~\ref{cor:coarse}
+中取 $m_d$ 个区间时的概率 $G_{B,h}$，记 $R_*=\E K(R)$ 为根权的均值。
+当 $i<k$、$j=k-i$ 时，矩阵元为
+\[
+ J_r^\sigma(i,k)=\mathfrak S(j)
+ \sum_{d\in\operatorname{supp} P}\ \sum_{0\le h,l<m_d}
+ a_{dhl}(j)\,G_{d,l}(S_i)G_{d,h}(S_k),
+\]
+\[
+ a_{dhl}(j)=
+ \frac{R_*}{\lambda_d^2}\ind_{\{H<j<T\}}\frac{U_{dhl}(j,\sigma)}j,
+ \qquad
+ \mathfrak S(j)=\frac{j}{\varphi(j)}
+   \sum_{\substack{q\ge1\\(q,j)=1}}\frac{\mu(q)}{\varphi(q)^2}.
+\]
+这里 $U_{dhl}$ 是以 $P,d,m_d,B,j,c_d,D_d,T,\sigma,h,l$ 为参数的
+\lean{countingTermCoefficient}。两个 $\lambda_d^{-1}$ 分别将两端概率
+换回原模型的区间特征。根据 \lean{Counting/CountingArithmeticCoefficient.lean}
+中的 \lean{countingCandidateWithSeries_arithmetic}，第一个特征指标
+对应较大的位置。该恒等式适用于任意两个正整数，故可直接用于步长 $N$。
+下三角由转置得到，对角线为零。
+
+将每个 $a=a_{dhl}$ 在 $j\le0$ 处补零。存在固定常数 $V$，
+使得对充分大的 $B$ 和所有 $|\sigma|\le3$，有
+\[
+ \sum_{j\in\mathbb Z}|a(j+1)-a(j)|\le V/T,\qquad
+ \sup_j|a(j)|\le V/T.
+\]
+事实上，$c_d(0)$ 已取指定值，且 $m_d>0$、$\eta T\le H$、
+$\log T\le B/10$，故可用 \lean{Counting/CountingLagVariation.lean}
+中的 \lean{counting_lag_variation}。在保留的位移范围内，由
+\lean{counting_normalized_coefficient_regular}，
+$TU_{dhl}(j,\sigma)/j$ 有界，相邻两项之差为 $O(1/T)$。
+再除以 $T$，内部每一步的变差为 $O(T^{-2})$，两个截断点各贡献
+$O(T^{-1})$。对固定的 $m_d$，因子 $R_*/\lambda_d^2$ 有界。
+从零开始累加变差就得到上确界估计。
+
+给定 $\theta>0$，可取正整数 $q_0$ 和 $\mathbb Z/q_0\mathbb Z$
+上的函数 $Z_0$，使得
+\[
+ \sum_{1\le j\le U}|\mathfrak S(j)-Z_0(j\bmod q_0)|\le\theta U
+ \qquad(U\ge1).
+\]
+在 \lean{Amplification/SingularSeriesApproximation.lean} 中，
+\lean{singularSeries_periodic_approximation} 将 $j/\varphi(j)$ 的乘积
+截到素数 $p\le Y$，将级数截到 $q<Y$，可取 $q_0=Y!$。平均误差至多为
+\[
+ \exp(24)\sum_{q\ge Y}\frac1{\varphi(q)^2}
+ +\frac{2\exp(2)}{Y}\sum_{q\ge1}\frac1{\varphi(q)^2},
+\]
+随 $Y$ 趋于无穷而趋于零。固定 $i$ 时每个正位移至多出现一次，
+两端概率又都不超过一。因此对这一项，按 $k$ 求和的绝对误差至多为
+$V\theta$。再对 $i$ 求和并除以 $M$，割范数仍有同一上界，
+见 \lean{Feature.periodic_row}。
+
+\subsection{矩形展开与参数选择顺序}
+
+固定 $Z_0$ 后，再取整数 $n\ge1$，令
+\[
+ p(i)=\lfloor ni/T\rfloor,\qquad i'=\lfloor p(i)T/n\rfloor,\qquad
+ z=\lfloor T/n\rfloor+1 .
+\]
+只将 $a$ 的自变量换成取整后的位移。即使 $i'=k'$，周期因子
+$Z_0(k-i)$ 也始终使用原位移的余类。因为 $0\le i-i'\le z$，
+两个位移之差的绝对值至多为 $z$。固定 $i$，每个增量
+$|a(j+1)-a(j)|$ 至多被 $2z$ 个 $k$ 对应的位移变化跨过。
+因此每行的误差至多为
+\[
+ \|Z_0\|_\infty\sum_{k<M}|a(k-i)-a(k'-i')|
+ \le 2zV\|Z_0\|_\infty/T\le4V\|Z_0\|_\infty/n
+ \qquad(T\ge n).
+\]
+这就是 \lean{Feature.Regular.row} 的变差估计。
+先取充分小的 $\theta$，再取充分大的 $n$，两者均与 $N$ 无关。
+
+由 $p(i),p(k)$ 及 $i,k$ 模 $q_0$ 的余类确定一个矩形，权为
+ $G_{d,l}(S_i)G_{d,h}(S_k)/T$。相应系数
+$T a(k'-i')Z_0(k-i)$ 的绝对值至多为 $V\|Z_0\|_\infty$。
+将两边的区间分别与指定的半开区间相交后，推论~\ref{cor:coarse}
+对模 $q_0N$ 的等差数列仍给出所需均方估计。交集为空时取零核。
+当 $i\equiv t\pmod{q_0}$ 时，$r+iN+1$ 属于模 $q_0N$ 的余类 $r+tN+1$。
+将区间条件中的 $i/T$ 换成 $(r+iN+1)/(TN)$，每个端点至多影响一项，
+故归一化后的和相差至多 $2/T$，见 \lean{Blocks.block_error}。
+限制到矩形上不会增大割范数，因为可以把两个指示函数分别乘进检验向量。
+将有限项及其转置相加，即得 \lean{Feature.counting_trim_approximable}。
+
+\begin{proof}[\normalfont\sffamily 定理~\ref{thm:grid} 的证明]
+在引理~\ref{lem:rampsample} 中取 $\delta=\xi/(18m^2)$。
+网格共有 $(3m)^2$ 格，每格都是两个长度为 $1/m$ 的区间之积。
+在每格的两个固定阈值处分别用式~\eqref{eq:rampsample}，并将所得矩阵
+限制到该格。由三角不等式，平均割范数误差至多为
+$2(3m)^2\delta=\xi$。再将任意给定的误差限额分给各格内的模型矩阵，
+逐个用矩形逼近。带符号求和后仍是有限矩形展开，
+且系数最终有界。由此通过 \lean{Feature.grid_transfer} 得到
+\lean{Feature.grid_approximable}。
+\end{proof}

@@ -1,0 +1,111 @@
+\section*{Sources of the main estimates}
+\phantomsection\addcontentsline{toc}{section}{Sources of the main estimates}
+
+Theorem~1.1 of \cite{OAI012} gives the natural density for $n,n+1$
+with both thresholds based on $n$.
+Here $n$ and $N-n$ have a prescribed sum. We use the independent splitting
+of Lemma~4.2, the independent-root comparison and row moments of
+Propositions~5.3 and~6.1, and the finite-feature comparison and sampling
+of Propositions~8.2 and~9.1. In the accompanying formalization the
+estimates for the fluctuation of the root weights and for the sampled
+counting model are
+\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/NumberTheory/JointDickman/Amplification/ActualArithmeticLimit.lean#L49}{\nolinkurl{actual_arithmetic_fluctuation_decay}}
+and
+\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/NumberTheory/JointDickman/Counting/CountingSampling.lean#L13}{\nolinkurl{counting_sampling}}.
+The passage from $u+i+1$ to $r+iN+1$ requires the separate treatment of
+primes dividing $N$ and cancellation in mean square over residue classes
+modulo $DN$ for each fixed $D$.
+
+For the nonprincipal characters we use the primitive Dirichlet
+$L$-function case of Corollary~1.2 of \cite{OAI384}. The statement is
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/FormalConjectures.lean#L179-L182}{\mbox{\small\nolinkurl{OAI.NumberTheory.GRH.generalized_riemann_hypothesis}}}.
+The Euler factors removed on passing from the conductor to the given
+modulus are nonzero in $\Re s>0$. For the short prime factor we use
+a variant of the decomposition of Ramaré \cite{FI,MR}. We divide by the
+reciprocal mass $Z_S$ and bound the error by the fourth centered moment of the
+number of prime divisors in $S$.
+
+\clearpage
+\phantomsection\addcontentsline{toc}{section}{\refname}
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{.45em}
+\setlength{\parsep}{0pt}
+\raggedright
+
+\bibitem{Buchstab}
+A.~A. Buchstab.
+On those numbers in an arithmetic progression all prime factors of
+which are small in magnitude (in Russian).
+\emph{Doklady Akademii Nauk SSSR} \textbf{67} (1949), 5--8.
+
+\bibitem{Dickman}
+Karl Dickman.
+On the frequency of numbers containing prime factors of a certain
+relative magnitude.
+\emph{Arkiv för Matematik, Astronomi och Fysik} \textbf{22A} (1930),
+no.~10, 1--14.
+
+\bibitem{Ford}
+Kevin Ford.
+\emph{Sieve Methods Lecture Notes, Spring 2023}.
+University of Illinois Urbana--Champaign, 2023.
+\href{https://ford126.web.illinois.edu/sieve2023.pdf}{Theorems 2.4 and 3.6}.
+
+\bibitem{FI}
+John Friedlander and Henryk Iwaniec.
+\emph{Opera de Cribro}.
+American Mathematical Society Colloquium Publications, vol.~57.
+American Mathematical Society, Providence, RI, 2010, \S17.3.
+\href{https://doi.org/10.1090/coll/057}{\mbox{doi:\nolinkurl{10.1090/coll/057}}}.
+
+\bibitem{HT}
+Adolf Hildebrand and Gérald Tenenbaum.
+Integers without large prime factors.
+\emph{Journal de Théorie des Nombres de Bordeaux} \textbf{5} (1993),
+no.~2, 411--484. See p.~416 for Buchstab's identity and pp.~468--469
+for the additive problems.
+\href{https://doi.org/10.5802/jtnb.101}{\mbox{doi:\nolinkurl{10.5802/jtnb.101}}}.
+
+\bibitem{MR}
+Kaisa Matomäki and Maksym Radziwiłł.
+Multiplicative functions in short intervals.
+\emph{Annals of Mathematics} \textbf{183} (2016), no.~3, 1015--1056.
+\href{https://doi.org/10.4007/annals.2016.183.3.6}{\mbox{doi:\nolinkurl{10.4007/annals.2016.183.3.6}}}.
+See \href{https://arxiv.org/abs/1501.04585v4}{arXiv:1501.04585v4},
+equation~(9) and Lemma~12.
+
+\bibitem{McDiarmid}
+Colin McDiarmid.
+On the method of bounded differences.
+In J.~Siemons (ed.), \emph{Surveys in Combinatorics, 1989},
+London Mathematical Society Lecture Note Series, vol.~141,
+Cambridge University Press, Cambridge, 1989, pp.~148--188.
+\href{https://doi.org/10.1017/CBO9781107359949.008}{\mbox{doi:\nolinkurl{10.1017/CBO9781107359949.008}}}.
+
+\bibitem{Mertens}
+Franz Mertens.
+Ein Beitrag zur analytischen Zahlentheorie.
+\emph{Journal für die reine und angewandte Mathematik} \textbf{78}
+(1874), 46--62.
+\href{https://doi.org/10.1515/crll.1874.78.46}{\mbox{doi:\nolinkurl{10.1515/crll.1874.78.46}}}.
+
+\bibitem{OAI012}
+OpenAI.
+\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-joint-Dickman-law-for-consecutive-integers-September-24-2026/paper.pdf}{\emph{The joint Dickman law for consecutive integers}}.
+Preprint, September 24, 2026.
+\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/docs/012.md}{Formalization 012},
+\href{https://github.com/openai/math/tree/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/NumberTheory/JointDickman}{\nolinkurl{JointDickman}},
+revision \texttt{a2bbc6fd79ca}.
+
+\bibitem{OAI384}
+OpenAI.
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf}{\emph{The extended Riemann hypothesis for Dedekind zeta functions}}.
+Preprint, December 11, 2026.
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/384.md}{Formalization 384},
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/FormalConjectures.lean#L179}{\mbox{\nolinkurl{FormalConjectures.lean}}},
+revision \texttt{0a7d702ba75d}.
+
+\end{thebibliography}
+\endgroup

@@ -1,0 +1,366 @@
+\section{相隔尺度上的放大权及其归一化}\label{app:amplifier}
+
+方差估计需要给各尺度的一阶矩选一个共同的参考值。平滑权去掉正则性条件后的质量
+可以随尺度而变，我们在每个尺度上分别除以这项质量。为此要估计两种变化。
+加回四个正则性条件会损失多少质量？已知小尺度的素因子记录后，大尺度的条件一阶矩
+可能增加多少？
+
+\subsection{独立记录与四个正则性条件}
+
+取充分大的整数 $B$，令 $Z=B^{1000}$，$R_B=B/\log Z$，
+$T=T_B=\lfloor B^{8/25}\rfloor$，
+$\mathcal P_B=\{p\text{ 为素数}: Z<p\le e^{4B}\}$。
+记 $m(U)=\prod_{p\in U}p$，约定 $m(\varnothing)=1$。
+在两个位置上各自独立地取模 $m(\mathcal P_B)$ 的均匀剩余类。
+令 $S,R$ 分别记录整除两个剩余类的素数。在每一端，各素数独立地以概率 $1/p$ 命中。
+事实上，每加入一个素数，中国剩余定理都把每个原有的剩余类分成一个命中类和
+$p-1$ 个未命中类。归纳即得 \lean{Twin.independent_bernoulli}。
+有多个尺度时，在素数集的并集上取样，各尺度分别限制同一对记录。
+
+本节引用的上游声明均在
+\href{https://github.com/openai/math/tree/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/NumberTheory/JointDickman}{OpenAI 第 012 项的固定版本}
+的 \lean{OAI.JointDickman} 名字空间。采用
+\lean{Arithmetic/RegularPrimeSets.lean} 的 \lean{RegularPrimeSet}。
+固定 $L\ge1$、$0<\tau\le1/1000$ 和实数 $C$。
+取 $g=h/L$，$1\le h\le L$。当 $g<1$ 时置
+$U_g=\{p\in U:\log p\le B^g\}$，另置 $U_1=U$。
+称 $U$ 正则，若
+\[
+ \begin{aligned}
+ \bigl||U_g|-\tfrac g2\log R_B\bigr|&\le\tau\log R_B,\\
+ \#\{p\in U:\log p>2^h\log Z\}
+ &\ge\tfrac25\log\frac{B}{2^h\log Z}-C\qquad(h=0,1,\ldots).
+ \end{aligned}
+\]
+取 $g=1$ 即得除数权所需的命中数下界 $0.499\log R_B$。
+
+给定 $S,R$ 后，各自独立地均匀抽取子集 $U\subseteq S$、$V\subseteq R$。
+记 $\mathcal G$ 为 $U,V,S\setminus U,R\setminus V$ 四个集合都正则的事件。
+取 \lean{Arithmetic/AmplificationSmoothCutoff.lean} 中的平滑函数
+$\phi=$\lean{amplificationBump}，其值域在 $[0,1]$ 内，在
+$[5/4,3/2]$ 上等于一，在 $(1,2)$ 外为零。令
+\[
+ \begin{aligned}
+ w_B(j,c)&=\phi(\log c/B)\phi(j/(T_Bc)),\\
+ D_B^*(S,R)&=B\,\E[\ind_{\mathcal G}w_B(m(U),m(V))\mid S,R],\\
+ F_B&=B\,\E w_B(m(U),m(V)).
+ \end{aligned}
+\]
+权不为零时自动有 $T_Bc<j<2T_Bc$。通过筛选的每次分拆在第一端给出的
+系数权与余因子权之积是 $\log Z\,R_B\,2^{-|S|}=B2^{-|S|}$，
+第二端同理。两端相乘再除以 $B$，恰得上式中的条件平均。
+这里 $w_B$ 的第一个自变量取 $n$ 的除数。精确恒等式见
+\lean{Truncated.amplifier_model} 和 \lean{Truncated.amplifier_obs}。
+
+对每个素数，选中、命中但未选中、未命中三种情形的概率依次为
+$1/(2p),1/(2p),1-1/p$。单看选中集合，两端都是参数为 $1/(2p)$ 的独立乘积律。
+这也见 \lean{Amplification/SubsetThinning.lean} 的
+\lean{subsetRetentionMass_expectation}。以 $\mu_B$ 表示乘积 $m(U)$ 的分布，则
+\begin{equation}\label{eq:amp-uncut}
+ F_B=B\sum_{j,c}\mu_B(j)\mu_B(c)w_B(j,c).
+\end{equation}
+求和可限制在 $e^B\le c\le e^{2B}$、$T_Bc\le j<2T_Bc$。
+相应的 \lean{Truncated.firstUncut_eq} 和
+\lean{Truncated.firstUncut_pushforward} 用到了
+\lean{Arithmetic/PrimePairPushforward.lean} 的
+\lean{primeProductPair_weighted_sum}。
+
+\begin{lemma}\label{lem:amp-single}
+存在绝对常数 $d_0>0$，使得充分大的 $B$ 满足 $F_B\ge d_0$。
+任给 $\lambda>0$，存在只依赖于 $L,\tau,\lambda$ 的 $C_0\ge0$，
+使得对充分大的 $B$ 和所有 $C\ge C_0$ 都有
+\[
+ 0\le F_B-\E D_B^*\le\lambda .
+\]
+固定 $L,\tau,C$ 后，存在 $P>0$，使得充分大的 $B$ 满足 $\E(D_B^*)^2\le P$。
+\end{lemma}
+
+\begin{proof}
+单尺度估计采用 Ford 的筛上界~\cite{Ford} 及文献~\cite{OAI012} 的算术估计。具体是
+\lean{Arithmetic/BrunUpperSieve.lean} 的 \lean{fordUpperSieveInput}、
+\lean{Arithmetic/SquarefreeSelbergDelange.lean} 的
+\lean{squarefreeSelbergDelangeInput} 和
+\lean{Arithmetic/MertensDischarge.lean} 的
+\lean{primeReciprocalMertensInput}、\lean{primeProductMertensInput}。
+由 \lean{Amplification/AmplificationMultiplier.lean} 的
+\lean{amplificationMultiplier_valid}，各次应用所需的
+$1\le T_B\le e^{B/10}$ 最终成立。
+
+区间 $e^{5B/4}<c\le e^{3B/2}$ 的 $\mu_B$ 质量有固定正下界。
+对其中每个 $c$，区间 $5T_Bc/4<j\le3T_Bc/2$ 的质量至少是某个固定正常数除以 $B$。
+这两条分别是 \lean{Amplification/InteriorAmplificationMass.lean} 的
+\lean{amplification_interior_c_mass} 和 \lean{Counting/InteriorAmplificationWindows.lean}
+的 \lean{amplification_interior_row_mass_lower}。这些数对上的 $w_B=1$，
+将两下界相乘代入 \eqref{eq:amp-uncut} 即得第一条结论。
+这也是 \lean{Probability/WeightedFirstMoment.lean} 中
+\lean{independentWeighted_first_lower} 所用的内部区间估计。
+
+正则性损失恰为 $B\,\E[\ind_{\mathcal G^c}w_B]$。
+将 $w_B$ 换成 \eqref{eq:amp-uncut} 后面所列大小与比例条件的示性函数，
+再用 \lean{Amplification/AmplificationRegularity.lean} 的
+\lean{amplification_regularity_loss}，损失至多为
+\[
+ K_0\bigl(e_{L,\tau}(B)+e^{-C/10}\bigr),\qquad
+ e_{L,\tau}(B)\longrightarrow0,\quad C\ge0 .
+\]
+这里 $K_0$ 是绝对常数，误差序列与 $C$ 无关。先选 $C_0$ 控制第二项，
+再取 $B$ 充分大控制第一项，便得 \lean{Truncated.firstUncut_loss}。
+损失恒等式对未选中的部分也作了求和，见
+\lean{Amplification/RegularAmplificationMass.lean} 的
+\lean{fairRegularAmplificationAt_complement}。
+
+计算平方时要在给定同一对命中记录后做两次条件独立的分拆。
+必须两次分拆都满足四个正则性条件和大小、比例限制才有贡献。
+由 \lean{Probability/AmplificationSecondMoment.lean} 中的
+\lean{amplification_second_moment_probability}，这一联合事件的概率至多为 $P/B^2$。
+乘以 $B^2$ 即得结论。这是 \lean{Amplification/WeightedAmplification.lean}
+中 \lean{weightedAmplification_second_bound} 在本题中的应用。
+\end{proof}
+
+\subsection{稀疏素数乘积的平移估计}
+
+$\phi(j/(T_B c))$ 在对数轴上只检验一个有界长度的区间。
+即使平移量为 $o(B)$，新旧区间也可能完全分离。为此先对只属于大尺度的素数取平均。
+
+设实数 $A,B>0$，令 $\mathcal Q=\{p:e^{4A}<p\le e^{4B}\}$，
+其中 $p$ 遍历素数。取相互独立、参数为 $q_p=1/(2p)$ 的伯努利变量 $X_p$，
+置 $X=\sum_{p\in\mathcal Q}X_p\log p$。
+对于支撑在 $[0,\log2]$ 上且 $|f|\le1$ 的连续函数，记
+\[
+ m_f(y)=\E f(X-y),\qquad
+ K_f(x)=\sum_{p\in\mathcal Q}q_p\log p\, f(\log p-x).
+\]
+\begin{lemma}\label{lem:amp-palm}
+当 $A$ 充分大且 $y\ge B/2$ 时，$B|m_f(y)|\le42$。
+对每个 $\epsilon>0$，存在 $\gamma>0$ 和 $A_0>0$，使得
+$A_0\le A\le B/20$、$7B/10\le y,y'\le5B/2$ 及
+$|y-y'|\le\gamma B$ 蕴含
+\[
+ B|m_f(y)-m_f(y')|\le\epsilon .
+\]
+\end{lemma}
+\begin{proof}
+给定某个素数被选中的条件，令 $X^{(p)}=X-X_p\log p$。
+对于任意有界检验函数 $g$，逐个素数求和得 Palm 恒等式
+\[
+ \E[Xg(X)]=\sum_{p\in\mathcal Q}q_p\log p\,\E g(X^{(p)}+\log p).
+\]
+将 $X^{(p)}$ 换成 $X$ 时仅在 $X_p=1$ 时有差别，故误差至多为
+$2\|g\|_\infty\sum_{p>e^{4A}}q_p^2\log p=o_A(1)\|g\|_\infty$。
+此界对 $B$ 和检验函数的平移一致，见 \lean{SplitShift.palm_tail}。
+
+由切比雪夫估计 $\vartheta(x)\le x\log4$，
+$\sum_{x\le\log p\le x+1}q_p\log p\le e\log4<20$。
+对 $g=\ind_{[a,a+1]}$ 应用上式，得充分大的 $A$ 和任意 $a\ge0$ 下
+$a\Pr(X\in[a,a+1])\le21$。
+用 $\lfloor b-a\rfloor+1$ 个单位区间覆盖可得
+\begin{equation}\label{eq:amp-window}
+ a\Pr(X\in[a,b])\le21(b-a+1)\qquad(0\le a\le b).
+\end{equation}
+单位区间估计即给出第一条结论。若 $y\ge B/2$，在 $f(X-y)$ 的支撑上用
+$y$ 代替 $X$ 引起的期望误差至多为 $42/B$，故
+\[
+ y\,m_f(y)=\E K_f(y-X)+O(1/B)+o_A(1).
+\]
+
+当 $x+1<4A$ 时核为零。核的绝对值处处不超过 $20$，
+而当 $4A\le x$ 且 $x+\log2\le4B$ 时有
+\begin{equation}\label{eq:amp-prime}
+ K_f(x)=\frac12\int_0^{\log2}f(t)\,\mathrm dt+o_A(1).
+\end{equation}
+事实上，置 $Y=e^x$，核即
+$Y^{-1}\sum_{Y<p\le2Y}\log p\, f(\log(p/Y))/(2p/Y)$。
+固定 $1\le a\le b\le2$，由素数定理，
+$(\vartheta(bY)-\vartheta(aY))/Y\to b-a$。
+\lean{SplitShift.theta_limit} 在形式证明中取
+\lean{PrimeEstimates.prime_character_bound} 的模一情形。
+在 $[1,2]$ 上用阶梯函数一致逼近 $u\mapsto f(\log u)/(2u)$，
+再换元 $u=e^t$。总质量有界且 $Y\ge e^{4A}$，
+所以这一估计一致成立，见 \lean{SplitShift.kernel_uniform}。
+
+分别在 $y-X$ 和 $y'-X$ 使用 \eqref{eq:amp-prime}。因 $X\ge0$ 且
+$5B/2+\log2\le4B$，上端点不会造成问题。
+除非
+\[
+ \min(y,y')-4A\le X\le\max(y,y')-4A+1,
+\]
+否则两核的主项相同或两核均为零。上式左端至少是 $B/2$，
+由 \eqref{eq:amp-window}，该事件概率为 $O((|y-y'|+2)/B)$。
+因此 $|y m_f(y)-y'm_f(y')|\ll |y-y'|/B+1/B+o_A(1)$。
+再用 $B|m_f(y')|\le42$ 和 $y\ge7B/10$，先取 $\gamma$ 小，
+再取 $A_0$ 大，即得所需结论 \lean{SplitShift.uniform_shift}。
+\end{proof}
+
+对任意有限素数集 $Q$，定义
+\[
+ F_{B,Q}(j,c)=B\,\E w_B\bigl(j\,m(U),c\,m(V)\bigr),
+\]
+其中 $U,V$ 在 $Q$ 内以参数 $1/(2p)$ 独立选取。
+当 $Q=\mathcal Q$ 时，令 $Y$ 为 $X$ 的独立副本，取 $f(t)=\phi(e^t)$。
+在给定 $Y=\log m(V)$ 后对第一端取平均，得
+\begin{equation}\label{eq:amp-row}
+ F_{B,\mathcal Q}(j,c)=
+ \E\left[\phi\left(\frac{\log c+Y}{B}\right)
+ Bm_f(\log T_B+\log c+Y-\log j)\right].
+\end{equation}
+若 $j=c=1$，则第一因子非零时 $m_f$ 的自变量至少为 $B$。
+故 $F_{B,\mathcal Q}(1,1)\le42$，取 $A=250\log B$ 得 $F_B\le42$。
+
+若 $0\le\log j,\log c\le\gamma B$、$\gamma\le1/10$，且平移前后的第一因子
+至少有一个非零，则 $9B/10\le Y\le2B$。因 $0\le\log T_B\le B/10$，
+两次 $m_f$ 的自变量都在 $[7B/10,5B/2]$ 内，相差至多 $\gamma B$。
+用 $\phi$ 在 $[0,3]$ 上的一致连续性和引理~\ref{lem:amp-palm}，
+对每个 $\epsilon>0$，减小 $\gamma$ 并增大 $A_0$ 后就有
+\begin{equation}\label{eq:amp-shift}
+ |F_{B,\mathcal Q}(j,c)-F_{B,\mathcal Q}(1,1)|\le\epsilon
+ \qquad(A_0\le A\le B/20).
+\end{equation}
+这就是 \lean{Truncated.uniform_shifted}。
+
+\subsection{给定小尺度的命中记录}
+
+\begin{proposition}\label{prop:amp-cross}
+设整数尺度 $A,B$ 满足 $A\to\infty$ 和 $A\log A=o(B)$。
+在同一对命中记录上，
+\[
+ \E[D_A^*D_B^*]\le F_A F_B+o(1).
+\]
+误差对 $L\ge1$、$0\le\tau\le1/1000$ 和 $C$ 一致。
+\end{proposition}
+\begin{proof}
+若 $B^{1000}>e^{4A}$，则两素数集不交，两权相互独立。
+否则，因最终 $A\le B$，有 $\mathcal P_B\setminus\mathcal P_A=\mathcal Q$。
+记 $P=\mathcal P_B\cap\mathcal P_A$。先比较 \eqref{eq:amp-shift} 中
+未平移的值与 $F_B$。把 \eqref{eq:amp-uncut} 的两次 $1/(2p)$ 选取各自
+分成 $P$ 和 $\mathcal Q$ 两部分，记在 $P$ 中选出的两个乘积为 $j,c$。则
+\[
+ F_B=\E_{j,c} F_{B,\mathcal Q}(j,c),\qquad
+ \E\log j=\E\log c\le\tfrac12\sum_{p\le e^{4A}}\frac{\log p}p\le4A.
+\]
+末式取 \lean{Mertens.weighted_upper} 中的辅助整数为一。
+两个对数中至少一个超过 $\gamma B$ 的概率至多为 $8A/(\gamma B)$。
+在此事件上用非负性，其余情形用 \eqref{eq:amp-shift}。
+因未平移的值至多为 $42$，所以
+\[
+ F_{B,\mathcal Q}(1,1)\le F_B+\epsilon+\frac{336A}{\gamma B}.
+\]
+这里引入随机乘积只为比较未平移的质量，见
+\lean{Truncated.firstUncut_split}、\lean{Truncated.shifted_baseline}。
+
+现在给定 $\mathcal P_A$ 上按 $1/p$ 取样的两个原始记录 $S,R$。
+小尺度的权已确定。大尺度一端可先去掉正则性限制取上界。在 $\mathcal Q$ 中，
+先对新记录再对均匀分拆取平均，各素数就以 $1/(2p)$ 的概率入选。
+而在 $P$ 中原始记录已知，故
+\[
+ \E[D_B^*\mid S,R]\le
+ \E_{J,K} F_{B,\mathcal Q}(m(J),m(K)),
+ \qquad J\subseteq S\cap P,\quad K\subseteq R\cap P,
+\]
+其中 $J,K$ 独立均匀选取。将每次分拆的概率按不交的 $P,\mathcal Q$ 分解，
+再将两段乘积相乘，便得到这里所用的有限条件平均恒等式
+\lean{Truncated.shiftedFirst_conditional}。
+
+若 $D_A^*>0$，至少有一次分拆的选中集合与余集均通过 $g=1$ 的前缀检验。
+在每一端把两个基数上界相加，得
+$|S|,|R|\le(1+2\tau)\log R_A\le2\log A$，见
+\lean{Amplification/CandidateCountScale.lean} 的 \lean{regular_union_count}。
+于是对所有 $J,K$ 都有 $\log m(J),\log m(K)\le8A\log A$，
+最终不超过 $\gamma B$。将条件平均界乘以 $D_A^*$，再次用
+\eqref{eq:amp-shift} 后取平均，所得上界是
+$F_A(F_B+2\epsilon+336A/(\gamma B))$。因 $F_A\le42$，
+先令 $A$ 趋于无穷，再令 $\epsilon$ 趋于零即可。
+所需的尺度分离阈值只依赖于 $\epsilon$。
+见 \lean{Truncated.amplifier_cross_uniform} 和
+\lean{Truncated.amplifier_cross_add}。
+\end{proof}
+
+\subsection{先固定图核误差，再选择尺度}
+
+固定一个开窗口和指数 $0<a\le1$、$0<b<1$。
+这里使用的图核条件 \lean{Truncated.AmplifierGraph} 要求，
+每给定 $\xi>0$，可以先选上面的 $L,\tau$，
+再在任意指定的非负下界以上选取共同的 $C$，使得取 $r=\psi=\phi$ 的
+原算术图满足误差为 $\xi$ 的矩形逼近。此条件对每个
+$B=B(N)\to\infty$ 且最终满足 $B^{50}\le\log N\le B^{100}$ 的整数尺度序列成立。
+矩形可随尺度序列选择，两边的标记均为
+$(S_b(N,n)-R(b))/(1+|R(b)|)$。
+
+\begin{theorem}\label{thm:amp-reduction}
+若上述图核条件对所有这些窗口和指数成立，则逐点联合 Dickman 极限成立。
+\end{theorem}
+\begin{proof}
+取引理~\ref{lem:amp-single} 的 $d_0$，置 $D_0=d_0^{-1}$。
+在尺度 $B$ 上把 $r$ 换成 $\phi/F_B$，保持 $\psi$ 不变。
+对充分大的 $B$，正乘数 $x_B=1/F_B$ 至多为 $D_0$。
+每个行权乘以 $x_B$，列中检验行权是否非零的结果保持不变，
+故整个图核也恰好乘以 $x_B$。将矩形展开中各系数都乘以 $x_B$ 后，
+系数仍有界，割范数误差由双线性检验的齐次性恰好乘以 $x_B$。
+给原逼近取附加容差 $\epsilon/D_0$，即得误差为 $D_0\xi$、附加容差为
+$\epsilon$ 的新逼近，见 \lean{Kernel.Approximable.rescale} 和
+\lean{Truncated.Scheme.rescale_matrix}。
+
+给定 $\delta>0$，在选择正则性参数前先取
+\[
+ \begin{gathered}
+ Q=(\delta/2)^2,\qquad W=(1+|R(b)|)^2,\qquad
+ U_0=\sqrt{320}+640,\quad V_0=D_0\sqrt{640},\\
+ \eta=\frac{Q}{4W},\qquad
+ \xi=\frac{Q}{6D_0 U_0V_0}.
+ \end{gathered}
+\]
+按 $\xi$ 选择 $L,\tau$，再按引理~\ref{lem:amp-single} 中的损失
+$\lambda=d_0\eta$ 决定 $C$ 的下界，最后由图核条件选出共同的 $C$。
+此时二阶矩上界 $P$ 已可固定，取正整数 $m$ 使 $D_0^2P/m<\eta$。
+
+取 $m$ 个尺度及一个共同的上界尺度
+\[
+ \alpha_i=\frac1{50}-\frac1{200+i},\qquad
+ B_i=\lfloor(\log N)^{\alpha_i}\rfloor\quad(0\le i<m),\qquad
+ B_*=\lfloor(\log N)^{1/50}\rfloor .
+\]
+指数 $\alpha_i$ 严格递增且均在 $1/100$ 与 $1/50$ 之间。
+向下取整后最终仍至少为原数的一半，故对充分大的 $N$，
+$B_i\le B_*$ 且 $B_*^{50}\le\log N\le B_i^{100}$。
+对 $i<k$，
+$B_i\log B_i/B_k\ll\log\log N/(\log N)^{\alpha_k-\alpha_i}\to0$。
+因此独立模型的各项矩比较可在这个固定的有限族上同时使用，
+见 \lean{Truncated.AmplifierScales.separated}。
+
+记 $\widetilde D_i=D_{B_i}^*/F_{B_i}$。由引理和命题~\ref{prop:amp-cross}，
+\[
+ \E\widetilde D_i\ge1-\eta,\qquad
+ \E\widetilde D_i^2\le D_0^2P,\qquad
+ \E\widetilde D_i\widetilde D_k\le1+o(1)\quad(i\ne k).
+\]
+在独立矩判据中取 $d=1$、$\epsilon=0$。两处都有严格余量，
+\[
+ W(2\eta+D_0^2P/m)<3Q/4<Q,\qquad
+ 3D_0\xi=\frac{Q}{2U_0V_0}<\frac{Q}{U_0V_0}.
+\]
+下面核对转回实际窗口时的一致性。记任选两个尺度的素数集之并为 $\mathcal S$。
+由 $B_*^{50}\le B_i^{100}$，其中的素数均大于 $B_*^{500}$ 且不超过
+$e^{4B_*}$。因此
+\[
+ \Lambda=\sum_{p\in\mathcal S}
+ \left(p^{-2}+\ind_{\{p\mid N\}}/p\right)
+ \ll (1+\log N)B_*^{-500}\ll B_*^{-400}.
+\]
+第一项计入可能的平方因子，第二项计入整除和值的素数，
+后者至多有 $\log N/\log 2$ 个。至多排除 $2N\Lambda$ 个位置，
+其余位置上的分拆恒等式同时成立。模型权与算术权的绝对值均不超过
+$D_0 B_*$，故最终可以用 $V=B_*^4$ 同时控制一次幂、平方和两权之积。
+因 $|W_N|/N\to v-u>0$，区间比较所需的 $N\le|W_N|^2$ 最终成立。
+由 \lean{Truncated.Horizon.gap}，每项均值换回实际窗口时的误差至多为
+\[
+ 4V\Lambda\frac{N}{|W_N|}+4V(e^{-B_*}+\Lambda)=o(1).
+\]
+第一项来自异常位置，第二项来自用独立剩余类代替两端的整除记录。
+由于 $m$ 已固定，这些界同时成立。具体地，可在方差估计中把
+$\eta,0,D_0^2P$ 换成 $\eta+2\sigma,2\sigma,D_0^2P+2\sigma$，
+当 $\sigma>0$ 足够小时，由连续性仍保有严格余量。若中心化相关的绝对值至少为 $\delta$，
+则某一尺度的归一化能量至少为 $Q/(U_0V_0)$，
+而图核估计在每一尺度给出的上界都是 $3D_0\xi+o(1)$，矛盾。
+这就得到所选窗口的消去结论，包含 $a=1$，从而推出所述联合极限。
+对应声明是 \lean{Truncated.AmplifierScales.independent}
+和 \lean{Truncated.joint_of_amplifier}。
+\end{proof}

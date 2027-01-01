@@ -1,0 +1,105 @@
+\section*{主要估计的来源}
+\phantomsection\addcontentsline{toc}{section}{主要估计的来源}
+
+文献~\cite{OAI012} 的定理 1.1 给出相邻整数 $n,n+1$ 的联合条件所占的自然密度，
+两个阈值都以 $n$ 为底。
+本文研究和值指定为 $N$ 的两个整数 $n,N-n$。我们采用该文引理 4.2
+的独立平分，命题 5.3、6.1 的独立根比较和行矩估计，以及命题 8.2、9.1
+的有限特征比较与取样。配套形式化中，控制根权波动与计数模型取样误差的
+两个定理分别为
+\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/NumberTheory/JointDickman/Amplification/ActualArithmeticLimit.lean#L49}{\nolinkurl{actual_arithmetic_fluctuation_decay}}
+和
+\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/NumberTheory/JointDickman/Counting/CountingSampling.lean#L13}{\nolinkurl{counting_sampling}}。
+由 $u+i+1$ 换到 $r+iN+1$ 时，需要单独处理整除 $N$ 的素数，
+并对每个固定的 $D$ 证明模 $DN$ 的余类均方消去。
+
+处理非主特征时，我们使用文献~\cite{OAI384} 推论 1.2 中本原 Dirichlet
+特征的 $L$ 函数情形。确切的定理声明为
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/FormalConjectures.lean#L179-L182}{\mbox{\small\nolinkurl{OAI.NumberTheory.GRH.generalized_riemann_hypothesis}}}。
+从导子换到给定模数时删去的 Euler 因子在 $\Re s>0$ 上没有零点。
+抽取短素因子时用到 Ramaré 分解的一种变形~\cite{FI,MR}。
+本文以素数倒数和 $Z_S$ 为分母，用落在 $S$ 中的素因子个数的中心四阶矩控制误差。
+
+\clearpage
+\phantomsection\addcontentsline{toc}{section}{\refname}
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{.45em}
+\setlength{\parsep}{0pt}
+\raggedright
+
+\bibitem{Buchstab}
+A.~A. Buchstab.
+On those numbers in an arithmetic progression all prime factors of
+which are small in magnitude (in Russian).
+\emph{Doklady Akademii Nauk SSSR} \textbf{67} (1949), 5--8.
+
+\bibitem{Dickman}
+Karl Dickman.
+On the frequency of numbers containing prime factors of a certain
+relative magnitude.
+\emph{Arkiv för Matematik, Astronomi och Fysik} \textbf{22A} (1930),
+no.~10, 1--14.
+
+\bibitem{Ford}
+Kevin Ford.
+\emph{Sieve Methods Lecture Notes, Spring 2023}.
+University of Illinois Urbana--Champaign, 2023.
+\href{https://ford126.web.illinois.edu/sieve2023.pdf}{定理 2.4、3.6}。
+
+\bibitem{FI}
+John Friedlander and Henryk Iwaniec.
+\emph{Opera de Cribro}.
+American Mathematical Society Colloquium Publications, vol.~57.
+American Mathematical Society, Providence, RI, 2010, \S17.3.
+\href{https://doi.org/10.1090/coll/057}{\mbox{doi:\nolinkurl{10.1090/coll/057}}}.
+
+\bibitem{HT}
+Adolf Hildebrand and Gérald Tenenbaum.
+Integers without large prime factors.
+\emph{Journal de Théorie des Nombres de Bordeaux} \textbf{5} (1993),
+no.~2, 411--484. Buchstab 恒等式见第 416 页，加法问题见第 468--469 页。
+\href{https://doi.org/10.5802/jtnb.101}{\mbox{doi:\nolinkurl{10.5802/jtnb.101}}}.
+
+\bibitem{MR}
+Kaisa Matomäki and Maksym Radziwiłł.
+Multiplicative functions in short intervals.
+\emph{Annals of Mathematics} \textbf{183} (2016), no.~3, 1015--1056.
+\href{https://doi.org/10.4007/annals.2016.183.3.6}{\mbox{doi:\nolinkurl{10.4007/annals.2016.183.3.6}}}.
+参见 \href{https://arxiv.org/abs/1501.04585v4}{arXiv:1501.04585v4}
+的式 (9) 和引理 12。
+
+\bibitem{McDiarmid}
+Colin McDiarmid.
+On the method of bounded differences.
+In J.~Siemons (ed.), \emph{Surveys in Combinatorics, 1989},
+London Mathematical Society Lecture Note Series, vol.~141,
+Cambridge University Press, Cambridge, 1989, pp.~148--188.
+\href{https://doi.org/10.1017/CBO9781107359949.008}{\mbox{doi:\nolinkurl{10.1017/CBO9781107359949.008}}}.
+
+\bibitem{Mertens}
+Franz Mertens.
+Ein Beitrag zur analytischen Zahlentheorie.
+\emph{Journal für die reine und angewandte Mathematik} \textbf{78}
+(1874), 46--62.
+\href{https://doi.org/10.1515/crll.1874.78.46}{\mbox{doi:\nolinkurl{10.1515/crll.1874.78.46}}}.
+
+\bibitem{OAI012}
+OpenAI.
+\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-joint-Dickman-law-for-consecutive-integers-September-24-2026/paper.pdf}{\emph{The joint Dickman law for consecutive integers}}.
+预印本，2026 年 9 月 24 日。
+\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/docs/012.md}{形式化第 012 项}，
+\href{https://github.com/openai/math/tree/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/NumberTheory/JointDickman}{\nolinkurl{JointDickman}}，
+版本 \texttt{a2bbc6fd79ca}。
+
+\bibitem{OAI384}
+OpenAI.
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf}{\emph{The extended Riemann hypothesis for Dedekind zeta functions}}.
+预印本，2026 年 12 月 11 日。
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/384.md}{形式化第 384 项}，
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/FormalConjectures.lean#L179}{\mbox{\nolinkurl{FormalConjectures.lean}}}，
+版本 \texttt{0a7d702ba75d}。
+
+\end{thebibliography}
+\endgroup

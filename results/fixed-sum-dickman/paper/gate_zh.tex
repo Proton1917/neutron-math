@@ -1,0 +1,235 @@
+\section{恢复开窗口并证明联合极限}\label{app:gate}
+
+定理~\ref{thm:grid} 的固定网格逼近给每个格子指定两个阈值。
+在实际算术矩阵中，即使两列所在的格子不变，窗口的边界仍随行号移动。
+下面估计可能受此移动影响的矩阵元的总质量。求和时先固定间距，
+数出可能的起点，再对素数集取平均。
+
+本节固定 $0\le u<v\le1$，整数 $B$ 趋于无穷，满足
+$B^{50}\le\log N\le B^{100}$。令 $T=\lfloor B^{8/25}\rfloor$、$M=3T$。
+用 $\overline G_{r,H}^\chi$ 表示第~\ref{app:samplegraph} 节中步长为 $N$、
+根权已取平均且位移限制为 $H<j<T$ 的矩阵。原窗口在全部正位移上给出矩阵
+\[
+ P_r=\overline G_{r,0}^{\chi_r}.
+\]
+对从 $i$ 到 $k=i+j$ 的前向候选边，沿用该节的系数 $a=b+jc$ 和 $b$，令
+\[
+ y=\frac{b}{Tc},\qquad x_i(r)=\frac iT+\frac{r+1}{TN},\qquad
+ \Phi(e)=\phi(\log c/B)\phi(a/(Tc))\phi(y).
+\]
+窗口系数为
+\begin{equation}\label{eq:gate-window}
+ \chi_r(e)=\Phi(e)\,\ind_{\{(1-v)y<x_i(r)<(1-u)y-uj/T\}}.
+\end{equation}
+特别地，$\Phi(e)\ne0$ 时有 $1<y<2$。
+
+\subsection{每个格子上的两个阈值}
+
+取整数 $1\le m\le T$，置 $w=1/m$。
+按第~\ref{app:features} 节，指标 $i$ 所在的格子编号为
+$\nu(i)=\lfloor mi/T\rfloor$。对两个格子编号 $h,l$，记
+$s=\min(h,l)/m$、$t=\max(h,l)/m$，并令
+\[
+ \ell=\min\left(3,\frac{(1-u)s+ut}{1-u}\right),\qquad
+ q=
+ \begin{cases}
+ \min(3,s/(1-v)),&v<1,\\
+ 3,&v=1.
+ \end{cases}
+\]
+取 $f(h,l)=\min(\ell,q)$ 和 $g(h,l)=q$。
+这两个函数对称，取值在 $[0,3]$ 内，与 $N,B$ 无关。
+若取整后的阈值次序颠倒，取最小值就让两个斜坡函数之差为零。
+记 $Q_r$ 为定理~\ref{thm:grid} 的网格矩阵 $\mathcal G_r^{f,g}$，
+宽度取 $w$，位移范围为 $H<j<T$。前向位置的系数是
+\[
+ \Phi(e)\left(\rho_{w,f(\nu(i),\nu(k))}(y)
+             -\rho_{w,g(\nu(i),\nu(k))}(y)\right).
+\]
+
+对 $i\ge0$、$j>0$，定义边界权 $E_{ij}(a,b,c)$ 为下列两个条带并集的示性函数，
+\begin{equation}\label{eq:gate-strips}
+ \left|(1-u)y-u\frac jT-\frac iT\right|\le\frac4m
+ \qquad\text{或}\qquad
+ \left|(1-v)y-\frac iT\right|\le\frac4m .
+\end{equation}
+候选边总有 $c>0$。在 $c=0$ 时可约定 $y=0$。
+
+\begin{lemma}\label{lem:gate-point}
+对每个 $0\le r<N$ 和每条前向候选边，令 $h=\nu(i)$、$l=\nu(k)$，则
+\begin{equation}\label{eq:gate-point}
+ \left|\chi_r(e)-\Phi(e)\bigl(\rho_{w,f(h,l)}(y)-\rho_{w,g(h,l)}(y)\bigr)\right|
+ \le 2E_{ij}(a,b,c).
+\end{equation}
+条带的宽度对开窗口的端点一致。
+\end{lemma}
+\begin{proof}
+只须考虑 $\Phi(e)\ne0$。因 $i<k$，有 $h\le l$ 且
+\[
+ 0\le i/T-s<w,\qquad 0\le k/T-t<w,\qquad
+ 0<x_i(r)-i/T\le1/T\le w .
+\]
+记 $d_u=(1-u)y-uj/T-i/T$、$d_v=(1-v)y-i/T$。
+第一个表达式等于 $(1-u)y-((1-u)i/T+uk/T)$。
+将其中的凸组合换成 $(1-u)s+ut$，表达式增加的量在 $[0,w)$ 内。
+同样，在 $d_v$ 中以 $s$ 代替 $i/T$，增加量小于 $w$。于是
+\[
+ \begin{array}{ll}
+ d_u>4w\ \Longrightarrow\ \ell+w\le y,&
+ d_u<-4w\ \Longrightarrow\ y\le\ell,\\
+ d_v>4w\ \Longrightarrow\ q+w\le y,&
+ d_v<-4w\ \Longrightarrow\ y\le q .
+ \end{array}
+\]
+事实上，把相应的斜坡宽度乘回分母得 $(1-u)w$ 或 $(1-v)w$，都小于 $4w$。
+若原差值小于 $-4w$，替换后仍为负。因 $y<2$，将阈值截为不超过 $3$ 后，上述推论仍成立。
+当 $v=1$ 时，$d_v$ 不可能为正，而 $q=3$。
+
+在条带外，若 $d_v>4w$，则 \eqref{eq:gate-window} 中的左侧不等式不成立，
+两个斜坡函数都等于一。若 $d_v<-4w$，则左侧不等式成立，第二个斜坡函数为零。
+此时第一个斜坡函数在 $d_u>4w$ 时为一，在 $d_u<-4w$ 时为零，
+恰好检验另一个端点的严格不等式。在条带内，用原系数和两个斜坡系数
+各自都在 $[0,1]$ 内即可。这就证明了 \lean{Grid.ramp_error}。
+\end{proof}
+
+\subsection{沿一条对角线求和}
+
+对每个 $i<k$，将 $\overline G_{r,H}$ 中的系数取为 $E_{i,k-i}(a,b,c)$，
+记此时的矩阵元为 $U_r(i,k)$。这个上界中不再乘 $\Phi$。
+根权取平均后，每条候选边的贡献都是其系数的非负倍数。
+故当 $H<k-i<T$ 时，由引理得
+\begin{equation}\label{eq:gate-entry}
+ |P_r(i,k)-Q_r(i,k)|\le2U_r(i,k).
+\end{equation}
+因为 $k-i>H$，两张候选边表在这对端点上完全相同，因而可以逐项相减，
+见 \lean{Grid.latent_move} 和 \lean{Grid.latent_error}。
+
+\begin{lemma}\label{lem:gate-mass}
+存在绝对常数 $K_\partial$，使得对固定的 $L\ge1$、$0\le\tau\le1/1000$，
+当 $B$ 充分大时，
+\[
+ \frac1{MN}\sum_{r<N}\sum_{\substack{0\le i<k<M\\ k-i\le T}}U_r(i,k)
+ \le\frac{K_\partial}{m}.
+\]
+此界对 $1\le m\le T$、$H\ge0$、$C\in\mathbb R$ 以及全部合格的 $N$ 和窗口一致。
+\end{lemma}
+\begin{proof}
+固定 $j,a,b,c$ 后，\eqref{eq:gate-strips} 中每个不等式都将 $i$
+限制在长 $8T/m$ 的区间内，其中整数至多有 $8T/m+1\le9T/m$ 个。因此
+\[
+ \sum_{i=0}^{M-1}E_{ij}(a,b,c)\le18T/m,\qquad
+ \sum_{i=0}^{M-1}\mathcal L_j(E_{ij})\le(18T/m)\mathcal L_j(1).
+\]
+第二条不等式用到了 \eqref{eq:lag-linear} 的正线性性质。
+同一间距上的各个起点使用同一个泛函，先数起点就在这里省下因子 $m$。
+
+每个 $E_{ij}$ 均与 $r$ 无关。由 \eqref{eq:lag-gap}，它在实际站点上
+对 $r$ 取平均后的贡献至多为 $\mathcal L_j(E_{ij})+B^{-2}$。
+利用非负性，把 $i$ 的求和范围扩大到全部 $M$ 个起点。
+由命题~\ref{prop:lagmass} 的证明，
+$\mathcal L_j(1)\le K_1\Sigma(j)/T$ 且
+$\sum_{1\le j\le T}\Sigma(j)\le e^{24}T$。于是
+\[
+ \begin{aligned}
+ \frac1N\sum_{r<N}\sum_{\substack{i<k\\ k-i\le T}}U_r(i,k)
+ &\le\sum_{j=1}^{T}\sum_{i=0}^{M-1}
+      \bigl(\mathcal L_j(E_{ij})+B^{-2}\bigr)\\
+ &\le\frac{18T}m K_1 e^{24}+\frac{TM}{B^2}.
+ \end{aligned}
+\]
+最终有 $m\le T\le M\le B$，两边除以 $M$ 即得结论，
+可取 $K_\partial=18K_1e^{24}+1$，见 \lean{Grid.boundary_bound}。
+\end{proof}
+
+\subsection{用同一个网格控制两项误差}
+
+对支撑在块内的矩阵记
+$\Delta(P,Q)=N^{-1}\sum_{r<N}\|P_r-Q_r\|_\square$，
+其中割范数的分母是 $M=3T$。块外补零不改变检验的值。
+当 $1\le k-i\le H$ 时，网格矩阵元为零。
+去掉窗口限制只会增大系数，故原矩阵元至多为
+$\overline G_{r,0}^{\Phi}$ 的相应矩阵元。
+当 $k-i\ge T$ 时两者均为零，对角也为零。
+对其余前向矩阵元用 \eqref{eq:gate-entry}。两个矩阵都对称，
+反向的代价相同。以矩阵元绝对值之和除以 $M$ 控制割范数，得
+\[
+ \Delta(P,Q)\le
+ \frac2{MN}\sum_{r<N}\sum_{\substack{i<k\\k-i\le H}}
+       \overline G_{r,0}^{\Phi}(i,k)
+ +\frac4{MN}\sum_{r<N}\sum_{\substack{i<k\\k-i\le T}}U_r(i,k).
+\]
+这里的因子四来自正反两个方向及引理~\ref{lem:gate-point} 中的因子二。
+
+取正整数 $A$，同时用它决定网格大小和位移截断，
+\[
+ m=A,\qquad w=1/A,\qquad H=\lfloor T/A\rfloor .
+\]
+最终 $T\ge A$，于是由 \eqref{eq:lag-total} 和引理~\ref{lem:gate-mass} 得
+\begin{equation}\label{eq:gate-cost}
+ \Delta(P,Q)\le\frac{K_*}A,\qquad K_*=2K_2+4K_\partial .
+\end{equation}
+这里 $K_*$ 与 $A,L,\tau,C$ 无关，因而可以先选 $A$，
+再按定理~\ref{thm:grid} 选 $\tau$。
+
+\begin{proposition}\label{prop:gate-approx}
+对所有 $0\le u<v\le1$、$0<\alpha\le1$、$0<\beta<1$，
+定理~\ref{thm:amp-reduction} 所需的图核条件成立。
+\end{proposition}
+\begin{proof}
+记原放大权尚未归一化时的算术矩阵为 $\mathcal M$，置
+$D=(1+|R(\beta)|)^2$。第~\ref{app:samplegraph} 节末的比较给出
+$\Delta(\mathcal M,DP)=o(1)$。该式适用于原来的严格开窗口，
+位移截断取零。乘数 $D$ 补回两侧标记归一化时除去的因子。
+
+给定目标图核误差 $\xi>0$，置 $\delta=\xi/(2D)$。
+选整数 $A>K_*/\delta$，取 $L=10000$。
+定理~\ref{thm:grid} 先按这两个整数给出 $0<\tau\le1/1000$。
+再代入 $m=A$、$w=1/A$、精度 $\delta$ 及上面的两个对称函数 $f,g$。
+所得阈值 $C_1$ 适用于每个固定的 $C\ge C_1$ 和所有合格的整数尺度序列。
+因此，若一阶矩论证还要求下界 $C_0\ge0$，取 $C=\max(C_0,C_1)$ 即可。
+
+具体看各格的拼接。半开区间的笛卡尔积将全块分成 $(3A)^2$ 个格子。
+在每一格上用两个单阈值模型，每个取误差 $\delta/(18A^2)$。
+限制到格子内等于分别在两个检验向量上乘示性函数，所以各格的误差之和
+至多为 $\delta$。由第~\ref{app:features} 节，限制后的模型本身可用
+有限个矩形逼近到任意精度。把每一格上的两个展开相减，再将各格相加。
+全部格子使用同一组 $L,\tau,C$，一旦精度固定，展开项数也就固定。
+
+这样 $Q$ 的矩形逼近误差为 $\delta$，再用 \eqref{eq:gate-cost}，
+$P$ 的误差至多为 $2\delta$。将所有系数乘以 $D$，结合
+$\Delta(\mathcal M,DP)=o(1)$，得到 $\mathcal M$ 的误差
+$2D\delta=\xi$。确切地说，任给附加容差 $\epsilon>0$，
+在 $Q$ 的逼近中取附加容差 $\epsilon/(2D)$，
+再令 $N$ 充分大，使最后的平均割范数差小于 $\epsilon/2$。
+这里 $C$ 的选取先于尺度序列。由此得到 \lean{Grid.amplifier_graph}。
+\end{proof}
+
+\begin{proof}[\normalfont\sffamily 定理~\ref{thm:joint} 的证明]
+取 $0<\alpha\le1$、$0<\beta<1$。
+命题~\ref{prop:gate-approx} 验证了定理~\ref{thm:amp-reduction} 证明中所需的图核条件。
+该证明对任给的正容差先选出一个固定的有限尺度族，
+然后对所有充分大的 $N$ 将中心化相关的绝对值控制在容差以内。于是
+\[
+ \frac1N\sum_{n\in W_N} S_\alpha(N,n)
+   \bigl(S_\beta(N,N-n)-R(\beta)\bigr)\longrightarrow0 .
+\]
+这里没有和值的例外集。取 $\alpha=1$ 得第二端的边缘分布，
+反射到窗口 $(1-v,1-u)$ 得第一端的边缘分布。
+加回含 $R(\beta)$ 的项，便得当 $0<\alpha,\beta<1$ 时
+\[
+ \frac1N\sum_{n\in W_N}S_\alpha(N,n)S_\beta(N,N-n)
+ \longrightarrow (v-u)R(\alpha)R(\beta).
+\]
+这就是 \lean{FixedSum.joint_law}。
+若某个指数至少为一，相应的示性函数与 Dickman 函数值都等于一，
+由一维极限即得同一公式。若两个指数均至少为一，
+则用 $|W_N|/N\to v-u$ 即可。
+
+最后，$P^+(n)>N^\alpha$ 的示性函数恰为 $1-S_\alpha(N,n)$，
+等号落在被排除的一侧。展开两个补集示性函数的乘积，
+可得对所有固定正指数，严格上尾的极限为
+$(v-u)(1-R(\alpha))(1-R(\beta))$。
+当 $1/2\le\alpha,\beta<1$ 时，Dickman 函数的第一步积分将它化为
+$(v-u)\log(1/\alpha)\log(1/\beta)$，
+见 \lean{FixedSum.large_factors}。
+\end{proof}

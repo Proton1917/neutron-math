@@ -1,0 +1,341 @@
+\section{Sampling the reflected candidate graph}\label{app:samplegraph}
+
+Write $B^{50}\le\log N\le B^{100}$ with $B\ge2$ integral and $N\ge1$. Work on a block
+of $M$ sites and let $s$ denote the step. In row $r$ set
+\[
+ z_i=r+1+is,\qquad S_i=S_B(z_i)\qquad(0\le i<M).
+\]
+Here $\mathcal P_B=\{p\text{ prime}:B^{1000}<p\le\exp(4B)\}$ and
+$S_B(n)=\{p\in\mathcal P_B:p\mid n\}$. We compare step $s=N$ on an actual interval with step $s=1$ on a complete
+period of length $Q=\prod_{p\in\mathcal P_B}p^2$. The comparison of the two steps
+requires special care when $p\mid N$, since multiplication by $N$ then
+fails to permute the residues modulo $p^2$. Unqualified upstream names in this section refer to
+\lean{OAI.JointDickman} in
+\href{https://github.com/openai/math/tree/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/NumberTheory/JointDickman}{OpenAI, family 012}.
+
+\subsection{The candidate list and the observation}
+
+Fix an integer $L\ge1$ and $0\le\tau\le1/1000$. Let $C$ be real.
+For a set $S\subseteq\mathcal P_B$, let $S_g=\{p\in S:\log p\le B^g\}$
+for $g<1$ and $S_1=S$. Write $Z=B^{1000}$ and $R_B=B/\log Z$ as before.
+The test \lean{RegularPrimeSet} in \lean{Arithmetic/RegularPrimeSets.lean}
+requires
+\[
+ \begin{aligned}
+ \left||S_g|-\tfrac g2\log R_B\right|&\le\tau\log R_B
+ &&(g=j/L,\ 1\le j\le L),\\
+ \#\{p\in S:\log p>2^h\log Z\}&\ge
+ \tfrac25\log\frac B{2^h\log Z}-C &&(h=0,1,\ldots).
+ \end{aligned}
+\]
+For $i<k$ choose subsets $U\subseteq S_i$ and $V\subseteq S_k$
+such that $U,V$ and their respective complements pass the test.
+Set $b=\prod_{p\in U}p$, $a=\prod_{p\in V}p$, and $j=k-i$.
+Here $b$ denotes a coefficient. The list \lean{blockCandidates}
+in \lean{Counting/BlockCandidates.lean} consists of those
+$e=(i,k,U,V)$ for which
+\[
+ H<j<T,\qquad a=b+jc,\qquad
+ B\le\log c\le2B,\qquad Tc\le a,b\le2Tc
+\]
+for a positive integer $c$. The integers $a,b,c$ must be pairwise
+coprime, $c$ must be the product of its prime divisors in $\mathcal P_B$,
+and $S_B(c)$ must pass the test. The restrictions imply that $ab$
+is squarefree. The two endpoint divisibilities give $ab\mid bs-cz_i$
+by \lean{ReflectSample.edge_exact}. Define
+\[
+ R_e=\{p\in\mathcal P_B:pab\mid bs-cz_i\},
+\]
+and put $R_e=\varnothing$ off the candidate list. This convention treats
+the two signs of the numerator identically.
+
+\subsection{Recovering the arithmetic matrix}
+
+From here on take $T=\lfloor B^{8/25}\rfloor$ and $M=3T$ unless stated
+otherwise. In particular $M\le B$ for $B\ge10$ by
+\lean{ReflectSample.block_size}. For a regular set $S$ put
+$K(S)=\sqrt{R_B}\,2^{-|S|}$ and set $K(S)=0$ otherwise. Let
+\[
+ A(d)=\log Z\sqrt{R_B}\,2^{-\omega(d)}
+ \ind_{\{d\text{ squarefree},\ p\mid d\Rightarrow p>Z,\ S_B(d)\text{ regular}\}},
+\]
+where $p$ runs over primes. Regularity at $g=1$ implies
+$|S|\ge0.499\log R_B$, so these are exactly the retained weights.
+
+A coefficient function $0\le\chi(e)\le1$ assigns the symmetric matrix
+$G_r^\chi$ the following contribution in both positions $(i,k),(k,i)$
+from each candidate at step $N$,
+\[
+ \frac{\chi(e)}B A(b)K(S_i\setminus U)A(a)K(S_k\setminus V)A(c)K(R_e).
+\]
+Let $\phi$ be \lean{amplificationBump}, the smooth cutoff centered at
+$11/8$ with inner radius $1/8$ and outer radius $1/4$. For the actual
+open window $(uN,vN)$ put
+\[
+ x_i(r)=\frac{r+1+iN}{TN},\qquad y_e=\frac{b}{Tc},
+\]
+\[
+ \chi_r(e)=\phi(\log c/B)\phi(a/(Tc))\phi(y_e)
+ \ind_{\{(1-v)y_e<x_i(r)<(1-u)y_e-u j/T\}}.
+\]
+This coefficient is \lean{ReflectSample.edgeCutoff}.
+The matrix \lean{ReflectSample.graph} is $G_r^{\chi_r}$.
+
+For the full lag range $H=0$ call a row clean if no auxiliary prime square
+divides any $z_i$, and no auxiliary prime dividing $N$ occurs in any
+$S_i$ or divides any candidate $c$. In the divisor construction take
+both smooth weights to be $\phi$. Write $\mathcal M_r$ for its
+off-diagonal arithmetic matrix \lean{FixedSum.matrix}, restricted to
+the block. The centered label in this construction has been divided by
+$1+|R(\beta)|$, where $\beta$ is the second smoothness exponent. Each
+of the two labels must be compensated once.
+
+\begin{proposition}\label{prop:actualreflect}
+For $0\le r<N$, $u\ge0$ and a clean row, at $H=0$ one has
+\[
+ \mathcal M_r=(1+|R(\beta)|)^2G_r^{\chi_r}.
+\]
+For a positive lag cutoff $H$ the same entry identity holds when
+$|k-i|>H$, with cleanness required for the retained list.
+\end{proposition}
+
+\begin{proof}
+The nonzero summands for $i<k$ are indexed by a divisor row $(c,m)$ and
+two distinct columns $a,b$. The positions of the two cross-products
+satisfy
+\[
+ z_i=b\frac{N-am}{c},\qquad z_k=a\frac{N-bm}{c}.
+\]
+Subtracting gives $a-b=(k-i)c$, hence $a>b$. The support of the cutoff
+requires $B<\log c<2B$ and $Tc<a,b<2Tc$, so $k-i<T$.
+In particular $a,b,c\le\exp(4B)$ for large $B$. Their nonzero coefficient
+weights require them to be squarefree products of auxiliary primes.
+The conditions $(c,N)=1$, $c\mid N-am$ and $c\mid N-bm$ give
+$(a,c)=(b,c)=1$. A common prime of $a,b$ would divide $k-i$,
+which is smaller than every auxiliary prime. The two prime sets
+of $b,a$ thus give the candidate subsets $U,V$. The absence of site
+squares ensures
+\[
+ S_B((N-am)/c)=S_i\setminus U,\qquad
+ S_B((N-bm)/c)=S_k\setminus V.
+\]
+The quotient sets pass the regularity test by the support of the
+residue weights. This proves the forward inclusion.
+
+Conversely, a nonzero candidate term recovers the unique positive integer
+\[
+ m=\frac{bN-cz_i}{ab}=\frac{aN-cz_k}{ab}.
+\]
+Integrality follows from the edge divisibilities. The upper cutoff
+$x_i(r)<(1-u)y_e-u j/T\le y_e$ gives positivity.
+The identities $am+c(z_i/b)=N$ and $bm+c(z_k/a)=N$ recover both columns.
+The clean-row conditions ensure $(abc,N)=1$. Since $a>b$, the two
+constraints $am,bm\in(uN,vN)$ reduce to $am<vN$ and $bm>uN$.
+Substitution gives exactly the two strict comparisons defining $\chi_r$.
+Also $S_B(m)=R_e$.
+
+In the expansion of the square, the row factor $1/N$ cancels the
+factor $N$ from the change of variables. Division by $B$ leaves exactly
+the six weights and the three smooth cutoffs displayed above.
+The maps in \lean{ReflectSample.Exact.forward} and
+\lean{ReflectSample.Exact.inverse} are inverse on nonzero terms.
+Both matrices are symmetric with zero diagonal, which completes the
+proof by \lean{ReflectSample.matrix_graph} and
+\lean{ReflectSample.matrix_graph_full}. The varying-scale identity is
+\lean{ReflectSample.amplifier_graph}.
+\end{proof}
+
+\subsection{The two rounds and the full period}
+
+\begin{theorem}\label{thm:samplegraph}
+Uniformly in nonnegative integers $N,T,H,M,z,W$ with $B^{50}\le\log N\le B^{100}$,
+$M\le B$, $W^2\ge N\ge1$, and in $C$ and all real tests
+$|F(S,R)|\le B^{10}$, one has
+\[
+ \left|\frac1W\sum_{z\le r<z+W} F(S,R)_{s=N,r}-
+       \frac1Q\sum_{0\le r<Q} F(S,R)_{s=1,r}\right|
+ \le 4B^{10}\exp(-B)+2B^{-790}
+\]
+for all sufficiently large $B$ depending only on $L,\tau$.
+\end{theorem}
+
+\begin{proof}
+First compare the interval to a full period at the same step $N$.
+For every prime, the first round reads the roots of $z_i=0\bmod p$.
+These at most $M$ queries recover the sets $S_i$. If $p\mid ab$, a
+corresponding endpoint was hit and the lift to $p^2$ determines the
+test for $R_e$ because $ab$ is squarefree. For $p\nmid ab$, it suffices
+to test $bN-cz_i=0\bmod p$. If $p\mid c$ this is constant in $r$.
+Otherwise there is one root to query. By \lean{blockCandidates_card}
+the list has size at most $M^2B^2\le B^4$ for all large $B$, uniformly
+in the first record. Thus the second round, too, uses at most $B^5$ classes
+per prime. Apply \lean{Adaptive.prime_distance} to the recovered observation.
+The cost is at most $4B^{10}\exp(-B)$
+(\lean{ReflectSample.interval_gap_from}).
+
+To compare periods, choose a unit $m$ modulo $Q$ congruent to $N$ modulo
+$p^2$ for $p\nmid N$, and to $1$ modulo $p^2$ for $p\mid N$.
+Permute the rows by $r+1\equiv m(w+1)\pmod Q$. Mark a unit-step row
+$w$ exceptional if some $p\in\mathcal P_B$ dividing $N$ occurs in a site,
+divides a candidate $c$, or occurs in some $R_e$. Outside these rows,
+the endpoint sets agree. Indeed, for $p\nmid N$ the $i$th site becomes
+$N(w+1+i)$ modulo $p^2$. For $p\mid N$ the actual site is congruent to
+$w+1$ modulo $p$ and both sites avoid zero. The quotient tests for
+$p\nmid N$ agree by
+\lean{LocalGraph.period_edge}. For $p\mid N$, a reflected hit would imply
+$p\mid c(r+1)$, excluded by the definition of the exceptional set.
+Thus all observations agree by \lean{ReflectSample.unit_value}.
+
+For each such prime, the chance of a site hit is at most $M/p$.
+Fix a pair of endpoints and $c,b$, so that $a=b+jc$. If $p\mid c$,
+the affine condition modulo $ab$ has probability at most $1/(ab)$.
+Write $c=pn$. If $p\nmid c$ and $p\in R_e$, the modulus is $pab$ and
+the probability is at most $1/(pab)$. Both moduli divide $Q$, including
+when a prime is repeated. In each case the slope $c$ is coprime to the
+relevant modulus. Summing over $Tc\le b\le2Tc$ and then using the
+harmonic sum up to $\exp(2B)$ costs at most $2(1+2B)/p$ per case and
+pair. Indeed, for fixed $c$ there are at most $2Tc$ choices of $b$ and
+$ab\ge(Tc)^2$. In the first case the bound after summing over $b$ is
+$2/(Tpn)$, in the second it is $2/(Tpc)$. For $T=0$ the list is empty. Summing over pairs and using
+$\sum_{p\in\mathcal P_B,\ p\mid N}1/p\le\log N/(B^{1000}\log2)$
+gives an exceptional proportion at most $B^{-800}$ for large $B$ by
+\lean{ReflectSample.exceptional_bound}. On those rows use the bound $2B^{10}$ for the difference. This proves
+the estimate underlying \lean{ReflectSample.sampled_rate}.
+\end{proof}
+
+\subsection{Removing the exceptional rows}
+
+We use the normalization
+\[
+ \|G\|_\square=M^{-1}
+ \max_{\alpha_i,\beta_k\in\{-1,1\}}
+ \left|\sum_{i,k}G(i,k)\alpha_i\beta_k\right|.
+\]
+For $M=3T$ this is \lean{Kernel.cut}. A linear function on the cube
+attains its maximum at a vertex, and the successive divisions by $T$ and
+three give the denominator $M$ (\lean{Feature.cut_eq}).
+
+At step $N$ the fraction of rows with a site square is at most
+\[
+ M\sum_{p\in\mathcal P_B}\frac2{p^2}
+ \le \frac{2M(1+4B)}Z\le B^{-800}
+\]
+for large $B$. Indeed $p^2\le\exp(8B)\le N$ and each fixed $i,p$
+specifies one residue for $r$ modulo $p^2$. Sum the reciprocal prime
+weights using the harmonic bound (\lean{ReflectSample.squareHit_bound}).
+The remaining failures of cleanness depend only on the
+sets $S_i$ and the candidate list. At step one their event is contained
+in the exceptional event of the preceding proof. Taking $F$ to be
+$B^{10}$ times its indicator and using Theorem~\ref{thm:samplegraph}
+shows that the fraction of all unclean rows, multiplied by $B^{10}$,
+is at most $4B^{10}\exp(-B)+4B^{-790}$ (\lean{ReflectSample.bad_row_rate}).
+
+We also need a bound on the original matrix on those rows.
+For fixed $i<k$, a nonzero term is determined by the two prime subsets
+of $b,a$, even if a site square occurs. Each endpoint set is the union
+of two regular sets. The bound \lean{regular_endpoint_subset_count}
+limits the number of its subsets to $B$. Thus at most $B^2$ terms survive.
+Their absolute values before compensation are at most one by
+\lean{six_regular_weights_small}. Consequently
+\[
+ |\mathcal M_r(i,k)|\le(1+|R(\beta)|)^2 B^2
+\]
+by \lean{ReflectSample.matrix_bound}. The total absolute mass of
+$G_r^{\chi_r}$ before division by $M$ is at most $2M^2B^2$ by
+\lean{candidate_kernels_polynomial_mass}. On combining these bounds
+with Proposition~\ref{prop:actualreflect} we obtain
+\[
+ \frac1N\sum_{r<N}
+ \|\mathcal M_r-(1+|R(\beta)|)^2G_r^{\chi_r}\|_\square=o(1)
+ \qquad(H=0).
+\]
+The factor $M B^2$ from the absolute mass is absorbed by the estimate
+on the unclean rows. This is \lean{ReflectSample.matrix_graph_mean}.
+
+\subsection{The fluctuation of the root weights}
+
+In $\overline G_r^\chi$ replace $K(R_e)$ by $\E K(R)$, with each prime
+of $\mathcal P_B$ selected independently with probability $1/p$. The
+other five factors and the candidate list are unchanged. The arithmetic
+site sets $S_i$ in both matrices are still those of row $r$.
+
+\begin{theorem}\label{thm:rootcut}
+As $B\to\infty$ with $L,\tau$ fixed as above,
+\[
+ \frac1N\sum_{0\le r<N}\|G_r^\chi-\overline G_r^\chi\|_\square\longrightarrow0
+\]
+uniformly in $N$ in the stated range, $C,H$ and all coefficients $\chi$
+with values in $[0,1]$ that are independent of the row. The same result holds for the moving coefficient $\chi_r$, uniformly in the real endpoints $u,v$.
+\end{theorem}
+
+\begin{proof}
+For a fixed $\chi$, the cut norm is a function of the site and quotient
+records. By \lean{candidate_root_error_cap} it is at most $B^{10}$ for all
+large $B$. In the step-one period, $ab$ times the arithmetic quotient is
+$c(w+1+i)-b$ by \lean{candidateArithmeticQuotient_equation}, with $w$ the
+period index. Changing the sign of this numerator preserves every mark.
+Consequently \lean{ReflectSample.one_mean} identifies the period average
+with \lean{arithmeticSquareMean} of \lean{actualCandidateCutError}.
+
+The uniform limit \lean{actual_arithmetic_fluctuation_decay} from
+\lean{Amplification/ActualArithmeticLimit.lean} applies since
+$T\le\min(B^{1000},\exp(B/10))$ and $0<M\le\min(B^2,\exp B)$ eventually.
+The required sieve and Mertens estimates are supplied by
+\lean{fordUpperSieveInput} and \lean{primeReciprocalMertensInput}.
+With $Z=B^{1000}$, the bound in
+\lean{actual_arithmetic_fluctuation_bound} and \lean{forced_cost_polynomial}
+is
+\[
+ \begin{aligned}
+ E_B={}&K_0B^{-7/200}+
+ B^{10}\left(\frac{214B^{19}}Z+2B^8\exp(-B)\right)\\
+ &+\frac{72B^{17}}Z+\frac{10B^{19}}Z+\frac4B .
+ \end{aligned}
+\]
+Here $K_0$ and the starting scale are uniform in $C,H,\chi$.
+The first term controls the fluctuation with the prime residues conditioned
+on their site hits. The next three account for the conditioned root law,
+hits at coefficient primes and roots forced by other sites. The last term
+covers the remaining truncation errors. All tend to zero.
+Theorem~\ref{thm:samplegraph} transfers this bound to every interval of
+length $W$ with $N\le W^2$. In particular we may take $W=N$ and $z=0$.
+This proves \lean{ReflectSample.reflected_cut_bound}.
+
+In the actual graph $\chi_r$ depends on the sampled row. For each fixed starting point
+$z$, keep $\chi_z$ throughout the interval $z\le r<z+W$, where
+$W=\lfloor\sqrt N\rfloor+1$. The preceding estimate applies uniformly
+in $z$. To return to $\chi_r$, it suffices to count the changes of the
+two endpoint comparisons.
+
+Set $D_B=\lfloor\exp(2B)\rfloor$. All candidates on all rows have
+$c\le D_B$, $b\le2TD_B$. Therefore at most
+$J=2M^2(2TD_B+1)(D_B+1)$ comparisons are needed, one for each endpoint
+and tuple $(i,k,b,c)$. For a fixed displacement $t$, each comparison
+changes between $z$ and $z+t$ for at most $t$ starting points $z$.
+If none changes, the two coefficients agree on every candidate of the
+translated row. Elsewhere both cut norms lie in $[0,B^{10}]$.
+Translating the original average costs at most $tB^{10}/N$ at its ends.
+Average over $0\le t<W$. By \lean{ReflectSample.moving_mean} and
+\lean{ReflectSample.width_cost} the total added error is at most
+\[
+ (J+1)WB^{10}/N\le4B^{10}\exp(-B).
+\]
+Indeed $J+1\le\exp(11B)$, $W\le2\sqrt N$ and
+$\sqrt N\ge\exp(12B)$ for large $B$. This proves
+\lean{ReflectSample.moving_cut_bound}.
+\end{proof}
+
+Combining the two mean discrepancies by the triangle inequality gives,
+for $H=0$, fixed smoothness exponent $\beta$ and a fixed admissible
+window,
+\[
+ \frac1N\sum_{r<N}
+ \|\mathcal M_r-(1+|R(\beta)|)^2\overline G_r^{\chi_r}\|_\square=o(1).
+\]
+In \lean{ReflectSample.matrix_latent_mean}, put $D=(1+|R(\beta)|)^2$.
+For a target error $\epsilon$ use $\epsilon/2$ in
+\lean{ReflectSample.matrix_graph_mean} and $\epsilon/(2D)$ in
+\lean{ReflectSample.moving_cut_bound}. This gives a common starting scale
+for every permitted $N$ and every $C$. The remaining matrix entries depend
+on the endpoint records, their positions and the window. The two endpoints
+in a row still have their actual arithmetic dependence.

@@ -1,0 +1,50 @@
+\subsection{按对数区间定义的矩形权}
+
+以下 $B$ 取整数。取第~\ref{app:weights} 节的 $\mathcal P_B$，固定正整数 $m$，
+令 $\lambda=5/(2m)$。对 $0\le d<m$ 置
+\[
+ J_d=(1/2+d\lambda,\,1/2+(d+1)\lambda].
+\]
+给定 $S\subseteq\mathcal P_B$，将其中各素数独立地以概率 $1/2$ 保留，得到 $Y$。记
+\[
+ G_{B,d}(S)=\Pr\left\{\frac1B\sum_{p\in Y}\log p\in J_d\,\middle|\,S\right\},
+ \qquad S_B(n)=\{p\in\mathcal P_B:p\mid n\}.
+\]
+由 \lean{primeCoarseFeature_eq_average}，该概率等于 $\lambda$ 乘以
+\lean{primeCoarseFeature}。下文引用的上游声明均位于
+\href{https://github.com/openai/math/tree/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/NumberTheory/JointDickman}{OpenAI 第 012 项}
+的 \lean{OAI.JointDickman} 名字空间。
+
+\begin{corollary}\label{cor:coarse}
+在定理~\ref{thm:power} 的整数尺度下，将 $W_{\mathcal A,v}(n)$ 换成
+$G_{B,d}(S_B(n))/(1+|R(b)|)$，余类均方仍趋于零。
+\end{corollary}
+
+\begin{proof}
+设 $S$ 对 $\mathcal P_B$ 中每个素数独立地以概率 $1/p$ 取入。
+在 \lean{Analysis/CoarseLaplaceApproximation.lean} 中，
+\lean{primeCoarseFeature_laplace_approximation} 证明，对任意 $\delta>0$，
+可取一个与 $B$ 无关的多项式 $P$，使最终有
+\[
+ \E_S\left|\lambda^{-1}G_{B,d}(S)-
+ \sum_{j=0}^{\deg P} P_j\prod_{p\in S}\frac{1+p^{-j/B}}2\right|^2<\delta .
+\]
+其中使用的四个输入为 \lean{squarefreeSelbergDelangeInput}、
+\lean{squarefreeCharacterEstimateInput}、\lean{primeReciprocalMertensInput}
+及 \lean{primeProductMertensInput}。\lean{Feature.coarse_ap_bound}
+逐一代入了相应的 Lean 定理。
+
+实际区间可能远短于完整周期。对每个素数只查询零余类，无需第二轮。
+由第~\ref{app:sampling} 节和中国剩余定理给出的精确恒等式 \lean{uniform_prime_site_mean}，
+\lean{Feature.site_mean_gap} 证明
+\[
+ \left|\frac1X\sum_{n=1}^X f(S_B(n))-\E_S f(S)\right|\le4V\exp(-B)
+ \qquad (N\le X^2,\ |f|\le V).
+\]
+对上述平方误差取 $X=3TN$、$V=(1/\lambda+\sum_j|P_j|)^2$。
+乘上归一化中心标记和 $\lambda$ 后，误差的余类均方至多为
+$9\lambda^2(\delta+4V\exp(-B))/D$。多项式每一项的余类均方
+由定理~\ref{thm:power} 趋于零。对有限和使用 Cauchy 不等式，
+先固定 $P$ 令 $N$ 趋于无穷，再令 $\delta$ 趋于零，即得所求。
+这一步的通用形式为 \lean{Feature.feature_ap}。
+\end{proof}

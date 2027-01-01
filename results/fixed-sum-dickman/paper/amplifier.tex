@@ -1,0 +1,411 @@
+\section{A normalized amplifier on separated scales}\label{app:amplifier}
+
+The variance argument needs the same reference value for every first
+moment. The mass of the untruncated smooth weight can vary with the
+scale. We divide by this mass separately at each scale. How much mass
+disappears under the four regularity tests? How much can the first
+moment at a large scale increase when the smaller scale has already
+revealed some prime divisors?
+
+\subsection{Independent records and the four tests}
+
+Take $B$ integral and large, $Z=B^{1000}$, $R_B=B/\log Z$,
+$T=T_B=\lfloor B^{8/25}\rfloor$ and
+$\mathcal P_B=\{p\text{ prime}: Z<p\le e^{4B}\}$.
+Write $m(U)=\prod_{p\in U}p$, including $m(\varnothing)=1$.
+At each of two sites take an independent uniform residue modulo
+$m(\mathcal P_B)$. Let $S,R$ be the sets of primes dividing the two
+residues. For either set the membership indicators are independent with
+probabilities $1/p$. On adjoining one prime the Chinese remainder
+theorem gives one new class for a hit and $p-1$ for a miss, for every old
+residue. This proves \lean{Twin.independent_bernoulli} by induction.
+For several scales take the residues on the union of the prime sets,
+and restrict the \emph{same} records to each scale.
+
+Use the test \lean{RegularPrimeSet} of \lean{Arithmetic/RegularPrimeSets.lean}.
+Upstream declarations refer to \lean{OAI.JointDickman} in the fixed source for
+\href{https://github.com/openai/math/tree/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/NumberTheory/JointDickman}{OpenAI problem 012}.
+Fix $L\ge1$, $0<\tau\le1/1000$ and a real $C$. For $g=h/L$,
+$1\le h\le L$, put $U_g=\{p\in U:\log p\le B^g\}$ if $g<1$
+and $U_1=U$. Regularity means
+\[
+ \begin{aligned}
+ \bigl||U_g|-\tfrac g2\log R_B\bigr|&\le\tau\log R_B,\\
+ \#\{p\in U:\log p>2^h\log Z\}
+ &\ge \tfrac25\log\frac{B}{2^h\log Z}-C\qquad(h=0,1,\ldots).
+ \end{aligned}
+\]
+At $g=1$ this implies the cardinality cutoff $0.499\log R_B$ in the
+divisor weight.
+
+Given $S,R$, take independent uniform subsets $U\subseteq S$,
+$V\subseteq R$. Write $\mathcal G$ for regularity of all four sets
+$U,V,S\setminus U,R\setminus V$. Let $\phi$ be the smooth function
+\lean{amplificationBump} in \lean{Arithmetic/AmplificationSmoothCutoff.lean}.
+It takes values in $[0,1]$, equals one on $[5/4,3/2]$ and vanishes
+outside $(1,2)$. Set
+\[
+ \begin{aligned}
+ w_B(j,c)&=\phi(\log c/B)\phi(j/(T_B c)),\\
+ D_B^*(S,R)&=B\,\E[\ind_{\mathcal G}w_B(m(U),m(V))\mid S,R],\\
+ F_B&=B\,\E w_B(m(U),m(V)).
+ \end{aligned}
+\]
+Thus $T_Bc<j<2T_Bc$ wherever the weight is nonzero. For one retained
+split the product of the coefficient and remainder weights is
+$\log Z\,R_B\,2^{-|S|}=B2^{-|S|}$, and likewise at the other site.
+After dividing by $B$ the two factors give precisely the conditional
+average above. This is the identification in
+\lean{Truncated.amplifier_model} and \lean{Truncated.amplifier_obs}.
+The first argument of $w_B$ is the divisor of $n$.
+
+The three possibilities at a prime, selected, hit but unselected, and
+missed, have probabilities $1/(2p),1/(2p),1-1/p$. Consequently the
+selected sets alone follow independent product laws with probabilities
+$1/(2p)$. This is also \lean{subsetRetentionMass_expectation} in
+\lean{Amplification/SubsetThinning.lean}. If $\mu_B$ is the law of their
+product $m(U)$, we obtain
+\begin{equation}\label{eq:amp-uncut}
+ F_B=B\sum_{j,c}\mu_B(j)\mu_B(c)w_B(j,c).
+\end{equation}
+The sum can be restricted to $e^B\le c\le e^{2B}$,
+$T_Bc\le j<2T_Bc$. The corresponding statements are
+\lean{Truncated.firstUncut_eq} and \lean{Truncated.firstUncut_pushforward},
+using \lean{primeProductPair_weighted_sum} in
+\lean{Arithmetic/PrimePairPushforward.lean}.
+
+\begin{lemma}\label{lem:amp-single}
+There is an absolute $d_0>0$ such that $F_B\ge d_0$ eventually.
+For any $\lambda>0$ there is $C_0\ge0$, depending on $L,\tau,\lambda$,
+such that for all sufficiently large $B$ and all $C\ge C_0$,
+\[
+ 0\le F_B-\E D_B^*\le\lambda .
+\]
+For each fixed $L,\tau,C$ there is $P>0$ with $\E (D_B^*)^2\le P$
+for all sufficiently large $B$.
+\end{lemma}
+
+\begin{proof}
+We use the sieve bound of \cite{Ford} and the following arithmetic estimates from \cite{OAI012}.
+They are \lean{fordUpperSieveInput} in \lean{Arithmetic/BrunUpperSieve.lean},
+\lean{squarefreeSelbergDelangeInput} in
+\lean{Arithmetic/SquarefreeSelbergDelange.lean} and the two estimates
+\lean{primeReciprocalMertensInput}, \lean{primeProductMertensInput} in
+\lean{Arithmetic/MertensDischarge.lean}. In each application
+$1\le T_B\le e^{B/10}$ eventually by \lean{amplificationMultiplier_valid}
+in \lean{Amplification/AmplificationMultiplier.lean}.
+
+The interval $e^{5B/4}<c\le e^{3B/2}$ carries $\mu_B$-mass at least
+a fixed positive constant. For each such $c$, the interval
+$5T_Bc/4<j\le3T_Bc/2$ has mass at least a fixed positive constant
+divided by $B$. These are \lean{amplification_interior_c_mass} in
+\lean{Amplification/InteriorAmplificationMass.lean} and
+\lean{amplification_interior_row_mass_lower} in
+\lean{Counting/InteriorAmplificationWindows.lean}. Their product gives
+the first assertion by \eqref{eq:amp-uncut}, since $w_B=1$ on these
+pairs. This is the interior estimate underlying
+\lean{independentWeighted_first_lower} in
+\lean{Probability/WeightedFirstMoment.lean}.
+
+The loss is exactly $B\,\E[\ind_{\mathcal G^c}w_B]$. Bound $w_B$ by the
+indicator of the size and ratio restrictions following
+\eqref{eq:amp-uncut}. Then \lean{amplification_regularity_loss} in
+\lean{Amplification/AmplificationRegularity.lean} bounds the loss by
+\[
+ K_0\bigl(e_{L,\tau}(B)+e^{-C/10}\bigr),\qquad
+ e_{L,\tau}(B)\longrightarrow0,\quad C\ge0 .
+\]
+Here $K_0$ is absolute and the error sequence is independent of $C$.
+Choose $C_0$ for the second term and then $B$ for the first.
+This proves \lean{Truncated.firstUncut_loss}. The identity before the
+bound sums over the unselected sets as well, as in
+\lean{fairRegularAmplificationAt_complement} in
+\lean{Amplification/RegularAmplificationMass.lean}.
+
+For the square take two independent splits \emph{conditional on the
+same records}. A nonzero contribution requires both splits to satisfy
+the four tests and the size and ratio restrictions. By
+\lean{amplification_second_moment_probability} in
+\lean{Probability/AmplificationSecondMoment.lean} the probability of
+this joint event is at most $P/B^2$. Multiplication by $B^2$ proves
+the claim. This is the specialization of
+\lean{weightedAmplification_second_bound} in
+\lean{Amplification/WeightedAmplification.lean}.
+\end{proof}
+
+\subsection{A translation estimate for a thin prime product}
+
+The factor $\phi(j/(T_B c))$ tests an interval of bounded length on
+the logarithmic axis. A shift of size $o(B)$ can move this interval
+completely off itself. We first average over the primes that occur
+only at the larger scale.
+
+For real $A,B>0$ let $\mathcal Q=\{p:e^{4A}<p\le e^{4B}\}$,
+where $p$ always denotes a prime. Put $X=\sum_{p\in\mathcal Q}X_p\log p$
+with independent Bernoulli variables of parameters $q_p=1/(2p)$.
+For a continuous $f$ supported in $[0,\log 2]$ with $|f|\le1$ write
+\[
+ m_f(y)=\E f(X-y),\qquad
+ K_f(x)=\sum_{p\in\mathcal Q}q_p\log p\, f(\log p-x).
+\]
+\begin{lemma}\label{lem:amp-palm}
+For $A$ sufficiently large and $y\ge B/2$ one has $B|m_f(y)|\le42$.
+For each $\epsilon>0$ there are $\gamma>0$ and $A_0>0$ such that
+\[
+ B|m_f(y)-m_f(y')|\le\epsilon
+\]
+if $A_0\le A\le B/20$, $7B/10\le y,y'\le5B/2$ and
+$|y-y'|\le\gamma B$.
+\end{lemma}
+\begin{proof}
+For any bounded test $g$, condition on a specified prime being selected.
+With $X^{(p)}=X-X_p\log p$ this gives the Palm identity
+\[
+ \E[Xg(X)]=\sum_{p\in\mathcal Q}q_p\log p\,\E g(X^{(p)}+\log p).
+\]
+Replacing $X^{(p)}$ by $X$ costs at most
+$2\|g\|_\infty\sum_{p>e^{4A}}q_p^2\log p=o_A(1)\|g\|_\infty$,
+since only the event $X_p=1$ matters. This error is uniform in $B$
+and in translations of the test (\lean{SplitShift.palm_tail}).
+
+Chebyshev's estimate $\vartheta(x)\le x\log4$ gives
+$\sum_{x\le\log p\le x+1}q_p\log p\le e\log4<20$.
+Applying the identity to $g=\ind_{[a,a+1]}$ gives
+$a\Pr(X\in[a,a+1])\le21$ for $a\ge0$ and $A$ large. Covering a longer
+interval by $\lfloor b-a\rfloor+1$ unit intervals gives
+\begin{equation}\label{eq:amp-window}
+ a\Pr(X\in[a,b])\le21(b-a+1)\qquad(0\le a\le b).
+\end{equation}
+The unit interval estimate proves the first assertion. For $y\ge B/2$
+the error from replacing $X$ by $y$ on the support of $f(X-y)$ is at
+most $42/B$ in expectation. Hence
+\[
+ y\,m_f(y)=\E K_f(y-X)+O(1/B)+o_A(1).
+\]
+
+The kernel vanishes for $x+1<4A$, has absolute value at most $20$
+everywhere, and for $4A\le x$, $x+\log2\le4B$ satisfies
+\begin{equation}\label{eq:amp-prime}
+ K_f(x)=\frac12\int_0^{\log2}f(t)\,\mathrm dt+o_A(1).
+\end{equation}
+Indeed, with $Y=e^x$ the sum is
+$Y^{-1}\sum_{Y<p\le2Y}\log p\, f(\log(p/Y))/(2p/Y)$.
+For $1\le a\le b\le2$, the corresponding mass
+$(\vartheta(bY)-\vartheta(aY))/Y$ tends to $b-a$.
+This follows from the prime number theorem, used in
+\lean{SplitShift.theta_limit} via \lean{PrimeEstimates.prime_character_bound}
+at modulus one. Approximate $u\mapsto f(\log u)/(2u)$ uniformly
+on $[1,2]$ by step functions and put $u=e^t$. The total mass is
+bounded and $Y\ge e^{4A}$, giving the uniform assertion
+\lean{SplitShift.kernel_uniform}.
+
+Apply \eqref{eq:amp-prime} at $y-X$ and $y'-X$.
+The upper boundary is harmless since $X\ge0$ and $5B/2+\log2\le4B$.
+Both kernels have the same main term or both vanish except possibly when
+\[
+ \min(y,y')-4A\le X\le\max(y,y')-4A+1.
+\]
+The left endpoint is at least $B/2$. By \eqref{eq:amp-window} this event
+has probability $O((|y-y'|+2)/B)$. Thus
+$|y m_f(y)-y' m_f(y')|\ll |y-y'|/B+1/B+o_A(1)$.
+Using $B|m_f(y')|\le42$ and $y\ge7B/10$ proves the claim by choosing
+$\gamma$ small and then $A_0$ large. This is \lean{SplitShift.uniform_shift}.
+\end{proof}
+
+For any finite set of primes $Q$ define
+\[
+ F_{B,Q}(j,c)=B\,\E w_B\bigl(j\,m(U),c\,m(V)\bigr),
+\]
+where $U,V$ are independent selections in $Q$ with parameters $1/(2p)$.
+For $Q=\mathcal Q$ let $Y$ be an independent copy of $X$ and set
+$f(t)=\phi(e^t)$. Conditioning on $Y=\log m(V)$ gives
+\begin{equation}\label{eq:amp-row}
+ F_{B,\mathcal Q}(j,c)=
+ \E\left[\phi\left(\frac{\log c+Y}{B}\right)
+ Bm_f(\log T_B+\log c+Y-\log j)\right].
+\end{equation}
+For $j=c=1$ the inner argument is at least $B$ whenever the first
+factor is nonzero. Thus $F_{B,\mathcal Q}(1,1)\le42$, and taking
+$A=250\log B$ gives $F_B\le42$.
+
+If $0\le\log j,\log c\le\gamma B$ with $\gamma\le1/10$ and either the
+shifted or the unshifted first factor is nonzero, then
+$9B/10\le Y\le2B$. Both inner arguments lie in $[7B/10,5B/2]$
+since $0\le\log T_B\le B/10$, and they differ by at most $\gamma B$.
+Uniform continuity of $\phi$ on $[0,3]$ and Lemma~\ref{lem:amp-palm}
+therefore give, for every $\epsilon>0$, after decreasing $\gamma$
+and increasing $A_0$,
+\begin{equation}\label{eq:amp-shift}
+ |F_{B,\mathcal Q}(j,c)-F_{B,\mathcal Q}(1,1)|\le\epsilon
+ \qquad(A_0\le A\le B/20).
+\end{equation}
+This proves \lean{Truncated.uniform_shifted}.
+
+\subsection{Conditioning on the smaller scale}
+
+\begin{proposition}\label{prop:amp-cross}
+Let $A,B$ be integer scales with $A\to\infty$ and $A\log A=o(B)$.
+On the common pair of records,
+\[
+ \E[D_A^*D_B^*]\le F_A F_B+o(1).
+\]
+The error is uniform in $L\ge1$, $0\le\tau\le1/1000$ and $C$.
+\end{proposition}
+\begin{proof}
+If $B^{1000}>e^{4A}$ the prime sets are disjoint and the two weights are
+independent. Otherwise $A\le B$ eventually and
+$\mathcal P_B\setminus\mathcal P_A=\mathcal Q$. Write
+$P=\mathcal P_B\cap\mathcal P_A$. The first step is to compare the
+value at the origin in \eqref{eq:amp-shift} with $F_B$.
+Split both $1/(2p)$ selections of \eqref{eq:amp-uncut} over
+$P$ and $\mathcal Q$. For the two products $j,c$ over $P$ this gives
+\[
+ F_B=\E_{j,c} F_{B,\mathcal Q}(j,c),\qquad
+ \E\log j=\E\log c\le\tfrac12\sum_{p\le e^{4A}}\frac{\log p}p\le4A.
+\]
+The last bound follows from \lean{Mertens.weighted_upper} with its
+auxiliary integer equal to one. The exceptional event where either
+logarithm exceeds $\gamma B$ has probability at most $8A/(\gamma B)$.
+Use positivity there and \eqref{eq:amp-shift} elsewhere. Since the
+unshifted value is at most $42$,
+\[
+ F_{B,\mathcal Q}(1,1)\le F_B+\epsilon+\frac{336A}{\gamma B}.
+\]
+Here the random products serve only to compare the unshifted masses
+(\lean{Truncated.firstUncut_split}, \lean{Truncated.shifted_baseline}).
+
+Now reveal both original $1/p$ records $S,R$ on $\mathcal P_A$.
+The smaller weight is determined. In the larger weight drop the
+regularity tests to get an upper bound. On $\mathcal Q$, averaging
+the fresh records and then the fair splits selects primes with
+probabilities $1/(2p)$. On $P$ the records have already been specified.
+Consequently
+\[
+ \E[D_B^*\mid S,R]\le
+ \E_{J,K} F_{B,\mathcal Q}(m(J),m(K)),
+ \qquad J\subseteq S\cap P,\quad K\subseteq R\cap P,
+\]
+where these last subsets are independently uniform. This finite
+conditioning identity is \lean{Truncated.shiftedFirst_conditional}.
+It follows by factoring the probability of each split over the
+disjoint sets $P,\mathcal Q$ and multiplying the two subproducts.
+
+Whenever $D_A^*>0$ at least one split and its remainders pass the
+prefix test at $g=1$. Adding the two cardinality bounds at each site
+gives $|S|,|R|\le(1+2\tau)\log R_A\le2\log A$
+(\lean{regular_union_count} in \lean{Amplification/CandidateCountScale.lean}).
+Thus every $J,K$ above satisfies
+$\log m(J),\log m(K)\le8A\log A$. Eventually this is at most $\gamma B$.
+Multiply the conditional bound by $D_A^*$, use
+\eqref{eq:amp-shift} again and average. The result is at most
+$F_A(F_B+2\epsilon+336A/(\gamma B))$. Since $F_A\le42$, first let
+$A$ tend to infinity and then let $\epsilon$ tend to zero. The
+separation thresholds depend only on $\epsilon$.
+See \lean{Truncated.amplifier_cross_uniform} and
+\lean{Truncated.amplifier_cross_add}.
+\end{proof}
+
+\subsection{Choosing the scales after fixing the graph error}
+
+Fix an open window and exponents $0<a\le1$, $0<b<1$.
+The graph condition \lean{Truncated.AmplifierGraph} used here is as follows.
+For every $\xi>0$ one can choose $L,\tau$ as above and, above any
+prescribed nonnegative threshold, a common $C$ such that the
+\emph{unscaled} arithmetic graph with $r=\psi=\phi$ satisfies the
+rectangle approximation with error $\xi$ for every integer scale
+$B=B(N)\to\infty$ satisfying
+$B^{50}\le\log N\le B^{100}$ eventually. The rectangles may depend
+on the scale sequence. The label on each side is
+$(S_b(N,n)-R(b))/(1+|R(b)|)$.
+
+\begin{theorem}\label{thm:amp-reduction}
+If this graph condition holds for every such window and pair of
+exponents, then the pointwise joint Dickman law holds.
+\end{theorem}
+\begin{proof}
+Take $d_0$ from Lemma~\ref{lem:amp-single} and put $D_0=d_0^{-1}$.
+Replace $r$ at scale $B$ by $\phi/F_B$ and leave $\psi$ unchanged.
+For large $B$ the positive multiplier $x_B=1/F_B$ is at most $D_0$.
+It multiplies every row weight by $x_B$ and preserves all nonzero tests
+in the column entries. Hence the graph kernel also scales by $x_B$.
+Given a rectangle expansion, multiply every coefficient by $x_B$.
+The coefficients remain bounded, and the cut norm of the error is
+multiplied by $x_B$ by homogeneity of the bilinear test. Starting with
+tolerance $\epsilon/D_0$ proves the new approximation with error
+$D_0\xi$ and tolerance $\epsilon$ (\lean{Kernel.Approximable.rescale}
+and \lean{Truncated.Scheme.rescale_matrix}).
+
+Given $\delta>0$, choose the following numbers before selecting the
+regularity parameters,
+\[
+ \begin{gathered}
+ Q=(\delta/2)^2,\qquad W=(1+|R(b)|)^2,\qquad
+ U_0=\sqrt{320}+640,\quad V_0=D_0\sqrt{640},\\
+ \eta=\frac{Q}{4W},\qquad
+ \xi=\frac{Q}{6D_0 U_0V_0}.
+ \end{gathered}
+\]
+Choose $L,\tau$ for $\xi$, then a threshold for the loss
+$\lambda=d_0\eta$ in Lemma~\ref{lem:amp-single}, and finally the common
+$C$ supplied by the graph condition. Now fix the second moment bound $P$
+and take a positive integer $m$ with $D_0^2P/m<\eta$.
+
+Use $m$ scales and a common upper scale
+\[
+ \alpha_i=\frac1{50}-\frac1{200+i},\qquad
+ B_i=\lfloor(\log N)^{\alpha_i}\rfloor\quad(0\le i<m),\qquad
+ B_*=\lfloor(\log N)^{1/50}\rfloor .
+\]
+All $\alpha_i$ are strictly between $1/100$ and $1/50$ and increase
+strictly. For large $N$ we have
+$B_i\le B_*$, $B_*^{50}\le\log N\le B_i^{100}$, since rounding
+down costs at most a factor two. For $i<k$,
+$B_i\log B_i/B_k\ll\log\log N/(\log N)^{\alpha_k-\alpha_i}\to0$.
+Thus all the independent moment comparisons apply simultaneously on
+this fixed finite family (\lean{Truncated.AmplifierScales.separated}).
+
+For $\widetilde D_i=D_{B_i}^*/F_{B_i}$ we have
+\[
+ \E\widetilde D_i\ge1-\eta,\qquad
+ \E\widetilde D_i^2\le D_0^2P,\qquad
+ \E\widetilde D_i\widetilde D_k\le1+o(1)\quad(i\ne k)
+\]
+by the lemma and Proposition~\ref{prop:amp-cross}. In the independent
+moment criterion use $d=1$ and $\epsilon=0$. Both margins are strict,
+\[
+ W(2\eta+D_0^2P/m)<3Q/4<Q,\qquad
+ 3D_0\xi=\frac{Q}{2U_0V_0}<\frac{Q}{U_0V_0}.
+\]
+To see explicitly that the transfer is uniform, let $\mathcal S$ be
+the union of the prime sets for any two chosen scales. Its primes
+lie above $B_*^{500}$ since $B_*^{50}\le B_i^{100}$, and below
+or at $e^{4B_*}$. Thus
+\[
+ \Lambda=\sum_{p\in\mathcal S}
+ \left(p^{-2}+\ind_{\{p\mid N\}}/p\right)
+ \ll (1+\log N)B_*^{-500}\ll B_*^{-400}.
+\]
+The two terms count the possible square divisors and the primes
+dividing the sum. The latter are at most $\log N/\log 2$ in number.
+Outside at most $2N\Lambda$ positions the exact splitting identities
+hold simultaneously. Both the model and arithmetic weights are
+bounded by $D_0B_*$, so $V=B_*^4$ eventually bounds each first
+power, square and pair product. Since $|W_N|/N\to v-u>0$, the
+interval comparison applies with $N\le |W_N|^2$. By
+\lean{Truncated.Horizon.gap} the error in each transferred mean is at most
+\[
+ 4V\Lambda\frac{N}{|W_N|}+4V(e^{-B_*}+\Lambda)=o(1).
+\]
+The first term pays for the exceptional positions and the second
+for replacing the two divisibility records by independent residues.
+All errors hold simultaneously since $m$ is fixed. In particular,
+for small $\sigma>0$ one may replace $\eta,0,D_0^2P$ by
+$\eta+2\sigma,2\sigma,D_0^2P+2\sigma$ in the variance estimate,
+whose strict margin persists by continuity. A centered
+correlation of size at least $\delta$ would force energy at least
+$Q/(U_0V_0)$ at some scale, whereas the graph bound gives at most
+$3D_0\xi+o(1)$ at every scale. This proves cancellation for the
+chosen window, including $a=1$, and hence the asserted law.
+The formal deductions are \lean{Truncated.AmplifierScales.independent}
+and \lean{Truncated.joint_of_amplifier}.
+\end{proof}

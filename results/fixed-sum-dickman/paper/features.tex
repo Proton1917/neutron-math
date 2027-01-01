@@ -1,0 +1,242 @@
+\section{Finite rectangle approximations on a fixed grid}\label{app:features}
+
+Keep the notation of Section~\ref{app:samplegraph}. Fix integers $L\ge10000$
+and $A\ge1$, and put
+\[
+ T=\lfloor B^{8/25}\rfloor,\qquad H=\lfloor T/A\rfloor,\qquad M=3T.
+\]
+For $w>0$ and $|\sigma|\le3$ write
+\[
+ \rho_{w,\sigma}(y)=\frac{\min(\sigma+w,\max(\sigma,y))-\sigma}{w},
+ \qquad
+ \chi^\sigma(e)=\phi(\log c/B)\phi(a/(Tc))\phi(y_e)\rho_{w,\sigma}(y_e).
+\]
+Let $\overline G_r^\sigma$ denote the matrix with the mean root weight
+and coefficient $\chi^\sigma$, retaining $H<j<T$. This is the cutoff
+\lean{rampedCandidateCutoff} of
+\href{https://github.com/openai/math/tree/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/NumberTheory/JointDickman}{OpenAI, family 012}.
+All upstream declarations below are in \lean{OAI.JointDickman} at that revision.
+
+For a positive integer $m$ set $\nu(i)=\lfloor mi/T\rfloor$.
+For two functions $f,g\colon\mathbb N^2\to[-3,3]$ define
+\[
+ \mathcal G_r^{f,g}(i,k)=
+ \overline G_r^{f(\nu(i),\nu(k))}(i,k)-
+ \overline G_r^{g(\nu(i),\nu(k))}(i,k),\qquad 0\le i,k<M.
+\]
+Extend by zero off the block. The two cell indices are ordered, so the
+functions need not be symmetric.
+
+\begin{theorem}\label{thm:grid}
+There exists $0<\tau\le1/1000$ depending only on $L,A$ with the following
+property. For every $m,w$ as above, every $\xi>0$ and every such $f,g$,
+there is $C_0\ge0$ such that the following holds for every fixed $C\ge C_0$.
+Let $B=B(N)$ be an integer with $B^{50}\le\log N\le B^{100}$ eventually,
+and let $\beta>0$. Then $\mathcal G^{f,g}$ satisfies
+\lean{Kernel.Approximable} with error $\xi$ and the normalized label
+$(S_\beta(N,n)-R(\beta))/(1+|R(\beta)|)$ on each side.
+\end{theorem}
+
+\subsection{A single threshold at the actual sites}
+
+Let $X=(X_i)_{i<M}$ be independent subsets of $\mathcal P_B$, with the
+primes in each subset chosen independently with probabilities $1/p$.
+Write $K^\sigma(X)$ for the matrix obtained by using $X_i$ in place of
+the endpoint sets in $\overline G_r^\sigma$. Write $J^\sigma(X)$ for
+\lean{countingSiteModel} evaluated on the same sets. Its parameters are
+a polynomial $P$ in four variables, real coefficient sequences $c_d$,
+integers $D_d\ge0$ and integers $m_d>0$ indexed by multi-indices $d$.
+The only indices in the expansion are those in the support of $P$.
+Write $J_r^\sigma$ for evaluation on the sets $S_B(r+iN+1)$.
+
+\begin{lemma}\label{lem:rampsample}
+One can choose $\tau$ as in Theorem~\ref{thm:grid} so that for every
+$w,\delta>0$ there are model parameters and $C_0\ge0$ with
+$c_d(0)$ equal to \lean{squarefreeLeadingConstant} at $1/2$ for all $d$,
+such that
+\begin{equation}\label{eq:rampsample}
+ \frac1N\sum_{r<N}\|\overline G_r^\sigma-J_r^\sigma\|_\square\le\delta
+\end{equation}
+for all sufficiently large $B$, all $C\ge C_0$, all positive integers
+$N$ in the stated range and all $|\sigma|\le3$.
+\end{lemma}
+
+\begin{proof}
+Use \lean{counting_sampling} in
+\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/NumberTheory/JointDickman/Counting/CountingSampling.lean}{\lean{Counting/CountingSampling.lean}}
+with $\eta=1/(2A)$ and cap $1/1000$. It selects $\tau$ before $w$ and
+the requested accuracy. For accuracy $\delta/2$ use $c_1=3/2$, $U_1=3$.
+Indeed, eventually
+\[
+ \eta T\le H,\quad T\le M,\quad
+ \tfrac32 B^{8/25}\le M\le3B^{8/25},\quad
+ T\lceil B^{2/5}\rceil\le B.
+\]
+Apply \lean{counting_block_scale} separately with $A$ and with $3$, and
+\lean{countingMajorDenominator_valid} for the last inequality. The
+auxiliary bounds $U,V$ may be taken as the maxima of the required finite
+dyadic cutoffs and, respectively, $\prod_{p\in\mathcal P_B}p$ and
+$\lfloor\exp(2B)\rfloor$. These bounds impose no lower bound on $N$.
+
+Here is the role of independent sampling. For $E=K^\sigma-J^\sigma$,
+\lean{counting_block_test} bounds
+\[
+ \frac1M\left|\E\sum_{i,k}E(X)_{ik}v_i(X_i)t_k(X_k)\right|
+ \le 2\exp(24)\bigl(e_B+K_0\exp(-C/10)+s\bigr)
+\]
+for all tests bounded by one, with $e_B\to0$. Apply the one-sided bound
+to both signs of $v$. Take $s=\delta/(24\exp(24))$ and make each of
+the first two terms inside the parentheses at most $s$. This gives
+$\delta/4$ for tests depending on their own site. To allow the maximizing
+signs to depend on the whole block, \lean{sampling_lag_model} uses
+the bounded conditional row means of $K^\sigma$, the bound
+$\sum_{k\ne i}\E K^\sigma(X)_{ik}^2\ll B^{-21/100}$ and the envelope
+\[
+ |J^\sigma(X)_{ik}|\le\frac{D_*}{T}
+ \prod_{p\mid j}(1+24/p),\qquad j=|k-i|,\quad 0<j<T,
+\]
+with zero entries elsewhere. These estimates are
+\lean{latentPrimeSiteKernel_row_mean},
+\lean{latentPrimeSiteKernel_row_square_mass} and
+\lean{countingSiteModel_uniform_envelope}. With
+\lean{finiteMcDiarmidInput} \cite{McDiarmid} this costs another $\delta/4$, giving
+$\E\|E(X)\|_\square\le\delta/2$. The five arithmetic inputs are the
+four used in Corollary~\ref{cor:coarse} and \lean{fordUpperSieveInput}.
+
+The original period samples $u+i+1$, whereas our sites are $r+iN+1$.
+By \lean{latent_model_cut_cap} the test $\|E(X)\|_\square$ is at most
+$V_* B^{10}$ with $V_*=2+2D_*\exp(24)$ uniformly in $C,\sigma$.
+In fact the absolute mass divided by $M$ is at most
+$2MB^2+2D_*\exp(24)$. For this bound one may fix $D_*$ using
+\lean{countingPrimeKernel_bounded} and \lean{independentRootMean_bounded}.
+By \lean{arithmeticSiteCutMean_comparison} in
+\lean{Counting/CountingArithmeticMean.lean}, the mean over the unit-step
+period differs from the independent expectation by at most $2V_*/B$.
+
+For the change of step apply the first round of Theorem~\ref{thm:samplegraph}
+with no edges to query. The only exceptional rows in the permutation of
+periods have a site hit by a prime dividing $N$. Their proportion is at most
+\[
+ M\sum_{\substack{p\in\mathcal P_B\\p\mid N}}\frac1p
+ \le\frac{M\log N}{B^{1000}\log 2}\le B^{-800}
+\]
+eventually, by \lean{Feature.site_period_loss}. Thus the change to the
+actual average costs at most $V_*(4B^{10}\exp(-B)+2B^{-790})$.
+The two comparison errors together are eventually at most $\delta/2$.
+This proves \eqref{eq:rampsample} by \lean{Feature.site_cut_comparison} and
+\lean{Feature.counting_sample}.
+\end{proof}
+
+\subsection{The lag coefficients and their periodic factor}
+
+Fix a model from Lemma~\ref{lem:rampsample} and a scale sequence $B(N)$
+as in Theorem~\ref{thm:grid}. We show that the restriction
+of $J_r^\sigma$ to any fixed pair of half-open intervals in $i/T,k/T$
+satisfies the rectangle condition with error zero. The argument works
+also for a common threshold $\sigma=\sigma_N$ with $|\sigma_N|\le3$
+eventually.
+
+For each $d$ put $\lambda_d=5/(2m_d)$ and denote by $G_{d,h}$ the
+probability $G_{B,h}$ in Corollary~\ref{cor:coarse} with $m_d$ intervals.
+Let $R_*=\E K(R)$ be the mean root weight. For $i<k$, $j=k-i$, the entry is
+\[
+ J_r^\sigma(i,k)=\mathfrak S(j)
+ \sum_{d\in\operatorname{supp} P}\ \sum_{0\le h,l<m_d}
+ a_{dhl}(j)\,G_{d,l}(S_i)G_{d,h}(S_k),
+\]
+\[
+ a_{dhl}(j)=
+ \frac{R_*}{\lambda_d^2}\ind_{\{H<j<T\}}\frac{U_{dhl}(j,\sigma)}j,
+ \qquad
+ \mathfrak S(j)=\frac{j}{\varphi(j)}
+   \sum_{\substack{q\ge1\\(q,j)=1}}\frac{\mu(q)}{\varphi(q)^2}.
+\]
+Here $U_{dhl}$ is \lean{countingTermCoefficient} with parameters
+$P,d,m_d,B,j,c_d,D_d,T,\sigma,h,l$. The two factors of $\lambda_d^{-1}$
+convert probabilities into the coarse features of the original model.
+In \lean{countingCandidateWithSeries_arithmetic} in
+\lean{Counting/CountingArithmeticCoefficient.lean}, the first feature
+index belongs to the larger site. The identity holds for any positive
+site integers, hence applies directly at step $N$. The lower triangle
+is the transpose and the diagonal vanishes.
+
+Extend each $a=a_{dhl}$ by zero for $j\le0$. Eventually, uniformly in
+$|\sigma|\le3$, there is a fixed $V$ such that
+\[
+ \sum_{j\in\mathbb Z}|a(j+1)-a(j)|\le V/T,\qquad
+ \sup_j|a(j)|\le V/T.
+\]
+Indeed \lean{counting_lag_variation} in \lean{Counting/CountingLagVariation.lean}
+applies since $c_d(0)$ has the specified value, $m_d>0$, $\eta T\le H$
+and $\log T\le B/10$. On the retained range the quantities
+$TU_{dhl}(j,\sigma)/j$ are bounded and adjacent values differ by
+$O(1/T)$ by \lean{counting_normalized_coefficient_regular}. Division by
+$T$ gives $O(T^{-2})$ per interior step and $O(T^{-1})$ at each cutoff.
+The factor $R_*/\lambda_d^2$ is bounded for fixed $m_d$.
+The supremum bound follows by summing differences from zero.
+
+For any $\theta>0$ choose a positive integer $q_0$ and a function $Z_0$
+on $\mathbb Z/q_0\mathbb Z$ such that
+\[
+ \sum_{1\le j\le U}|\mathfrak S(j)-Z_0(j\bmod q_0)|\le\theta U
+ \qquad(U\ge1).
+\]
+In \lean{singularSeries_periodic_approximation} in
+\lean{Amplification/SingularSeriesApproximation.lean}, truncate the
+product for $j/\varphi(j)$ to primes at most $Y$ and the series to $q<Y$.
+One may take $q_0=Y!$. The mean error is bounded by
+\[
+ \exp(24)\sum_{q\ge Y}\frac1{\varphi(q)^2}
+ +\frac{2\exp(2)}{Y}\sum_{q\ge1}\frac1{\varphi(q)^2},
+\]
+which tends to zero. For a fixed $i$ every positive lag occurs at most
+once. Thus the replacement costs at most $V\theta$ in the sum of absolute
+errors over $k$ for this term, since the two probabilities are at most one.
+The same bound holds for the cut norm by division by $M$ after summing
+over $i$ (\lean{Feature.periodic_row}).
+
+\subsection{Rectangles and the order of choices}
+
+After fixing $Z_0$, choose an integer $n\ge1$ and let
+\[
+ p(i)=\lfloor ni/T\rfloor,\qquad i'=\lfloor p(i)T/n\rfloor,\qquad
+ z=\lfloor T/n\rfloor+1.
+\]
+Only the argument of $a$ is rounded. Keep $Z_0(k-i)$ at the exact
+residue, including when $i'$ and $k'$ coincide. Since $0\le i-i'\le z$,
+the difference between the two lags is at most $z$. For fixed $i$ each
+increment $|a(j+1)-a(j)|$ is crossed by at most $2z$ values of $k$.
+Consequently the cost in a row is at most
+\[
+ \|Z_0\|_\infty\sum_{k<M}|a(k-i)-a(k'-i')|
+ \le 2zV\|Z_0\|_\infty/T\le4V\|Z_0\|_\infty/n
+ \qquad(T\ge n).
+\]
+This is the variation estimate \lean{Feature.Regular.row}. Take $\theta$
+small first and then $n$ large. Both choices are independent of $N$.
+
+Fixing $p(i),p(k)$ and the residues of $i,k$ modulo $q_0$ leaves a
+rectangle with weight $G_{d,l}(S_i)G_{d,h}(S_k)/T$ on it. Its coefficient
+$T a(k'-i')Z_0(k-i)$ is bounded by $V\|Z_0\|_\infty$. Intersecting its
+two intervals with prescribed half-open intervals still gives admissible
+sides by Corollary~\ref{cor:coarse} with progression modulus $q_0N$.
+An empty intersection gives the zero kernel.
+For $i\equiv t\pmod{q_0}$ the position $r+iN+1$ lies in the class
+$r+tN+1\bmod q_0N$. Replacing $i/T$ by $(r+iN+1)/(TN)$ in the interval
+test affects at most one term per endpoint, hence costs at most $2/T$
+in the normalized sum by \lean{Blocks.block_error}. Restricting a matrix to
+such a rectangle cannot increase its cut norm, since the two indicators
+can multiply the test vectors. Summing the finitely many terms and their
+transposes proves \lean{Feature.counting_trim_approximable}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:grid}]
+Apply Lemma~\ref{lem:rampsample} with $\delta=\xi/(18m^2)$. There are
+$(3m)^2$ cells, each a product of intervals of length $1/m$.
+On each cell use \eqref{eq:rampsample} twice at the two fixed thresholds and restrict
+the resulting matrices to that cell. By the triangle inequality the
+average discrepancy is at most $2(3m)^2\delta=\xi$. For any further
+tolerance, divide it among the finitely many restricted model matrices
+and approximate each to its allocated tolerance. Their signed sum is again a
+finite rectangle expansion with eventually bounded coefficients.
+This proves \lean{Feature.grid_approximable} by \lean{Feature.grid_transfer}.
+\end{proof}

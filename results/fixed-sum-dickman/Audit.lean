@@ -1,4 +1,4 @@
-import PrescribedSum
+import Joint
 import Lean.Util.CollectAxioms
 
 /-! 检查实际命题、条件与项目中每项声明的公理传递闭包。 -/
@@ -213,41 +213,90 @@ import Lean.Util.CollectAxioms
 #check FixedSum.LongFourth.product_taper
 #print axioms FixedSum.LongFourth.product_taper
 
+#check PrimeEstimates.log_polynomial
+#print axioms PrimeEstimates.log_polynomial
+#check PrimeEstimates.Products.truncated_log
+#print axioms PrimeEstimates.Products.truncated_log
+#check PrimeEstimates.Products.finite_bound
+#print axioms PrimeEstimates.Products.finite_bound
+#check FixedSum.LongFourth.prefix_logarithmic
+#print axioms FixedSum.LongFourth.prefix_logarithmic
+#check FixedSum.LongFourth.prefix_power
+#print axioms FixedSum.LongFourth.prefix_power
+#check FixedSum.LongFourth.prefix_empty
+#print axioms FixedSum.LongFourth.prefix_empty
+#check FixedSum.LongFourth.product_taper_logarithmic
+#print axioms FixedSum.LongFourth.product_taper_logarithmic
+#check FixedSum.Ramare.piece_twist
+#print axioms FixedSum.Ramare.piece_twist
+#check FixedSum.Ramare.other_approx
+#print axioms FixedSum.Ramare.other_approx
+#check FixedSum.Ramare.nonprincipal_approx
+#print axioms FixedSum.Ramare.nonprincipal_approx
+#check FixedSum.Ramare.prime_approx
+#print axioms FixedSum.Ramare.prime_approx
+#check FixedSum.Ramare.extend_band
+#print axioms FixedSum.Ramare.extend_band
+#check FixedSum.Ramare.power_ap
+#print axioms FixedSum.Ramare.power_ap
+#check FixedSum.Ramare.plain_ap
+#print axioms FixedSum.Ramare.plain_ap
+#check FixedSum.Ramare.power_rectangle
+#print axioms FixedSum.Ramare.power_rectangle
+
+#check FixedSum.joint_law
+#print axioms FixedSum.joint_law
+#check FixedSum.joint_distribution
+#print axioms FixedSum.joint_distribution
+#check FixedSum.upper_distribution
+#print axioms FixedSum.upper_distribution
+#check FixedSum.large_factors
+#print axioms FixedSum.large_factors
+#check FixedSum.central_778
+#print axioms FixedSum.central_778
+#check FixedSum.near_one
+#print axioms FixedSum.near_one
+#check FixedSum.no_drop
+#print axioms FixedSum.no_drop
+#check FixedSum.Grid.amplifier_graph
+#print axioms FixedSum.Grid.amplifier_graph
+#check FixedSum.Grid.grid_cost
+#print axioms FixedSum.Grid.grid_cost
+#check FixedSum.Grid.boundary_bound
+#print axioms FixedSum.Grid.boundary_bound
+#check FixedSum.Feature.grid_approximable
+#print axioms FixedSum.Feature.grid_approximable
+#check FixedSum.LagMass.amplifier_mass
+#print axioms FixedSum.LagMass.amplifier_mass
+#check FixedSum.ReflectSample.matrix_latent_mean
+#print axioms FixedSum.ReflectSample.matrix_latent_mean
+#check FixedSum.DivisorWeights.Truncated.joint_of_amplifier
+#print axioms FixedSum.DivisorWeights.Truncated.joint_of_amplifier
+
 open Lean in
 run_cmd do
   let env ← getEnv
   let standard := [``propext, ``Classical.choice, ``Quot.sound]
-  let mut todo := [`Reflected, `Law, `Equivalence, `Tails, `Reduction, `BadPrimes,
-    `Moments, `Projection, `CRT, `Amplification, `Blocks, `Kernel, `Bridge, `Sites, `Transfer,
-    `HitCounts, `Fourth, `GcdLog, `Orthogonality, `PrimeMoment, `SmallGroups,
-    `Adaptive, `Principal, `Sampling, `DivisorWeights, `Spectrum, `APCriterion,
-    `LocalGraph, `Channel, `EulerHalf, `EulerBand, `Mass, `TruncatedModel, `TwinCore, `TwinLoss, `Twin, `Splitting, `SplitMoments,
-    `IndependentEstimates, `HitTail, `PrimeWindow, `ShortCofactors, `PrincipalMean,
-    `Mertens, `DickmanHalf, `LongFourth, `ShortEnergy, `PrimitiveFourth,
-    `Variation, `Periodized, `IntervalMoment, `UniformVariation, `Conductor,
-    `ConductorMass, `AllCharacters, `HalfLimit, `DivisorSeries, `Tent,
-    `AbelIdentity, `AbelMoment, `SequenceNorm, `TaperTransfer, `TaperProduct,
-    `HalfWindow, `Buchstab, `DickmanStep, `UniformLaw, `UniformMertens,
-    `PrimeQuadrature, `CofactorStep, `UniformStep, `DickmanUniform, `GeneralWindow,
-    `DiagonalAverage, `Freeze, `Cesaro, `JointAverage, `SlowDecrease,
-    `ThresholdVariation, `AverageTail, `FixedThreshold,
-    `PrescribedSum]
+  let libraries := [`DickmanModel, `PrimeEstimates, `OAI, `PEqualNP]
+  let mut todo : List Name := []
+  for entry in ← (← IO.currentDir).readDir do
+    if entry.path.extension == some "lean" &&
+        entry.fileName != "Audit.lean" && entry.fileName != "Goal.lean" then
+      todo := Name.mkSimple (entry.fileName.dropEnd 5).toString :: todo
   let mut count : Nat := 0
+  let mut modules : Nat := 0
   let mut thms : Nat := 0
   for mod in env.header.moduleNames, data in env.header.moduleData do
-    unless todo.contains mod do continue
+    unless todo.contains mod || libraries.any (·.isPrefixOf mod) do continue
     todo := todo.erase mod
-    let mut localCount : Nat := 0
+    modules := modules + 1
     for name in data.constNames do
-      let axs ← collectAxioms name
-      for ax in axs do
-        unless standard.contains ax do throwError "{name} depends on {ax}"
+      for ax in (← collectAxioms name) do
+        unless standard.contains ax do throwError "{mod}: {name} depends on {ax}"
       if let some (.axiomInfo _) := env.find? name then
         throwError "unexpected axiom declaration {name}"
       if let some (.thmInfo _) := env.find? name then thms := thms + 1
       count := count + 1
-      localCount := localCount + 1
-    logInfo m!"{mod} checked {localCount} declarations."
   unless todo.isEmpty do throwError "missing modules {todo}"
   if thms == 0 then throwError "no theorems"
-  logInfo m!"Checked {count} declarations, including {thms} theorem declarations and generated proofs."
+  logInfo m!"Checked {count} declarations in {modules} modules, including {thms} theorems and generated proofs."

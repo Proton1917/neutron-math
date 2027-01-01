@@ -1,0 +1,132 @@
+\section{短位移的平均质量}\label{app:lagmass}
+
+算术逼近只适用于与零相隔一段距离的位移。要去掉这项限制，需要一个一直能求和到
+位移一的上界。此外，还要把同一位移上多个不同边界窗口的代价加起来。
+这两步都可以利用独立期望与起点无关的性质。
+
+采用第~\ref{app:samplegraph} 节的候选边表和记号 $\overline G^\chi$。
+其中最后一个余因子权已取平均。若端点集合取自 $r+1+iN$，记矩阵为
+$\overline G_r^\chi$。对任意给定的一族 $S=(S_i)_{0\le i<M}$，
+记矩阵为 $\overline G^\chi(S)$。固定的系数 $\chi$ 可依赖于 $i,k,U,V$，
+在 $r$ 变化时保持不变。上游声明均在
+\href{https://github.com/openai/math/tree/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/NumberTheory/JointDickman}{OpenAI 第 012 项的固定版本}
+的 \lean{OAI.JointDickman} 名字空间。
+
+\begin{proposition}\label{prop:lagmass}
+存在绝对常数 $K_1,K_2>0$，使得固定 $L\ge1$、$0\le\tau\le1/1000$ 后，
+对充分大的 $B$、任意实数 $C$ 以及满足
+\[
+ 1\le M\le B,\quad N\ge1,\quad B^{50}\le\log N\le B^{100},
+ \quad H\ge0,\quad 1\le T\le e^{B/10}
+\]
+的整数参数，以下估计对所有 $0\le\chi\le1$ 一致成立。
+若 $0\le i<k<M$，$j=k-i$，则
+\begin{equation}\label{eq:lag-edge}
+ \frac1N\sum_{r<N}\overline G_r^\chi(i,k)
+ \le \frac{K_1}{T}\Sigma(j)+\frac1{B^2},\qquad
+ \Sigma(j)=\prod_{p\mid j}(1+24/p).
+\end{equation}
+若另有 $T\le B^2$，则对每个非负整数 $J$ 有
+\begin{equation}\label{eq:lag-total}
+ \frac1{MN}\sum_{r<N}\sum_{i<k,\ k-i\le J}\overline G_r^\chi(i,k)
+ \le K_2\frac JT.
+\end{equation}
+特别地，取 $T=T_B$、$M=3T$、$H=0$，对任何 $A>0$，
+按站点数归一化后，$j\le T/A$ 的前向平均质量至多为 $K_2/A$，
+两个方向的全部平均质量至多为 $2K_2$。
+\end{proposition}
+
+\begin{proof}
+设 $\nu_B$ 是在 $\mathcal P_B$ 上以概率 $1/p$ 独立选取素数得到的集合分布。
+记 $\kappa=\E_{S\sim\nu_B}K(S)$，其中 $K(S)$ 是带正则性检验的余因子权。
+暂取各个 $S_i\sim\nu_B$ 相互独立。若 $\chi(e)=w(a,b,c)$，定义
+\[
+ \begin{aligned}
+ \mathcal L_j(w)=\frac{\kappa}{B}\E_{S,R}\!
+ \sum_{\substack{U\subseteq S,\ V\subseteq R\\\text{在位移 }j\text{ 上合格}}}
+ &A(b)K(S\setminus U) A(a)K(R\setminus V)\\[-2pt]
+ &{}\cdot A(c)w(a,b,c).
+ \end{aligned}
+\]
+这里 $S,R$ 独立且服从 $\nu_B$，$b=m(U)$、$a=m(V)$、$c=(a-b)/j$，
+求和只取满足第~\ref{app:samplegraph} 节候选条件的分拆。
+若 $H<j<T$ 不成立，求和为空。将候选矩阵限制在 $(i,k)$，留下的恰好就是
+这些分拆。其他站点和起点 $i$ 的具体数值都不出现在和式中。
+由于两端的边际分布是 $\nu_B\otimes\nu_B$，
+$\E\overline G^\chi(S)(i,k)=\mathcal L_j(w)$。
+这里用到的确切恒等式见
+\lean{Amplification/CandidatePairSum.lean} 的 \lean{latentCandidateKernel_pair}、
+\lean{Amplification/IndependentRootMean.lean} 的 \lean{candidateMeanWeight_eq}
+以及 \lean{Counting/SamplingMoments.lean} 的 \lean{siteProduct_expectation_two}。
+由此 \lean{LagMass.independent_eq} 给出一个正线性泛函。
+特别地，对有限个非负权函数，若逐点有 $\sum_\ell w_\ell\le D$，则
+\begin{equation}\label{eq:lag-linear}
+ \sum_\ell \mathcal L_j(w_\ell)=\mathcal L_j\Bigl(\sum_\ell w_\ell\Bigr)
+ \le D\,\mathcal L_j(1).
+\end{equation}
+这使我们能在取期望前先数边界窗口。
+
+下面写明独立期望上界所需的输入。
+由 \lean{Amplification/IndependentRootMean.lean} 的
+\lean{independentRootMean_bounded}，$\kappa\ll1$ 对 $L,\tau,C$ 一致。
+事实上它至多是 $\sqrt{R_B}\prod_{p\in\mathcal P_B}(1-1/(2p))$，
+用素数倒数的 Mertens 估计即可控制。
+在固定的第一端 $S$，每个保留分拆贡献 $B2^{-|S|}$，
+故 $A(b)K(S\setminus U)$ 对第一端所有合格分拆的和至多为 $B$。
+这就是 \lean{Amplification/EndpointRowEnvelope.lean} 的
+\lean{endpointSplitWeight_sum_le}。
+
+固定这样的 $b$ 后，其全部素因子都大于 $Z$。若该行有贡献，
+置 $q=\lceil b/(2T)\rceil$。由 $Tc\le b\le2Tc$ 得 $q\le c<4q$，
+且当 $B$ 充分大时 $a\le2Tc\le e^{16B/5}$。以去掉正则性检验后的
+系数权 $A_0(c)$ 控制 $A(c)$，并允许这一区间里的所有商。
+这样对给定的 $a$ 可用上界
+\[
+ \sum_{q\le c'<4q}\ind_{\{a=b+jc',\,a\le e^{16B/5}\}}A_0(c').
+\]
+若没有 $c$ 能满足 $b,c$ 的大小限制，则把上界置为零。
+由 \lean{Amplification/EndpointConditionalMean.lean} 的
+\lean{supportedEndpointTest_ge} 和 \lean{supportedEndpointTest_mean_bound}，
+以上界乘 $A(a)K(R\setminus V)$，对第二端所有正则分拆求和，再对 $R$ 取平均，
+结果为 $O(\Sigma(j)/T)$。这两步用到 \lean{fordUpperSieveInput}
+和 \lean{primeReciprocalMertensInput}，其中 $j\ne0$、
+$1\le T\le e^{B/10}$ 以及 $b$ 无小素因子的条件均已满足。
+乘以 $\kappa/B$ 后对 $U$ 求和，即得
+$\mathcal L_j(1)\le K_1\Sigma(j)/T$。由非负性，与常数一比较即可
+将此界用于一切 $\chi\le1$。相应声明见
+\lean{Amplification/CandidateConditionalMean.lean} 的
+\lean{latentCandidateKernel_forward_mean}。
+
+还要把这个估计转到步长 $N$。任意固定记录下，全部矩阵元的绝对值之和
+至多为 $2M^2B^2$，见 \lean{Probability/CandidateKernelMass.lean} 的
+\lean{candidate_kernels_polynomial_mass}。事实上候选数至多为 $M^2B^2$，
+每项至多为一且贡献两次。取单个检验
+$F(S)=B^2\overline G^\chi(S)(i,k)$。它只依赖于站点集合，绝对值至多为
+$2B^6\le2B^{10}$。由 \lean{Feature.site_gap}，或将 $F$ 除以二后
+用定理~\ref{thm:samplegraph}，当 $B$ 充分大时，从实际区间换到步长为一的
+完整周期代价至多为 $1/2$。在完整周期上，每个素数都大于 $M$，
+它在 $M$ 个站点上的命中事件两两不交。
+\lean{Amplification/ArithmeticPatternMeans.lean} 的
+\lean{arithmeticSquareMean_pattern_comparison} 取检验上界 $2B^{10}$ 和
+$M\le B^2$，得换成独立站点的代价至多为 $4/B$。
+再除以 $B^2$，得到
+\begin{equation}\label{eq:lag-gap}
+ \left|\frac1N\sum_{r<N}\overline G_r^\chi(i,k)
+       -\E\overline G^\chi(S)(i,k)\right|\le B^{-2}.
+\end{equation}
+这就证明了 \eqref{eq:lag-edge}。对三元权，\eqref{eq:lag-gap} 中的独立期望
+就是 $\mathcal L_j(w)$，允许每对端点各自选取固定的 $w$。
+
+最后，将乘积按平方自由约数展开，并用 $\sum_{n\ge2}n^{-2}\le1$ 得
+$\sum_{1\le j\le J}\Sigma(j)\le J\prod_{p\le J}(1+24/p^2)\le Je^{24}$。
+这就是 \lean{Amplification/SingularFactor.lean} 的
+\lean{singularFactor_nat_moment} 取一阶的结果。
+在固定行 $i$ 中，每个正位移至多出现一次。对 \eqref{eq:lag-edge} 求和，
+每行至多贡献 $K_1e^{24}J/T+J/B^2\le(K_1e^{24}+1)J/T$，
+由此得到 \eqref{eq:lag-total}。矩阵对称，对角为零，且 $|k-i|\ge T$ 时
+也为零，故取 $J=T$ 再将前向界加倍即得最后一条。
+实际选择满足 $3T_B\le B$，且平滑权
+$w(a,b,c)=\phi(\log c/B)\phi(a/(T_Bc))\phi(b/(T_Bc))$
+取值于 $[0,1]$。对应结论是 \lean{LagMass.sample_gap}、
+\lean{LagMass.total_le} 和 \lean{LagMass.amplifier_mass}。
+\end{proof}

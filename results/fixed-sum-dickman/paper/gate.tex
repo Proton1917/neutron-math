@@ -1,0 +1,268 @@
+\section{Restoring the open window and proving the joint law}\label{app:gate}
+
+The fixed-grid approximation of Theorem~\ref{thm:grid} assigns two
+thresholds to each cell. In the arithmetic matrix the thresholds move
+with the row, even when the two column indices stay in the same cell.
+We shall bound the mass of the entries that can notice this motion.
+The useful order of summation is to fix the lag and count the possible
+starting indices before averaging over the prime sets.
+
+Throughout this section $0\le u<v\le1$ and $B$ is an integer tending to
+infinity with $B^{50}\le\log N\le B^{100}$. Put
+$T=\lfloor B^{8/25}\rfloor$ and $M=3T$. We write $\overline G_{r,H}^\chi$
+for the matrix of Section~\ref{app:samplegraph} with the mean root weight,
+step $N$ and lag restriction $H<j<T$. In particular the full window
+matrix with the root averaged is
+\[
+ P_r=\overline G_{r,0}^{\chi_r}.
+\]
+For a forward candidate from $i$ to $k=i+j$, use the coefficients
+$a=b+jc$ and $b$ of that section, and set
+\[
+ y=\frac{b}{Tc},\qquad x_i(r)=\frac iT+\frac{r+1}{TN},\qquad
+ \Phi(e)=\phi(\log c/B)\phi(a/(Tc))\phi(y).
+\]
+The coefficient of the window is
+\begin{equation}\label{eq:gate-window}
+ \chi_r(e)=\Phi(e)\,\ind_{\{(1-v)y<x_i(r)<(1-u)y-uj/T\}}.
+\end{equation}
+In particular $1<y<2$ whenever $\Phi(e)\ne0$.
+
+\subsection{Two thresholds on each cell}
+
+Take $1\le m\le T$ integral and set $w=1/m$. As in
+Section~\ref{app:features}, the cell of an index $i$ is
+$\nu(i)=\lfloor mi/T\rfloor$. For two cell numbers $h,l$ write
+$s=\min(h,l)/m$, $t=\max(h,l)/m$, and put
+\[
+ \ell=\min\left(3,\frac{(1-u)s+ut}{1-u}\right),\qquad
+ q=
+ \begin{cases}
+ \min(3,s/(1-v)),&v<1,\\
+ 3,&v=1.
+ \end{cases}
+\]
+Choose $f(h,l)=\min(\ell,q)$ and $g(h,l)=q$. These functions are
+symmetric, take values in $[0,3]$ and are independent of $N$ and $B$.
+The minimum makes the ramp difference zero when the two rounded
+thresholds occur in reverse order. Write $Q_r$ for the grid matrix
+$\mathcal G_r^{f,g}$ of Theorem~\ref{thm:grid}, with width $w$ and
+lag restriction $H<j<T$. At a forward entry the coefficient is
+\[
+ \Phi(e)\left(\rho_{w,f(\nu(i),\nu(k))}(y)
+             -\rho_{w,g(\nu(i),\nu(k))}(y)\right).
+\]
+
+For $i\ge0$ and $j>0$ define the boundary weight $E_{ij}(a,b,c)$
+to be the indicator of the union of the two strips
+\begin{equation}\label{eq:gate-strips}
+ \left|(1-u)y-u\frac jT-\frac iT\right|\le\frac4m
+ \qquad\text{or}\qquad
+ \left|(1-v)y-\frac iT\right|\le\frac4m .
+\end{equation}
+Only $c>0$ occurs on the candidate list. One may set $y=0$ for $c=0$.
+
+\begin{lemma}\label{lem:gate-point}
+For $0\le r<N$ and any forward candidate put $h=\nu(i)$, $l=\nu(k)$. Then
+\begin{equation}\label{eq:gate-point}
+ \left|\chi_r(e)-\Phi(e)\bigl(\rho_{w,f(h,l)}(y)-\rho_{w,g(h,l)}(y)\bigr)\right|
+ \le 2E_{ij}(a,b,c).
+\end{equation}
+The strip widths are uniform in the endpoints of the open window.
+\end{lemma}
+\begin{proof}
+Assume $\Phi(e)\ne0$. Since $i<k$, we have $h\le l$.
+Then
+\[
+ 0\le i/T-s<w,\qquad 0\le k/T-t<w,\qquad
+ 0<x_i(r)-i/T\le1/T\le w .
+\]
+Write $d_u=(1-u)y-uj/T-i/T$ and $d_v=(1-v)y-i/T$.
+The first expression is
+$(1-u)y-((1-u)i/T+uk/T)$. Replacing the convex combination by
+$(1-u)s+ut$ increases the expression by an amount in $[0,w)$.
+Likewise replacing $i/T$ by $s$ in $d_v$ increases it by less than $w$.
+Thus
+\[
+ \begin{array}{ll}
+ d_u>4w\ \Longrightarrow\ \ell+w\le y,&
+ d_u<-4w\ \Longrightarrow\ y\le\ell,\\
+ d_v>4w\ \Longrightarrow\ q+w\le y,&
+ d_v<-4w\ \Longrightarrow\ y\le q .
+ \end{array}
+\]
+Indeed a positive margin greater than $4w$ exceeds the width
+$(1-u)w$ or $(1-v)w$ of the corresponding ramp after multiplication
+by its denominator. A negative margin less than $-4w$ stays negative.
+Clipping at three preserves these implications since $y<2$.
+For $v=1$ the positive case for $d_v$ cannot occur and $q=3$.
+
+Outside the strips, $d_v>4w$ forces failure of the left inequality in
+\eqref{eq:gate-window} and both ramps equal one. For $d_v<-4w$ this
+inequality holds and the second ramp vanishes. The first ramp is then
+one if $d_u>4w$ and zero if $d_u<-4w$, precisely the strict test at the
+other endpoint. On the strips use that the true coefficient and each
+ramped coefficient are in $[0,1]$. This proves \lean{Grid.ramp_error}.
+\end{proof}
+
+\subsection{Summation along a diagonal}
+
+For each $i<k$ let $U_r(i,k)$ be the entry of
+$\overline G_{r,H}$ obtained with coefficient $E_{i,k-i}(a,b,c)$
+alone. The factor $\Phi$ is omitted in this majorant. The mean root
+contribution of each candidate is a nonnegative multiple of its
+coefficient. Thus for $H<k-i<T$ the lemma gives
+\begin{equation}\label{eq:gate-entry}
+ |P_r(i,k)-Q_r(i,k)|\le2U_r(i,k).
+\end{equation}
+The two candidate lists at this pair are identical since $k-i>H$.
+This observation is needed before taking the difference of the two
+sums (\lean{Grid.latent_move}, \lean{Grid.latent_error}).
+
+\begin{lemma}\label{lem:gate-mass}
+There is an absolute constant $K_\partial$ such that for fixed
+$L\ge1$, $0\le\tau\le1/1000$, and all sufficiently large $B$,
+\[
+ \frac1{MN}\sum_{r<N}\sum_{\substack{0\le i<k<M\\ k-i\le T}}U_r(i,k)
+ \le\frac{K_\partial}{m}.
+\]
+The estimate is simultaneous in all $1\le m\le T$, $H\ge0$, $C\in\mathbb R$,
+admissible $N$ and windows.
+\end{lemma}
+\begin{proof}
+For fixed $j,a,b,c$ each inequality in \eqref{eq:gate-strips} restricts
+$i$ to an interval of length $8T/m$, containing at most
+$8T/m+1\le9T/m$ integers. Consequently
+\[
+ \sum_{i=0}^{M-1}E_{ij}(a,b,c)\le18T/m,\qquad
+ \sum_{i=0}^{M-1}\mathcal L_j(E_{ij})\le(18T/m)\mathcal L_j(1).
+\]
+The second inequality uses positivity and linearity
+\eqref{eq:lag-linear} with one common functional for this lag.
+This is the step where counting the origins saves a factor $m$.
+
+Each $E_{ij}$ is independent of $r$. By \eqref{eq:lag-gap}, its cost at
+the actual sites is at most $\mathcal L_j(E_{ij})+B^{-2}$ on averaging
+in $r$. Extend the sum in $i$ to all $M$ origins by nonnegativity.
+From the proof of Proposition~\ref{prop:lagmass} we have
+$\mathcal L_j(1)\le K_1\Sigma(j)/T$ and
+$\sum_{1\le j\le T}\Sigma(j)\le e^{24}T$. It follows that
+\[
+ \begin{aligned}
+ \frac1N\sum_{r<N}\sum_{\substack{i<k\\ k-i\le T}}U_r(i,k)
+ &\le\sum_{j=1}^{T}\sum_{i=0}^{M-1}
+      \bigl(\mathcal L_j(E_{ij})+B^{-2}\bigr)\\
+ &\le\frac{18T}m K_1 e^{24}+\frac{TM}{B^2}.
+ \end{aligned}
+\]
+Since $m\le T\le M\le B$ eventually, division by $M$ gives the claim
+with $K_\partial=18K_1e^{24}+1$ (\lean{Grid.boundary_bound}).
+\end{proof}
+
+\subsection{One mesh for both errors}
+
+For matrices supported on the block let
+$\Delta(P,Q)=N^{-1}\sum_{r<N}\|P_r-Q_r\|_\square$, using the cut
+norm with denominator $M=3T$. Extending the matrices by zero leaves
+the tests unchanged. For $1\le k-i\le H$, the grid entry vanishes.
+The true entry is bounded by the corresponding entry of
+$\overline G_{r,0}^{\Phi}$, since removing the window only increases
+its coefficient. For $k-i\ge T$ both entries vanish, and the diagonal
+is zero. Use \eqref{eq:gate-entry} for the remaining forward entries.
+Both matrices are symmetric, so the reverse direction costs the
+same amount. Bounding the cut norm by the sum of absolute entries
+divided by $M$ gives
+\[
+ \Delta(P,Q)\le
+ \frac2{MN}\sum_{r<N}\sum_{\substack{i<k\\k-i\le H}}
+       \overline G_{r,0}^{\Phi}(i,k)
+ +\frac4{MN}\sum_{r<N}\sum_{\substack{i<k\\k-i\le T}}U_r(i,k).
+\]
+Here the factor four comes from the two orientations and the factor
+two in Lemma~\ref{lem:gate-point}.
+
+Choose a positive integer $A$ and use it both for the mesh and for
+the lag cutoff,
+\[
+ m=A,\qquad w=1/A,\qquad H=\lfloor T/A\rfloor .
+\]
+Eventually $T\ge A$. Apply \eqref{eq:lag-total} and
+Lemma~\ref{lem:gate-mass} to obtain
+\begin{equation}\label{eq:gate-cost}
+ \Delta(P,Q)\le\frac{K_*}A,\qquad K_*=2K_2+4K_\partial .
+\end{equation}
+Crucially $K_*$ is independent of $A,L,\tau,C$. This permits the choice
+of $A$ before the choice of $\tau$ in Theorem~\ref{thm:grid}.
+
+\begin{proposition}\label{prop:gate-approx}
+The graph condition of Theorem~\ref{thm:amp-reduction} holds for every
+$0\le u<v\le1$, $0<\alpha\le1$ and $0<\beta<1$.
+\end{proposition}
+\begin{proof}
+Write $\mathcal M$ for the arithmetic matrix of the unscaled amplifier
+and $D=(1+|R(\beta)|)^2$. The comparison at the end of
+Section~\ref{app:samplegraph} gives $\Delta(\mathcal M,DP)=o(1)$.
+It applies to the original strict window, at lag cutoff zero.
+The scalar $D$ restores the two factors used to normalize the labels.
+
+Given the desired graph error $\xi>0$, put $\delta=\xi/(2D)$.
+Choose an integer $A>K_*/\delta$ and set $L=10000$.
+Theorem~\ref{thm:grid} first gives $0<\tau\le1/1000$ for this $L,A$.
+Apply it with $m=A$, $w=1/A$, accuracy $\delta$ and the two symmetric
+functions $f,g$ above. The threshold $C_1$ thus obtained works for
+every fixed $C\ge C_1$ and every admissible integer scale sequence.
+In particular for any further lower bound $C_0\ge0$ from the
+first-moment argument take $C=\max(C_0,C_1)$.
+
+To spell out the gluing, the $(3A)^2$ pairs of half-open cells
+partition the block. On each pair use the two single-threshold models
+with error $\delta/(18A^2)$ each. Restriction to the cell multiplies
+each test vector by an indicator, so the restricted errors sum to
+at most $\delta$. The restricted models themselves admit finite
+rectangle approximations to arbitrary further accuracy by
+Section~\ref{app:features}. Subtract the two expansions on each cell
+and sum the results. All cells use the same $L,\tau,C$ and the
+number of terms is fixed once the accuracy is fixed.
+
+Hence $Q$ has rectangle error $\delta$, and \eqref{eq:gate-cost}
+gives error at most $2\delta$ for $P$. Multiplying all coefficients
+by $D$ and using $\Delta(\mathcal M,DP)=o(1)$ gives error
+$2D\delta=\xi$ for $\mathcal M$. More precisely, for any additional
+tolerance $\epsilon>0$ use $\epsilon/(2D)$ in the approximation to
+$Q$ and take $N$ large enough for the last discrepancy to be below
+$\epsilon/2$. The choice of $C$ precedes all choices of scale
+sequences. This proves \lean{Grid.amplifier_graph}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:joint}]
+Take $0<\alpha\le1$ and $0<\beta<1$. By
+Proposition~\ref{prop:gate-approx} the graph hypothesis needed in the
+proof of Theorem~\ref{thm:amp-reduction} now holds. For every positive
+correlation tolerance that proof chooses a fixed finite family of
+scales, and then bounds the absolute centered correlation by that
+tolerance for every sufficiently large $N$. In particular
+\[
+ \frac1N\sum_{n\in W_N} S_\alpha(N,n)
+   \bigl(S_\beta(N,N-n)-R(\beta)\bigr)\longrightarrow0 .
+\]
+There is no exceptional set of sums. Taking $\alpha=1$ gives the
+second marginal. Reflection into the window $(1-v,1-u)$ gives the
+first marginal. Adding back the term with $R(\beta)$ yields
+\[
+ \frac1N\sum_{n\in W_N}S_\alpha(N,n)S_\beta(N,N-n)
+ \longrightarrow (v-u)R(\alpha)R(\beta)
+\]
+for $0<\alpha,\beta<1$ (\lean{FixedSum.joint_law}).
+For an exponent at least one its indicator and its Dickman value are
+both one. Thus the same formula follows from the one-dimensional
+limit, or from $|W_N|/N\to v-u$ if both exponents are at least one.
+
+Finally the indicator of $P^+(n)>N^\alpha$ is exactly
+$1-S_\alpha(N,n)$, including the case of equality at the threshold.
+Expanding the product of the two complements gives the strict
+upper-tail limit $(v-u)(1-R(\alpha))(1-R(\beta))$ for all fixed
+positive exponents. On $1/2\le\alpha,\beta<1$ the first Dickman
+integration step turns this into
+$(v-u)\log(1/\alpha)\log(1/\beta)$
+(\lean{FixedSum.large_factors}).
+\end{proof}
