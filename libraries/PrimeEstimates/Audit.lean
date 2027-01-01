@@ -12,6 +12,14 @@ import Lean.Util.CollectAxioms
 #check PrimeEstimates.prime_polynomial
 #print axioms PrimeEstimates.prime_polynomial
 
+#print PrimeEstimates.LogScale
+#check PrimeEstimates.log_polynomial
+#print axioms PrimeEstimates.log_polynomial
+#check PrimeEstimates.Products.truncated_log
+#print axioms PrimeEstimates.Products.truncated_log
+#check PrimeEstimates.Products.finite_bound
+#print axioms PrimeEstimates.Products.finite_bound
+
 open Lean in
 run_cmd do
   let env ← getEnv
