@@ -1,0 +1,312 @@
+\section{Global variance for multiplicative short intervals}\label{sec:spectrum}
+
+Let $\delta>0$ and $r=\log(1+\delta)$. Each prime $p$ in the interval $(y,(1+\delta)y]$ of length $\delta y$ satisfies $e^{-r}\le y/p<1$. Thus, to estimate the second moment of $F_r$, we may first study a quantity that has a simpler expansion in terms of zeros,
+\[
+ \Delta(y)=\theta((1+\delta)y)-\theta(y)-\delta y .
+\]
+The comparison with $F_r$ is
+\[
+ e^{-r}\frac{\delta}{r}
+ \left(1+\frac{\Delta(y)}{\delta y}\right)
+ \le F_r(y)\le
+ \frac{\delta}{r}\left(1+\frac{\Delta(y)}{\delta y}\right).
+\]
+
+We need the variance for $y\in J$. Extending the integral to the whole positive axis has two advantages. First, on a logarithmic scale the zeros contribute exponentials with real frequencies. A weight with nonnegative Fourier transform lets us bound the weighted square integral by row sums of a matrix indexed by zeros. Second, arithmetic properties of primes force part of the variance to lie far from $J$. For example, when $y\le x/L^3$ and $\delta\asymp L^2/x$, the window has length less than one. We can measure the jump caused by each prime separately and deduct this part of the variance from the global upper bound.
+
+To give sufficient weight to these distant intervals, put $X=x^b$ and $V=cL$. On the logarithmic axis use the weight $W(v)=w(v/V)$, where
+\[
+ w(t)=
+ \begin{cases}
+ (1-|t|)\cos(\pi t)+\sin(\pi|t|)/\pi,& |t|\le1,\\
+ 0,& |t|>1.
+ \end{cases}
+\]
+The weight $W(\log(X/y))$ is supported on $b-c\le(\log y)/L\le b+c$. The interval $J$ corresponds to $(\log y)/L=1+O_\alpha(1/L)$. Varying $b$ redistributes the weight between the two sides. Varying $c$ changes how far each side reaches. For a measurable set $B\subset(0,\infty)$, write
+\begin{equation}\label{sp:measure}
+ \mathcal V(B)=\frac1{\delta L^2}
+ \int_B W\left(\log\frac Xy\right)\Delta(y)^2\,\frac{dy}{y^2}.
+\end{equation}
+
+\begin{lemma}[Global variance]\label{sp:lemma}
+Fix $D>0$, $0<c<1$ and $c<b<2-c$. If $\delta\sim DL^2/x$, then
+\begin{equation}\label{sp:main}
+ \mathcal V((0,\infty))
+ \le 1+\frac{2c^2}{\pi^2}
+       -\frac{4\log L}{L}+O_{D,b,c}\left(\frac1L\right).
+\end{equation}
+In particular, for any fixed $\lambda>0$, taking $r=\lambda a$ gives $D=\lambda C$.
+\end{lemma}
+
+The cosine kernel and the method of averaging row sums against the coefficients of a short window come from Vynohradov~\cite[Sections~2 and 4--8]{Vynohradov}. He takes $X=x$, $V=3\sqrt L$ and $\delta=L^2/x$ in Section~8. His global variance bound is independent of the assumption that the interval contains no sum of two primes. Here we increase $V$ to $cL$. The arithmetic term of size $O(V^2)$ now has the same scale as $L^2$ and contributes the term $2c^2/\pi^2$ in~\eqref{sp:main}. We will use three consequences of the choice of scales,
+\begin{equation}\label{sp:scales}
+ Y_-:=Xe^{-V}\longrightarrow\infty,\qquad
+ \delta e^V=o(1),\qquad
+ \delta^2Y_+=o(1),\quad Y_+:=Xe^V .
+\end{equation}
+The first keeps the support away from $y=1$, the second separates neighbouring integers in the explicit formula, and the third allows us to remove the higher prime powers. They follow respectively from $b>c$, $c<1$ and $b+c<2$.
+
+\subsection{An explicit formula for two window widths}
+
+We use angular frequency, so that
+$\widehat g(t)=\int_{\mathbb R}g(u)e^{itu}\,du$.
+By the rational case of the critical-line theorem~\cite{ERH}, write the nontrivial zeros of $\zeta$ as $1/2+i\gamma$. Sums over $\gamma$ run over both signs and count multiplicity. Let $\Lambda$ denote the von Mangoldt function and $\gamma_E$ Euler's constant.
+
+\begin{lemma}\label{sp:explicit}
+Let $g$ be a continuous, real-valued, even function of compact support. Suppose that its support can be divided into finitely many closed intervals on each of which $g$ is $C^2$, with one-sided derivatives at the endpoints. Then
+\begin{equation}\label{sp:formula}
+\begin{aligned}
+ \sum_\gamma \widehat g(\gamma)
+ ={}&-(\gamma_E+\log\pi)g(0)
+       -2\sum_{n\ge2}\frac{\Lambda(n)}{\sqrt n}g(\log n)\\
+ &+2\int_0^\infty
+   \left(e^{u/2}g(u)+\frac{g(0)-e^{-u/2}g(u)}{e^{2u}-1}\right)\,du .
+\end{aligned}
+\end{equation}
+The sum over zeros converges absolutely.
+\end{lemma}
+
+\begin{proof}
+Put $\xi(s)=\tfrac12s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)$. We first establish the zero count we will need. By Poisson summation the function $\vartheta(v)=\sum_{m\in\mathbb Z}e^{-\pi m^2v}$ satisfies $\vartheta(v)=v^{-1/2}\vartheta(1/v)$. For $\Re s>1$, taking the Mellin transform of $\vartheta(v)-1$ and splitting at $v=1$ gives
+\[
+ \xi(s)=\frac12+\frac{s(s-1)}4
+ \int_1^\infty(\vartheta(v)-1)
+       \big(v^{s/2}+v^{(1-s)/2}\big)\,\frac{dv}{v}.
+\]
+In particular $\xi$ is entire and $\xi(s)=\xi(1-s)$. The bound $\vartheta(v)-1\ll e^{-\pi v}$ for $v\ge1$ and Stirling's formula give $|\xi(s)|\le\exp(O(R\log R))$ on $|s|\le R$, $R\ge2$. Its zeros are precisely the nontrivial zeros of $\zeta$.
+
+In the Hadamard product of this function of order at most one, take $z=s-1/2$ as the variable. Pair the zeros $\pm i\gamma$ to obtain factors $1+z^2/\gamma^2$, retaining a separate power of $z$ for any zero at the centre. Evenness eliminates the linear term in the exponential factor. Taking the logarithmic derivative and then the real part at $s=2+it$, with $\beta=3/2$, gives
+\begin{equation}\label{sp:poisson}
+ \mathcal D(t):=2\Re\frac{\xi'}{\xi}(2+it)
+   =\sum_\gamma\frac{2\beta}{\beta^2+(t-\gamma)^2}.
+\end{equation}
+This is also the pairing formula for $\mathbb Q$ in the appendix \textit{Primes in short intervals} of~\cite{ERH}. Stirling's formula and the absolutely convergent series for $\zeta'/\zeta$ on the line of real part two give $\mathcal D(t)\ll\log(2+|t|)$. Each summand in~\eqref{sp:poisson} is nonnegative, so
+\begin{equation}\label{sp:count}
+ \#\{\gamma:|\gamma-t|\le1\}\ll\log(2+|t|).
+\end{equation}
+
+Set $P(u)=e^{\beta|u|}g(u)$. Integrate by parts twice on each smooth piece of $P$ and $g$. Continuity cancels the interior boundary terms on the first integration. The second introduces only finitely many jumps of the derivative. Thus $|\widehat P(t)|+|\widehat g(t)|\ll_g(1+|t|)^{-2}$, which together with~\eqref{sp:count} proves absolute convergence. The Fourier transform of the Poisson kernel satisfies
+\[
+ \frac1{2\pi}\int_{\mathbb R}
+ \frac{2\beta e^{itu}}{\beta^2+(t-\gamma)^2}\,dt
+ =e^{-\beta |u|}e^{i\gamma u}.
+\]
+Pairing with $P$ for each $\gamma$ and interchanging summation and integration by $\int_{\mathbb R}|\widehat P|\mathcal D<\infty$ gives
+\[
+ \sum_\gamma\widehat g(\gamma)
+   =\frac1{2\pi}\int_{\mathbb R}\widehat P(t)\mathcal D(t)\,dt .
+\]
+By the definition of $\xi$,
+\begin{align*}
+ \mathcal D(t)
+ ={}&\frac4{4+t^2}+\frac2{1+t^2}-\log\pi+
+       \Re\frac{\Gamma'}{\Gamma}(1+it/2)\\
+ &-2\sum_{n\ge2}\frac{\Lambda(n)}{n^2}\cos(t\log n).
+\end{align*}
+Euler's product for the gamma function gives
+\[
+ \Re\frac{\Gamma'}{\Gamma}(1+it/2)
+  =-\gamma_E+2\int_0^\infty\frac{1-\cos(tu)}{e^{2u}-1}\,du.
+\]
+Indeed, expansion of $(e^{2u}-1)^{-1}=\sum_{k\ge1}e^{-2ku}$ followed by integration term by term recovers the logarithmic derivative series. Since $0\le 1-\cos(tu)\le\min(2,t^2u^2/2)$, the integral is $O(\log(2+|t|))$. Hence we may interchange it with the integral against $\widehat P$. Fourier inversion pairs $\cos(tu)$ with $P(u)$ and the two rational functions with $e^{-2|u|}$ and $e^{-|u|}$ respectively. On $u>0$ we combine the terms using
+\[
+ (e^{-2u}+e^{-u})P(u)+\frac{P(0)-P(u)}{e^{2u}-1}
+ =e^{u/2}g(u)+\frac{g(0)-e^{-u/2}g(u)}{e^{2u}-1}.
+\]
+Since $n^{-2}P(\log n)=n^{-1/2}g(\log n)$, we obtain~\eqref{sp:formula}.
+\end{proof}
+
+\subsection{From the prime window to row sums over zeros}
+
+First replace $\theta$ by $\psi(y)=\sum_{n\le y}\Lambda(n)$. Lemma~\ref{sp:explicit} then gives a formula for the increment across a short window. Since we will take its square, we start with a distributional identity and prove mean-square convergence for our weight.
+
+On the logarithmic axis $u>0$, write $\delta_v$ for unit mass at $v$. We have
+\begin{equation}\label{sp:distribution}
+ \sum_{n\ge2}\Lambda(n)\delta_{\log n}
+   =e^u-\frac1{e^{2u}-1}-\sum_\gamma e^{(1/2+i\gamma)u}.
+\end{equation}
+To verify this against a real test function $f\in C_c^\infty((0,\infty))$, substitute the even extension of $e^{u/2}f(u)$ into~\eqref{sp:formula} and divide by two. The terms involving $g(0)$ vanish since $f$ vanishes near zero. Pairing the two signs of each ordinate gives the action of~\eqref{sp:distribution} on $f$. Repeated integration by parts and~\eqref{sp:count} give absolute convergence after testing.
+
+Put
+\[
+ d(t)=\int_0^r e^{(1/2+it)v}\,dv,\qquad
+ |d(t)|\ll\min(\delta,|t|^{-1})\quad(t\ne0),\qquad d(0)\ll\delta .
+\]
+Integrate~\eqref{sp:distribution} over $[u,u+r]$, that is, use $v\mapsto\int_0^r f(v-z)\,dz$ as the test function. Taking $y=e^u$ gives
+\begin{equation}\label{sp:increment}
+ \begin{aligned}
+ \psi((1+\delta)y)-\psi(y)-\delta y&=A(y)+B_0(y),\\
+ A(y)&=-\sum_\gamma d(\gamma)y^{1/2+i\gamma},\\
+ B_0(y)&=-\int_0^r\frac{dz}{e^{2(u+z)}-1}.
+ \end{aligned}
+\end{equation}
+The equality still holds in the sense of distributions in $u$. Endpoint conventions affect only a null set.
+
+To estimate $A$ define
+\[
+ \|Z\|_*^2=\frac1\delta\int_0^\infty W\left(\log\frac Xy\right)
+                  |Z(y)|^2\,\frac{dy}{y^2}.
+\]
+The important property of the weight is simultaneous nonnegativity of $W$ and $\widehat W$. Take $\varphi(t)=\sqrt2\cos(\pi t)\mathbf1_{[-1/2,1/2]}(t)$. For $0\le t\le1$,
+\[
+ \int_{\mathbb R}\varphi(v)\varphi(v-t)\,dv
+ =\int_{t-1/2}^{1/2}\big(\cos(\pi t)+\cos(2\pi v-\pi t)\big)\,dv
+ =w(t).
+\]
+The left-hand side is even and vanishes for $|t|>1$. Hence $w$ is the autocorrelation of $\varphi$ on the entire line. This proves $0\le w\le w(0)=1$ and $\widehat W(t)=V|\widehat\varphi(Vt)|^2\ge0$.
+
+Write
+\begin{equation}\label{sp:rows}
+ R(t)=\sum_{\gamma'}\widehat W(t-\gamma'),\qquad
+ \mathcal T=\sum_\gamma |d(\gamma)|^2R(\gamma).
+\end{equation}
+For fixed $x$, partition the ordinates $\gamma'$ into unit intervals according to their distance from $t$. The bound $\widehat W(t)\ll_V(1+|t|)^{-2}$ and~\eqref{sp:count} give
+\[
+ R(t)\ll_V\sum_{j\ge0}\frac{\log(2+|t|+j)}{(1+j)^2}
+      \ll_V\log(2+|t|).
+\]
+Using the decay of $d$ and~\eqref{sp:count} once more gives $\mathcal T<\infty$. For this convergence argument the constants may depend on $V$. We will need a separate uniform bound for $\mathcal T$.
+
+Let $S$ be a finite set of zero indices, $A_S$ the corresponding partial sum and $z_\gamma=d(\gamma)X^{i\gamma}$. Distinct copies of a multiple zero have different indices. Substituting $v=\log(y/X)$ and pairing the cross terms symmetrically gives Schur's bound
+\begin{equation}\label{sp:schur}
+\begin{aligned}
+ \delta\|A_S\|_*^2
+ &=\int_{\mathbb R} W(v)
+    \left|\sum_{\gamma\in S}z_\gamma e^{i\gamma v}\right|^2\,dv\\
+ &=\sum_{\gamma\in S}|z_\gamma|^2
+           \sum_{\gamma'\in S}\widehat W(\gamma-\gamma')\\
+ &\quad-\frac12\sum_{\gamma,\gamma'\in S}|z_\gamma-z_{\gamma'}|^2
+                  \widehat W(\gamma-\gamma')\\
+ &\le\sum_{\gamma\in S}|d(\gamma)|^2 R(\gamma).
+\end{aligned}
+\end{equation}
+Nonnegativity of $\widehat W$ justifies dropping the term containing the squared difference and extending the inner sum to all zeros. Since $\mathcal T$ converges, applying the inequality to arbitrary finite tails shows that the sums $A_S$ truncated by height are Cauchy in weighted $L^2$. On each compact interval inside the open set where the weight is positive, the mean-square limit is also the distributional limit. Equation~\eqref{sp:increment} therefore identifies it. The zero set of the weight makes no contribution, so
+\begin{equation}\label{sp:energy}
+ \|A\|_*^2\le\mathcal T/\delta .
+\end{equation}
+
+\subsection{The arithmetic term in the row sum}
+
+The estimate~\eqref{sp:schur} removes the phase arising from the centre $X$. It remains to estimate a quantity in~\eqref{sp:rows} that depends only on $V$ and $\delta$. The explicit formula first writes the row sum in terms of a finite sum of cosines $\cos(t\log n)$. Averaging each cosine against $|d(\gamma)|^2$ then leaves only pairs of equal integers in the arithmetic term.
+
+Take $g(u)=W(u)\cos(tu)$ in~\eqref{sp:formula}. By the evenness of $W$ and symmetry of the zeros, the left-hand side is $R(t)$. For $V\ge1$ and all real $t$ we have
+\begin{equation}\label{sp:row}
+\begin{aligned}
+ R(t)={}&\log(2+|t|)+O(1)+O\left(\frac{e^{V/2}}{1+t^2}\right)\\
+ &-2\sum_{2\le n\le e^V}\frac{\Lambda(n)}{\sqrt n}W(\log n)\cos(t\log n).
+\end{aligned}
+\end{equation}
+To see the leading coefficient, use $e^{-u/2}W(u)=1+O(u)$ and $2/(e^{2u}-1)=1/u+O(1)$ on $0<u<1$. The integral of the fractional term over $u\ge1$ is bounded. Its full contribution is therefore
+\[
+ \int_0^1\frac{1-\cos(tu)}u\,du+O(1)=\log(2+|t|)+O(1).
+\]
+In the last step for $|t|>1$ we used $\int_1^{|t|}(\cos v)\,dv/v=O(1)$. The direct bound for $2\int_0^V e^{u/2}W(u)\cos(tu)\,du$ is $O(e^{V/2})$. When $|t|\ge1$, integrate by parts twice. The first integration has no boundary terms because $W(V)=0$ and $\sin0=0$. Since $W^{(j)}(u)\ll V^{-j}$ on $[0,V]$ for $j=0,1,2$, the sum of the absolute values of the first derivative of $e^{u/2}W(u)$ at the endpoints and the integral of the absolute value of its second derivative are both $O(e^{V/2})$. This proves the second error term in~\eqref{sp:row}.
+
+To average~\eqref{sp:row}, use a second autocorrelation. Put
+\[
+ H=\log(1/r),\qquad
+ \kappa(u)=
+ \begin{cases}
+ e^{r-|u|/2}-e^{|u|/2},& |u|\le r,\\
+ 0,& |u|>r .
+ \end{cases}
+\]
+This is the autocorrelation of $e^{v/2}\mathbf1_{[0,r]}(v)$, so $\widehat\kappa(t)=|d(t)|^2$ and $0\le\kappa\le\kappa(0)=\delta$. Its support shrinks as $x$ grows.
+
+First take $g=\kappa$ in~\eqref{sp:formula}. Eventually $r<\log2$, so the prime-power term vanishes. For $0\le u\le r$ we have $\delta-e^{-u/2}\kappa(u)=e^r(1-e^{-u})$, so this part of the integral is $O(\delta)$. The remaining part is
+\[
+ 2\delta\int_r^\infty\frac{du}{e^{2u}-1}
+ =-\delta\log(1-e^{-2r})=\delta H+O(\delta).
+\]
+This gives
+\begin{equation}\label{sp:mass}
+ \sum_\gamma |d(\gamma)|^2=\delta H+O(\delta).
+\end{equation}
+For $|\gamma|\le1/r$ we have $\log(2+|\gamma|)\le H+O(1)$. On $2^j/r<|\gamma|\le2^{j+1}/r$, $j\ge0$, this logarithm is at most $H+O(j+1)$. By~\eqref{sp:count} and $|d(\gamma)|\ll1/|\gamma|$, the total weight of the block is $O(r2^{-j}(H+j+1))$. Summing the excess over $H$ by blocks and using~\eqref{sp:mass} yields
+\begin{equation}\label{sp:logmass}
+ \sum_\gamma |d(\gamma)|^2\log(2+|\gamma|)
+   \le\delta H^2+O(\delta H).
+\end{equation}
+
+Next, for $2\le n\le e^V$ take
+\[
+ g_n(u)=\frac12\big(\kappa(u-\log n)+\kappa(u+\log n)\big).
+\]
+Its transform is $|d(t)|^2\cos(t\log n)$. Eventually $r<(\log2)/2$, so $g_n(0)=0$ and its support on the positive axis lies in $[\log n-r,\log n+r]$. If an integer $m\ge2$ satisfies $g_n(\log m)\ne0$, then
+\[
+ \frac{n}{1+\delta}\le m\le n(1+\delta).
+\]
+By~\eqref{sp:scales}, $\delta n\le\delta e^V<1$, so only $m=n$ is possible and $g_n(\log n)=\delta/2$. On this interval $|g_n|\le\delta/2$, $e^{u/2}\ll\sqrt n$ and $1/(e^{2u}-1)\ll1$. Its length is $2r\le2\delta$. Hence~\eqref{sp:formula} gives the uniform estimate
+\begin{equation}\label{sp:shift}
+ \sum_\gamma |d(\gamma)|^2\cos(\gamma\log n)
+  =-\frac{\delta\Lambda(n)}{\sqrt n}+O(\delta^2\sqrt n).
+\end{equation}
+The minus signs in this expression and in~\eqref{sp:row} combine to give a positive term in $\Lambda(n)^2$.
+
+Multiply~\eqref{sp:row} by $|d(t)|^2$, sum over $t=\gamma$ and divide by $\delta$. By~\eqref{sp:count}, $\sum_\gamma(1+\gamma^2)^{-1}<\infty$. Thus after division by $\delta$ the error involving $e^{V/2}$ is at most $O(\delta e^{V/2})$. The error in~\eqref{sp:shift} contributes at most $O(\delta\psi(e^V))=O(\delta e^V)$ by Chebyshev's bound $\psi(z)\ll z$. Both errors tend to zero by~\eqref{sp:scales}. Combining~\eqref{sp:mass} and~\eqref{sp:logmass}, we get
+\begin{equation}\label{sp:primecost}
+ \frac{\mathcal T}{\delta}
+ \le H^2+O(H)+2\sum_{n\le e^V}\frac{\Lambda(n)^2}{n}W(\log n).
+\end{equation}
+
+An elementary calculation evaluates the last term. Summing $\log m=\sum_{n\mid m}\Lambda(n)$ over $m\le z$ gives
+\[
+ \log(\lfloor z\rfloor!)
+ =\sum_{n\le z}\Lambda(n)\lfloor z/n\rfloor
+ =z\sum_{n\le z}\frac{\Lambda(n)}n+O(\psi(z)).
+\]
+Stirling's formula yields $Q(v):=\sum_{n\le e^v}\Lambda(n)/n=v+O(1)$ for $v\ge0$. Partial summation then gives
+\[
+ \sum_{n\le e^v}\frac{\Lambda(n)\log n}{n}
+ =vQ(v)-\int_0^v Q(u)\,du=\frac{v^2}{2}+O(v).
+\]
+Replacing $\Lambda(n)\log n/n$ by $\Lambda(n)^2/n$ affects only higher prime powers. Even summed over all such powers, the difference is bounded by
+\[
+ \sum_p(\log p)^2\sum_{k\ge2}\frac{k-1}{p^k}
+ =\sum_p\frac{(\log p)^2}{(p-1)^2}<\infty .
+\]
+A further partial summation against $W$ gives
+\[
+ \sum_{n\le e^V}\frac{\Lambda(n)^2}{n}W(\log n)
+ =\int_0^V vW(v)\,dv+O(V)
+ =\frac{V^2}{\pi^2}+O(V).
+\]
+The total variation of $W$ on $[0,V]$ is one, since $w'(t)=-\pi(1-t)\sin(\pi t)$ is nonpositive on $0\le t\le1$. To evaluate the integral, observe that $t(1-t)\cos(\pi t)$ is antisymmetric about $1/2$ and $\int_0^1t\sin(\pi t)\,dt=1/\pi$. Thus $\int_0^1tw(t)\,dt=1/\pi^2$. Substitute $H=L-2\log L-\log D+o(1)$ and $V=cL$ into~\eqref{sp:primecost} to obtain
+\begin{equation}\label{sp:budget}
+ \frac{\mathcal T}{\delta}
+ \le \left(1+\frac{2c^2}{\pi^2}\right)L^2-4L\log L+O_{D,c}(L).
+\end{equation}
+
+\subsection{Removing higher prime powers}
+
+\begin{proof}[Proof of Lemma~\ref{sp:lemma}]
+In~\eqref{sp:increment}, $B_0$ comes from the trivial zeros. Since $y\ge Y_-\to\infty$ on the support, $|B_0(y)|\ll\delta y^{-2}$ there. Thus $\|B_0\|_*^2\ll\delta Y_-^{-5}=o(1)$. Put
+\[
+ P_k(y)=\sum_{y<p^k\le(1+\delta)y}\log p,\qquad
+ P_{\ge2}(y)=\sum_{k\ge2}P_k(y).
+\]
+On $Y_-\le y\le Y_+$ the largest possible exponent is $K=\lfloor\log((1+\delta)Y_+)/\log2\rfloor=O(L)$. For $k\ge2$ and a positive integer $m$ with $m^k>y$,
+\[
+ (m+1)^k-m^k\ge k m^{k-1}\ge2\sqrt y>\delta y .
+\]
+The last inequality holds uniformly on the support because $\delta^2Y_+\to0$. For fixed $k$ the window therefore contains at most one $k$th power. Apply Cauchy's inequality to the sum over exponents and use $\int_{p^k/(1+\delta)}^{p^k}y^{-2}\,dy=\delta/p^k$ for each $p^k$ to obtain
+\[
+ \|P_{\ge2}\|_*^2
+ \le K\sum_{k=2}^K\|P_k\|_*^2
+ \le K\sum_{k=2}^K
+       \sum_{Y_-\le p^k\le(1+\delta)Y_+}\frac{\log^2p}{p^k}.
+\]
+In the inner sum $\log p=O(L)$. With $z=Y_-^{1/k}$, integral comparison gives
+\[
+ \sum_{m\ge z}m^{-k}
+ \le z^{-k}+\frac{z^{1-k}}{k-1}\le 2Y_-^{-1/2}.
+\]
+It follows that $\|P_{\ge2}\|_*^2\ll K^2L^2Y_-^{-1/2}=o(1)$. By $\Delta=A+B_0-P_{\ge2}$, \eqref{sp:energy} and the triangle inequality,
+\[
+ L^2\mathcal V((0,\infty))
+   =\|\Delta\|_*^2
+   \le\left(\sqrt{\mathcal T/\delta}+o(1)\right)^2
+   \le\frac{\mathcal T}{\delta}+o(L).
+\]
+The final step uses $\mathcal T/\delta=O(L^2)$ from~\eqref{sp:budget}. Substituting that bound and dividing by $L^2$ proves~\eqref{sp:main}.
+\end{proof}

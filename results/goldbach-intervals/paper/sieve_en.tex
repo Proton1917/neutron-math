@@ -1,0 +1,179 @@
+\section{An upper-bound sieve for prime pairs and two second moments}\label{sec:sieve}
+
+Write $L=\log x$ and $\theta(y)=\sum_{p\le y}\log p$, with $p$ running over primes.
+For each positive even integer $k$, put
+\[
+C_2=\prod_{\ell>2}\left(1-\frac1{(\ell-1)^2}\right),\qquad
+ \mathfrak S(k)=2C_2\prod_{\substack{\ell\mid k\\\ell>2}}\left(1+\frac1{\ell-2}\right).
+\]
+Both products run over primes $\ell$. For odd $k$ put $\mathfrak S(k)=0$.
+The same sieve will count prime pairs a short distance apart and representations of a prescribed sum.
+
+\subsection{Sieving one residue class out of the primes}
+
+Fix $0<u<v\le 1$ and let $I=(ux,vx]$. For $1\le k\le 2x$ and either choice of sign $\pm$,
+count primes $p\in I$ for which $k\pm p$ is prime and $k\pm p>x^{1/4}$.
+Uniformly in $k$, this count is at most
+\begin{equation}\label{sieve:pair}
+(4+o_{u,v}(1))\,\mathfrak S(k)(v-u)x/L^2.
+\end{equation}
+The count vanishes for odd $k$, so suppose that $k$ is even.
+We may choose the exponent in the sieve level arbitrarily close to $1/4$ from below.
+To keep the total error from expanding the square below the main term, take $z=x^{1/4}/L^{10}$.
+Let $\mathcal R$ consist of the squarefree positive integers $\le z$ that are coprime to $k$.
+We also identify each $r\in\mathcal R$ with its set of prime factors.
+Our sample consists of the primes $p\in I$. For each odd prime $\ell\nmid k$, set
+\[
+B_\ell(p)=\mathbf1_{\ell\mid k\pm p},\quad
+ g_\ell=\frac1{\ell-1},\quad h_\ell=\frac{g_\ell}{1-g_\ell}=\frac1{\ell-2},
+ \qquad X=\int_I\frac{dt}{\log t}.
+\]
+Given $r,s\in\mathcal R$ and $t\subseteq r\cup s$, the associated modulus is
+$\prod_{\ell\in t}\ell\le z^2$. The simultaneous conditions $B_\ell=1$ for $\ell\in t$
+specify a single reduced residue class modulo this product. The empty set gives the whole sample.
+The character sum estimate~\eqref{var:char}, character orthogonality and partial summation give
+\begin{equation}\label{sieve:intersection}
+\left|\sum_{p\in I}\prod_{\ell\in t} B_\ell(p)
+               -X\prod_{\ell\in t}g_\ell\right|\le E,\qquad
+ E\ll_{u,v}\sqrt x\, L^4.
+\end{equation}
+Indeed, split $I$ into a fixed number of intervals $(Y,Y']$ with $Y\asymp x,\ Y'\le 2Y$.
+The modulus $d$ of the intersection is smaller than every such $Y$.
+The $\varphi(d)$ errors in the character expansion have a common bound, and the
+factor $1/\varphi(d)$ outside the sum cancels their number. The sum contains no higher prime powers.
+
+In this section $r$ indexes a sieve modulus. Write $h(r)=\prod_{\ell\mid r}h_\ell$ and put
+\[
+Z_r(p)=\prod_{\ell\mid r}(1-B_\ell(p)/g_\ell),\qquad
+ G_k(z)=\sum_{r\in\mathcal R}h(r),\qquad
+ W(p)=\sum_{r\in\mathcal R}h(r)Z_r(p).
+\]
+If $k\pm p$ is a prime exceeding $x^{1/4}$, then $W(p)=G_k(z)$.
+Expand $\sum_p W(p)^2$ using~\eqref{sieve:intersection}.
+An event that occurs once gives a zero factor in the main term. An event that occurs
+twice gives $(1-g_\ell)/g_\ell$ since $B_\ell^2=B_\ell$.
+Thus the main term vanishes for distinct indices and equals $Xh(r)$ when the indices agree.
+Taking absolute values as we expand, we bound the sum of the absolute coefficients
+for one index by
+\[
+h(r)\prod_{\ell\mid r}(1+1/g_\ell)
+   =\prod_{\ell\mid r}\frac{\ell}{\ell-2}\le3^{\omega(r)},
+\]
+where $\omega(r)$ is the number of distinct prime factors of $r$.
+A squarefree $r$ has exactly $3^{\omega(r)}$ ordered factorizations into three factors,
+allowing factors equal to one. Summing over two factors first gives
+$\sum_{r\in\mathcal R}3^{\omega(r)}\le z(1+\log z)^2$.
+The number of prime pairs under consideration, multiplied by $G_k(z)^2$, is therefore at most
+\begin{equation}\label{sieve:square}
+XG_k(z)+E z^2(1+\log z)^4 .
+\end{equation}
+Since $1\in\mathcal R$, we have $G_k(z)\ge1$. After division by $G_k(z)^2$
+the second term is still $O(x/L^{12})$.
+
+\subsubsection{A uniform lower bound for the denominator}
+
+For each integer in $G_2(z)$, separate the prime factors dividing $k$ from the remaining ones.
+Dropping the joint size constraint on the two products gives
+\[
+G_2(z)\le G_k(z)\prod_{\substack{\ell\mid k\\\ell>2}}(1+1/(\ell-2)).
+\]
+Fix $w\ge3$ and set $P_w=\prod_{\ell\le w}\ell$. For each odd divisor $a\mid P_w$,
+consider all positive integers $m\le z/a$ with $(m,P_w)=1$.
+Group them by the product $d=\operatorname{rad}m$ of their distinct prime factors.
+The sum of $1/m$ in each group is at most
+$\prod_{\ell\mid d}\sum_{j\ge1}\ell^{-j}=\prod_{\ell\mid d}1/(\ell-1)\le h(d)$.
+Here $ad\le z$, and $ad$ determines the pair $a,d$ uniquely. Consequently
+\[
+G_2(z)\ge\sum_{\substack{a\mid P_w\\a\ \mathrm{odd}}} h(a)
+       \sum_{\substack{m\le z/a\\(m,P_w)=1}}\frac1m .
+\]
+For fixed $w$, inclusion--exclusion gives
+$\varphi(P_w)\log z/P_w+O_w(1)$ for the inner sum.
+Letting $z\to\infty$ first and then $w\to\infty$, we find
+\[
+\liminf_{z\to\infty}\frac{G_2(z)}{\log z}
+ \ge\lim_{w\to\infty}\frac{\varphi(P_w)}{P_w}
+             \prod_{2<\ell\le w}\left(1+\frac1{\ell-2}\right)=\frac1{2C_2}.
+\]
+Hence $G_k(z)\ge(1-o(1))\log z/\mathfrak S(k)$.
+The error comes from $G_2$ and is independent of $k$.
+Combining $X\sim (v-u)x/L$, $\log z\sim L/4$ and $\mathfrak S(k)\ge2C_2>0$
+with~\eqref{sieve:square} proves~\eqref{sieve:pair}.
+
+\subsection{The second moment of a short window}
+
+Keep $J=[\alpha x,(1-\alpha)x]$ and $F_b(t)=b^{-1}\sum_{t<p\le e^bt}\log p/p$
+as in Section~\ref{sec:variance}. For every fixed $D>0$, if $b\sim DL^2/x$, then
+\begin{equation}\label{sieve:micro}
+\frac1{|J|}\int_J F_b(t)^2\,dt\le4+o(1).
+\end{equation}
+In particular, we may take $b$ to be $\log(1+CL^2/x)/10^9$.
+The constant $D$ may be arbitrarily small, provided we fix it before letting $x$ tend to infinity.
+
+For $H>0$, expand the product defining $\mathfrak S(k)$ into nonnegative terms.
+Each odd squarefree $d$ has at most $H/(2d)$ positive even multiples up to $H$. Thus
+\[
+\sum_{1\le k\le H}\mathfrak S(k)
+ \le C_2 H\prod_{\ell>2}\left(1+\frac1{\ell(\ell-2)}\right)= H.
+\]
+Termwise integration gives $\sum_{1\le k<H}(H-k)\mathfrak S(k)\le H^2/2$.
+
+Fix $[ux,vx]\subseteq J$ and set $H=(e^b-1)vx$, so $H\sim vDL^2$.
+Expand $\int_{ux}^{vx}(\theta(t+H)-\theta(t))^2\,dt$.
+Each prime occurs over a length at most $H$, giving a diagonal contribution $O(HxL)$.
+Two distinct primes at distance $k$ occur together over a length at most $(H-k)_+$.
+If the smaller prime lies in $(ux,vx]$, apply~\eqref{sieve:pair} with the plus sign.
+The product of the two logarithmic weights is at most $(1+o(1))L^2$.
+If the smaller prime lies in $(vx,vx+H]$, counting integers gives a total error $O(H^3L^2)$.
+Including both orders yields
+\[
+\int_{ux}^{vx}F_b^2
+ \le\frac{O(HxL)+(4+o(1))(v-u)xH^2+O(H^3L^2)}{(bux)^2}
+ \le4(v/u)^2(v-u)x+o_{u,v,D}(x).
+\]
+Sum over a fixed finite partition and let $x\to\infty$.
+Then refine the partition so that $v/u$ tends to one uniformly over its pieces.
+This proves~\eqref{sieve:micro}. For $b=a/10^9$ the number of pieces stays fixed
+as $x$ grows.
+
+\subsection{Multiplicity at a single sum and the sum of squares in a short interval}
+
+Let $h=CL^2$ with $C=2/3$ or $2$. For either $R_*(M)=R(M)$ or $R_*(M)=R_{\mathrm c}(M)$,
+we have
+\begin{equation}\label{sieve:second}
+\sum_{\substack{x<M\le x+h\\ 2\mid M}}R_*(M)^2\le 200\,x^2/L^2
+ \quad\text{for all sufficiently large }x.
+\end{equation}
+We first bound the count for a single $M$.
+For $x/L^4<p\le x/2+h$, use~\eqref{sieve:square} with $I=(x/L^4,x/2+h]$, $k=M$
+and the minus sign. The left endpoint now varies with $x$, so we check~\eqref{sieve:intersection}.
+Every modulus $d\le z^2$ satisfies $d<x/L^4$. Splitting the interval into $O(\log L)$
+dyadic pieces, we see that the terms $\sqrt Y$ from these pieces form a geometric progression.
+The total error is still $O(\sqrt x L^4)$.
+Here $X\le(1+o(1))x/(2L)$, and every larger summand $q>x/2$ exceeds the sieve level.
+The range of smaller $p$ contains at most $x/L^4$ integers.
+Uniformly throughout the window this gives
+\begin{equation}\label{sieve:single}
+R_*(M)\le5\mathfrak S(M)\,x/L^2 .
+\end{equation}
+
+Finally, set $Y=L^3$ and discard the factors in $\mathfrak S(M)^2$ coming from primes above $Y$.
+There are at most $\log(2x)/\log Y$ such factors, so the total relative error is $o(1)$.
+Put $c_\ell=((\ell-1)/(\ell-2))^2-1$. Expand the remaining product.
+Each odd squarefree $d$ contributes $h/(2d)+O(1)$ even multiples.
+The total rounding error is $O(\prod_{2<\ell\le Y}(1+c_\ell))=O((\log Y)^2)$
+by $c_\ell=2/\ell+O(\ell^{-2})$ and the asymptotic formula for the sum of reciprocals of primes.
+The local factors satisfy
+\[
+\left(1-\frac1{(\ell-1)^2}\right)^2(1+c_\ell/\ell)
+                  =1+\frac1{(\ell-1)^3}.
+\]
+It follows that
+\[
+\sum_{x<M\le x+h}\mathfrak S(M)^2
+   =2h\prod_{\ell>2}\bigl(1+(\ell-1)^{-3}\bigr)+o(h)
+   \le6L^2 .
+\]
+Here $\sum_{\ell>2}(\ell-1)^{-3}\le\sum_{j\ge1}(2j)^{-3}<1/4$,
+$2e^{1/4}<8/3$ and $h\le2L^2$. Substitution in~\eqref{sieve:single} proves
+\eqref{sieve:second} with room to spare.

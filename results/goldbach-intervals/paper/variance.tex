@@ -14,11 +14,11 @@ $J$ 以外至少占去多少积分。两侧可以观察到不同的现象。远�
  E_J F_{\lambda a}&=1+O\!\left(\frac{L^4}{\sqrt x}\right),\\
  E_J\!\left[(F_{\lambda a}-1)^2\right]
  &\le \frac{k}{\rho\lambda C}
-       +O\!\left(\frac{\log L}{L}\right),
+       +o(1),
  \qquad k<0.76322330 .
  \end{aligned}
 \end{equation}
-这里 $k$ 是下文 \eqref{var:k} 中的绝对常数，误差常数可依赖于
+这里 $k$ 是下文 \eqref{var:k} 中的绝对常数，误差项可依赖于
 $\alpha,C,\lambda$。对
 \[
  (\alpha,C)=\left(10^{-5},\frac23\right)
@@ -374,12 +374,12 @@ $J$ 内，对积分的贡献就是 $(1-e^{-r})\log p/r$。在 $J$ 的两个端�
 \[
  \frac{\delta}{L^2}\int_J W(\log(X/y))(G(y)-1)^2\,dy
  =\mathcal V(J)
- \le T-A_- - A_+ + O\!\left(\frac{\log L}{L}\right).
+ \le T-A_- - A_+ + o(1).
 \]
 在 $J$ 上一致有 $W(\log(X/y))=w(s_0)+O_\alpha(1/L)$，且 $w(s_0)>0$。
 因 $\delta x/L^2=D(1+O(L^2/x))$，得到
 \begin{equation}\label{var:k}
- E_J[(G-1)^2]\le\frac{k}{\rho D}+O\!\left(\frac{\log L}{L}\right),
+ E_J[(G-1)^2]\le\frac{k}{\rho D}+o(1),
  \qquad k=\frac{T-A_- - A_+}{w(s_0)} .
 \end{equation}
 还需把 $G$ 中的权 $1/y$ 换为 $F_r$ 中的 $1/p$。在每个窗内
@@ -436,3 +436,32 @@ $E_J[F_r^2]=E_J[(F_r-1)^2]+2E_JF_r-1$，
 对每个固定 $\lambda$ 都有严格余量，取有限个起点中的最大者即得
 \eqref{var:widths}。
 \end{proof}
+
+\subsection{Lean 中的极限估计}
+
+对式~\eqref{var:widths} 所需的两个窗宽，扣除 $A_-$ 和 $A_+$ 时可以容许任意小的固定误差。
+Lean 证明利用这一点，先固定分割，再让 $x$ 增大。下文未写全的声明名均属于
+\path{Intervals.Variance}。
+
+低侧的 \path{low_variance} 证明，对每个 $\varepsilon>0$，最终有
+$\mathcal V((0,\alpha x/2])\ge A_- -\varepsilon$。
+固定 $\tau>0$，只保留到 $x^{1-\tau}$ 为止的完整素数贡献。
+这段内 $\delta y$ 一致趋于零，因此在 $\Delta(y)^2$ 的展开中，
+交叉项相对于跳跃平方和的损失趋于零。
+\path{Intervals.prime_log_distribution} 给出指数 $u=\log y/L$ 的任意固定区间上
+加权素数和的极限，最后可把 $\tau$ 取得任意小。
+
+高侧固定 $1<u<v<3/2$ 和 $0<d<3/2-v$。
+\path{block_variance} 给出充分小的固定 $\kappa>0$，使得
+\[
+ \int_Y^{Y+R}\Delta(y)^2\,dy\ \ge\ d\,\delta Y R L,
+ \qquad R=\kappa Y,\quad x^u\le Y\le x^v .
+\]
+这一估计对 $Y$ 一致成立。取充分小的固定 $\tau>0$，
+分母限于 $x^{v-1+\tau}$ 到 $x^{1/2-\tau}$ 之间的平方自由数，
+$jH/q$ 限于固定有界区间。把 Fourier 反演用于单位区间的自相关，
+再扩大这个区间，即可保留所需的 $|k_0|^2$ 积分质量。
+\path{additive_error_sum} 和 \path{both_signs} 分别完成两次正交与正负频率的投影。
+先按等比区间求和，再在指数坐标上取下和，便得到 \path{high_variance} 中的下界
+$A_+-\varepsilon$。最后，\path{local_variance} 合用两侧扣除量、全轴上界和换权估计，
+得到式~\eqref{var:widths} 中的严格方差不等式。

@@ -50,39 +50,76 @@
 若要借此研究某个给定的偶数，仅缩小常数而仍保留对数平方增长的宽度，并不能直接消除例外。
 
 \subsection{形式化和计算}
-在 OpenAI 第 384 组的 Lean 解答中，
+
+Lean 4.36.0 中的声明 \path{Intervals.short_intervals} 用同一个实变量 $x$
+表述两个结论。\path{Intervals.Result} 的参数 \texttt{false} 和 \texttt{true}
+分别对应普通窗和中央窗。\path{Intervals.leftPrimes} 只按较小的素数计一次。
+程序在每个窗内只取不超过 $x+h$ 的奇素数。对充分大的 $x$，
+$\alpha x>2$ 且 $e^{2a}(1-\alpha)x\le x+h$，因而式~\eqref{st:inputs}
+的四个积分所用的素数都在其中。
+
+零点位置取自 OpenAI 第 384 组的
 \path{OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis}
-与 \path{OAI.NumberTheory.GRH.generalized_riemann_hypothesis}
-分别给出所需的两种零点位置。Sutherland 公布的记录\cite{MIT}核验了相应目标与解答。
-本文把这两个结论作为外部定理使用。
+与 \path{OAI.NumberTheory.GRH.generalized_riemann_hypothesis}。
+Sutherland 公布的核验记录\cite{MIT}针对上游声明和证明。
+在随文的定理库中，\path{PrimeEstimates.zeta_line} 给出 $\zeta$ 的临界线，
+\path{PrimeEstimates.dirichlet_line} 从本原特征推广到任意狄利克雷特征。
+一致估计 \path{PrimeEstimates.prime_character_bound}
+给出 \path{Intervals.primeAP}，其中只对真素数求和。
 
-随文的 Lean 4.36.0 文件核验了多项有限和实分析推论。
-文件 \path{Intervals/Spectrum.lean} 中的 \path{Intervals.cosine_autocorrelation}、
-\path{Intervals.short_spectrum}、\path{Intervals.short_integer_diagonal} 和
-\path{Intervals.cosine_schur} 分别处理余弦自相关、短窗核、整数分离和 Schur 估计。
-\path{Intervals.Variance} 中包括两次 Parseval、有理频率的投影、核积分和常数界。
-\path{Intervals.Sieve} 证明了给定交集误差时的有限筛上界。
-\path{Intervals.Stability.Mean.interval} 从分割上的均值、二阶矩和截断条件推出反射下界。
+在本文选用的 $b,c$ 下，\path{Intervals.spectral_total} 证明了
+式~\eqref{centres:bound}，即 \path{Intervals.SpectralTotal}。
+它要求对每个满足 $\delta x/L^2\to D>0$ 的函数 $\delta$，
+归一化积分的上极限都不超过 $T$。
+在 \path{Intervals.Variance} 中，\path{limit_comparison} 把两个核中心之间的
+比较从有限零点和传到平滑极限。固定平滑宽度后，在高度零处的 Poisson 估计
+对全部部分和给出统一控制。\path{spectral_of_psi} 从 $v$ 换元到 $y=e^v$，
+并用 \path{power_tail} 扣除高次素数幂。
+第~\ref{sec:variance}~节末尾的局部估计由此给出两种较宽窗的界。
 
-为什么可以把连续区间交给这个有限引理？在 $J$ 中的每个 $t$ 处记录细窗、原窗、
-原窗的反射和两种较宽窗的值。每个值都来自有限素数集上的子集和。
-沿 $t,e^bt,e^{2b}t,\ldots$ 依次读出这一组值，离开 $J$ 后补空记号。
+筛法从一开始就使用 $\log p$ 权。\path{Intervals.Sieve.pairs_eventually}
+在满足 $\sqrt x\le a'<b'\le x$ 和 $b'-a'\ge x/L$ 的区间 $(a',b']$
+上一致处理 $k\pm p$ 的两种符号，减号时另要求 $b'\le k$。
+令 $P$ 为所有不超过 $z=x^{1/4}/L^{10}$ 的奇素数组成的有限集，写
+\[
+ D_P(k)=\frac{\displaystyle\prod_{\ell\in P,\ \ell\mid k}
+                 (1+1/(\ell-2))}
+               {\displaystyle\prod_{\ell\in P}
+                 (1+1/(\ell(\ell-2)))}.
+\]
+对偶数 $k$，它是相应有限奇异级数的一半。
+带权上筛和正偶位移的三角权平均中出现同一个分母。
+后者给出 $\sum_{0<k\le H,\ 2\mid k}(H-k)D_P(k)\le H^2/4$。
+\path{Intervals.first_moment} 和 \path{Intervals.second_moment}
+分别给出细窗均值的极限和二阶矩上界 $4+o(1)$。
+对指定和值，\path{Intervals.reps_upper}
+在整个区间上一致给出 $R_*(M)L^2\le 5D_P(M)x$。
+\path{Intervals.Sieve.Valid.square_sum} 证明 $\sum_{M\in S}D_P(M)^2\le6L^2$，
+因而 \path{Intervals.reps_second} 得到式~\eqref{sieve:second}。
+四个积分估计合并在 \path{Intervals.prime_moments} 中。
+
+为将有限不等式 \path{Intervals.Stability.Mean.interval} 用到 $J$，
+在每个 $t\in J$ 处记录细窗、原窗、原窗的反射和两种较宽窗的值。
+每个值都来自有限素数集上的子集和。沿 $t,e^bt,e^{2b}t,\ldots$
+依次读出这一组值，离开 $J$ 后补空记号。
 因为 $\alpha x>0$ 且 $b>0$，所有轨道在一个共同的有限步数内都已离开。
-把记录相同的起点合为一类，便得到一个有限可测分割。每类的概率取其长度除以 $|J|$。
-向前一步只删去记录的首项，所以截断平移在这个分割上有确切定义。
-\path{Intervals.Orbit.finite} 与 \path{Intervals.Orbit.K_contract} 证明分割有限和平均不增。
-\path{Intervals.primeWindow_split} 通过相邻窗的端点相消来证明分段恒等式。
-\path{Intervals.reflection_from_prime_moments} 从四个实际积分的界推出式~\eqref{count:integral}。
-\path{Intervals.reflection_integral} 展开实际积分，
+把记录相同的起点合为一类，便得到一个有限可测分割。
+每类的概率等于它的长度除以 $|J|$。向前一步只删去记录的首项，
+所以截断平移在这个分割上有确切定义。
+
+\path{Intervals.Orbit.finite} 与 \path{Intervals.Orbit.K_contract}
+证明分割有限和平均不增。\path{Intervals.primeWindow_split}
+通过相邻窗的端点相消来证明分段恒等式。
+\path{Intervals.reflection_from_prime_moments}
+从式~\eqref{st:inputs} 推出式~\eqref{count:integral}。
+\path{Intervals.reflection_integral} 展开积分，
 \path{Intervals.reflection_le} 处理每对的覆盖长度与相等加数，
 \path{Intervals.many_large_values} 完成按和值的计数。
-
-总入口 \path{Intervals.short_intervals} 的前提为 \path{Intervals.AnalyticBounds}
-对两组参数分别最终成立。它只有式~\eqref{st:inputs} 的四个积分估计和式~\eqref{sieve:second}
-的表示数平方和上界。程序在窗内只取不超过 $x+h$ 的奇素数。对充分大的 $x$，
-$\alpha x>2$ 且 $e^{2a}(1-\alpha)x\le x+h$，所以这五项与正文相同。
-显式公式的收敛、高低两侧的方差求和、等差数列误差及筛分母渐近等导出这五项的步骤仍依赖书面证明。
 核常数另有随文程序 \path{checks/variance.py} 以有理数区间复算。
+
+\path{Intervals.analytic_bounds} 对两种窗宽给出全部矩估计。
+\path{Intervals.short_intervals} 的声明直接给出定理~\ref{th:main} 的两条结论。
+其公理依赖仅为 \path{propext}、\path{Classical.choice} 和 \path{Quot.sound}。
 
 \begin{thebibliography}{9}\small
 \bibitem{Vynohradov}
@@ -99,4 +136,10 @@ OpenAI.
 A.~V.~Sutherland.
 \emph{Verification files for a Lean proof of the Riemann Hypothesis for Dedekind zeta functions}.
 \href{https://math.mit.edu/~drew/erh/}{MIT, 24 December 2026}.
+\bibitem{shortlean}
+Goldbach Project.
+\emph{A sum of two odd primes in a short interval under RH}.
+\href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/769a7ae708a69bc194703c5aa48c8b1732611c7a/lean/PEqualNP/Outside/L_goldbach_rh_short_interval_large.lean}{Lean source at 769a7ae708a6}.
+See \path{smoothedRectangle_residue}, \path{exists_good_zeta_height}
+and \path{riemannZeta_copies_poisson_row}.
 \end{thebibliography}

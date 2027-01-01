@@ -1,0 +1,62 @@
+\section{Sums of primes and a pair of reflected intervals}\label{sec:aim}
+
+A hundred representations of one even integer and one representation each of a hundred even integers give the same number of prime pairs. To count the even integers represented in a short interval we must do two things. We must locate enough pairs whose sums lie in the interval, and we must control how tightly their sums can cluster.
+
+For a real number $x>1$ write $L=\log x$. Count each pair once by its smaller summand and put
+\[
+ \begin{aligned}
+ R(M)&=\#\{(p,q):2<p<q,\ p+q=M,\ p,q\text{ prime}\},\\
+ R_{\mathrm c}(M)&=\#\{(p,q):M/3<p<M/2,\ p+q=M,\ p,q\text{ odd primes}\}.
+ \end{aligned}
+\]
+In the second line we automatically have $M/2<q<2M/3$. The central condition refers to the actual sum $M$ of each pair.
+
+\begin{theorem}\label{th:main}
+For every sufficiently large real $x$, each of the following intervals contains more than $10^{-69}L^2$ distinct even integers $M$ satisfying the corresponding bound.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Interval & Representations of each selected integer\\
+\midrule
+$(x,x+\tfrac23 L^2]$ & $R(M)\ge 10^{-34}x/L^2$\\
+$(x,x+2 L^2]$ & $R_{\mathrm c}(M)\ge 10^{-34}x/L^2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+The small constants make the final counting argument explicit. We give no numerical threshold for $x$. The conclusion allows a particular even integer to have no representation even when many of its neighbours have a large number of them.
+
+\subsection{Why use a relative width?}
+
+For a sum exactly equal to $x$ we would need both $t$ and $x-t$ to be prime. Once we allow sums in $(x,x+h]$, we can divide the available length between the two summands in proportion to their sizes. Take $h=CL^2$ and $a=\log(1+h/x)$. If
+\[
+  t<p\le e^a t,\qquad x-t<q\le e^a(x-t),
+\]
+then $x<p+q\le x+h$. There is a second advantage. In a pair of adjacent windows with the same relative width, the second is always a dilation of the first by a fixed factor independent of $t$.
+
+For $0<\alpha<1/2$, write
+\[
+ J=[\alpha x,(1-\alpha)x],\qquad \rho=1-2\alpha,\qquad
+ E_J u=\frac1{\rho x}\int_J u(t)\,dt .
+\]
+We take $(\alpha,C)=(10^{-5},2/3)$ in the ordinary case and $(\alpha,C)=(1/3+10^{-5},2)$ in the central case. The latter choice ensures that $x+h<3\alpha x$ eventually. Write $\theta(t)=\sum_{p\le t}\log p$ with $p$ prime. For $r>0$ put
+\[
+ F_r(t)=\frac1r\sum_{t<p\le e^rt}\frac{\log p}{p}.
+\]
+The weight of a prime stays fixed as the window moves. In fact for $b,d>0$ we have the exact identity
+\[
+ (b+d)F_{b+d}(t)=bF_b(t)+dF_d(e^bt).
+\]
+We can thus compare a large window with many smaller windows that partition it. To locate pairs of primes, we seek a lower bound for
+\begin{equation}\label{aim:reflection}
+ E_J[F_a(t)F_a(x-t)] .
+\end{equation}
+
+\subsection{Why the variance of the original window is insufficient}
+
+Vynohradov~\cite[Theorem~1]{Vynohradov} proves an existence result for ordinary representations in intervals of length $\log^2 x$, with an explicit threshold. We use his multiplicative windows and nonnegative Fourier kernel, allowing the centre of the kernel to vary independently of the starting point. Section~\ref{sec:spectrum} bounds the weighted variance over the entire positive axis. Section~\ref{sec:variance} subtracts contributions from two regions. In one region individual primes cause isolated jumps. In the other, residue classes from which primes are excluded contribute detectable oscillations.
+
+Even after these deductions, the upper bound for the original variance exceeds one. A function taking the value two on the left half of $J$ and zero on the right has mean and variance one, yet its product with its reflection vanishes except possibly at the midpoint. To rule out this concentration, we compare the constraints placed on the same short pieces by two wider windows, one slightly wider than the original and one twice as wide. Section~\ref{sec:sieve} bounds the second moment of the short pieces. Section~\ref{sec:stability} uses the constraints together to force a positive lower bound for~\eqref{aim:reflection}. Section~\ref{sec:count} passes from the integral to a count of distinct sums.
+
+We use the case of the rational field of the critical-line theorem for Dedekind zeta functions~\cite{ERH} in the global estimate, and its cyclotomic case in the upper range and in the sieve for prime pairs. The Dedekind zeta function of a finite abelian extension factors into primitive Hecke $L$-functions, each holomorphic in the open critical strip. Thus every nontrivial zero of a primitive Dirichlet $L$-function has real part $1/2$. The extra Euler factors for induced characters can introduce zeros only on the line of real part zero. The final section specifies the statements and the scope of their verification.

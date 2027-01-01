@@ -1,0 +1,152 @@
+\section{Counting distinct sums from the reflection integral}\label{sec:count}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Multiplying~\eqref{st:conclusion} by $|J|=\rho x>x/4$ gives
+\begin{equation}\label{count:integral}
+ \int_J F_a(t)F_a(x-t)\,dt>\frac{x}{4\cdot 10^{31}}.
+\end{equation}
+Fix an ordered pair of odd primes $(p,q)$. It contributes precisely on
+\[
+ J\cap [e^{-a}p,p)\cap(x-q,x-e^{-a}q].
+\]
+For fixed $\alpha$ and sufficiently large $x$ all contributing primes exceed two.
+Whenever the intersection has positive length,
+\[
+ x<M=p+q\le x+h,\qquad \min(p,q)>\alpha x.
+\]
+In the central case $x+h<3\alpha x$ implies $\min(p,q)>M/3$. The intersection has length at most $(1-e^{-a})\min(p,q)$. The contribution of the ordered pair is therefore bounded by
+\[
+ \frac{(1-e^{-a})(\log p)(\log q)}{a^2\max(p,q)}
+ \le\frac{2\log^2(2x)}{ax}
+ =\frac2C+o(1)\le4
+\]
+for all sufficiently large $x$. Here we used $1-e^{-a}\le a$ and $\max(p,q)>x/2$.
+
+Let $S$ denote the even integers in $(x,x+h]$ and let $R_*(M)$ denote $R(M)$ or $R_{\mathrm c}(M)$ as appropriate. Each $M$ has at most one representation with equal summands. Every other pair occurs in two possible orders. Thus
+\[
+ \frac{x}{4\cdot 10^{31}}
+ <4\left(2\sum_{M\in S}R_*(M)+|S|\right).
+\]
+Since $|S|\le h+1\le3L^2\le x/10^{34}$, it follows that $\sum_{M\in S}R_*(M)>10^{-33}x$.
+
+Let $S_1$ consist of those $M\in S$ with at least $10^{-34}x/L^2$ representations. All other sums contribute at most $3\cdot 10^{-34}x$ in total. By Cauchy's inequality and~\eqref{sieve:second},
+\[
+ (7\cdot10^{-34}x)^2
+ < \left(\sum_{M\in S_1}R_*(M)\right)^2
+ \le |S_1|\sum_{M\in S}R_*(M)^2
+ \le |S_1|\,\frac{200x^2}{L^2}.
+\]
+Hence $|S_1|>10^{-69}L^2$. Taking the larger of the two thresholds for $x$ proves both statements simultaneously.
+\end{proof}
+
+\subsection{Scope of the argument}
+
+The $\gg L^2$ distinct sums constitute a fixed positive proportion of the even integers in the interval. We test centrality with each pair's own sum and remove the diagonal pairs before counting. The lower bound~\eqref{count:integral} does not locate the individual sums within the interval. Reducing the constant in a length that still grows like $\log^2 x$ cannot by itself rule out exceptions at prescribed integers.
+
+\subsection{Formalization and computation}
+
+The statement \path{Intervals.short_intervals} in Lean 4.36.0 uses one real
+variable $x$ for the two conclusions. The predicates \path{Intervals.Result}
+with parameters \texttt{false} and \texttt{true} specify the ordinary and
+central windows, respectively. In each case \path{Intervals.leftPrimes}
+counts a pair by its smaller prime. Every window sum in the code uses only
+odd primes at most $x+h$. For sufficiently large $x$ we have $\alpha x>2$
+and $e^{2a}(1-\alpha)x\le x+h$, so this cutoff keeps every prime that can
+contribute to the four integrals in~\eqref{st:inputs}.
+
+The zero locations come from
+\path{OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis} and
+\path{OAI.NumberTheory.GRH.generalized_riemann_hypothesis} in OpenAI family~384.
+Sutherland's verification record~\cite{MIT} concerns the upstream statements
+and proofs. In the accompanying library, \path{PrimeEstimates.zeta_line}
+gives the critical line for $\zeta$, and \path{PrimeEstimates.dirichlet_line}
+passes from primitive to arbitrary Dirichlet characters.
+The uniform estimate \path{PrimeEstimates.prime_character_bound} gives
+\path{Intervals.primeAP}. The sum there runs over primes only.
+
+For the specified $b,c$, \path{Intervals.spectral_total} proves
+\eqref{centres:bound}, stated as \path{Intervals.SpectralTotal}.
+It quantifies over every function $\delta$ with $\delta x/L^2\to D>0$ and
+bounds the upper limit of the normalized integral by $T$.
+In the namespace \path{Intervals.Variance}, \path{limit_comparison}
+passes the comparison between the two kernel centres from finite zero sums
+to their smoothed limit. The Poisson bound at height zero controls all the
+partial sums at each fixed smoothing width. The lemma \path{spectral_of_psi}
+changes variables from $v$ to $y=e^v$ and applies \path{power_tail} to remove
+higher prime powers. The local estimates at the end of Section~\ref{sec:variance}
+then give the two wider-window bounds.
+
+The sieve uses the weight $\log p$ from the outset.
+The lemma \path{Intervals.Sieve.pairs_eventually} treats both signs of $k\pm p$
+uniformly on intervals $(a',b']$ with $\sqrt x\le a'<b'\le x$ and
+$b'-a'\ge x/L$, requiring $b'\le k$ for the minus sign.
+For the finite set $P$ of odd primes at most $z=x^{1/4}/L^{10}$ put
+\[
+ D_P(k)=\frac{\displaystyle\prod_{\ell\in P,\ \ell\mid k}
+                 (1+1/(\ell-2))}
+               {\displaystyle\prod_{\ell\in P}
+                 (1+1/(\ell(\ell-2)))}.
+\]
+For even $k$ this is half the corresponding finite singular series.
+The same denominator occurs in the weighted sieve and in the triangular
+average over positive even shifts. The latter gives
+$\sum_{0<k\le H,\ 2\mid k}(H-k)D_P(k)\le H^2/4$.
+The theorems \path{Intervals.first_moment} and \path{Intervals.second_moment}
+give the limit of the mean and the upper bound $4+o(1)$ for the second
+moment of the fine window. For a prescribed sum, \path{Intervals.reps_upper}
+gives $R_*(M)L^2\le 5D_P(M)x$ throughout the interval.
+The bound $\sum_{M\in S}D_P(M)^2\le6L^2$ in
+\path{Intervals.Sieve.Valid.square_sum} yields~\eqref{sieve:second}
+in \path{Intervals.reps_second}. The four integral estimates are combined
+in \path{Intervals.prime_moments}.
+
+To apply the finite inequality \path{Intervals.Stability.Mean.interval}
+to $J$, record at each $t\in J$ the fine window, the original window,
+its reflection and the two wider windows. Each value is a subset sum over a
+finite set of primes. Read these values along $t,e^bt,e^{2b}t,\ldots$,
+appending a blank symbol after the first exit from $J$.
+Since $\alpha x>0$ and $b>0$, every orbit leaves after a uniformly bounded
+number of steps. Grouping starting points by their records gives a finite
+measurable partition with probabilities equal to the cell lengths divided by
+$|J|$. Moving forward deletes the first entry, so the truncated shift acts
+on the partition.
+
+The lemmas \path{Intervals.Orbit.finite} and \path{Intervals.Orbit.K_contract}
+prove finiteness and contraction of the mean.
+The identity \path{Intervals.primeWindow_split} follows by cancellation at
+adjacent endpoints. The theorem \path{Intervals.reflection_from_prime_moments}
+derives~\eqref{count:integral} from~\eqref{st:inputs}.
+The identity \path{Intervals.reflection_integral} expands the integral.
+The lemmas \path{Intervals.reflection_le} and \path{Intervals.many_large_values}
+bound the overlap of each pair, account for equal summands and count the distinct sums.
+The script \path{checks/variance.py} independently bounds the kernel constant
+with rational intervals.
+
+The theorem \path{Intervals.analytic_bounds} supplies all the moment
+estimates for both window lengths. The statement of
+\path{Intervals.short_intervals} gives the two conclusions of
+Theorem~\ref{th:main} directly. Its only axioms are \path{propext},
+\path{Classical.choice} and \path{Quot.sound}.
+
+\begin{thebibliography}{9}\small
+\bibitem{Vynohradov}
+A.~Vynohradov.
+\emph{Goldbach numbers in intervals of length $\log^2 x$ under the Riemann hypothesis}.
+Version 0.6.1, 25 November 2026.
+\href{https://hexagonmath.org/2611.00885v2}{Hexagon 2611.00885v2}.
+\bibitem{ERH}
+OpenAI.
+\emph{The extended Riemann hypothesis for Dedekind zeta functions}.
+11 December 2026, Theorem 1.1 and Corollary 1.2.
+\href{https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis}{Family 384, Lean sources at 0a7d702ba75d}.
+\bibitem{MIT}
+A.~V.~Sutherland.
+\emph{Verification files for a Lean proof of the Riemann Hypothesis for Dedekind zeta functions}.
+\href{https://math.mit.edu/~drew/erh/}{MIT, 24 December 2026}.
+\bibitem{shortlean}
+Goldbach Project.
+\emph{A sum of two odd primes in a short interval under RH}.
+\href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/769a7ae708a69bc194703c5aa48c8b1732611c7a/lean/PEqualNP/Outside/L_goldbach_rh_short_interval_large.lean}{Lean source at 769a7ae708a6}.
+See \path{smoothedRectangle_residue}, \path{exists_good_zeta_height}
+and \path{riemannZeta_copies_poisson_row}.
+\end{thebibliography}

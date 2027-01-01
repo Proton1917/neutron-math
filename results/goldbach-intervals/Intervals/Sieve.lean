@@ -25,6 +25,12 @@ variable {α ι : Type*}
 def count (S : Finset α) (B : α → ι → Bool) (t : Finset ι) : ℝ :=
   (S.filter fun x => ∀ i ∈ t, B x i = true).card
 
+def mass (S : Finset α) (B : α → ι → Bool) (w : α → ℝ) (t : Finset ι) : ℝ :=
+  ∑ x ∈ S with ∀ i ∈ t, B x i = true, w x
+
+private theorem mass_one (S : Finset α) (B : α → ι → Bool) (t : Finset ι) :
+    mass S B (fun _ => 1) t = count S B t := by simp [mass, count]
+
 def indicator (B : α → ι → Bool) (x : α) (i : ι) : ℝ := if B x i then 1 else 0
 
 def f (B : α → ι → Bool) (g : ι → ℝ) (r : Finset ι) (x : α) : ℝ :=
@@ -40,25 +46,25 @@ def cost (g : ι → ℝ) (r : Finset ι) : ℝ := ∏ i ∈ r, (1 + g i) / (1 -
 def sifted (S : Finset α) (B : α → ι → Bool) (R : Finset (Finset ι)) : Finset α :=
   S.filter fun x => ∀ r ∈ R, ∀ i ∈ r, B x i = false
 
-private theorem indicator_sum (S : Finset α) (B : α → ι → Bool) (t : Finset ι) :
-    (∑ x ∈ S, ∏ i ∈ t, indicator B x i) = count S B t := by
-  rw [count, ← Finset.sum_boole]
+private theorem indicator_sum (S : Finset α) (B : α → ι → Bool) (w : α → ℝ) (t : Finset ι) :
+    (∑ x ∈ S, (∏ i ∈ t, indicator B x i) * w x) = mass S B w t := by
+  rw [mass, Finset.sum_filter]
   apply Finset.sum_congr rfl
   intro x _
   split
-  next hx => exact Finset.prod_eq_one fun i hi => by simp [indicator, hx i hi]
+  next hx => rw [Finset.prod_eq_one (fun i hi => by simp [indicator, hx i hi]), one_mul]
   next hx =>
     obtain ⟨i, hi⟩ := not_forall.mp hx
     obtain ⟨hit, hB⟩ := not_imp.mp hi
-    exact Finset.prod_eq_zero hit (by simp [indicator, hB])
+    rw [Finset.prod_eq_zero hit (by simp [indicator, hB]), zero_mul]
 
 /-- 将多重线性式的总误差按展开系数的绝对值相加。 -/
 private theorem expansion_bound {S : Finset α} {B : α → ι → Bool} {g : ι → ℝ}
-    {X E : ℝ} {u : Finset ι} (a : ι → ℝ)
-    (he : ∀ t ⊆ u, |count S B t - X * ∏ i ∈ t, g i| ≤ E) :
-    |(∑ x ∈ S, ∏ i ∈ u, (a i * indicator B x i + 1)) -
+    {X E : ℝ} {w : α → ℝ} {u : Finset ι} (a : ι → ℝ)
+    (he : ∀ t ⊆ u, |mass S B w t - X * ∏ i ∈ t, g i| ≤ E) :
+    |(∑ x ∈ S, (∏ i ∈ u, (a i * indicator B x i + 1)) * w x) -
       X * ∏ i ∈ u, (a i * g i + 1)| ≤ E * ∏ i ∈ u, (|a i| + 1) := by
-  simp_rw [Finset.prod_add_one, Finset.prod_mul_distrib]
+  simp_rw [Finset.prod_add_one, Finset.prod_mul_distrib, Finset.sum_mul, mul_assoc]
   rw [Finset.sum_comm]
   simp_rw [← Finset.mul_sum, indicator_sum]
   rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_sub_distrib]
@@ -147,37 +153,50 @@ private theorem pair_cost {g : ι → ℝ} (hg : ∀ i, 0 < g i ∧ g i < 1) (r 
   · simp only [coeff, ite_eq_right hi, abs_neg, abs_of_nonneg h₁, mul_one, le_refl]
 
 /-- 两个标记集的加权内积。主项在两集相等时恰为 X h(r)，其余情形为零。 -/
-theorem pair_error {S : Finset α} {B : α → ι → Bool} {g : ι → ℝ} {X E : ℝ}
+theorem weighted_pair_error {S : Finset α} {B : α → ι → Bool} {g : ι → ℝ} {X E : ℝ} {w : α → ℝ}
     (hg : ∀ i, 0 < g i ∧ g i < 1) (hE : 0 ≤ E) (r s : Finset ι)
-    (he : ∀ t ⊆ r ∪ s, |count S B t - X * ∏ i ∈ t, g i| ≤ E) :
-    |(∑ x ∈ S, (h g r * f B g r x) * (h g s * f B g s x)) -
+    (he : ∀ t ⊆ r ∪ s, |mass S B w t - X * ∏ i ∈ t, g i| ≤ E) :
+    |(∑ x ∈ S, (h g r * f B g r x) * (h g s * f B g s x) * w x) -
       X * (if r = s then h g r else 0)| ≤ E * (cost g r * cost g s) := by
-  have hS : (∑ x ∈ S, (h g r * f B g r x) * (h g s * f B g s x)) =
-      (h g r * h g s) * ∑ x ∈ S, ∏ i ∈ r ∪ s, (coeff g r s i * indicator B x i + 1) := by
+  have hS : (∑ x ∈ S, (h g r * f B g r x) * (h g s * f B g s x) * w x) =
+      (h g r * h g s) * ∑ x ∈ S,
+        (∏ i ∈ r ∪ s, (coeff g r s i * indicator B x i + 1)) * w x := by
     rw [Finset.mul_sum]
     apply Finset.sum_congr rfl
     intro x _
-    rw [mul_mul_mul_comm, merge_events]
+    rw [mul_mul_mul_comm, merge_events, mul_assoc]
   have hp := mul_nonneg (h_nonneg hg r) (h_nonneg hg s)
   rw [hS, ← diagonal hg r s, mul_left_comm X, ← mul_sub, abs_mul, abs_of_nonneg hp]
   apply (mul_le_mul_of_nonneg_left (expansion_bound (coeff g r s) he) hp).trans
   rw [mul_left_comm _ E]
   exact mul_le_mul_of_nonneg_left (pair_cost hg r s) hE
 
+theorem pair_error {S : Finset α} {B : α → ι → Bool} {g : ι → ℝ} {X E : ℝ}
+    (hg : ∀ i, 0 < g i ∧ g i < 1) (hE : 0 ≤ E) (r s : Finset ι)
+    (he : ∀ t ⊆ r ∪ s, |count S B t - X * ∏ i ∈ t, g i| ≤ E) :
+    |(∑ x ∈ S, (h g r * f B g r x) * (h g s * f B g s x)) -
+      X * (if r = s then h g r else 0)| ≤ E * (cost g r * cost g s) := by
+  simpa only [mul_one] using weighted_pair_error (w := fun _ => 1) hg hE r s
+    (fun t ht => by rw [mass_one]; exact he t ht)
+
 /-- 各交集的误差界只需对两个筛集合的并集之内的子集成立，空集也计入。 -/
 def IntersectionBound (S : Finset α) (B : α → ι → Bool) (g : ι → ℝ)
     (R : Finset (Finset ι)) (X E : ℝ) : Prop :=
   ∀ r ∈ R, ∀ s ∈ R, ∀ t ⊆ r ∪ s, |count S B t - X * ∏ i ∈ t, g i| ≤ E
 
+def WeightedBound (S : Finset α) (B : α → ι → Bool) (g : ι → ℝ)
+    (R : Finset (Finset ι)) (w : α → ℝ) (X E : ℝ) : Prop :=
+  ∀ r ∈ R, ∀ s ∈ R, ∀ t ⊆ r ∪ s, |mass S B w t - X * ∏ i ∈ t, g i| ≤ E
+
 /-- 整个筛权平方和的双边误差。 -/
-theorem sieve_energy_error {S : Finset α} {B : α → ι → Bool} {g : ι → ℝ}
-    {R : Finset (Finset ι)} {X E : ℝ} (hg : ∀ i, 0 < g i ∧ g i < 1)
-    (hE : 0 ≤ E) (he : IntersectionBound S B g R X E) :
-    |(∑ x ∈ S, (∑ r ∈ R, h g r * f B g r x) ^ 2) - X * G g R| ≤
+theorem weighted_energy_error {S : Finset α} {B : α → ι → Bool} {g : ι → ℝ}
+    {R : Finset (Finset ι)} {X E : ℝ} {w : α → ℝ} (hg : ∀ i, 0 < g i ∧ g i < 1)
+    (hE : 0 ≤ E) (he : WeightedBound S B g R w X E) :
+    |(∑ x ∈ S, (∑ r ∈ R, h g r * f B g r x) ^ 2 * w x) - X * G g R| ≤
       E * (∑ r ∈ R, cost g r) ^ 2 := by
-  have hS : (∑ x ∈ S, (∑ r ∈ R, h g r * f B g r x) ^ 2) =
-      ∑ r ∈ R, ∑ s ∈ R, ∑ x ∈ S, (h g r * f B g r x) * (h g s * f B g s x) := by
-    simp_rw [sq, Finset.sum_mul_sum]
+  have hS : (∑ x ∈ S, (∑ r ∈ R, h g r * f B g r x) ^ 2 * w x) =
+      ∑ r ∈ R, ∑ s ∈ R, ∑ x ∈ S, (h g r * f B g r x) * (h g s * f B g s x) * w x := by
+    simp_rw [sq, Finset.sum_mul_sum, Finset.sum_mul]
     rw [Finset.sum_comm]
     exact Finset.sum_congr rfl fun r _ => Finset.sum_comm
   have hG : X * G g R =
@@ -192,7 +211,15 @@ theorem sieve_energy_error {S : Finset α} {B : α → ι → Bool} {g : ι → 
   intro r hr
   rw [← Finset.sum_sub_distrib, Finset.mul_sum]
   apply (Finset.abs_sum_le_sum_abs _ _).trans
-  exact Finset.sum_le_sum fun s hs => pair_error hg hE r s (he r hr s hs)
+  exact Finset.sum_le_sum fun s hs => weighted_pair_error hg hE r s (he r hr s hs)
+
+theorem sieve_energy_error {S : Finset α} {B : α → ι → Bool} {g : ι → ℝ}
+    {R : Finset (Finset ι)} {X E : ℝ} (hg : ∀ i, 0 < g i ∧ g i < 1)
+    (hE : 0 ≤ E) (he : IntersectionBound S B g R X E) :
+    |(∑ x ∈ S, (∑ r ∈ R, h g r * f B g r x) ^ 2) - X * G g R| ≤
+      E * (∑ r ∈ R, cost g r) ^ 2 := by
+  simpa only [mul_one] using weighted_energy_error (w := fun _ => 1) hg hE
+    (fun r hr s hs t ht => by rw [mass_one]; exact he r hr s hs t ht)
 
 theorem sieve_energy_bound {S : Finset α} {B : α → ι → Bool} {g : ι → ℝ}
     {R : Finset (Finset ι)} {X E : ℝ} (hg : ∀ i, 0 < g i ∧ g i < 1)
@@ -213,19 +240,30 @@ theorem sifted_weight {S : Finset α} {B : α → ι → Bool} (g : ι → ℝ)
     Finset.prod_eq_one fun i hi => by simp [indicator, hx' r hr i hi]
   rw [h₁, mul_one]
 
+/-- 对任意非负样本权的上筛，交集和筛余样本都用同一份权。 -/
+theorem weighted_sifted_bound {S : Finset α} {B : α → ι → Bool} {g : ι → ℝ}
+    {R : Finset (Finset ι)} {X E : ℝ} {w : α → ℝ} (hg : ∀ i, 0 < g i ∧ g i < 1)
+    (hE : 0 ≤ E) (hw : ∀ x ∈ S, 0 ≤ w x) (he : WeightedBound S B g R w X E) :
+    (∑ x ∈ sifted S B R, w x) * G g R ^ 2 ≤
+      X * G g R + E * (∑ r ∈ R, cost g r) ^ 2 := by
+  calc
+    _ = ∑ x ∈ sifted S B R, (∑ r ∈ R, h g r * f B g r x) ^ 2 * w x := by
+      rw [mul_comm, mul_sum]
+      exact sum_congr rfl fun x hx => by rw [sifted_weight g hx]
+    _ ≤ ∑ x ∈ S, (∑ r ∈ R, h g r * f B g r x) ^ 2 * w x :=
+      sum_le_sum_of_subset_of_nonneg (filter_subset _ _) fun x hx _ =>
+        mul_nonneg (sq_nonneg _) (hw x hx)
+    _ ≤ _ := by linarith only [(abs_le.mp (weighted_energy_error hg hE he)).2]
+
 /-- 有限 Selberg 上筛。空的筛集合族也适用，无需除以 G。 -/
 theorem sifted_card_bound {S : Finset α} {B : α → ι → Bool} {g : ι → ℝ}
     {R : Finset (Finset ι)} {X E : ℝ} (hg : ∀ i, 0 < g i ∧ g i < 1)
     (hE : 0 ≤ E) (he : IntersectionBound S B g R X E) :
     ((sifted S B R).card : ℝ) * G g R ^ 2 ≤
       X * G g R + E * (∑ r ∈ R, cost g r) ^ 2 := by
-  apply le_trans _ (sieve_energy_bound hg hE he)
-  calc
-    _ = ∑ _x ∈ sifted S B R, G g R ^ 2 := by rw [Finset.sum_const, nsmul_eq_mul]
-    _ = ∑ x ∈ sifted S B R, (∑ r ∈ R, h g r * f B g r x) ^ 2 := by
-      exact Finset.sum_congr rfl fun x hx => by rw [sifted_weight g hx]
-    _ ≤ _ := Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _)
-      fun x _ _ => sq_nonneg _
+  simpa only [sum_const, nsmul_eq_mul, mul_one] using
+    weighted_sifted_bound (w := fun _ => 1) hg hE (fun _ _ => zero_le_one)
+      (fun r hr s hs t ht => by rw [mass_one]; exact he r hr s hs t ht)
 
 omit [DecidableEq ι] in
 /-- 在 ℓ 大于二的素数余类上，局部主权与误差因子的专门化。 -/

@@ -1,0 +1,141 @@
+\subsection{移动权的中心给出的另一种证明}\label{sec:centres}
+
+主定理只需用到
+\begin{equation}\label{centres:bound}
+ \limsup_{x\to\infty}\mathcal V((0,\infty))\le1+2c^2/\pi^2.
+\end{equation}
+下面给出这个估计的独立证明。两个常数对应对数轴上两种不同的贡献。
+随文 Lean 证明走这条路线，主定理不需要式~\eqref{sp:main} 中的次项。
+
+写 $v=\log y$。在对数坐标下，从 $v$ 开始的窗有中点 $v+r/2$。
+原来的权以 $bL$ 为中心，窗内可能有很多个整数。如果把权的中心移到
+$-r/2$，由 $\delta e^V=o(1)$，新支撑上的每个窗里至多有一个整数。
+这样移动会使显式公式中的极点和无穷处因子都进入计算。我们将在原点附近
+看到一段高度约为 $L$ 的短区间。比较两个中心的关键是相邻零点的系数变化很小。
+
+\paragraph{对截断高度一致的估计}
+记 $\rho_\gamma=1/2+i\gamma$，零点按重数计。
+取 $0<\eta\le\delta^2$，令
+\[
+ d_r(s)=\frac{e^{rs}-1}{s},\qquad
+ Q_\eta(s)=\frac1\eta\int_1^{1+\eta}u^s\,du,\qquad
+ z_\gamma=e^{-i\gamma r/2}d_r(\rho_\gamma)Q_\eta(\rho_\gamma).
+\]
+在零点指标中任取一个有限集 $S$，记
+\[
+ \begin{gathered}
+ Z(v)=\sum_{\gamma\in S}z_\gamma e^{i\gamma(v+r/2)},\\
+ E_b(Z)=\int_{\mathbb R} W(v-bL)|Z(v)|^2\,dv,\qquad
+ E_0(Z)=2\int_{-r/2}^{V} W(v+r/2)|Z(v)|^2\,dv .
+ \end{gathered}
+\]
+前者是原积分，后者是移动后右半边积分的两倍。我们先证，对任意固定的 $\tau>0$，
+\begin{equation}\label{centres:compare}
+ E_b(Z)\le(1+\tau)E_0(Z)+O_\tau(\delta^2L^3)
+\end{equation}
+对 $S$ 和 $\eta$ 一致成立。
+
+取 $A(t)=\min(\delta^2,2.0001/|t|)$，并规定 $A(0)=\delta^2$。
+函数 $s_r(t)=\int_0^r e^{it(u-r/2)}du$ 为实值，
+且 $|s_r(t)-s_r(t')|\le r^2|t-t'|$。
+在 $d_r(\rho_\gamma)$ 的积分中，$e^{u/2}$ 与一相差 $O(r)$。
+对 $u^{\rho_\gamma}$ 的导数积分得
+$|Q_\eta(\rho_\gamma)-1|\ll\eta|\rho_\gamma|$，又有
+$|d_r(\rho_\gamma)|\ll\min(\delta,1/|\rho_\gamma|)$。
+故 $z_\gamma=s_r(\gamma)+O(\delta^2)$。当 $\gamma\ne0$ 时另有
+$|z_\gamma|\ll1/|\gamma|$。合并得到
+\begin{align*}
+ |\overline z_\gamma-z_\gamma|&\ll A(\gamma),\\
+ |z_\gamma-z_{\gamma'}|&\ll(1+|\gamma-\gamma'|)
+                  (A(\gamma)+A(\gamma')).
+\end{align*}
+第二个估计中，若有一个最小值取到 $\delta^2$，就用 $s_r$ 比较两项。
+否则分别用高度的倒数估计。
+
+余弦函数在所截区间的两端为零。两次分部积分并用自相关公式，得到
+$0\le\widehat W(t)\ll V/(1+|Vt|^4)$。
+由式~\eqref{sp:count}，当 $V\ge1$ 时，
+\[
+ \sum_{\gamma'\in S}(1+|\gamma-\gamma'|)^2
+       \widehat W(\gamma-\gamma')\ll V\log(2+|\gamma|).
+\]
+在 $\delta^{-2}$ 处分段，对更高的零点按二倍区间求和，可得
+$\sum_{\gamma\in S} A(\gamma)^2\log(2+|\gamma|)\ll\delta^2 L^2$。
+式~\eqref{sp:schur} 右边第一项在平移下不变。丢掉平移后的平方差项，
+能量的增量就以平移前的平方差项为上界，因而至多为 $O(V\delta^2L^2)$。
+把左半边关于 $-r/2$ 反射后再取共轭，系数变成 $\overline z_\gamma$。
+由 Schur 估计，两组指数和之差的模平方积分也为 $O(V\delta^2L^2)$。
+在这一半上应用 $|a+b|^2\le(1+\tau)|a|^2+(1+1/\tau)|b|^2$，
+就得到式~\eqref{centres:compare}。这里不要求 $S$ 对称。
+
+\paragraph{移动 Perron 积分线}
+记 $\psi_\eta(y)=\eta^{-1}\int_1^{1+\eta}\psi(uy)\,du$，令
+\[
+ G_\eta(v)=e^{-v/2}
+ \left(\delta e^v(1+\eta/2)-\psi_\eta(e^{v+r})+\psi_\eta(e^v)\right).
+\]
+在 $\Re s=2$ 上，$\psi_\eta$ 的增量是
+$-e^{vs}\zeta'(s)/\zeta(s)$ 乘以 $d_r(s)Q_\eta(s)$ 的 Mellin 逆变换。
+把积分线移到 $\Re s=-1/2$。在一处的极点给出 $G_\eta$ 的首项，
+零点留数除以 $e^{v/2}$ 后给出有限指数和的负值。乘子在零处正则。
+沿一列避开零点的矩形，水平边的积分趋于零。事实上，由式~\eqref{sp:count}，
+可以在接连的单位区间内选取高度，使之与所有零点纵坐标相距
+$\gg1/\log(2+|t|)$。由局部部分分式展开，对数导数在这样的高度上为
+$O(\log^2(2+|t|))$，而乘子为 $O_\eta(|t|^{-2})$。
+矩形的直接构造见~\cite{shortlean}。由此得到极限
+\begin{align}
+ Z_\eta(v)&=G_\eta(v)+e^{-v}J_\eta(v),\label{centres:left}\\
+ J_\eta(v)&=\frac1{2\pi}\int_{\mathbb R}e^{itv}B(t)d_r(s_t)Q_\eta(s_t)\,dt,
+ \qquad s_t=-1/2+it,\qquad B(t)=-\frac{\zeta'}{\zeta}(s_t).\notag
+\end{align}
+固定 $\eta$ 后，二次衰减使零点和关于 $v$ 绝对一致收敛，
+因而式~\eqref{centres:compare} 两侧都可以在紧支撑上取极限。
+
+\paragraph{原点附近的短区间}
+由函数方程、$1-s_t$ 处的绝对收敛以及 Stirling 公式，
+$B(t)=\log(2+|t|)+O(1)$，其中复误差的模有界。
+按式~\eqref{centres:left} 的约定，$d_r(s_t)$ 的 Fourier 逆变换几乎处处等于
+$e^{v/2}\mathbf1_{(-r,0]}(v)$。写 $C(v)=Le^{v/2}\mathbf1_{(-r,0]}(v)$。
+由 Plancherel 等式，
+\begin{align*}
+ \lim_{\eta\downarrow0}\int_{\mathbb R}|J_\eta(v)-C(v)|^2\,dv
+ &=\frac1{2\pi}\int_{\mathbb R}|B(t)-L|^2|d_r(s_t)|^2\,dt\\
+ &\ll\delta(1+|\log(\delta x)|)^2=o(\delta L^2).
+\end{align*}
+取极限时用 $|Q_\eta(s_t)|\le1$ 与
+$|d_r(s_t)|\ll\min(\delta,1/|t|)$。
+估计积分时令 $u=\delta t$。除有界误差外，对数之差化为
+$\log(2\delta+|u|)-\log(\delta x)$。
+函数 $(1+|\log |u||)^2$ 关于 $du/(1+u^2)$ 可积，
+而 $\log(\delta x)=2\log L+O_D(1)$。
+
+固定 $x$，在两个带权平方积分下，$G_\eta$ 都收敛到
+$G(v)=\delta e^{v/2}-P(v)$，其中
+$P(v)=e^{-v/2}(\psi(e^{v+r})-\psi(e^v))$。
+这是因为向右平滑时各端点的整数部分最终不变，且 $\eta\le1$ 时
+$\psi_\eta(y)\le\psi(2y)$。原支撑上 $v\ge(b-c)L>0$，故 $C$ 为零。
+移动后右半边满足 $v\ge-r/2$，故 $e^{-v}$ 有界。
+由带权 $L^2$ 空间中的三角不等式，式~\eqref{centres:compare}
+左边的 $Z_\eta$ 可换成 $G$，右边的可换成 $G+e^{-v}C$。
+先令 $\eta\downarrow0$，两个范数的误差都是 $o(\sqrt\delta L)$。
+
+\paragraph{计算移动后的积分}
+由于 $\delta e^{v/2}$、$P(v)$ 与 $e^{-v}C(v)$ 均非负，
+展开平方后可以去掉含 $-P$ 的两个交叉项。
+在其余各项中，除 $P^2$ 以外的贡献至多为
+\[
+ 2\delta^2e^V+2L^2(e^{r/2}-1)+2\delta L r
+ \le\delta L^2+o(\delta L^2).
+\]
+由 $\delta e^V<1$，素数幂增量的平方只含单个跳跃。
+对整数 $n$，在 $\log n-r\le v<\log n$ 上对 $e^{-v}$ 积分恰得 $\delta/n$。
+利用 $|W'|\le\pi/V$ 以及式~\eqref{sp:primecost} 之后的分部求和估计，
+\[
+ E_0(P)\le
+ 2\delta\sum_{n\le e^{V+r}}\frac{\Lambda(n)^2}{n}
+             \big(W(\log n)+O(r/V)\big)
+ =\frac{2\delta V^2}{\pi^2}+o(\delta L^2).
+\]
+于是首项中的一来自原点附近的短区间，$2c^2/\pi^2$ 来自相互隔开的素数幂跳跃。
+令 $\tau$ 趋于零就得到 $\psi$ 的界。再像上文那样扣掉高次素数幂，
+即得式~\eqref{centres:bound}。

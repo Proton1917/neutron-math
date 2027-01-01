@@ -1,0 +1,163 @@
+\subsection{A second proof by shifting the centre}\label{sec:centres}
+
+For the application we need only
+\begin{equation}\label{centres:bound}
+ \limsup_{x\to\infty}\mathcal V((0,\infty))
+       \le 1+2c^2/\pi^2.
+\end{equation}
+We give a separate proof of this estimate. It explains the two constants by
+locating the contributions on the logarithmic axis, and is the argument
+formalized in Lean. In particular the proof of the main theorem in Lean
+does not require the secondary term in~\eqref{sp:main}.
+
+Put $v=\log y$. A window starting at $v$ has midpoint $v+r/2$.
+At the centre $bL$ of the original weight, a window may contain many
+integers. Move the centre to $-r/2$ instead. Since $\delta e^V=o(1)$,
+every window on the new support contains at most one integer.
+A second contribution now comes from the pole and the archimedean
+factor in the explicit formula. We shall see a short interval of height
+about $L$ at the origin. The comparison between the two centres relies
+on the small change in the coefficients of nearby zeros.
+
+\paragraph{An estimate uniform in the height cutoff.}
+Write $\rho_\gamma=1/2+i\gamma$ for the zeros, with multiplicity.
+For $0<\eta\le\delta^2$ define
+\[
+ d_r(s)=\frac{e^{rs}-1}{s},\qquad
+ Q_\eta(s)=\frac1\eta\int_1^{1+\eta}u^s\,du,\qquad
+ z_\gamma=e^{-i\gamma r/2}d_r(\rho_\gamma)Q_\eta(\rho_\gamma).
+\]
+Take any finite collection $S$ of the zero indices. Let
+\[
+ \begin{gathered}
+ Z(v)=\sum_{\gamma\in S}z_\gamma e^{i\gamma(v+r/2)},\\
+ E_b(Z)=\int_{\mathbb R} W(v-bL)|Z(v)|^2\,dv,\qquad
+ E_0(Z)=2\int_{-r/2}^{V} W(v+r/2)|Z(v)|^2\,dv .
+ \end{gathered}
+\]
+The subscripts distinguish the original integral and twice the right
+half of the centred integral. We claim that for every fixed $\tau>0$,
+\begin{equation}\label{centres:compare}
+ E_b(Z)\le(1+\tau)E_0(Z)+O_\tau(\delta^2L^3),
+\end{equation}
+uniformly in $S$ and $\eta$.
+
+Let $A(t)=\min(\delta^2,2.0001/|t|)$, with $A(0)=\delta^2$.
+The function $s_r(t)=\int_0^r e^{it(u-r/2)}du$ is real and
+$|s_r(t)-s_r(t')|\le r^2|t-t'|$. In the integral for $d_r(\rho_\gamma)$
+the factor $e^{u/2}$ differs from one by $O(r)$. Also
+$|Q_\eta(\rho_\gamma)-1|\ll\eta|\rho_\gamma|$ by integration of
+the derivative of $u^{\rho_\gamma}$, while
+$|d_r(\rho_\gamma)|\ll\min(\delta,1/|\rho_\gamma|)$.
+Consequently $z_\gamma=s_r(\gamma)+O(\delta^2)$ and
+$|z_\gamma|\ll 1/|\gamma|$ for $\gamma\ne0$. These two estimates give
+\begin{align*}
+ |\overline z_\gamma-z_\gamma|&\ll A(\gamma),\\
+ |z_\gamma-z_{\gamma'}|&\ll (1+|\gamma-\gamma'|)
+                  (A(\gamma)+A(\gamma')).
+\end{align*}
+For the second inequality use $s_r$ if either minimum is $\delta^2$,
+and the height bounds otherwise.
+
+The cosine bump vanishes at both ends, so two integrations by parts
+and the autocorrelation identity give
+$0\le\widehat W(t)\ll V/(1+|Vt|^4)$.
+By~\eqref{sp:count}, for $V\ge1$,
+\[
+ \sum_{\gamma'\in S}(1+|\gamma-\gamma'|)^2
+       \widehat W(\gamma-\gamma')\ll V\log(2+|\gamma|).
+\]
+Splitting at $\delta^{-2}$ and then into dyadic intervals above this
+height shows that $\sum_{\gamma\in S} A(\gamma)^2\log(2+|\gamma|)
+\ll\delta^2 L^2$. In~\eqref{sp:schur} translation changes the squared
+difference term and leaves the first sum unchanged. On discarding the
+translated squared difference, the increase is bounded by the squared
+difference for the centred coefficients, hence by $O(V\delta^2L^2)$.
+Reflecting the left half about $-r/2$ and conjugating changes the
+coefficients to $\overline z_\gamma$. The integral of the squared
+difference between these waves is again $O(V\delta^2L^2)$ by Schur's
+bound. Apply $|a+b|^2\le(1+\tau)|a|^2+(1+1/\tau)|b|^2$ on this half
+to obtain~\eqref{centres:compare}. No symmetry of $S$ is required.
+
+\paragraph{Displacing the Perron contour.}
+Write $\psi_\eta(y)=\eta^{-1}\int_1^{1+\eta}\psi(uy)\,du$ and put
+\[
+ G_\eta(v)=e^{-v/2}
+ \left(\delta e^v(1+\eta/2)-\psi_\eta(e^{v+r})+\psi_\eta(e^v)\right).
+\]
+The inverse Mellin integral for the increment of $\psi_\eta$ on
+$\Re s=2$ has multiplier $d_r(s)Q_\eta(s)$ multiplying
+$-e^{vs}\zeta'(s)/\zeta(s)$. Move the line to $\Re s=-1/2$.
+The pole at one gives the first term in $G_\eta$, and the zeros give
+the negative of the finite wave after division by $e^{v/2}$.
+The multiplier is regular at zero. Along a sequence of rectangles
+avoiding the zeros the horizontal integrals tend to zero. Indeed, one
+can choose the heights in successive unit intervals at distance
+$\gg1/\log(2+|t|)$ from the ordinates by~\eqref{sp:count}. The
+logarithmic derivative there is $O(\log^2(2+|t|))$ by the local partial
+fraction expansion, and the multiplier is $O_\eta(|t|^{-2})$.
+For a direct contour construction see~\cite{shortlean}.
+The resulting limit of the waves is
+\begin{align}
+ Z_\eta(v)&=G_\eta(v)+e^{-v}J_\eta(v),\label{centres:left}\\
+ J_\eta(v)&=\frac1{2\pi}\int_{\mathbb R}e^{itv}B(t)d_r(s_t)Q_\eta(s_t)\,dt,
+ \qquad s_t=-1/2+it,\qquad B(t)=-\frac{\zeta'}{\zeta}(s_t).\notag
+\end{align}
+For fixed $\eta$ the sum over zeros converges absolutely and uniformly
+in $v$, again by the second power of decay. This permits passage to
+the limit on both compact supports in~\eqref{centres:compare}.
+
+\paragraph{The interval at the origin.}
+The functional equation, absolute convergence at $1-s_t$, and
+Stirling's formula give $B(t)=\log(2+|t|)+O(1)$ with bounded complex
+error. The inverse Fourier transform of $d_r(s_t)$ in the convention
+of~\eqref{centres:left} is $e^{v/2}\mathbf1_{(-r,0]}(v)$ almost everywhere.
+Write $C(v)=L e^{v/2}\mathbf1_{(-r,0]}(v)$. By Plancherel,
+\begin{align*}
+ \lim_{\eta\downarrow0}\int_{\mathbb R}|J_\eta(v)-C(v)|^2\,dv
+ &=\frac1{2\pi}\int_{\mathbb R}|B(t)-L|^2|d_r(s_t)|^2\,dt\\
+ &\ll\delta(1+|\log(\delta x)|)^2=o(\delta L^2).
+\end{align*}
+For the limit use $|Q_\eta(s_t)|\le1$ and
+$|d_r(s_t)|\ll\min(\delta,1/|t|)$. For the bound set $u=\delta t$.
+The logarithmic difference becomes
+$\log(2\delta+|u|)-\log(\delta x)$, up to a bounded error.
+The square of $1+|\log |u||$ is integrable against $du/(1+u^2)$,
+and $\log(\delta x)=2\log L+O_D(1)$.
+
+At fixed $x$, $G_\eta$ converges in both weighted square integrals to
+$G(v)=\delta e^{v/2}-P(v)$, where
+$P(v)=e^{-v/2}(\psi(e^{v+r})-\psi(e^v))$.
+Indeed the integer parts at each endpoint eventually stabilize for
+right-hand smoothing, and $\psi_\eta(y)\le\psi(2y)$ for $\eta\le1$.
+On the far support $v\ge(b-c)L>0$ the term $C$ vanishes.
+On the right half of the centred support $v\ge-r/2$, the factor
+$e^{-v}$ is bounded. The triangle inequality in the two weighted
+$L^2$ spaces therefore permits us to replace $Z_\eta$ by $G$ on the
+left of~\eqref{centres:compare} and by $G+e^{-v}C$ on the right,
+with error $o(\sqrt\delta L)$ in each norm, taking $\eta\downarrow0$
+first.
+
+\paragraph{Evaluating the centred integral.}
+All three quantities $\delta e^{v/2}$, $P(v)$ and $e^{-v}C(v)$ are
+nonnegative. The two cross terms with $-P$ can be dropped. The
+remaining terms, apart from $P^2$, contribute at most
+\[
+ 2\delta^2e^V+2L^2(e^{r/2}-1)+2\delta L r
+ \le\delta L^2+o(\delta L^2).
+\]
+Since $\delta e^V<1$, squaring the prime-power increment leaves
+only single jumps. For an integer $n$ the integral of $e^{-v}$ over
+$\log n-r\le v<\log n$ is $\delta/n$. The Lipschitz bound
+$|W'|\le\pi/V$ and the partial summation estimate following
+\eqref{sp:primecost} give
+\[
+ E_0(P)\le
+ 2\delta\sum_{n\le e^{V+r}}\frac{\Lambda(n)^2}{n}
+             \big(W(\log n)+O(r/V)\big)
+ =\frac{2\delta V^2}{\pi^2}+o(\delta L^2).
+\]
+Thus the leading $1$ comes from the interval at the origin and
+$2c^2/\pi^2$ from the isolated prime-power jumps. Letting $\tau$
+decrease to zero gives the bound for $\psi$. Removing the higher
+powers as above proves~\eqref{centres:bound}.

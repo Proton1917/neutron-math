@@ -1,0 +1,508 @@
+\section{From the global estimate to the local variance for primes}\label{sec:variance}
+
+The reflection $y\mapsto x-y$ uses prime windows only on $J$,
+whereas the integral in~\eqref{sp:main} extends from $x^{b-c}$ to $x^{b+c}$.
+To sharpen the variance bound on $J$, we need to know how much of the integral
+must come from outside $J$. The two sides exhibit different phenomena.
+Far below $x$, the window has length less than one, so we can measure the jump
+from each prime separately. Far above $x$, a window can contain many primes,
+yet the avoidance of non-reduced residue classes by large primes produces
+measurable oscillations at rational frequencies. Both effects give positive lower bounds.
+
+\begin{lemma}[Local variance]\label{var:lemma}
+Fix $0<\alpha<1/2$, $C>0$ and $\lambda>0$. As the real variable $x\to\infty$,
+\begin{equation}\label{var:main}
+ \begin{aligned}
+ E_J F_{\lambda a}&=1+O\!\left(\frac{L^4}{\sqrt x}\right),\\
+ E_J\!\left[(F_{\lambda a}-1)^2\right]
+ &\le \frac{k}{\rho\lambda C}
+       +o(1),
+ \qquad k<0.76322330 .
+ \end{aligned}
+\end{equation}
+Here $k$ is the absolute constant in~\eqref{var:k} below, and the error terms may depend on $\alpha,C,\lambda$. For
+\[
+ (\alpha,C)=\left(10^{-5},\frac23\right)
+ \quad\text{or}\quad
+ (\alpha,C)=\left(\frac13+10^{-5},2\right)
+\]
+and any prescribed finite set of values $\lambda>0$, every sufficiently large real $x$
+satisfies both estimates
+\begin{equation}\label{var:widths}
+ E_J\!\left[(F_{\lambda a}-1)^2\right]<\frac{1.14491}{\lambda},
+ \qquad E_J[F_{\lambda a}^2]<1+\frac{1.14491}{\lambda}.
+\end{equation}
+This includes the values $\lambda=1.11065$ and $\lambda=2$ used below.
+\end{lemma}
+
+Throughout this section take
+\[
+ r=\lambda a,\qquad D=\lambda C,\qquad
+ \delta=e^r-1=\frac{DL^2}{x}\left(1+O\!\left(\frac{L^2}{x}\right)\right).
+\]
+In the cosine kernel of the preceding section, choose
+\[
+ c=\frac79,\qquad s_0=\frac1{22},\qquad b=1-cs_0=\frac{191}{198}.
+\]
+We then have $0<c<b<2-c$, so~\eqref{sp:main} applies.
+The kernel formula~\cite[Section~2, equation~(1) and Lemma~4]{Vynohradov}
+gives $0\le w\le1$ and $w'(v)=-\pi(1-v)\sin(\pi v)$ on $[0,1]$.
+We keep the nonnegative measure $\mathcal V$ from the preceding section.
+The two constants to be subtracted are
+\begin{equation}\label{var:sides}
+ A_-=c\int_{-1}^{s_0}(b+cv)w(v)\,dv,\qquad
+ A_+=\int_1^{3/2}\left(\frac32-u\right)w\!\left(\frac{u-b}{c}\right)du .
+\end{equation}
+The factor $b+cv$ in the first integral comes from the logarithmic weight of a prime.
+In the second, the range of available denominators will determine the factor $3/2-u$.
+\resultfigure{The horizontal coordinate is $u=\log y/L$. The black curve represents the cosine kernel. The two shaded areas give the contributions $A_-$ and $A_+$ below and above the target interval. Both can be subtracted from the global variance bound. On this scale $J$ contracts to $u=1$.}{fig:variance}
+
+\subsection{Prime character sums uniform in the modulus and endpoint}
+
+We first record a prime sum estimate for both sides.
+Below $J$ we only need modulus one. Above $J$ we apply the estimate
+simultaneously to all characters of a given modulus.
+
+\begin{lemma}\label{var:char-lemma}
+Let $Y\ge3$, $1\le q\le Y$, and let $\chi$ be a Dirichlet character modulo $q$,
+with $\chi_0$ denoting the principal character.
+Uniformly for $Y\le z\le2Y$ we have
+\begin{equation}\label{var:char}
+ \sum_{p\le z}\chi(p)\log p
+ =\mathbf 1_{\chi=\chi_0}z+O\!\left(\sqrt Y\log^4 Y\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\xi$ be the primitive character inducing $\chi$, let $f\mid q$ be its conductor,
+and put $\varepsilon=\mathbf 1_{f=1}$.
+Apply the extended Riemann theorem~\cite[Theorem~1.1 and its corollary]{ERH}
+to the cyclotomic field $\mathbb Q(\zeta_f)$.
+In the open critical strip its Dedekind $\zeta$-function factors into holomorphic
+Dirichlet $L$-functions, including $L(s,\xi)$. All zeros of this factor in the strip
+therefore lie on the critical line. Together with the classical nonvanishing theorem
+for real part at least one, this shows that
+\[
+ P(s)=(s-1)^\varepsilon L(s,\xi)
+\]
+is holomorphic and nonvanishing for $\Re s>1/2$. When $f=1$ we set $P(1)=1$.
+
+To track the dependence on $f$, write $\ell=\log Y$.
+When $\xi$ is nonprincipal, its partial sums are bounded in absolute value by $f$. For the principal character use
+$\lfloor u\rfloor=u+O(1)$. Partial summation in the corresponding series gives
+$|P(s)|\ll f(2+|s|)^2$, while the Euler product gives $|P(2+it)|\gg1$.
+For $|t|\le Y^4$, consider the disk of radius $3/2-1/(4\ell)$ centered at $2+it$.
+Choose the branch $g(s)=\log(P(s)/P(2+it))$ that vanishes at the center.
+The two bounds above imply $\Re g\le C_0\ell$ for an absolute constant $C_0$.
+Applying Schwarz's lemma to $g/(2C_0\ell-g)$ gives $|g|\ll\ell^2$
+on the concentric disk of radius $3/2-1/(2\ell)$.
+Cauchy's estimate on circles of radius $1/(4\ell)$ now gives
+\[
+ -\frac{L'}{L}(s,\xi)=\frac{\varepsilon}{s-1}+O(\ell^3),
+ \qquad s=\sigma+it,\quad \frac12+\frac1\ell\le\sigma\le2 ,
+\]
+where at $s=1$ we understand the estimate after removing the polar part.
+
+Put $Z=\lfloor z\rfloor+1/2$, $\sigma_1=1+1/\ell$ and $T_0=Y^4$.
+The truncated Perron formula gives
+\[
+ \sum_{n\le z}\Lambda(n)\xi(n)
+ =\frac1{2\pi i}\int_{\sigma_1-iT_0}^{\sigma_1+iT_0}
+     -\frac{L'}{L}(s,\xi)\frac{Z^s}{s}\,ds
+   +O\!\left(\frac{Y^2\ell^2}{T_0}\right).
+\]
+Indeed, integrating by parts once on each tail of the integral of $(Z/n)^s/s$
+gives an error $O((Z/n)^{\sigma_1}/(T_0|\log(Z/n)|))$.
+The half-integer cutoff ensures $|\log(Z/n)|\gg1/Y$,
+and $\sum_n(\log n)n^{-\sigma_1}\ll\ell^2$.
+Shifting the line to $\Re s=1/2+1/\ell$ picks up a residue $Z$ only when $\varepsilon=1$.
+The horizontal segments contribute $O(Y\ell^3/T_0)$ in total,
+and the new vertical segment contributes $O(\sqrt Y\ell^4)$.
+Prime powers of exponent at least two contribute at most
+$\sum_{p\le\sqrt{2Y}}\log(2Y)\ll\sqrt Y\ell$.
+On returning from $\xi$ to $\chi$, only primes $p\mid q$ can change the remaining sum,
+at a cost of at most $\log q$. This proves~\eqref{var:char}.
+\end{proof}
+
+\subsection{Individual jumps below the target interval}
+
+Set $Y_0=Xe^{-V}=x^{b-c}$ and $U=x/L^3$. We first prove
+\begin{equation}\label{var:low}
+ \mathcal V((0,U])\ge A_- - O\!\left(\frac{\log L}{L}\right).
+\end{equation}
+For $y\le U$ we have $\delta y<1$.
+Write $\Theta(y)=\theta((1+\delta)y)-\theta(y)$.
+Each $\Theta(y)$ then contains the weight of at most one prime.
+For $(1+\delta)Y_0<p\le U$, the entire interval $[p/(1+\delta),p)$
+on which this weight occurs lies in $[Y_0,U]$, and
+\[
+ \int_{p/(1+\delta)}^p\frac{dy}{y^2}=\frac{\delta}{p}.
+\]
+Expand $\Delta(y)^2=(\Theta(y)-\delta y)^2$.
+In $L^2\mathcal V((0,U])$ the absolute value of the cross term is at most
+\[
+ 2\int_0^U\Theta(y)\,\frac{dy}{y}
+ \le 2r\theta((1+\delta)U)\ll L^{-1}.
+\]
+In the square of $\Theta$ keep only the primes whose full contribution we just computed.
+Since $|W'|\le\pi/V$, replacing $W(\log(X/y))$ by $W(\log(X/p))$ incurs a total
+error $O((r/V)\sum_{p\le U}(\log p)^2/p)=o(1)$. Hence
+\[
+ L^2\mathcal V((0,U])
+ \ge\sum_{(1+\delta)Y_0<p\le U}
+       \frac{(\log p)^2}{p}W(\log(X/p))-O(1).
+\]
+Apply partial summation with $g(y)=(\log y)W(\log(X/y))/y$
+and the case of modulus one in~\eqref{var:char}.
+Since $|g(y)|\ll L/y$ and $|g'(y)|\ll L/y^2$, replacing $d\theta(y)$ by $dy$
+costs $O(L^5Y_0^{-1/2})$. Moving the lower and upper limits to $Y_0$ and $x$,
+respectively, changes the integral by $O(Lr+L\log L)$.
+Substitute $v=(\log y-bL)/(cL)$ and use evenness to obtain
+\[
+ \int_{Y_0}^{x}(\log y)W(\log(X/y))\,\frac{dy}{y}
+ = cL^2\int_{-1}^{s_0}(b+cv)w(v)\,dv .
+\]
+This proves~\eqref{var:low}.
+
+\subsection{Rational frequencies above the target interval}
+
+We now prove
+\begin{equation}\label{var:high}
+ \mathcal V((2x,\infty))\ge A_+ - O\!\left(\frac{\log L}{L}\right).
+\end{equation}
+For $y$ near $Y$, a prime contributes over an interval of length about $H=\delta Y/(1+\delta)$.
+When we pair this interval with frequency $j/q$, the phases largely cancel if $|j|$
+greatly exceeds $q/H$. Thus we need $q$ larger than $H$ to obtain many useful numerators
+for a given denominator. Very large denominators, however, allow the error in the distribution
+of primes among reduced residue classes to overwhelm the main term.
+Two applications of Parseval's identity will let us take denominators up to
+$\sqrt{Y/H}$ divided by a power of the logarithm.
+
+\subsubsection{Choice of intervals and frequencies}
+
+Starting at $xL^{10}$, form intervals whose successive endpoints have ratio $1+L^{-2}$.
+Keep only those lying entirely in $[xL^{10},x^{3/2}L^{-40}]$.
+Fix one such interval $[Y,Y+R]$ and put
+\[
+ R=Y/L^2,\qquad H=\frac{\delta Y}{1+\delta},\qquad
+ Q_0=HL^{10},\qquad Q=L^{-10}\sqrt{Y/H}.
+\]
+Throughout this range $H\gg L^{12}$, $Q/Q_0\gg L^{17}$ and $Q<Y$.
+Take reduced fractions with numerators of either sign subject to
+\begin{equation}\label{var:frequencies}
+ \frac jq,\qquad Q_0\le q\le Q,\quad \mu^2(q)=1,\qquad
+ 0<|j|\le Lq/H,\quad (j,q)=1.
+\end{equation}
+For each $q$ the numerators are distinct modulo $q$ because $2L/H<1$.
+The errors in this subsection are uniform over the chosen intervals.
+Write $e(z)=\exp(2\pi i z)$ and put
+\[
+ I_{j/q}=\int_Y^{Y+R}\Delta(y)e(-jy/q)\,dy .
+\]
+To evaluate this integral, introduce the functions
+\[
+ k_0(z)=\int_0^1e(zv)\,dv,\qquad
+ K(z)=L^2\int_1^{1+L^{-2}} v k_0(zv)\,dv .
+\]
+The function $K$ accounts for the variation in window length with position.
+We will prove that
+\begin{equation}\label{var:fourier}
+ I_{j/q}=\frac{\mu(q)}{\varphi(q)}HR K(jH/q)+E_{j/q},
+ \qquad \sum_{q,j}|E_{j/q}|^2\ll HR^2L^{-8},
+\end{equation}
+where the sum runs over~\eqref{var:frequencies}.
+
+\subsubsection{The contribution of each prime and two orthogonality relations}
+
+Let $h(z)=Hz/Y$. The phase integral for a prime $p$ over its full interval is exactly
+\[
+ \int_{p/(1+\delta)}^p e(-jy/q)\,dy
+ = e(-jp/q)h(p)k_0(jh(p)/q).
+\]
+Replacing the integral of $\Theta$ against the phase by the sum of the full contributions
+from $Y<p\le Y+R$ changes only the terms from primes within $O(H)$ of the endpoints.
+The resulting error is $O(H^2L)$ per frequency.
+Integration by parts also gives $\delta\int_Y^{Y+R}y e(-jy/q)\,dy\ll Hq/|j|$.
+There are $O(LQ^2/H)$ frequencies. Squaring and summing the two errors separately
+and using $\sum_{j\ne0}j^{-2}<\infty$, we bound their combined contribution by
+\[
+ O(H^3L^3Q^2+H^2Q^3)=O(HR^2L^{-8}).
+\]
+
+For a reduced residue class $d\bmod q$ and $Y\le z\le Y+R$, write
+\[
+ U_d(z)=\sum_{\substack{Y<p\le z\\p\equiv d\bmod q}}\log p
+             -\frac{z-Y}{\varphi(q)},\qquad
+ U_j^*(z)=\sum_{d\bmod q}^{*}U_d(z)e(-jd/q).
+\]
+The star restricts the sum to reduced residue classes.
+Every prime in the sum belongs to such a class since $p>q$.
+Applying~\eqref{var:char} at both endpoints gives
+$\sum_d^*\chi(d)U_d(z)\ll\sqrt Y L^4$ for each character.
+First use multiplicative character orthogonality on the unit group.
+Then extend $U_d$ by zero on the nonunits and apply additive character orthogonality.
+This gives
+\begin{equation}\label{var:parseval}
+ \sum_{j\bmod q}|U_j^*(z)|^2
+ =q\sum_d^*|U_d(z)|^2
+ =\frac{q}{\varphi(q)}\sum_{\chi\bmod q}
+       \left|\sum_d^*\chi(d)U_d(z)\right|^2
+ \ll qYL^8 .
+\end{equation}
+
+Partial summation also involves the weight
+\[
+ B_j(z)=h(z)k_0(jh(z)/q)=\int_0^{h(z)} e(jv/q)\,dv .
+\]
+This representation gives $|B_j|\le 2H$ and $|B_j'|=H/Y$.
+Index the coordinates by the numerators $j$ in~\eqref{var:frequencies} for one denominator,
+and take the Euclidean norm. By~\eqref{var:parseval} and the integral triangle inequality,
+\[
+ \left\|\left(\int_{(Y,Y+R]} B_j(z)\,dU_j^*(z)\right)_j\right\|_2
+ \ll (2H+RH/Y)\sqrt{qY}\,L^4.
+\]
+The endpoint term uses $U_j^*(Y)=0$. For the integral term we need only the sum of
+squares bound at each $z$. The squared errors over all denominators therefore sum to
+\[
+ O(H^2YQ^2L^8)=O(HY^2L^{-12})=O(HR^2L^{-8}).
+\]
+This explains the choice of $Q$.
+Since $R=Y/L^2$, to make $H^2YQ^2L^8$ smaller than $HR^2$ by a power of the logarithm,
+it suffices to take $Q^2$ below $Y/H$ by a sufficiently large logarithmic factor.
+
+The remaining average over residue classes gives
+\[
+ \frac1{\varphi(q)}\sum_d^* e(-jd/q)\int_Y^{Y+R} B_j(z)\,dz
+   =\frac{\mu(q)}{\varphi(q)}HR K(jH/q).
+\]
+Indeed, after expanding $\mathbf 1_{(d,q)=1}=\sum_{l\mid(d,q)}\mu(l)$, the inner
+geometric sum vanishes unless $q/l\mid j$. Only $l=q$ survives.
+Substitution of $z=Yv$ in the integral gives $K$.
+This proves~\eqref{var:fourier}.
+
+\subsubsection{The weight of each denominator in the main term}
+
+The identity $v k_0(zv)=\int_0^v e(zt)\,dt$ gives $K(z)=k_0(z)+O(L^{-2})$
+and $|K(z)|+|K'(z)|\ll1$.
+The function $k_0$ is the Fourier transform of the indicator of the unit interval
+and satisfies $|k_0(z)|\ll\min(1,|z|^{-1})$.
+Plancherel's identity yields
+\[
+ \int_{-L}^L|K(z)|^2\,dz=1+O(1/L).
+\]
+The truncated function $|K|^2\mathbf 1_{[-L,L]}$ has total variation $O(L)$.
+For each $l\mid q$ the grid $l\mid j$ has spacing $lH/q$ in the argument of $K$.
+The grid sum differs from the integral divided by the spacing by at most the total variation.
+Möbius inversion for the condition $(j,q)=1$ therefore gives
+\[
+ \sum_{\substack{0<|j|\le Lq/H\\(j,q)=1}}|K(jH/q)|^2
+   =\frac{\varphi(q)}{H}\int_{-L}^L|K(z)|^2\,dz+O(L\tau(q)).
+\]
+As $q>1$, the terms with $j=0$ cancel in the expansion.
+Here $\tau$ counts positive divisors.
+Using $q/\varphi(q)\le\zeta(2)\sum_{d\mid q}1/d\ll\log(2q)$ and
+$\sum_{q\le z}\tau(q)\ll z\log(2z)$ and summing over dyadic intervals,
+we bound the total error by
+\[
+ HL\sum_{Q_0\le q\le Q}\frac{\tau(q)}{\varphi(q)^2}
+ \ll HL^4/Q_0=L^{-6}.
+\]
+
+We also use
+\begin{equation}\label{var:harmonic}
+ \sum_{Q_0\le q\le Q}\frac{\mu^2(q)}{\varphi(q)}
+     =\log(Q/Q_0)+O(1).
+\end{equation}
+To prove this, write $\mu^2/\varphi$ as the Dirichlet convolution of $n\mapsto 1/n$
+with the multiplicative function $g$ given by $g(p)=-g(p^2)=1/(p(p-1))$
+and $g(p^k)=0$ for $k\ge3$.
+The local factors give $\sum g(n)=1$ and $\sum|g(n)|\log(2n)<\infty$.
+Thus the convolution sum up to $z$ equals
+$\sum_{d\le z}g(d)(\log(z/d)+O(1))=\log z+O(1)$.
+
+For each denominator, the sum of squares of the main terms in~\eqref{var:fourier},
+divided by $HR^2$, is therefore
+\[
+ \frac{\mu^2(q)}{\varphi(q)}\bigl(1+O(1/L)\bigr)
+      +O\!\left(\frac{HL\tau(q)}{\varphi(q)^2}\right).
+\]
+Summing over denominators and applying~\eqref{var:harmonic} gives $\log(Q/Q_0)+O(1)$.
+Since $\log(Q/Q_0)\ll L$, the Cauchy--Schwarz inequality bounds the cross term
+between the main term and the error by $O(HR^2 L^{-7/2})$.
+Consequently,
+\begin{equation}\label{var:mass}
+ \sum_{q,j}|I_{j/q}|^2=HR^2\big(\log(Q/Q_0)+O(1)\big).
+\end{equation}
+
+\subsubsection{A variance lower bound by projection}
+
+Order the $m$ fractions in~\eqref{var:frequencies} as $\beta_1<\cdots<\beta_m$.
+Writing the difference of consecutive fractions over a common denominator
+gives a nonzero integer numerator. Hence $\beta_{i+l}-\beta_i\ge l/Q^2$.
+On $[Y,Y+R]$ set $f_i(y)=e(\beta_i y)$.
+The diagonal entries of the Gram matrix equal $R$, and the other entries satisfy
+\[
+ |\langle f_i,f_{i+l}\rangle|
+ \le\frac1{\pi|\beta_{i+l}-\beta_i|}\le\frac{Q^2}{\pi l}.
+\]
+The sum of the absolute values in each row is at most $B=R+2Q^2(1+\log m)/\pi$.
+Here $m\ll LQ^2/H$, so $B=R(1+O(L^{-17}/H))$.
+Take the inner product conjugate-linear in the first argument and put
+$z_i=\langle f_i,\Delta\rangle$.
+Using $2|z_i z_j|\le |z_i|^2+|z_j|^2$ in the expansion of the square gives
+$\|\sum_i z_i f_i\|_2^2\le B\sum_i|z_i|^2$.
+Expanding $\|\sum_i z_i f_i-B\Delta\|_2^2\ge0$ now gives
+\[
+ B\int_Y^{Y+R}\Delta(y)^2\,dy\ge\sum_{q,j}|I_{j/q}|^2 .
+\]
+Put $u=(\log Y)/L$. Observe that
+\[
+ \frac Q{Q_0}
+ =L^{-20}\frac{\sqrt Y}{H^{3/2}},\qquad
+ \log(Q/Q_0)=\left(\frac32-u\right)L-23\log L+O_D(1).
+\]
+This explains the restriction to $1<u<3/2$ for these frequencies.
+By~\eqref{var:mass},
+\begin{equation}\label{var:block}
+ \int_Y^{Y+R}\Delta(y)^2\,dy
+ \ge HR\left(\left(\frac32-u\right)L-O_D(\log L)\right).
+\end{equation}
+
+On each interval $W(\log(X/y))=w((u-b)/c)+O(L^{-3})$
+and $Y^2/y^2\ge (1+L^{-2})^{-2}$.
+Taking the infimum of the nonnegative weight $W(\log(X/y))/y^2$,
+then using~\eqref{var:block} and $HR/(\delta Y^2)=L^{-2}/(1+\delta)$, we obtain
+\[
+ \mathcal V([Y,Y+R])\ge L^{-3}
+ \left(\left(\frac32-u\right)w\!\left(\frac{u-b}{c}\right)
+      -O_D\!\left(\frac{\log L}{L}\right)\right).
+\]
+Successive values of $u$ differ by $L^{-1}\log(1+L^{-2})=L^{-3}(1+O(L^{-2}))$.
+There are $O(L^3)$ intervals, so the errors sum to $O_D((\log L)/L)$.
+The main term is a Riemann sum for a Lipschitz function, with a discretization error $O(L^{-3})$.
+The two uncovered pieces between $1$ and $3/2$ have total length $O((\log L)/L)$.
+Adding the estimates proves~\eqref{var:high}.
+
+\subsection{The variance on the target interval and the numerical constants}
+
+\begin{proof}[Proof of Lemma~\ref{var:lemma}]
+Consider first the mean. Each prime $p$ occurs on $[e^{-r}p,p)$.
+If this interval lies entirely in $J$, its contribution to the integral is
+$(1-e^{-r})\log p/r$. Only primes in two intervals of length $O(L^2)$
+at the endpoints of $J$ can lose part of their contribution.
+Counting integers directly gives
+\[
+ \int_J F_r(y)\,dy
+  =\frac{1-e^{-r}}r\bigl(\theta((1-\alpha)x)-\theta(\alpha x)\bigr)+O(L^3).
+\]
+Apply~\eqref{var:char} with modulus one, use $(1-e^{-r})/r=1+O(r)$
+and divide by $\rho x$ to obtain the first estimate in~\eqref{var:main}.
+
+For the second estimate put
+\[
+ T=1+\frac{2c^2}{\pi^2},\qquad G(y)=\frac{\Theta(y)}{\delta y}.
+\]
+For sufficiently large $x$, both $(0,x/L^3]$ and $(2x,\infty)$ are disjoint from $J$.
+By~\eqref{sp:main}, \eqref{var:low} and~\eqref{var:high},
+\[
+ \frac{\delta}{L^2}\int_J W(\log(X/y))(G(y)-1)^2\,dy
+ =\mathcal V(J)
+ \le T-A_- - A_+ + o(1).
+\]
+Uniformly on $J$ we have $W(\log(X/y))=w(s_0)+O_\alpha(1/L)$, with $w(s_0)>0$.
+Since $\delta x/L^2=D(1+O(L^2/x))$, we obtain
+\begin{equation}\label{var:k}
+ E_J[(G-1)^2]\le\frac{k}{\rho D}+o(1),
+ \qquad k=\frac{T-A_- - A_+}{w(s_0)} .
+\end{equation}
+It remains to replace the weight $1/y$ in $G$ by $1/p$ in $F_r$.
+Within each window $1/(1+\delta)\le y/p<1$, so
+\[
+ \frac{\delta}{r(1+\delta)}G\le F_r\le\frac{\delta}{r}G.
+\]
+The inequalities $1+r\le e^r$ and $1-r\le e^{-r}$ give $|F_r-G|\le\delta G$.
+For $0<\delta\le1$,
+\[
+ (F_r-1)^2\le(1+\delta)(G-1)^2+2\delta G^2
+             \le(1+5\delta)(G-1)^2+4\delta .
+\]
+Thus~\eqref{var:k} implies the required variance bound in~\eqref{var:main}.
+
+Finally, we evaluate $k$. Set $t_0=s_0+1/(2c)=53/77$.
+Using evenness and the identities $\int_0^1w(v)\,dv=4/\pi^2$ and
+$\int_0^1vw(v)\,dv=1/\pi^2$, rewrite~\eqref{var:sides} as
+\[
+ \begin{aligned}
+ A_-&=\frac{c(4b-c)}{\pi^2}+c\int_0^{s_0}(b+cv)w(v)\,dv,\\
+ A_+&=c^2\int_{s_0}^{t_0}(t_0-v)w(v)\,dv .
+ \end{aligned}
+\]
+The two basic integrals follow by integration by parts.
+The two remaining integrals have nonnegative linear weights, so the same two
+polynomials bound the kernel from both sides. For $0\le v\le1$ we have
+\[
+ w(v)=\sum_{j\ge0}
+  \frac{(-\pi^2)^j v^{2j}}{(2j)!}\left(1-\frac{2j}{2j+1}v\right).
+\]
+Starting at $j=1$, the nonnegative factor in parentheses decreases with $j$,
+and the ratio of successive absolute values of the remaining factor
+is at most $\pi^2/12<1$. The partial sums through $j=12$ and $j=13$ therefore give
+upper and lower bounds, respectively.
+Use $3.141592653589793<\pi<3.141592653589794$.
+For an upper bound use the right endpoint in positive terms and the left endpoint
+in negative terms. Reverse these choices for a lower bound.
+To verify this interval for $\pi$, use $\pi=16\arctan(1/5)-4\arctan(1/239)$,
+taking the first $12,13$ terms and the first $4,5$ terms, respectively,
+of the two alternating arctangent series. Termwise integration and outward
+rounding give the following bounds.
+\begin{center}
+\begin{tabular}{@{}crr@{}}
+\toprule
+Quantity & Lower bound & Upper bound\\
+\midrule
+$T$      & 1.122586123419 & 1.122586123420\\
+$A_-$    & 0.277396542664 & 0.277396542665\\
+$A_+$    & 0.089499476441 & 0.089499476442\\
+$w(s_0)$ & 0.990129778132 & 0.990129778133\\
+$k$      & 0.763223287495 & 0.763223287496\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $k$ we substituted the unrounded rational intervals into~\eqref{var:k} before rounding.
+It follows that $k<0.76322330$. Both parameter pairs in the lemma satisfy
+$0.76322330/(\rho C)<1.14491$.
+Since $E_J[F_r^2]=E_J[(F_r-1)^2]+2E_JF_r-1$, there is a strict margin for each fixed $\lambda$.
+Taking the largest of the finitely many thresholds gives~\eqref{var:widths}.
+\end{proof}
+
+\subsection{The limiting estimates in Lean}
+
+For the two window lengths in~\eqref{var:widths}, it suffices to subtract $A_-$ and $A_+$
+up to an arbitrarily small fixed error. The Lean proof uses this freedom to choose
+the subdivision before increasing $x$. In this paragraph declaration names are relative
+to \path{Intervals.Variance}.
+
+For the lower range, \path{low_variance} gives
+$\mathcal V((0,\alpha x/2])\ge A_- -\varepsilon$ eventually for every $\varepsilon>0$.
+It keeps complete prime contributions up to $x^{1-\tau}$ for a fixed $\tau>0$.
+There $\delta y$ tends to zero uniformly. In the expansion of $\Delta(y)^2$
+the mixed term can therefore absorb only a vanishing fraction of the squared jumps.
+The weighted sum in \path{Intervals.prime_log_distribution} converges on any fixed
+interval of the exponent $u=\log y/L$, and $\tau$ can be arbitrarily small.
+
+For the upper range, fix $1<u<v<3/2$ and $0<d<3/2-v$.
+The lemma \path{block_variance} gives, for a sufficiently small fixed $\kappa>0$,
+\[
+ \int_Y^{Y+R}\Delta(y)^2\,dy\ \ge\ d\,\delta Y R L,
+ \qquad R=\kappa Y,\quad x^u\le Y\le x^v .
+\]
+The estimate is uniform in $Y$. For a sufficiently small fixed $\tau>0$ the proof uses
+squarefree denominators between $x^{v-1+\tau}$ and $x^{1/2-\tau}$ and a fixed bounded
+range of $jH/q$. Fourier inversion for the autocorrelation of the unit interval
+gives as much of the integral of $|k_0|^2$ as needed by enlarging that range.
+The lemmas \path{additive_error_sum} and \path{both_signs} implement the two
+orthogonality arguments and the projection onto both signs of each frequency.
+Summing over geometrically spaced intervals and then taking lower sums in the
+exponent gives \path{high_variance}, with $A_+-\varepsilon$ as lower bound.
+Finally, \path{local_variance} combines the two deductions with the global bound
+and the change of weight to obtain the strict variance inequality in~\eqref{var:widths}.

@@ -9,12 +9,12 @@ Each directory in [results/](results/) contains one result or a closely related 
 | Result | Paper | Mathematical inputs | Lean coverage |
 | --- | --- | --- | --- |
 | [The excess of a sieve discrepancy at primorials](results/ross-comparison/) | [English](results/ross-comparison/paper.pdf) · [中文](results/ross-comparison/paper_zh.pdf) · [TeX](results/ross-comparison/paper/) | Unconditional | [Full](results/ross-comparison/Ross.lean) |
-| [Chen representations in every admissible residue class](results/chen-progressions/) | [中文](results/chen-progressions/paper.pdf) · [TeX](results/chen-progressions/paper/) | Unconditional, uses ERH | [Partial](results/chen-progressions/Chen.lean) |
+| [Chen representations in every admissible residue class](results/chen-progressions/) | [English](results/chen-progressions/paper.pdf) · [中文](results/chen-progressions/paper_zh.pdf) · [TeX](results/chen-progressions/paper/) | Unconditional, uses ERH | [Full](results/chen-progressions/Chen.lean) |
 | [Large prime factors on both sides of a prescribed sum](results/large-prime-factors/) | [中文](results/large-prime-factors/paper.pdf) · [TeX](results/large-prime-factors/paper/) | Unconditional, uses the Assing–Blomer–Li estimate | [Partial](results/large-prime-factors/LargeFactors.lean) |
 | [A joint Dickman law in Cesàro mean and a lower density bound](results/fixed-sum-dickman/) | [English](results/fixed-sum-dickman/paper.pdf) · [中文](results/fixed-sum-dickman/paper_zh.pdf) · [TeX](results/fixed-sum-dickman/paper/) | Unconditional for the mean and density bound | [Mean](results/fixed-sum-dickman/JointAverage.lean) · [Density](results/fixed-sum-dickman/AverageTail.lean) |
-| [Goldbach numbers and their multiplicities in short intervals](results/goldbach-intervals/) | [中文](results/goldbach-intervals/paper.pdf) · [TeX](results/goldbach-intervals/paper/) | Unconditional, uses ERH | [Partial](results/goldbach-intervals/Intervals.lean) |
+| [Goldbach numbers and their multiplicities in short intervals](results/goldbach-intervals/) | [English](results/goldbach-intervals/paper.pdf) · [中文](results/goldbach-intervals/paper_zh.pdf) · [TeX](results/goldbach-intervals/paper/) | Unconditional, uses ERH | [Full](results/goldbach-intervals/Intervals.lean) |
 
-ERH refers to the [extended Riemann hypothesis for Dedekind zeta functions, proved in OpenAI’s family 384](https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis). The relevant papers cite its consequences for the Riemann zeta function and Dirichlet $`L`$-functions. The [MIT verification record](https://math.mit.edu/~drew/erh/) covers the upstream theorems. The Lean projects here use their own pinned environments.
+ERH refers to the [extended Riemann hypothesis for Dedekind zeta functions, proved in OpenAI’s family 384](https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis). The relevant papers cite its consequences for the Riemann zeta function and Dirichlet $`L`$-functions. The [MIT verification record](https://math.mit.edu/~drew/erh/) covers the upstream theorems. The [Lean 4.36 port](libraries/ERH/) and [uniform character estimates](libraries/PrimeEstimates/) are built from source for both applications. The verification scripts check the resulting proofs against `propext`, `Classical.choice` and `Quot.sound`.
 
 ### The excess of a sieve discrepancy at primorials
 
@@ -49,7 +49,7 @@ Fix a sufficiently large even integer $`N`$. For **every** positive modulus $`m\
 
 The primes $`p,q,p',q'`$ exceed $`N^{0.50001}`$. Each of $`e,e'`$ is either $`1`$ or a prime greater than $`N^{0.094}`$. The two forms may occur at different positions. The [paper](results/chen-progressions/paper.pdf) gives uniform lower bounds for each count, including on fixed subintervals.
 
-[`Chen.all_moduli`](results/chen-progressions/Chen.lean) uses four asymptotic sieve bounds for the full central interval. [`Chen.Quadrature.positive_integrals`](results/chen-progressions/Chen/Integrals.lean) certifies the strict numerical margins directly for the real integrals.
+[`Chen.all_moduli`](results/chen-progressions/Chen.lean) proves the assertion for the full interval. The same file gives `Chen.all_moduli_in` for any fixed nonempty open subinterval. The proof includes the prime character estimates, a linear sieve and the switching argument. [`Chen.Quadrature.positive_integrals`](results/chen-progressions/Chen/Integrals.lean) certifies the strict numerical margins directly for the real integrals.
 
 ### Large prime factors on both sides of a prescribed sum
 
@@ -82,11 +82,11 @@ For every sufficiently large real $`x`$, write $`L=\log x`$. Each interval below
 | $`(x,x+\tfrac23L^2]`$ | $`2\lt p\lt q`$ |
 | $`(x,x+2L^2]`$ | $`M/3\lt p\lt M/2\lt q\lt 2M/3`$ |
 
-The [proof](results/goldbach-intervals/paper.pdf) counts different sums and allows exceptions within each interval. [`Intervals.short_intervals`](results/goldbach-intervals/Intervals.lean) assumes four moment bounds for actual prime windows and a second-moment bound for representation counts. Lean constructs the [finite partition](results/goldbach-intervals/Intervals/Orbits.lean) and proves the passage from those estimates to both counts.
+The [proof](results/goldbach-intervals/paper.pdf) counts different sums and allows exceptions within each interval. [`Intervals.short_intervals`](results/goldbach-intervals/Intervals.lean) proves both counts. The proof compares [two centres of the variance integral](results/goldbach-intervals/paper/centres_en.tex), derives the prime-window moments and constructs the [finite partition](results/goldbach-intervals/Intervals/Orbits.lean) used in the reflection argument.
 
 ## Reproduce a result
 
-Install [Elan](https://github.com/leanprover/elan), Git and Python 3. Each result is a standalone Lean project. To check the primorial result from the repository root, run
+Install [Elan](https://github.com/leanprover/elan), Git and Python 3. Each result has a Lake project. Keep the directories together so Lake can resolve the shared libraries by their relative paths. To check the primorial result from the repository root, run
 
 ~~~sh
 cd results/ross-comparison

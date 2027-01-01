@@ -1,0 +1,351 @@
+\section{Three window lengths and stability of the reflected product}\label{sec:stability}
+
+\begin{proposition}\label{st:prop}
+For $(\alpha,C)=(10^{-5},2/3)$ or $(1/3+10^{-5},2)$ and every sufficiently large real $x$,
+we have
+\begin{equation}\label{st:conclusion}
+ E_J\bigl[F_a(t)F_a(x-t)\bigr]>10^{-31}.
+\end{equation}
+\end{proposition}
+
+Suppose the reflected product has a very small average.
+By keeping only the denser point of each reflected pair, we could then concentrate
+almost all the mass on at most half the interval.
+The second moment estimate for the original window allows such concentration.
+For instance, a density equal to $2$ on half the interval and $0$ elsewhere has mean
+and variance both equal to $1$. But if two points one window length apart often
+both have density $2$ or both have density $0$, the variance of the double window
+will be too large. For these points to have different densities often, the mass
+entering the original window as it moves must frequently differ substantially
+from the mass leaving it.
+
+We divide the original window into many small pieces.
+The variance of the double window constrains the difference between the densities
+in the first and last pieces. A slightly wider window constrains their sum.
+Both estimates use the same second moment bound for a single piece.
+Shifting the original window in either direction by just under one window length
+leaves exactly one piece in common. If the adjacent window has very little mass,
+that shared piece can carry very little mass as well.
+
+\subsection{Concentration under translation}
+
+The notation for the number of pieces and the step size is local to this section.
+All terminating decimals denote exact rational numbers. Fix
+\[
+ s=0.11065,\qquad v=1.14498,\qquad n=10^9,\qquad
+ k=sn,\qquad \delta=1/n,\qquad \eta=10^{-8}.
+\]
+On a probability space with a measure-preserving transformation, let $T$ denote
+the induced shift on functions and $E$ expectation.
+For a nonnegative square-integrable function $U$, put
+\[
+ X_j=\delta\sum_{i=0}^{j-1}T^iU,\qquad
+ f=X_n,\qquad S=T^{n-1},\qquad V=SU.
+\]
+The denominator of every $X_j$ is the number $n$ of pieces in the original window.
+The first and last pieces have densities $U,V$.
+Write $W=U+V$, $Q=|U-V|$, $\mu=EU$ and $P=E(U^2)$.
+
+\begin{lemma}\label{st:mass}
+Suppose $\mu\ge 1-\eta$, $P\le4+\eta$ and
+\begin{equation}\label{st:variance}
+ E\left[\left(\frac{X_{\lambda n}}{\lambda}-1\right)^2\right]
+       \le\frac v\lambda+\eta\qquad(\lambda=1+s,\ 2).
+\end{equation}
+Then every indicator function $A$ satisfying $EA\le1/2+\eta$ obeys
+\begin{equation}\label{st:discard}
+ B=(1-A)f,\qquad EB>9\cdot10^{-16}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\textbf{The increase in the second moment as the window widens.}
+Deleting the first piece of $X_{j+1}$ gives $TX_j$ and deleting the last gives $X_j$.
+For $j\ge n$, the function $X_{j+1}$ dominates both $f$ and $T^{j+1-n}f$.
+Computing the same increment from the two ends gives
+\begin{align*}
+ E(X_{j+1}^2)-E(X_j^2)
+ &=2\delta E(X_{j+1}U)-\delta^2P
+   \ge 2\delta E(fU)-\delta^2P,\\
+ E(X_{j+1}^2)-E(X_j^2)
+ &=2\delta E(X_{j+1}T^jU)-\delta^2P
+   \ge 2\delta E(fV)-\delta^2P .
+\end{align*}
+In the second line, the product of the sum over the last $n$ pieces with the last
+piece is a translate of $fV$. Average the two lines and sum from $j=n$ to $n+k-1$ to get
+\begin{equation}\label{st:widen}
+ E(f^2)+sE(fW)\le E(X_{n+k}^2)+s\delta P .
+\end{equation}
+
+\textbf{Two windows separated by $n-1$ steps.}
+To bring the difference between the two ends into the estimate, we use a function
+that takes the values $0$ and $1$ at $0$ and $2$, respectively.
+It should vary slowly near $2$, so that a transition from high to low density
+cannot occur entirely within the high-density region.
+Take $z=0.05312$, write $u_+=\max(u,0)$ for the positive part and put
+\[
+ \Phi(u)=\frac{(2+z)^2-(2+z-u)_+^2}{4(1+z)},\qquad
+ \Phi'(u)=\frac{(2+z-u)_+}{2(1+z)}.
+\]
+On the nonnegative half-line $0\le\Phi'\le1$.
+Let $G=X_{n-1}$. Then $G=f-\delta V$ and $TG=f-\delta U$.
+A single shift thus involves the same two endpoint values as~\eqref{st:widen}.
+The absolute difference of the two positive parts is at most $\delta Q$,
+and their sum is at most $2(2+z-f)_++\delta W$.
+Since $WQ\le U^2+V^2$,
+\[
+ |\Phi(G)-\Phi(TG)|\le\delta\Phi'(f)Q+\delta^2(U^2+V^2).
+\]
+Replacing $f,Sf$ by $G,SG$ costs at most $2\delta\mu$ in expectation.
+The triangle inequality and invariance of the measure over the intervening $n-1$ steps give
+\begin{equation}\label{st:osc}
+ E|\Phi(f)-\Phi(Sf)|\le E[\Phi'(f)Q]+2\delta(\mu+P).
+\end{equation}
+
+These two windows overlap by one piece more than the two halves of the double window.
+Using $T^nf=Sf+\delta(T^nV-V)$ and $X_{2n}=f+T^nf$, we obtain
+\begin{equation}\label{st:twice}
+ E\left[\left(\frac{f+Sf}{2}-1\right)^2\right]
+ \le E\left[\left(\frac{X_{2n}}2-1\right)^2\right]+\delta(4P+1).
+\end{equation}
+Indeed, write $D=(f+Sf)/2-1$. Expanding the squares shows that the difference
+between the two expectations is at most $\delta E[D(V-T^nV)]$.
+The integrand satisfies $D(V-T^nV)\le(f+Sf)V/2+T^nV$.
+Now use $2uv\le u^2+v^2$ and $E(f^2)\le P$.
+
+\textbf{A joint inequality for the two choices.}
+When both positions are selected, we bound the square from below by its tangent at $1-h$.
+When only one is selected, we retain the squared deviation of its density from $2$
+and account for the change in $\Phi$.
+Take $h=0.21843$, $\gamma=1-h^2/2$ and define
+\begin{align*}
+ D_1(d)&=d^2/4-(1-h)d+\gamma\bigl(\Phi(2+d)-1\bigr),\\
+ R(c,e;u)&=-h^2c/2+(1-h)c(u-2)+c(1-e)D_1(u-2)-2(1-c)u.
+\end{align*}
+For $c,e\in\{0,1\}$ and $u,y\ge0$ we have
+\begin{equation}\label{st:edge}
+ 1+R(c,e;u)+R(e,c;y)
+ \le \left(\frac{u+y}2-1\right)^2+\gamma|\Phi(u)-\Phi(y)|.
+\end{equation}
+When $c=e=1$, the square on the right minus the left side is $((u+y)/2-2+h)^2$.
+When $c=e=0$, that square is at least $1-u-y$.
+When $c=1,e=0$, the left side is $(u-2)^2/4+\gamma\Phi(u)-2y$.
+Apply $\Phi(y)\le y$ and $((u+y)/2-1)^2\ge (u-2)^2/4-y$.
+The other case follows by symmetry.
+
+\textbf{The constraint from overlap.}
+Consider three windows whose successive starting points are $n-1$ steps apart.
+Use subscripts $-,+$ for the preceding and following windows and no subscript
+for the middle one. Set $m=2-A_--A_+$ and $d=f-2$.
+The first piece of the middle window is the last piece of its predecessor,
+and its last piece is the first of its successor. Thus
+\begin{equation}\label{st:overlap}
+ (1-A_-)U\le nB_-,\qquad (1-A_+)V\le nB_+.
+\end{equation}
+First replace the endpoint values by $A_-U,A_+V$.
+Write $w,q$ for their sum and absolute difference, respectively.
+If $m=1$ then $w=q$. If $m=2$ then $w=q=0$.
+
+Multiply~\eqref{st:edge} by $\ell$ and combine it with~\eqref{st:widen}.
+When the middle window is selected, the sum of the two $R$ terms contains $mD_1(d)$. To use the known first moment and the identity $W^2+Q^2=2(U^2+V^2)$,
+we add two linear terms and a quadratic term. Dividing by two and setting aside the
+constant term leads to the piecewise quadratic expression
+\begin{equation}\label{st:poly}
+ \begin{aligned}
+ \mathcal P(d,w,q,m)={}&d^2/2+a_1d+(b_1+sd/2)w+g(w^2+q^2)\\
+ &-q_0(z-d)_+q+m\ell D_1(d)/2 .
+ \end{aligned}
+\end{equation}
+We take
+\[
+ \begin{gathered}
+ \ell=0.5194,\qquad a_1=-0.30886,\qquad b_1=-0.08405,\\
+ g=0.0087737,\qquad q_0=\ell\gamma/(4(1+z)),\qquad K=0.20248.
+ \end{gathered}
+\]
+The identity $\ell\gamma\Phi'(2+d)/2=q_0(z-d)_+$ determines $q_0$.
+Increasing $g$ improves the lower bound obtained by completing the square,
+but it also raises the cost $8gP$ after averaging.
+The parameters must ensure both $\mathcal P\ge-K$ and a positive margin in~\eqref{st:gap} below.
+We verify the first condition after the proof of the lemma.
+
+Restore the original $W,Q$. We have $Q-q\le W-w$ and $W^2+Q^2\ge w^2+q^2$.
+For $d\ge-2$ we also have $b_1+sd/2-q_0(z-d)_+\ge-1/2$.
+It follows from~\eqref{st:overlap} that
+\[
+ 2\mathcal P(d,W,Q,m)\ge-2K-(W-w)\ge-2K-n(B_-+B_+).
+\]
+Put
+\[
+ c_f=4+2\ell(1-h)-2a_1,\qquad c_A=4-2K-2c_f-\ell h^2,\qquad
+ c_U=2s-2b_1 .
+\]
+For $A=1$, expansion gives
+\begin{equation}\label{st:row}
+\begin{aligned}
+ c_A A+c_f f+c_U W
+ &\le f^2+sfW+\ell\bigl[R(A,A_-;f)+R(A,A_+;f)\bigr]\\
+ &\quad-\ell\gamma\Phi'(f)Q+4g(U^2+V^2)\\
+ &\quad+n(B_-+B_+)+(2n+10)B .
+\end{aligned}
+\end{equation}
+For $A=0$, we have $B=f$ and the two $R$ terms sum to $-4f$.
+The bounds $Q\le W\le2nf$, $\Phi'(f)\le1$, $c_U+\ell\gamma\le1$ and
+$c_f+4\ell\le10$ again give~\eqref{st:row}.
+
+\textbf{Combining the estimates.}
+Read the three windows at the original position and after shifts of $n-1$ and $2(n-1)$ steps.
+Take expectations in~\eqref{st:row}. By invariance of the measure the expectations
+of the two $R$ terms sum to $E[R(A,SA;f)+R(SA,A;Sf)]$, to which~\eqref{st:edge}
+applies directly. The term $E[\Phi'(f)Q]$ in~\eqref{st:osc} then cancels its
+counterpart in~\eqref{st:row}. Using~\eqref{st:widen} and~\eqref{st:twice}, we obtain
+\begin{equation}\label{st:combined}
+\begin{aligned}
+ c_A EA+(c_f+2c_U)\mu+\ell
+ &\le E(X_{n+k}^2)+\ell E[(X_{2n}/2-1)^2]+8gP\\
+ &\quad+\delta\bigl[sP+\ell(4P+1)+2\ell\gamma(\mu+P)\bigr]\\
+ &\quad+(4n+10)EB.
+\end{aligned}
+\end{equation}
+Since $EX_{n+k}=(1+s)\mu$, the variance estimate~\eqref{st:variance} gives
+\[
+ E(X_{n+k}^2)\le(1+s)^2\bigl(v/(1+s)+\eta+2\mu-1\bigr).
+\]
+After substituting both variance bounds, the resulting lower bound for
+$(4n+10)EB$ decreases with $EA,P$ and increases with $\mu$.
+We may therefore take $EA=1/2+\eta,\ P=4+\eta,\ \mu=1-\eta$.
+The constant term is
+\begin{equation}\label{st:gap}
+ \Delta=1+2s-s^2+\ell\gamma-4b_1-32g-K-(1+s+\ell/2)v
+ >4.115\cdot10^{-6}.
+\end{equation}
+We choose $n$ and $\eta$ so that the errors from the finite subdivision and
+the moment estimates together are smaller than this margin.
+The coefficients of the losses in $\eta$ and $\delta$ satisfy
+\begin{align*}
+ -c_A+c_f+2c_U-(1+s)^2+\ell+8g&<13,\\
+ s(4+\eta)+\ell(17+4\eta)+10\ell\gamma&<15 .
+\end{align*}
+Hence $(4n+10)EB>\Delta-13\eta-15\delta>3.97\cdot10^{-6}$,
+which proves~\eqref{st:discard}.
+\end{proof}
+
+\subsection{Lower bounds for the quadratic expressions}
+
+We now verify the lower bound for~\eqref{st:poly} under the overlap constraints.
+Write
+\[
+ B_1=b_1+sd/2,\qquad
+ R_j=(1/2+j\ell/8)d^2+\bigl(a_1-j\ell(1-h)/2\bigr)d .
+\]
+For $-2\le d\le0$ we have
+\[
+ \ell D_1(d)/2=(\ell/8-q_0/2)d^2+
+             \bigl(q_0z-\ell(1-h)/2\bigr)d\ge0 .
+\]
+For $d\ge0$, we have $\Phi(2+d)\ge1$, and for $d\ge z$ the value is $1+z^2/(4(1+z))$.
+When $m=1,d\ge0$, the relation $w=q\ge0$ lets us replace $-q_0(z-d)_+q$
+by its lower bound $-q_0zq$. Completing the square in $w,q$ gives five quadratics in $d$.
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Range & Quadratic lower bound for $\mathcal P$ & Lower bound\\
+\midrule
+$d\le0$ or $m=0,\ 0\le d\le z$
+ & $R_0-(B_1^2+q_0^2(z-d)^2)/(4g)$ & $-0.202460$\\
+$m=0,\ d\ge z$ & $R_0-B_1^2/(4g)$ & $-0.202460$\\
+$m=1,\ d\ge0$ & $R_1-(B_1-q_0z)^2/(8g)$ & $-0.181929$\\
+$m=2,\ 0\le d\le z$ & $R_2$ & $-0.036194$\\
+$m=2,\ d\ge z$ & $R_2+q_0z^2$ & $-0.202467$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All five leading coefficients are positive. The first lies
+in $(0.00000825,0.00000826)$, and the abscissa of the vertex lies in $(0.392,0.394)$.
+In the fourth row the abscissa exceeds $0.56$. For these two rows we evaluate at $d=z$.
+For the other three rows we use $r-w^2/(4u)$ for a quadratic $ud^2+wd+r$.
+The last column rounds down to six decimal places. Every entry exceeds $-K$.
+
+\subsection{From a translation-invariant average back to the given interval}
+
+\begin{proof}[Proof of Proposition~\ref{st:prop}]
+Take $b=a/n$ and write $f_*(t)=F_a(t)$ and $r_*(t)=F_a(x-t)$.
+Let $I=\mathbf 1_{\{f_*>r_*\}}$.
+Reflection preserves length and $I(t)+I(x-t)\le1$, so $E_J I\le1/2$.
+Moreover,
+\begin{equation}\label{st:select}
+ \bigl((1-I)f_*\bigr)^2\le f_*r_* .
+\end{equation}
+It therefore suffices to bound the discarded mass from below.
+
+Multiplicative shifts do not preserve the average on $J$.
+Extend each function by zero outside $J$ and put $K_iG(t)=G(e^{ib}t)$ for
+nonnegative integers $i$ and $t\in J$. Once a shift passes the right endpoint,
+it never returns. Hence $K_{i+j}=K_iK_j$. Each $K_i$ preserves products, and for $G\ge0$ we have
+\[
+ E_J K_iG=\frac{e^{-ib}}{|J|}\int_{J\cap e^{ib}J}G(y)\,dy\le E_J G.
+\]
+Thus all the second moment upper bounds survive truncation.
+Only the first moment of the small pieces needs a separate estimate.
+
+Fix $H=2\cdot10^{18}$, so $2n/H=\delta$. Since $b\to0$,
+\[
+ E_JK_{H-1}1
+ =\frac{\bigl((1-\alpha)e^{-(H-1)b}-\alpha\bigr)_+}{1-2\alpha}
+ \longrightarrow 1.
+\]
+Taking $\lambda=1/n$ in~\eqref{var:main} gives the mean of a small piece.
+Together with~\eqref{sieve:micro} and~\eqref{var:widths}, this yields, for every sufficiently large real $x$,
+\begin{equation}\label{st:inputs}
+\begin{aligned}
+ E_J F_b&\ge1-10^{-10},\qquad E_J(F_b^2)\le4+\eta,\\
+ E_J[(\lambda F_{\lambda a})^2]
+ &\le\lambda^2+\lambda v+\delta\qquad(\lambda=1+s,\ 2).
+\end{aligned}
+\end{equation}
+Here we used $1.14491<v$. At the same time, for every $0\le i<H$,
+we have $E_J K_i1\ge E_J K_{H-1}1\ge1-10^{-20}$.
+Applying the positive linear functional $E_J-E_JK_i$ to $10^{-10}(F_b-5\cdot10^9)^2$ gives
+\[
+ E_J F_b-E_J K_iF_b
+ \le10^{-10}(4+\eta)+2.5\cdot10^9\cdot10^{-20}.
+\]
+Thus $E_J K_iF_b\ge1-\delta$.
+
+To recover translation invariance, give $J\times\mathbb Z/H\mathbb Z$ the normalized
+product measure and let $T$ add one to the second coordinate.
+Using representatives $0\le i<H$, define
+\[
+ A(t,i)=K_i I(t),\qquad
+ U(t,i)=
+ \begin{cases}
+ 0,&i<2n,\\
+ K_iF_b(t),&2n\le i<H .
+ \end{cases}
+\]
+Then $EA\le1/2$, $P\le4+\eta$ and $\mu\ge(1-2n/H)(1-\delta)\ge1-2\delta$.
+Setting the first $2n$ pieces to zero prevents a window of length at most $2n$
+from picking up positive terms after it wraps around the end of the cycle.
+For $j\le2n$, the partition into half-open windows therefore gives
+\begin{equation}\label{st:cut}
+ 0\le X_j(t,i)\le \delta\sum_{r=0}^{j-1}K_{i+r}F_b(t)
+ \le K_i\bigl((j/n)F_{jb}\bigr)(t).
+\end{equation}
+The last step only adds pieces whose starting points fall outside $J$.
+From~\eqref{st:inputs} and $EX_{\lambda n}=\lambda\mu$ we get
+\[
+ E\left[\left(\frac{X_{\lambda n}}\lambda-1\right)^2\right]
+ \le1+v/\lambda+\delta/\lambda^2-2\mu+1
+ \le v/\lambda+5\delta\le v/\lambda+\eta .
+\]
+Lemma~\ref{st:mass} now applies.
+Taking $j=n$ in~\eqref{st:cut} and using the fact that $K_i$ preserves products, we obtain
+\[
+ (1-A(t,i))X_n(t,i)\le K_i\bigl((1-I)f_*\bigr)(t).
+\]
+Averaging gives $E_J[(1-I)f_*]\ge EB>9\cdot10^{-16}$.
+Now~\eqref{st:select} and the Cauchy--Schwarz inequality imply~\eqref{st:conclusion}.
+Throughout the cyclic averaging only the starting point of the window changes.
+The value of $x$ remains fixed.
+\end{proof}
