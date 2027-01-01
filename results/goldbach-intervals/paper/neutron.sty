@@ -4,7 +4,6 @@
 \RequirePackage{booktabs,array,enumitem,graphicx}
 \RequirePackage{xcolor}
 \RequirePackage[a4paper,left=26mm,right=26mm,top=25mm,bottom=25mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
-\RequirePackage{fancyhdr}
 \RequirePackage{hyperref}
 \RequirePackage{xurl}
 \newif\ifneutronzh
@@ -20,18 +19,18 @@
 \RequirePackage{fontspec}
 \fi
 \setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf,ItalicFont=texgyreheros-italic.otf,BoldItalicFont=texgyreheros-bolditalic.otf]
-\definecolor{ink}{HTML}{152A36}
-\definecolor{accent}{HTML}{086763}
-\definecolor{subtle}{HTML}{435968}
+\definecolor{ink}{HTML}{111111}
+\definecolor{accent}{HTML}{153F58}
+\definecolor{subtle}{HTML}{2C3440}
 \hypersetup{unicode=true,colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,pdfauthor={Neutron},bookmarksnumbered=true}
 \urlstyle{same}
 \ifneutronzh
 \ctexset{
-  section={format=\Large\sffamily\bfseries\color{ink}\raggedright,name={,},number=\arabic{section},aftername=\quad,beforeskip=3.2ex plus 1ex minus .4ex,afterskip=1.25ex},
-  subsection={format=\large\sffamily\bfseries\color{accent}\raggedright,beforeskip=2.5ex plus .5ex,afterskip=.9ex},
-  subsubsection={format=\normalsize\sffamily\bfseries\color{ink}\raggedright}
+  section={format=\Large\bfseries\color{ink}\raggedright,name={,},number=\arabic{section},aftername=\quad,beforeskip=3.2ex plus 1ex minus .4ex,afterskip=1.25ex},
+  subsection={format=\large\bfseries\color{ink}\raggedright,beforeskip=2.5ex plus .5ex,afterskip=.9ex},
+  subsubsection={format=\normalsize\bfseries\color{ink}\raggedright}
 }
-\newtheoremstyle{mathtext}{8pt}{8pt}{\normalfont}{}{\sffamily\bfseries\color{accent}}{.}{.65em}{}
+\newtheoremstyle{mathtext}{8pt}{8pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.65em}{}
 \theoremstyle{mathtext}
 \newtheorem{theorem}{定理}[section]
 \newtheorem{lemma}[theorem]{引理}
@@ -40,19 +39,19 @@
 \newtheorem{definition}[theorem]{定义}
 \newtheorem{remark}[theorem]{注}
 \newtheorem{example}[theorem]{例}
-\renewcommand{\proofname}{\normalfont\sffamily 证明}
+\renewcommand{\proofname}{\normalfont 证明}
 \renewcommand{\refname}{参考文献}
 \else
 \renewcommand{\section}{\@startsection{section}{1}{0pt}%
   {-3.2ex plus -1ex minus -.4ex}{1.25ex}%
-  {\Large\sffamily\bfseries\color{ink}\raggedright}}
+  {\Large\bfseries\color{ink}\raggedright}}
 \renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}%
   {-2.5ex plus -.5ex}{.9ex}%
-  {\large\sffamily\bfseries\color{accent}\raggedright}}
+  {\large\bfseries\color{ink}\raggedright}}
 \renewcommand{\subsubsection}{\@startsection{subsubsection}{3}{0pt}%
   {-2ex plus -.5ex}{.7ex}%
-  {\normalsize\sffamily\bfseries\color{ink}\raggedright}}
-\newtheoremstyle{mathtext}{8pt}{8pt}{\normalfont}{}{\sffamily\bfseries\color{accent}}{.}{.65em}{}
+  {\normalsize\bfseries\color{ink}\raggedright}}
+\newtheoremstyle{mathtext}{8pt}{8pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.65em}{}
 \theoremstyle{mathtext}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
@@ -61,7 +60,7 @@
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{remark}[theorem]{Remark}
 \newtheorem{example}[theorem]{Example}
-\renewcommand{\proofname}{\normalfont\sffamily Proof}
+\renewcommand{\proofname}{\normalfont Proof}
 \renewcommand{\refname}{References}
 \fi
 \numberwithin{equation}{section}
@@ -78,50 +77,33 @@
 \clubpenalty=8000
 \widowpenalty=8000
 \displaywidowpenalty=5000
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\footnotesize\sffamily\color{subtle}Neutron\quad / \quad Analytic Number Theory}
-\fancyhead[R]{\footnotesize\sffamily\color{subtle}\paperhead}
-\fancyfoot[C]{\small\sffamily\color{subtle}\thepage}
-\renewcommand{\headrulewidth}{.35pt}
-\fancypagestyle{opening}{\fancyhf{}\fancyfoot[C]{\small\sffamily\color{subtle}\thepage}\renewcommand{\headrulewidth}{0pt}}
-\newcommand{\paperhead}{}
-\newcommand{\articletitle}[5]{%
-  \renewcommand{\paperhead}{#3}
+\pagestyle{plain}
+\setcounter{tocdepth}{2}\hypersetup{bookmarksdepth=3}
+\ifneutronzh
+\renewcommand{\contentsname}{目录}
+\fi
+\newcommand{\paperopening}[2]{%
   \hypersetup{pdftitle={#1},pdfsubject={#2}}
-  \thispagestyle{opening}
-  \noindent{\color{accent}\rule{\linewidth}{1.2pt}}\par
-  \vspace{.3em}
-  \noindent{\small\sffamily\bfseries\color{accent}NEUTRON\quad{\color{subtle}/}\quad\href{https://github.com/Proton1917/neutron-math/tree/main/results/\resultslug}{Source and verification}\hfill ANALYTIC NUMBER THEORY}\par
-  \vspace{1.4em}
-  \begingroup\raggedright
-  {\color{ink}\sffamily\bfseries\fontsize{21pt}{28pt}\selectfont #1\par}
-  \vspace{.4em}
-  {\color{subtle}\large #2\par}
+  \begin{center}
+    {\LARGE\bfseries #1\par}
+    \vspace{.75em}
+    {\large\href{https://github.com/Proton1917/neutron-math/tree/main/results/\resultslug}{Neutron}\par}
+  \end{center}
+}
+\newcommand{\paperabstract}[2]{%
+  \begin{center}\bfseries #1\end{center}
+  \begin{list}{}{\setlength{\leftmargin}{2em}\setlength{\rightmargin}{2em}}
+    \item[]\small #2
+  \end{list}
+}
+\newcommand{\papercontents}{%
+  \begingroup
+    \ifneutronzh\linespread{.92}\fi\small
+    \setlength{\parskip}{0pt}
+    \tableofcontents
   \endgroup
-  \vspace{1.1em}
-  \noindent{\sffamily\bfseries\color{accent}摘要}\quad #4\par
-  \vspace{.35em}
-  \begingroup\small\noindent{\sffamily\bfseries\color{accent}Abstract}\quad #5\par\endgroup
-  \vspace{.2em}
-  \noindent{\color{accent}\rule{\linewidth}{.45pt}}\par
+  \clearpage
 }
 \newcommand{\resultfigure}[2]{\begin{figure}[htbp]\centering
   \includegraphics[width=.96\linewidth]{figure.pdf}
   \caption{#1}\label{#2}\end{figure}}
-\newcommand{\englisharticle}[3]{%
-  \renewcommand{\paperhead}{#2}
-  \hypersetup{pdftitle={#1},pdfsubject={Analytic Number Theory}}
-  \thispagestyle{opening}
-  \noindent{\color{accent}\rule{\linewidth}{1.2pt}}\par
-  \vspace{.4em}
-  \noindent{\small\sffamily\bfseries\color{accent}NEUTRON\quad{\color{subtle}/}\quad\href{https://github.com/Proton1917/neutron-math/tree/main/results/\resultslug}{Source and verification}\hfill ANALYTIC NUMBER THEORY}\par
-  \vspace{1.35em}
-  \begingroup\raggedright
-  {\color{ink}\sffamily\bfseries\fontsize{22pt}{26pt}\selectfont #1\par}
-  \endgroup
-  \vspace{1.05em}
-  \noindent{\sffamily\bfseries\color{accent}Abstract}\quad #3\par
-  \vspace{.45em}
-  \noindent{\color{accent}\rule{\linewidth}{.45pt}}\par
-}
