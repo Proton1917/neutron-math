@@ -52,4 +52,4 @@ lake exe cache get
 lake build DickmanModel
 ~~~
 
-The port can emit deprecation and module-system warnings. For the application, [Goal.lean](../../results/fixed-sum-dickman/Goal.lean) checks the statement and the axiom dependencies of `FixedSum.joint_law`, allowing only `propext`, `Classical.choice` and `Quot.sound`. The [downstream check](../../results/fixed-sum-dickman/check.sh) also supports a fresh replay of `Joint` and its imports.
+The port can emit deprecation and module-system warnings. For the application, [Goal.lean](../../results/fixed-sum-dickman/Goal.lean) checks the statement and the axiom dependencies of `FixedSum.joint_law`, allowing only `propext`, `Classical.choice` and `Quot.sound`. The [downstream check](../../results/fixed-sum-dickman/check.sh) replays `ErdosCount` and its imports, including `Joint`, in a fresh environment.

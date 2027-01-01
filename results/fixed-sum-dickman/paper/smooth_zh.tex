@@ -1,0 +1,157 @@
+\subsection{两个光滑数之和}
+
+Erdős 在 1976 年的论文~\cite[第 272 页，式 (4) 后]{Erdos76} 中问，
+对任意固定的 $\epsilon>0$，能否把每个充分大的 $N$ 写成两个最大素因子
+均小于 $N^\epsilon$ 的正整数之和。他还预期了这类表示的个数。
+存在性问题也见文献~\cite[第 55 页，第 4 题]{Erdos82}、
+\cite[第 469 页]{HT} 和~\cite[第 59 题]{Green}。
+Howe、Huffman、Kohlmeyer 和 Kruer 已证明固定幂次下的存在性~\cite[定理 1.1]{HHKK}。
+这里计算有序表示的个数，允许两个加数分别使用不同的阈值，并且限定第一个加数的范围。
+
+\begin{corollary}\label{cor:smooth}
+固定 $0\le u<v\le1$ 和 $a,b>0$，记
+\[
+ T_N(u,v;a,b)=\#\{n\in W_N:P^+(n)<n^a,\ P^+(N-n)<(N-n)^b\}.
+\]
+则
+\[
+ \frac{T_N(u,v;a,b)}N\longrightarrow(v-u)R(a)R(b)>0 .
+\]
+特别地，对每个固定的 $\epsilon>0$，
+\[
+ \frac{T_N(1/3,1/2;\epsilon,\epsilon)}N
+ \longrightarrow\frac{\rho(1/\epsilon)^2}{6}.
+\]
+因此每个充分大的 $N$ 都有超过 $\rho(1/\epsilon)^2 N/12$ 个不同的 $n$ 给出分解
+\[
+ N=n+m,\qquad \frac N3<n<\frac N2<m<\frac{2N}3,\qquad
+ P^+(n)<n^\epsilon,\quad P^+(m)<m^\epsilon .
+\]
+\end{corollary}
+
+\begin{proof}
+上界直接取 $NF_N$。为了得到下界，先固定
+$0<\delta<\min(a,b,(v-u)/2)$，把窗口缩为
+$(u+\delta)N<n<(v-\delta)N$。此时两个加数都大于 $\delta N$。
+当 $N$ 充分大时，$N^\delta\ge\max(\delta^{-a},\delta^{-b})$，从而
+\[
+ N^{a-\delta}\le(\delta N)^a<n^a,\qquad
+ N^{b-\delta}\le(\delta N)^b<(N-n)^b .
+\]
+在缩小的窗口上，取较小的两个指数应用定理~\ref{thm:joint}，得到
+\[
+ \liminf_{N\to\infty}\frac{T_N(u,v;a,b)}N
+ \ge(v-u-2\delta)R(a-\delta)R(b-\delta).
+\]
+再令 $\delta$ 从右侧趋于零。由 Dickman 函数的连续性，所得下界和上界相等。
+这个论证也适用于 $u=0$ 或 $v=1$，并且排除了恰好等于阈值的情形。
+
+为证明极限严格为正，注意到对 $x\ge1$ 有
+\[
+ x\rho(x)=\int_{x-1}^{x}\rho(t)\,\mathrm dt .
+\]
+事实上，两端在 $x=1$ 处相等，由递推式知它们在 $x>1$ 处的导数都等于
+$\rho(x)-\rho(x-1)$。若有第一个零点，等式左端在该点为零，右端积分却为正。
+因此 $R(a),R(b)>0$。最后取 $v-u=1/6$ 和 $a=b=\epsilon$ 就得到中央区间的计数。
+两项严格不等式也给出 $P^+(n),P^+(m)<N^\epsilon$。
+\end{proof}
+
+两种阈值的比较见 \lean{own_distribution}。\lean{rho_eq_dickman} 逐次核对
+积分递推与
+\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/NumberTheory/Jacobsthal/Renewal/DickmanFiniteDecay.lean#L258-L390}{\nolinkurl{DickmanFiniteDecay.lean}}
+中的时滞方程构造，后者证明了上述单位区间积分恒等式和严格正性。
+计数和存在性结论分别见 \lean{many_smooth_pairs}、\lean{central_smooth_count}
+及 \lean{central_smooth_sums}。起点可以依赖 $\epsilon$。
+下面单独写出 Erdős 预期的计数公式。
+
+\begin{corollary}\label{cor:erdos}
+对任意固定的 $\alpha>0$，有
+\begin{equation}\label{eq:erdos}
+ \#\{1\le n<N:P^+(n(N-n))<N^{1/\alpha}\}
+      =\bigl(\rho(\alpha)^2+o(1)\bigr)N .
+\end{equation}
+\end{corollary}
+\begin{proof}
+文献~\cite[第 271--272 页，式 (2)]{Erdos76} 记
+$U(x,y)=\#\{1\le j\le x:P^+(j)\le y\}$，
+以 $U(k^\alpha,k)/k^\alpha\to c_\alpha$ 定义常数。
+由第~\ref{sec:one} 节的一维定律，$c_\alpha=\rho(\alpha)$，
+因为把 $k^\alpha$ 换成其整数部分不改变对数比的极限。
+
+取 $a=b=1/\alpha$ 和 $u=0,v=1$。两个正整数之积的最大素因子
+等于各自最大素因子中的较大者，故式~\eqref{eq:erdos} 左端
+介于 $T_N(0,1;a,a)$ 和 $NF_N$ 之间。
+即使阈值恰为整数，下界仍保留严格不等号。
+两边的计数除以 $N$ 都趋于 $\rho(\alpha)^2$。
+\lean{erdos_count} 中的有限集以 $n$ 为指标，
+所以 $n\ne N-n$ 时，两种次序分别计算。
+\end{proof}
+
+\paragraph{用同一阈值覆盖全部较小的和值。}
+固定 $\epsilon>0$。当 $X$ 充分大时，所有 $2\le N\le X$ 都能写成
+两个正整数之和 $N=n+m$，其中 $nm$ 的每个素因子都小于 $X^\epsilon$。
+超过推论~\ref{cor:smooth} 的起点后，已有 $p<N^\epsilon$。
+在余下的有限范围，只要 $X^\epsilon$ 超过该范围，就用 $1+(N-1)$。
+这证明了 Green 第 59 题~\cite{Green} 在正加数约定下的统一表述，
+见 \lean{smooth_basis}。令 $X=Y^k$，$\epsilon=1/k$，便得到
+对每个固定正整数 $k$，当整数 $Y$ 充分大时，$2$ 至 $Y^k$ 的每个整数
+都有两端素因子均小于 $Y$ 的分解，见 \lean{smooth_basis_powers}。
+\href{https://www.erdosproblems.com/334}{Erdős 第 334 题}所问的最佳光滑界仍需另行确定。
+
+\subsection{绝对误差的一致性}\label{sec:uniformjoint}
+
+令 $R(0)=0$。由定义积分及正性，$\rho(t)\le1$ 对 $t\ge0$ 成立。
+上面的单位区间积分恒等式给出 $0<\rho(x)\le1/x$，其中 $x\ge1$。
+因此 $R$ 延拓后在零点连续。
+
+\begin{corollary}\label{cor:uniformjoint}
+式~\eqref{eq:joint-lower} 和式~\eqref{eq:joint-upper} 的误差在
+\[
+ 0\le u\le v\le1,\qquad 0\le a,b\le1
+\]
+上一致趋于零。第一式中的两个不等号改为严格小于，或者将左端改为
+推论~\ref{cor:smooth} 中的 $T_N(u,v;a,b)/N$，结论同样成立。
+\end{corollary}
+
+\begin{proof}
+在单位立方体上用四个坐标 $x=(1-u,v,a,b)$。
+为便于处理边界，暂时扩大参数范围并置
+$u=\max(0,1-x_1)$，$v=\min(1,x_2)$。当 $u\ge v$ 时计数为零。
+对 $N\ge1$，把式~\eqref{eq:joint-lower} 或推论~\ref{cor:smooth} 的归一化计数
+记为 $Q_N(x)$。它非负，且关于每个坐标单调不减。
+在 $a,b>0$ 时，逐点极限为
+\[
+ Q(x)=\max(0,v-u)R(a)R(b).
+\]
+这里把 $R$ 在负半轴上延拓为零。
+
+固定单位立方体中的一点 $x$ 和 $\eta>0$。由连续性，
+可以取 $t>0$ 充分小，使 $Q$ 在以 $x$ 为中心、半径为 $t$ 的闭立方体内
+与 $Q(x)$ 相差小于 $\eta/3$。取相对的两个顶点
+$x_-=x-t(1,1,1,1)$、$x_+=x+t(1,1,1,1)$。
+在 $x_+$ 处两个指数都为正。在 $x_-$ 处，若两个指数都为正就用逐点极限，
+否则直接用零作下界，此时 $Q(x_-)=0$。由单调性，当 $N$ 充分大时，
+对该立方体中每个 $y$ 同时有
+\[
+ Q(x_-)-\eta/3\le Q_N(y)\le Q(x_+)+\eta/3 .
+\]
+两个顶点上的 $Q$ 值都与 $Q(y)$ 相差小于 $2\eta/3$。
+从相应开立方体中取出覆盖单位立方体的有限子族，就得到共同的起点。
+这一步见 \lean{UniformJoint.uniform}。
+
+两端都严格小于 $N^a,N^b$ 的计数夹在上面两种计数之间。
+对式~\eqref{eq:joint-upper}，在四对指数
+$(1,1),(a,1),(1,b),(a,b)$ 处作容斥，四个绝对误差相加即可。
+这就证明了 \lean{joint_uniform}、\lean{own_uniform}、
+\lean{strict_uniform} 和 \lean{upper_uniform}。
+\end{proof}
+
+未归一化的计数误差为 $o(N)$。当窗口收缩或指数趋于零时，
+该误差可能与主项同阶，甚至大于主项。因此这个界不能给出
+存在性结论中指数随 $N$ 减小的具体速率。
+
+Pouly~\cite[定理 1.2 与推论 8.7]{Pouly} 还指定了两个加数的 Liouville 函数符号。
+在其式 (2.11) 的三项带标记估计成立的前提下，对符号求和可得
+两个指数均在 $[0,1/4]$ 时具有一致绝对误差的光滑性定律。
+该文第 9 节说明了这些估计的证明状态。
+本文只计光滑性，不指定符号，证明不依赖这三项估计。

@@ -41,7 +41,8 @@ roots = [
   "FeatureSample", "ReflectedBadSquares", "ReflectedBadRows", "ReflectedBad", "LagMassMean",
   "LagMassTransfer", "LagMass", "Gate", "GateCounts", "GateWeights",
   "GateKernel", "GateTransfer", "GateMean", "GateApprox", "Joint",
-  "FeatureGridDefs", "FeatureGridModel", "FeatureGrid", "ReflectLatent",
+  "FeatureGridDefs", "FeatureGridModel", "FeatureGrid", "ReflectLatent", "SmoothSums",
+  "SmoothBasis", "UniformJoint", "ErdosCount",
 ]
 
 [[require]]

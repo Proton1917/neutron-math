@@ -6,17 +6,19 @@
 \newcommand{\E}{\mathbb E}
 \begin{document}
 \paperopening{A joint Dickman law for a prescribed sum}{Analytic number theory}
-\paperabstract{Abstract}{Let $N$ run through the positive integers. We count decompositions
-$N=n+m$ with $n/N$ in a fixed open subinterval of $(0,1)$ and with the
-largest prime factors of $n$ and $m$ at most $N^a$ and $N^b$, respectively.
-For fixed $a,b>0$ the count divided by $N$ tends to the length of the
-interval times $\rho(1/a)\rho(1/b)$. The proof reflects pairs of entries
-of a divisor sum into a common residue class modulo $N$. It combines
-a comparison of the resulting matrix with a finite sum of rectangles
-and a mean square estimate for weighted smooth numbers in progressions
-of common difference $DN$. In particular, every sufficiently large $N$
-has more than $N/100$ decompositions with $N/3<n<N/2$ in which both
-largest prime factors exceed $N^{0.778}$.}
+\paperabstract{Abstract}{For each prescribed sum $N=n+m$, we count the
+positive summands with $uN<n<vN$, $P^+(n)\le N^a$ and $P^+(m)\le N^b$.
+For fixed $a,b>0$ the count is $(v-u)\rho(1/a)\rho(1/b)N+o(N)$.
+The absolute error is uniform over the window and both exponents in
+$[0,1]$, with the Dickman distribution extended continuously at zero.
+In particular the number of ordered positive solutions with
+$P^+(nm)<N^{1/\alpha}$ is $(\rho(\alpha)^2+o(1))N$, as predicted
+by Erd\H{o}s in 1976. We also obtain more than $N/100$ decompositions
+with $N/3<n<N/2$ and both largest prime factors greater than $N^{0.778}$
+for every sufficiently large $N$. The proof reflects pairs of divisor-sum
+entries into a single residue class modulo $N$, approximates the resulting
+matrix in cut norm and estimates mean squares on progressions of
+common difference $DN$.}
 
 \articlecontents
 \section{The two summands}\label{sec:law}
@@ -68,8 +70,10 @@ integers $N$ we have
 \end{gather}
 \end{theorem}
 
-The exponents are fixed before $N$ tends to infinity. The theorem
-includes both parities and makes no coprimality assumption on the sum.
+The theorem includes both parities and makes no coprimality
+assumption on the sum. Corollary~\ref{cor:erdos} gives the count in
+the form proposed by Erd\H{o}s. Corollary~\ref{cor:uniformjoint}
+allows all four parameters to vary with $N$ in the unit interval.
 For $0<a,b<1$ the first assertion is \lean{FixedSum.joint_law}.
 The two statements for all positive exponents are
 \lean{joint_distribution} and \lean{upper_distribution}.
@@ -96,6 +100,8 @@ $\log(500/389)\ge2454/10000$ and $100\cdot2454^2>6\cdot10000^2$.
 For the last assertion put $a=b=1-\epsilon$ and use the positivity
 of the limiting proportion.
 \end{proof}
+
+\input{smooth}
 
 \subsection{Why the common difference is the sum}
 

@@ -6,17 +6,20 @@
 \newcommand{\E}{\mathbb E}
 \begin{document}
 \paperopening{固定和值的联合 Dickman 定律}{A joint Dickman law for a prescribed sum}
-\paperabstract{摘要}{对指定正整数 $N$，考虑分解 $N=n+m$。限定 $n/N$ 落在固定开区间内，且
-$n,m$ 的最大素因子分别不超过 $N^a,N^b$。对任意固定的 $a,b>0$，
-这类分解的个数除以 $N$，沿全体正整数趋于区间长度乘以
-$\rho(1/a)\rho(1/b)$。证明把除数和中同一行的两项反射到模 $N$ 的同一个余类，
-再用有限个矩形逼近所得矩阵，并估计公差为 $DN$ 的等差数列上带权光滑数的均方。
-作为推论，对每个充分大的 $N$，有超过 $N/100$ 个不同的整数 $N/3<n<N/2$，
-使 $n$ 与 $N-n$ 的最大素因子同时超过 $N^{0.778}$。}
-\paperabstract{Abstract}{For fixed $a,b>0$ we prove the joint Dickman law for the largest prime factors
-of $n$ and $N-n$ in any fixed open interval of proportions, along the full
-sequence of positive integers $N$. The proof uses reflection in a divisor sum,
-cut norm estimates and mean squares for progressions of common difference $DN$.}
+\paperabstract{摘要}{给定正整数 $N$，计算分解 $N=n+m$ 中满足
+$uN<n<vN$、$P^+(n)\le N^a$ 和 $P^+(m)\le N^b$ 的正整数对数。
+对固定的 $a,b>0$，计数为 $(v-u)\rho(1/a)\rho(1/b)N+o(N)$。
+将分布函数在零点连续延拓后，绝对误差对区间端点和两个指数在 $[0,1]$ 上一致。
+特别地，满足 $P^+(nm)<N^{1/\alpha}$ 的有序表示有
+$(\rho(\alpha)^2+o(1))N$ 个，得到 Erdős 在 1976 年预期的公式。
+对每个充分大的 $N$，还有超过 $N/100$ 个不同的 $N/3<n<N/2$，
+使两端最大素因子同时超过 $N^{0.778}$。证明将除数和中同一行的两项
+反射到模 $N$ 的同一个余类，在割范数下逼近所得矩阵，
+并估计公差为 $DN$ 的等差数列上的均方。}
+\paperabstract{Abstract}{For every prescribed sum $N$ we prove a joint
+Dickman law with uniform absolute error over both thresholds and both
+window endpoints in the unit interval. It gives the asymptotic count of
+smooth decompositions predicted by Erd\H{o}s in 1976.}
 
 \articlecontents
 \section{同一个和值的两个加数}\label{sec:law}
@@ -57,7 +60,8 @@ $P^+(1)=1$。对 $a>0$ 定义
     \longrightarrow (v-u)(1-R(a))(1-R(b)).\label{eq:joint-upper}
 \end{gather}
 \end{theorem}
-先固定两个指数，再令 $N$ 趋于无穷。定理包括奇数和偶数，和值没有互素限制。
+定理包括奇数和偶数，和值没有互素限制。推论~\ref{cor:erdos} 给出
+Erdős 预期的计数公式。推论~\ref{cor:uniformjoint} 允许四个参数在单位区间中随 $N$ 变化。
 在 $0<a,b<1$ 时，第一式即 \lean{FixedSum.joint_law}。
 全体正指数下的两式分别对应 \lean{joint_distribution} 和 \lean{upper_distribution}。
 下文未加说明的 Lean 声明名省略了前缀 \lean{FixedSum}。
@@ -81,6 +85,8 @@ $(v-u)\log(1/a)\log(1/b)$。特别地，
 $\log(500/389)\ge2454/10000$，又有 $100\cdot2454^2>6\cdot10000^2$。
 最后取 $a=b=1-\epsilon$，所得极限严格为正。
 \end{proof}
+
+\input{smooth_zh}
 
 \subsection{为什么公差恰好是和值}
 

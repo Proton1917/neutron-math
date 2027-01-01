@@ -1,4 +1,4 @@
-import Joint
+import ErdosCount
 import Lean.Util.CollectAxioms
 
 /-! 检查实际命题、条件与项目中每项声明的公理传递闭包。 -/
@@ -244,6 +244,37 @@ import Lean.Util.CollectAxioms
 #check FixedSum.Ramare.power_rectangle
 #print axioms FixedSum.Ramare.power_rectangle
 
+#print FixedSum.distribution
+#print FixedSum.erdosCount
+#check FixedSum.joint_uniform
+#print axioms FixedSum.joint_uniform
+#check FixedSum.strict_uniform
+#print axioms FixedSum.strict_uniform
+#check FixedSum.own_uniform
+#print axioms FixedSum.own_uniform
+#check FixedSum.upper_uniform
+#print axioms FixedSum.upper_uniform
+#check FixedSum.strict_distribution
+#print axioms FixedSum.strict_distribution
+#check FixedSum.erdosCount_eq
+#print axioms FixedSum.erdosCount_eq
+#check FixedSum.erdos_count
+#print axioms FixedSum.erdos_count
+#check FixedSum.smooth_basis
+#print axioms FixedSum.smooth_basis
+#check FixedSum.smooth_basis_powers
+#print axioms FixedSum.smooth_basis_powers
+#print FixedSum.smoothPairs
+#check FixedSum.rho_eq_dickman
+#print axioms FixedSum.rho_pos
+#check FixedSum.own_distribution
+#print axioms FixedSum.own_distribution
+#check FixedSum.many_smooth_pairs
+#print axioms FixedSum.many_smooth_pairs
+#check FixedSum.central_smooth_count
+#print axioms FixedSum.central_smooth_count
+#check FixedSum.central_smooth_sums
+#print axioms FixedSum.central_smooth_sums
 #check FixedSum.joint_law
 #print axioms FixedSum.joint_law
 #check FixedSum.joint_distribution

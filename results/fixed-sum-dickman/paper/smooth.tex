@@ -1,0 +1,176 @@
+\subsection{Two smooth summands}
+
+Erd\H{o}s \cite[p.~272, after (4)]{Erdos76} asked for a representation
+of every sufficiently large integer as a sum of two positive integers
+whose prime factors are below any prescribed fixed power of the target.
+He also predicted the number of such representations. For the existence
+problem see \cite[p.~55, Problem~4]{Erdos82}, \cite[p.~469]{HT} and
+\cite[Problem~59]{Green}. Howe, Huffman, Kohlmeyer and Kruer
+\cite[Theorem~1.1]{HHKK} proved the fixed-power existence statement.
+Here we count the ordered representations, allowing different thresholds
+at the two summands and an interval restriction on the first summand.
+
+\begin{corollary}\label{cor:smooth}
+Fix $0\le u<v\le1$ and $a,b>0$. Set
+\[
+ T_N(u,v;a,b)=\#\{n\in W_N:P^+(n)<n^a,\ P^+(N-n)<(N-n)^b\}.
+\]
+Then
+\[
+ \frac{T_N(u,v;a,b)}N\longrightarrow(v-u)R(a)R(b)>0 .
+\]
+In particular, for each fixed $\epsilon>0$,
+\[
+ \frac{T_N(1/3,1/2;\epsilon,\epsilon)}N
+ \longrightarrow\frac{\rho(1/\epsilon)^2}{6}.
+\]
+For every sufficiently large $N$, more than
+$\rho(1/\epsilon)^2 N/12$ distinct values of $n$ therefore give
+\[
+ N=n+m,\qquad \frac N3<n<\frac N2<m<\frac{2N}3,\qquad
+ P^+(n)<n^\epsilon,\quad P^+(m)<m^\epsilon .
+\]
+\end{corollary}
+
+\begin{proof}
+The count is bounded above by $NF_N$. For a lower bound, fix
+$0<\delta<\min(a,b,(v-u)/2)$ and restrict to
+$(u+\delta)N<n<(v-\delta)N$. Both summands exceed $\delta N$.
+For sufficiently large $N$ we have $N^\delta\ge\max(\delta^{-a},\delta^{-b})$,
+so
+\[
+ N^{a-\delta}\le(\delta N)^a<n^a,\qquad
+ N^{b-\delta}\le(\delta N)^b<(N-n)^b .
+\]
+Applying Theorem~\ref{thm:joint} to the smaller window and exponents gives
+\[
+ \liminf_{N\to\infty}\frac{T_N(u,v;a,b)}N
+ \ge (v-u-2\delta)R(a-\delta)R(b-\delta).
+\]
+Now let $\delta$ decrease to zero. Continuity of the Dickman function
+makes this bound agree with the upper limit. In particular the argument
+allows $u=0$ or $v=1$, and equality at either threshold causes no problem.
+
+For positivity, the integral recursion gives, for $x\ge1$,
+\[
+ x\rho(x)=\int_{x-1}^{x}\rho(t)\,\mathrm dt .
+\]
+Indeed, the two sides agree at one and have derivative
+$\rho(x)-\rho(x-1)$ for $x>1$. A first zero would make the left side
+zero while the integral is positive. Hence $R(a),R(b)>0$.
+The central count follows by taking $v-u=1/6$ and $a=b=\epsilon$.
+The two strict inequalities also imply $P^+(n),P^+(m)<N^\epsilon$.
+\end{proof}
+
+The comparison of the two normalizations is \lean{own_distribution}.
+For positivity, \lean{rho_eq_dickman} matches the successive integrals
+above with the delay construction in the
+\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/NumberTheory/Jacobsthal/Renewal/DickmanFiniteDecay.lean#L258-L390}{proof of the unit-interval identity and strict positivity}.
+The quantitative and existential conclusions are
+\lean{many_smooth_pairs}, \lean{central_smooth_count} and
+\lean{central_smooth_sums}. The starting point can depend on $\epsilon$.
+The next result isolates the count predicted by Erd\H{o}s.
+
+\begin{corollary}\label{cor:erdos}
+For each fixed $\alpha>0$,
+\begin{equation}\label{eq:erdos}
+ \#\{1\le n<N:P^+(n(N-n))<N^{1/\alpha}\}
+      =\bigl(\rho(\alpha)^2+o(1)\bigr)N .
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+In the notation of \cite[pp.~271--272, (2)]{Erdos76},
+$U(x,y)=\#\{1\le j\le x:P^+(j)\le y\}$ and
+$U(k^\alpha,k)/k^\alpha\to c_\alpha$. The one-dimensional law of
+Section~\ref{sec:one} gives $c_\alpha=\rho(\alpha)$, since taking the
+integer part of $k^\alpha$ leaves the limiting logarithmic ratio unchanged.
+
+Set $a=b=1/\alpha$, $u=0$, $v=1$. The largest prime factor of a product
+of positive integers is the larger of the two largest prime factors.
+Consequently the left side of \eqref{eq:erdos} lies between
+$T_N(0,1;a,a)$ and $NF_N$. The strict inequality is preserved in the
+lower bound, even if the threshold is an integer. Both enclosing
+counts divided by $N$ tend to $\rho(\alpha)^2$.
+In \lean{erdos_count} the finite set is indexed by $n$, so the two
+orders are counted separately when $n\ne N-n$.
+\end{proof}
+
+\paragraph{A common threshold for all smaller targets.}
+Fix $\epsilon>0$. For all sufficiently large $X$ and all integers
+$2\le N\le X$ there are positive integers $n,m$ with
+$N=n+m$ and $p<X^\epsilon$ for every prime $p\mid nm$.
+Indeed, above the threshold in Corollary~\ref{cor:smooth} we already
+have $p<N^\epsilon$. Below it use $1+(N-1)$ once $X^\epsilon$
+exceeds this finite range. This proves the uniform formulation in
+\cite[Problem~59]{Green} for positive summands (\lean{smooth_basis}).
+Putting $X=Y^k$ and $\epsilon=1/k$ covers every target from $2$ to
+$Y^k$ with prime factors below $Y$ for each fixed positive integer $k$
+and all sufficiently large integers $Y$ (\lean{smooth_basis_powers}).
+The question of the optimal smoothness bound, as formulated in
+\href{https://www.erdosproblems.com/334}{Erd\H{o}s Problem~334},
+is separate.
+
+\subsection{Uniform absolute error}\label{sec:uniformjoint}
+
+Define $R(0)=0$. The unit-interval identity above gives
+$0<\rho(x)\le1/x$ for $x\ge1$, since the defining integral gives
+$\rho(t)\le1$ for $t\ge0$. Thus this extension is continuous at zero.
+
+\begin{corollary}\label{cor:uniformjoint}
+The errors in \eqref{eq:joint-lower} and \eqref{eq:joint-upper} tend
+to zero uniformly over
+\[
+ 0\le u\le v\le1,\qquad 0\le a,b\le1 .
+\]
+The first limit has the same uniformity if both inequalities are
+strict, or if one counts $T_N(u,v;a,b)/N$ from Corollary~\ref{cor:smooth}.
+\end{corollary}
+
+\begin{proof}
+Use the four coordinates $x=(1-u,v,a,b)$ on the unit cube. Enlarge the
+domain temporarily by setting $u=\max(0,1-x_1)$ and $v=\min(1,x_2)$.
+Count zero on reversed or empty windows. For $N\ge1$, the normalized
+counts $Q_N(x)$ in \eqref{eq:joint-lower} and in
+Corollary~\ref{cor:smooth} are nonnegative and nondecreasing in
+every coordinate. Each tends pointwise for $a,b>0$ to
+\[
+ Q(x)=\max(0,v-u)R(a)R(b),
+\]
+where we continue $R$ by zero to negative arguments.
+
+Fix $x$ in the cube and $\eta>0$. By continuity, for sufficiently
+small $t>0$, $Q$ varies from its value at $x$ by less than $\eta/3$
+on the closed cube of radius $t$ about $x$. Its opposite corners are
+$x_-=x-t(1,1,1,1)$ and $x_+=x+t(1,1,1,1)$.
+At $x_+$ both exponents are positive. At $x_-$ use the pointwise
+limit if the two exponents are positive, and otherwise use zero as
+a lower bound, which agrees with $Q(x_-)$. Hence for every $y$ in
+the cube of radius $t$ and every sufficiently large $N$,
+\[
+ Q(x_-)-\eta/3\le Q_N(y)\le Q(x_+)+\eta/3 .
+\]
+Each endpoint value of $Q$ differs from $Q(y)$ by less than
+$2\eta/3$. A finite subcover of the unit cube by the open cubes
+gives a common threshold for $N$. This is the compactness argument
+in \lean{UniformJoint.uniform}.
+
+The strict thresholds $N^a,N^b$ give a count between the two already
+treated. For \eqref{eq:joint-upper} use inclusion and exclusion at
+the exponent pairs $(1,1),(a,1),(1,b),(a,b)$. Their errors add in
+absolute value. This proves \lean{joint_uniform}, \lean{own_uniform},
+\lean{strict_uniform} and \lean{upper_uniform}.
+\end{proof}
+
+The error in the number of representations is $o(N)$. When the window
+shrinks or an exponent approaches zero this need not be small compared
+with the main term. In particular, the estimate gives no rate at which
+the exponent in the existence assertion can decrease.
+
+Pouly \cite[Theorem~1.2 and Corollary~8.7]{Pouly} studies the more
+refined count with two specified Liouville signs. Under the three
+marked estimates in his (2.11), summation over signs gives the
+smoothness law for thresholds in $[0,1/4]$ with uniform absolute
+error. His Section~9 discusses the status of those estimates.
+The present argument treats smoothness without prescribing signs and
+uses no marked correlation hypothesis.

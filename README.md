@@ -69,6 +69,17 @@ F_N\longrightarrow(v-u)\rho(1/a)\rho(1/b).
 
 [`FixedSum.joint_law`](results/fixed-sum-dickman/Joint.lean) proves the [prescribed statement](results/fixed-sum-dickman/Law.lean) for $`0\lt a,b\lt1`$. The same file gives `joint_distribution` for all positive exponents and `upper_distribution` for the two strict upper tails. The proof uses a pair of reflected arguments at distance $`jN`$, a [mean square estimate modulo a fixed multiple of the sum](results/fixed-sum-dickman/ProofAP.lean), and a [finite rectangle approximation](results/fixed-sum-dickman/GateApprox.lean). An independent argument gives the [Cesàro and weighted limits](results/fixed-sum-dickman/JointAverage.lean) and a [lower density bound](results/fixed-sum-dickman/AverageTail.lean).
 
+[`FixedSum.erdos_count`](results/fixed-sum-dickman/ErdosCount.lean) gives the ordered count predicted by [Erdős in 1976, p. 272, after (4)](https://publi.math.unideb.hu/load_doi.php?pdoi=10_5486_PMD_1976_23_3_4_15#page=2). For every fixed $`\alpha\gt0`$,
+
+```math
+\#\lbrace 1\le n\lt N:P^+(n(N-n))\lt N^{1/\alpha}\rbrace
+=\bigl(\rho(\alpha)^2+o(1)\bigr)N.
+```
+
+The [uniform theorem](results/fixed-sum-dickman/UniformJoint.lean) gives absolute error $`o(N)`$ simultaneously for all windows and both exponents in $`[0,1]`$. The distribution function at exponent zero is defined by continuity. [Thresholds based on each summand's own size](results/fixed-sum-dickman/SmoothSums.lean) give the same limit.
+
+[Howe, Huffman, Kohlmeyer and Kruer, Theorem 1.1](https://github.com/Ghuffy1/erdos-334/blob/0f66e1d94275854de3a6bee7d109c4d2b5cecb35/paper/erdos334.pdf) proved existence for every fixed positive exponent. The [uniform existence statements](results/fixed-sum-dickman/SmoothBasis.lean) follow here from the count. The optimal smoothness bound in [Erdős Problem 334](https://www.erdosproblems.com/334) remains undetermined.
+
 ### Large prime factors of both summands of a prescribed sum
 
 For each positive integer $`N`$ let $`H_N`$ be the set of integers $`N/3\lt n\lt N/2`$ for which

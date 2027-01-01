@@ -1,6 +1,6 @@
 # 固定和值的联合 Dickman 定律
 
-[English paper](paper.pdf) · [中文论文](paper_zh.pdf) · [双语源码](paper/) · [主定理](Joint.lean) · [题面](Law.lean) · [均值与归约](PrescribedSum.lean) · [核验](check.sh)
+[English paper](paper.pdf) · [中文论文](paper_zh.pdf) · [双语源码](paper/) · [主定理](Joint.lean) · [Erdős 计数](ErdosCount.lean) · [题面](Law.lean) · [均值与归约](PrescribedSum.lean) · [核验](check.sh)
 
 对每个正整数 $`N`$，记 $`P^+(n)`$ 为最大素因子，约定 $`P^+(1)=1`$。固定 $`0\le u\lt v\le1`$ 和 $`a,b\gt0`$，定义
 
@@ -27,6 +27,45 @@ F_N=\frac{1}{N}\#\lbrace n\in\mathbb N : uN\lt n\lt vN,\ P^+(n)\le N^a,\ P^+(N-n
 
 因此每个充分大的正整数 $`N`$ 都有超过 $`N/100`$ 个不同的较小加数满足两端的严格下界。见 `FixedSum.central_778` 和[整数分解](../large-prime-factors/)。`FixedSum.near_one` 还允许两端都用 $`N^{1-\epsilon}`$，其中 $`0\lt\epsilon\le1/2`$ 固定，起点可依赖于它。结论没有给出数值起点。
 
+## Erdős 在 1976 年预期的计数
+
+[Erdős 原文第 272 页式 (4) 后](https://publi.math.unideb.hu/load_doi.php?pdoi=10_5486_PMD_1976_23_3_4_15#page=2)在询问存在性后，给出了等指数情形的计数预期。式 (2) 中的 $`c_\alpha`$ 是一维 Dickman 密度 $`\rho(\alpha)`$。[`FixedSum.erdos_count`](ErdosCount.lean) 对任意固定 $`\alpha\gt0`$ 证明
+
+```math
+\#\lbrace 1\le n\lt N:P^+(n(N-n))\lt N^{1/\alpha}\rbrace
+=\bigl(\rho(\alpha)^2+o(1)\bigr)N .
+```
+
+按第一个正加数计数，顺序不同的两种表示分别计算。[`erdosCount_eq`](ErdosCount.lean) 将乘积的最大素因子与两端严格幂次条件等同。即使阈值恰为整数，等号也不计入。
+
+### 同时改变窗口和两个阈值
+
+令 $`R(t)=\rho(1/t)`$ 对 $`t\gt0`$ 成立，并以连续性定义 $`R(0)=0`$。对所有 $`0\le u\le v\le1`$、$`0\le a,b\le1`$，下表中计数与主项的差都是一致的 $`o(N)`$。四个参数可以随 $`N`$ 变化。
+
+| 在 $`uN\lt n\lt vN`$ 中计数，令 $`m=N-n`$ | 主项 | Lean 声明 |
+|---|---|---|
+| $`P^+(n)\le N^a,\ P^+(m)\le N^b`$ | $`N(v-u)R(a)R(b)`$ | [`joint_uniform`](UniformJoint.lean) |
+| $`P^+(n)\lt N^a,\ P^+(m)\lt N^b`$ | $`N(v-u)R(a)R(b)`$ | [`strict_uniform`](ErdosCount.lean) |
+| $`P^+(n)\lt n^a,\ P^+(m)\lt m^b`$ | $`N(v-u)R(a)R(b)`$ | [`own_uniform`](UniformJoint.lean) |
+| $`P^+(n)\gt N^a,\ P^+(m)\gt N^b`$ | $`N(v-u)(1-R(a))(1-R(b))`$ | [`upper_uniform`](UniformJoint.lean) |
+
+在坐标 $`(1-u,v,a,b)`$ 下，前三个计数对每一维都单调不减。[一致性证明](paper/smooth_zh.tex)在小立方体的两个对角顶点应用逐点结论，再取有限子覆盖。上尾由容斥得到。误差以 $`N`$ 为尺度。当主项很小时，这个估计不保证相对误差趋于零。
+
+### 两个光滑数之和
+
+对每个固定的 $`\epsilon\gt0`$，[`central_smooth_count`](SmoothSums.lean) 给出
+
+```math
+\begin{aligned}
+T_N&=\#\lbrace N/3\lt n\lt N/2:P^+(n)\lt n^\epsilon,\ P^+(N-n)\lt(N-n)^\epsilon\rbrace,\\
+T_N/N&\longrightarrow \rho(1/\epsilon)^2/6\gt0 .
+\end{aligned}
+```
+
+[`central_smooth_sums`](SmoothSums.lean) 直接给出两个加数和严格端点。[`smooth_basis`](SmoothBasis.lean) 证明 [Green 第 59 题](https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#page=29) 的正加数表述。对充分大的 $`X`$，每个 $`2\le N\le X`$ 都有正整数分解 $`N=n+m`$，使 $`nm`$ 的每个素因子都小于 $`X^\epsilon`$。[`smooth_basis_powers`](SmoothBasis.lean) 给出 [Erdős 1982 年第 55 页第 4 题](https://combinatorica.hu/~p_erdos/1982-32.pdf#page=6) 的幂次表述。
+
+[Howe、Huffman、Kohlmeyer 与 Kruer 定理 1.1](https://github.com/Ghuffy1/erdos-334/blob/0f66e1d94275854de3a6bee7d109c4d2b5cecb35/paper/erdos334.pdf)已经证明固定幂次下的存在性。这里给出无权计数、任意固定窗口中的正密度和一致绝对误差。[Pouly 推论 8.7](https://doi.org/10.5281/zenodo.24578924) 在额外的带标记估计下，还指定两个 Liouville 符号，两个指数均在 $`[0,1/4]`$ 内。本文不规定符号。[Erdős 第 334 题](https://www.erdosproblems.com/334)询问最佳光滑界，这一最优量级仍未确定。
+
 ## 为什么能逐个处理和值
 
 取同一行的两个位置 $`dm,em`$，令 $`d-e=jc\gt0`$，且 $`c`$ 整除两个互补加数。给定阈值后，所选系数的素因子最终都在阈值以下。于是对互补加数乘除这些系数，光滑性不变，且
@@ -50,7 +89,7 @@ F_N=\frac{1}{N}\#\lbrace n\in\mathbb N : uN\lt n\lt vN,\ P^+(n)\le N^a,\ P^+(N-n
 
 ## 一条独立的平均证明
 
-对所有正整数取平均时，每一项保留自己的窗口和幂阈值。先固定第一个加数，第二个加数就遍历一个整数区间。由一维光滑数定律可以独立推出
+[联合均值和下密度的独立证明](https://github.com/Proton1917/neutron-math/tree/b5fb54553bb266f8617170e91b31a8cc3547004b/results/fixed-sum-dickman)只使用一维光滑数定律和平均方法。对所有正整数取平均时，每一项保留自己的窗口和幂阈值。先固定第一个加数，第二个加数就遍历一个整数区间。由一维光滑数定律可以独立推出
 
 ```math
 \lim_{X\to\infty}\frac1X\sum_{N=1}^{X}F_N=c,\qquad
@@ -158,7 +197,7 @@ lake exe cache get
 ./check.sh
 ```
 
-已有编译缓存时可以省略第一行。[核验脚本](check.sh) 构建 `Joint` 及全部导入。[Goal.lean](Goal.lean) 直接在整数窗口上检查任意正指数的极限，同时核对 `FixedSum.joint_law` 的类型及公理。[Audit.lean](Audit.lean) 逐声明检查本项目及所导入的 `DickmanModel`、`PrimeEstimates`、`OAI`、`PEqualNP` 模块，公理只允许 `propext`、`Classical.choice` 和 `Quot.sound`。随后运行[换元样例](checks/reflection.py)，最后用 `leanchecker --fresh -v Joint` 从新环境重放入口及其导入。上游适配库可能给出弃用提示和模块制式警告。
+已有编译缓存时可以省略第一行。[核验脚本](check.sh) 构建 `ErdosCount` 及全部导入，其中包括 `Joint`、`SmoothSums`、`SmoothBasis` 和 `UniformJoint`。[Goal.lean](Goal.lean) 直接在整数窗口上检查任意正指数的极限、乘积最大素因子的严格计数、中央光滑数和统一存在性，同时核对 `FixedSum.joint_law` 的类型及公理。[Audit.lean](Audit.lean) 逐声明检查本项目及所导入的 `DickmanModel`、`PrimeEstimates`、`OAI`、`PEqualNP` 模块，公理只允许 `propext`、`Classical.choice` 和 `Quot.sound`。随后运行[换元样例](checks/reflection.py)，最后用 `leanchecker --fresh -v ErdosCount` 从新环境重放入口及其导入。上游适配库可能给出弃用提示和模块制式警告。
 
 `./check.sh --lemmas` 保留同样的题面和公理检查，改为用 [replay.py](checks/replay.py) 分别重放本项目的模块。可用 `REPLAY_JOBS=1` 串行运行，或用 `FRESH=1` 强制全依赖重放。
 
