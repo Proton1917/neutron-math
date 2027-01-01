@@ -1,0 +1,12 @@
+name = "PrescribedSum"
+version = "1.0.0"
+defaultTargets = ["PrescribedSum"]
+
+[[lean_lib]]
+name = "PrescribedSum"
+roots = ["PrescribedSum", "Reflected", "Law", "BadPrimes", "Equivalence", "Tails", "Reduction", "Amplification", "Blocks", "Moments", "CRT", "Projection", "Kernel", "Bridge", "Sites", "Transfer", "HitCounts", "Fourth", "GcdLog", "Orthogonality", "PrimeMoment", "SmallGroups", "Adaptive", "Principal", "Sampling", "DivisorWeights", "Spectrum", "APCriterion", "LocalGraph", "Channel", "EulerHalf", "EulerBand", "Mass", "TruncatedModel", "TwinCore", "TwinLoss", "Twin", "Splitting", "SplitMoments", "IndependentEstimates", "HitTail", "PrimeWindow", "ShortCofactors", "PrincipalMean", "Mertens", "DickmanHalf", "LongFourth", "ShortEnergy", "PrimitiveFourth", "Variation", "Periodized", "IntervalMoment", "UniformVariation", "Conductor", "ConductorMass", "AllCharacters", "HalfLimit", "DivisorSeries", "Tent", "AbelIdentity", "AbelMoment", "SequenceNorm", "TaperTransfer", "TaperProduct", "HalfWindow", "Buchstab", "DickmanStep", "UniformLaw", "UniformMertens", "PrimeQuadrature", "CofactorStep", "UniformStep", "DickmanUniform", "GeneralWindow", "DiagonalAverage", "Freeze", "Cesaro", "JointAverage", "SlowDecrease", "ThresholdVariation", "AverageTail", "FixedThreshold"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"

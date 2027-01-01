@@ -11,6 +11,7 @@ Each directory in [results/](results/) contains one result or a closely related 
 | [The excess of a sieve discrepancy at primorials](results/ross-comparison/) | [PDF](results/ross-comparison/paper.pdf) · [TeX](results/ross-comparison/paper/) | Unconditional | [Full](results/ross-comparison/Ross.lean) |
 | [Chen representations in every admissible residue class](results/chen-progressions/) | [PDF](results/chen-progressions/paper.pdf) · [TeX](results/chen-progressions/paper/) | Unconditional, uses ERH | [Partial](results/chen-progressions/Chen.lean) |
 | [Large prime factors on both sides of a prescribed sum](results/large-prime-factors/) | [PDF](results/large-prime-factors/paper.pdf) · [TeX](results/large-prime-factors/paper/) | Unconditional, uses the Assing–Blomer–Li estimate | [Partial](results/large-prime-factors/LargeFactors.lean) |
+| [A joint Dickman law in Cesàro mean and a lower density bound](results/fixed-sum-dickman/) | [PDF](results/fixed-sum-dickman/paper.pdf) · [TeX](results/fixed-sum-dickman/paper/) | Unconditional for the mean and density bound | [Mean](results/fixed-sum-dickman/JointAverage.lean) · [Density](results/fixed-sum-dickman/AverageTail.lean) |
 | [Goldbach numbers and their multiplicities in short intervals](results/goldbach-intervals/) | [PDF](results/goldbach-intervals/paper.pdf) · [TeX](results/goldbach-intervals/paper/) | Unconditional, uses ERH | [Partial](results/goldbach-intervals/Intervals.lean) |
 
 ERH refers to the [extended Riemann hypothesis for Dedekind zeta functions, proved in OpenAI’s family 384](https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis). The relevant papers cite its consequences for the Riemann zeta function and Dirichlet $`L`$-functions. The [MIT verification record](https://math.mit.edu/~drew/erh/) covers the upstream theorems. The Lean projects here use their own pinned environments.
@@ -62,6 +63,16 @@ where $`P^+`$ denotes the largest prime factor. Each side on its own qualifies a
 
 [`LargeFactors.central_splits`](results/large-prime-factors/LargeFactors.lean) takes moment, separation and integral estimates as inputs. Lean checks all 20,301 pairs of interpolation vertices. The [numerical certificate](results/large-prime-factors/checks/certificate.py) bounds the integrals using integer and rational arithmetic.
 
+### A joint Dickman law in Cesàro mean and a lower density bound
+
+Fix $`0\le u\lt v\le 1`$ and $`a,b\gt0`$. For each positive integer $`N`$, let $`F_N`$ be the number of integers $`uN\lt n\lt vN`$ with $`P^+(n)\le N^a`$ and $`P^+(N-n)\le N^b`$, divided by $`N`$. With $`\rho`$ denoting the Dickman function, [`FixedSum.Average.joint_cesaro`](results/fixed-sum-dickman/JointAverage.lean) proves
+
+```math
+\lim_{X\to\infty}\frac1X\sum_{N=1}^X F_N=(v-u)\rho(1/a)\rho(1/b).
+```
+
+For every sufficiently large $`X`$, more than $`3X/200`$ positive integers $`N\le X`$ have more than $`N/100`$ positions $`N/3\lt n\lt N/2`$ at which both largest prime factors exceed $`N^{0.778}`$. [`FixedSum.Average.central_778_density`](results/fixed-sum-dickman/AverageTail.lean) counts odd and even sums together. The pointwise joint limit remains open. [`FixedSum.Average.joint_iff_noDrop`](results/fixed-sum-dickman/FixedThreshold.lean) gives an equivalent one-sided condition with the thresholds held fixed.
+
 ### Goldbach numbers and their multiplicities in short intervals
 
 For every sufficiently large real $`x`$, write $`L=\log x`$. Each interval below contains more than $`10^{-69}L^2`$ distinct even integers $`M`$, each with at least $`10^{-34}x/L^2`$ representations $`M=p+q`$ by primes subject to the indicated inequalities.
@@ -83,7 +94,7 @@ lake exe cache get
 ./check.sh
 ~~~
 
-Use the same commands in the other result directories. The large-prime-factor calculation also requires NumPy. Skip the cache command if the pinned dependencies are already built. Each check compiles the library, inspects theorem statements and axiom dependencies, runs the accompanying computation and replays the imported modules in a fresh Lean kernel environment.
+For the [joint Dickman mean](results/fixed-sum-dickman/), run `./check.sh --lemmas` to verify the proved results. The default `./check.sh` also tests the open pointwise conjecture and currently exits with status 3. The other directories use the commands above. The large-prime-factor calculation also requires NumPy. Skip the cache command if the pinned dependencies are already built. Each check compiles the library, inspects theorem statements and axiom dependencies, runs the accompanying computation and replays the imported modules in a fresh Lean kernel environment.
 
 To rebuild a paper, run `./paper/build.sh` from the result directory with XeLaTeX, Chinese fonts and ReportLab installed. The paper build is independent of the Lean check.
 

@@ -1,0 +1,82 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{neutron}[2026/12/31 Analytic number theory]
+\RequirePackage{amsmath,amssymb,amsthm,mathtools}
+\RequirePackage{booktabs,array,enumitem,graphicx}
+\RequirePackage{xcolor}
+\RequirePackage[a4paper,left=26mm,right=26mm,top=25mm,bottom=25mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\RequirePackage{fancyhdr}
+\RequirePackage{hyperref}
+\RequirePackage{xurl}
+\IfFontExistsTF{Noto Serif CJK SC}{\setCJKmainfont{Noto Serif CJK SC}}{%
+  \IfFontExistsTF{Songti SC}{\setCJKmainfont{Songti SC}}{\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]}}
+\IfFontExistsTF{Noto Sans CJK SC}{\setCJKsansfont{Noto Sans CJK SC}}{%
+  \IfFontExistsTF{Heiti SC}{\setCJKsansfont{Heiti SC}}{\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]}}
+\IfFontExistsTF{Noto Sans CJK SC}{\setCJKmonofont{Noto Sans CJK SC}}{%
+  \IfFontExistsTF{Heiti SC}{\setCJKmonofont{Heiti SC}}{\setCJKmonofont{FandolHei-Regular.otf}}}
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf,ItalicFont=texgyreheros-italic.otf,BoldItalicFont=texgyreheros-bolditalic.otf]
+\definecolor{ink}{HTML}{152A36}
+\definecolor{accent}{HTML}{086763}
+\definecolor{subtle}{HTML}{435968}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,pdfauthor={Neutron},bookmarksnumbered=true}
+\urlstyle{same}
+\ctexset{
+  section={format=\Large\sffamily\bfseries\color{ink}\raggedright,name={,},number=\arabic{section},aftername=\quad,beforeskip=3.2ex plus 1ex minus .4ex,afterskip=1.25ex},
+  subsection={format=\large\sffamily\bfseries\color{accent}\raggedright,beforeskip=2.5ex plus .5ex,afterskip=.9ex},
+  subsubsection={format=\normalsize\sffamily\bfseries\color{ink}\raggedright}
+}
+\newtheoremstyle{mathtext}{8pt}{8pt}{\normalfont}{}{\sffamily\bfseries\color{accent}}{.}{.65em}{}
+\theoremstyle{mathtext}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\renewcommand{\proofname}{\normalfont\sffamily 证明}
+\renewcommand{\refname}{参考文献}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\setlist{nosep,leftmargin=2em,topsep=.4em}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{2pt plus .5pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.13}
+\linespread{1.08}
+\raggedbottom
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=5000
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{subtle}Neutron\quad / \quad Analytic Number Theory}
+\fancyhead[R]{\footnotesize\sffamily\color{subtle}\paperhead}
+\fancyfoot[C]{\small\sffamily\color{subtle}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\fancypagestyle{opening}{\fancyhf{}\fancyfoot[C]{\small\sffamily\color{subtle}\thepage}\renewcommand{\headrulewidth}{0pt}}
+\newcommand{\paperhead}{}
+\newcommand{\articletitle}[5]{%
+  \renewcommand{\paperhead}{#3}
+  \hypersetup{pdftitle={#1},pdfsubject={#2}}
+  \thispagestyle{opening}
+  \noindent{\color{accent}\rule{\linewidth}{1.2pt}}\par
+  \vspace{.3em}
+  \noindent{\small\sffamily\bfseries\color{accent}NEUTRON\quad{\color{subtle}/}\quad Lean 4.36.0\hfill ANALYTIC NUMBER THEORY}\par
+  \vspace{1.4em}
+  \begingroup\raggedright
+  {\color{ink}\sffamily\bfseries\fontsize{21pt}{28pt}\selectfont #1\par}
+  \vspace{.4em}
+  {\color{subtle}\large #2\par}
+  \endgroup
+  \vspace{1.1em}
+  \noindent{\sffamily\bfseries\color{accent}摘要}\quad #4\par
+  \vspace{.35em}
+  \begingroup\small\noindent{\sffamily\bfseries\color{accent}Abstract}\quad #5\par\endgroup
+  \vspace{.2em}
+  \noindent{\color{accent}\rule{\linewidth}{.45pt}}\par
+}
+\newcommand{\resultfigure}[2]{\begin{figure}[htbp]\centering
+  \includegraphics[width=.96\linewidth]{figure.pdf}
+  \caption{#1}\label{#2}\end{figure}}
