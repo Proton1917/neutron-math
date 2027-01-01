@@ -9,12 +9,16 @@
 \newcommand{\lpD}{\mathcal D}
 \newcommand{\lpT}{\mathcal T}
 
-\section{问题与主定理}\label{sec:lpf-road}
+\input{joint}
 
-对整数 $w\ge2$，记 $P^+(w)$ 为它的最大素因子。本文研究一个偶数的两项分解，
-要求两个加数都位于中央区间，并且它们的最大素因子同时超过给定的幂次。
+\section{独立的矩方法}\label{sec:lpf-moments}
 
-\begin{theorem}\label{thm:lpf-main}
+只要求正比例下界时，可以绕开联合分布，转而估计一个对数权的混合矩。
+这条证明用到 Assing、Blomer 和 Li 的谱估计 \cite[定理 2.3]{lp-abl}。
+下述定理的数值较小，但它说明只凭单端的若干矩以及一类较短的同余和，
+已经足以保证两个加数的大素因子同时出现。
+
+\begin{theorem}\label{thm:lpf-moment}
 对每个充分大的偶数 $N$，有
 \[
  \#\left\{ n\in\mathbb Z:\ \frac N3<n<\frac N2,\quad
@@ -27,34 +31,10 @@
 其中 $p,q$ 为大于 $N^{389/500}$ 的素数，$a,b$ 为小于 $N^{111/500}$ 的正整数。
 \end{theorem}
 
-这里只按较小加数 $n$ 计数。余因子 $a,b$ 可以等于一，也可以大于一。
-我们不要求它们互素或平方自由。第二个表述里余因子的上界由 $ap,bq<N$ 直接得到。
-
-\subsection{直接数倍数能走多远}
-
-固定偶数 $N$，记 $L=\log N$，把
-\[
- \mathcal I_N=\{n\in\mathbb Z:N/3<n<N/2\},\qquad m=N-n
-\]
-排成两列，每一行的和都是 $N$。在这些行上取等概率平均，用 $\lpP$ 和 $\lpE$ 表示概率与期望。
-每一列单独看，都是长 $N/6$ 的开区间内的整数。记其中一端为 $w$，对端为 $w^*=N-w$。
-全文的渐近估计均让 $N$ 沿全体偶数趋于无穷，始终对一个给定的 $N$ 数行。
-
-对固定的 $1/2\le\theta<1$，记 $E_w(\theta)$ 为 $w$ 有素因子超过 $N^\theta$ 的事件。
-这样的素因子至多有一枚。逐个素数数倍数，用素数倒数的 Mertens 公式 \cite{lp-mertens} 和
-$\pi(N)\ll N/\log N$，得到
-\begin{equation}\label{eq:lpf-marginal}
- \lpP(E_w(\theta))
- =\sum_{N^\theta<p\le N}\left(\frac1p+O\!\left(\frac1N\right)\right)
- =-\log\theta+o(1).
-\end{equation}
-因此，不问两列的对应关系就有
-\[
- \lpP(E_n(\theta)\cap E_m(\theta))\ge-2\log\theta-1+o(1).
-\]
-右端在 $\theta<e^{-1/2}=0.60653\ldots$ 时给出正比例。
-在 $\theta=0.778$ 时，每列合格的行约占四分之一。若任意重排其中一列，完全可以让两列的合格位置错开。
-真正能阻止这种错开的，是同一行中 $w$ 与 $N-w$ 的算术关系。
+本节至第~\ref{sec:lpf-finish} 节固定偶数 $N$ 并令 $L=\log N$。
+记 $m=N-n$，其中 $n$ 等概率取遍 $\mathcal I_N$。
+两列中的任一项记作 $w$，对端记作 $w^*=N-w$。$\lpP$ 和 $\lpE$
+分别为这一行分布的概率与期望。除特别注明外，本证明中的极限均沿偶数取得。
 
 \subsection{给大素数加一个对数权}
 
@@ -67,7 +47,7 @@ $\pi(N)\ll N/\log N$，得到
  s=1-\frac{\log p}{L},\qquad U=1-s,\qquad
  A=U\lpone_{s<c},\qquad M=U-A .
 \end{equation}
-没有这样的 $p$ 时三个权都为零。下标 $n,m$ 表示所在的一列。本文的中间目标是
+没有这样的 $p$ 时三个权都为零。下标 $n,m$ 表示所在的一列。本证明的中间目标是
 \begin{equation}\label{eq:lpf-goal}
  J:=\lpE[A_nA_m]>\frac{1204}{10^7}.
 \end{equation}
@@ -83,7 +63,7 @@ $\pi(N)\ll N/\log N$，得到
 \]
 决定了后面短除数和的系数。
 
-\subsection{本文要利用的额外信息}
+\subsection{余因子的作用}
 
 设能从一端构造一个权 $C$，满足 $\lpE C=c+o(1)$，且在同对端某些函数 $G$ 相乘取平均时，可以把 $C$ 换成 $c$。
 写 $R=A-C$。如果 $A$ 和 $C$ 都可作这里的 $G$，则
@@ -92,7 +72,7 @@ $\pi(N)\ll N/\log N$，得到
 \]
 于是，减去这种 $C$ 可以改变单端的二阶矩，同时保留要考察的相关。
 例如，若 $\lpE R_w^2\le V+o(1)$，则 Cauchy 不等式给 $J\ge c^2-V+o(1)$。
-本文先用指数和小于 $1/2$ 的素因子组构造短除数和，再加入乘积超过平方根的两枚素因子。
+我们先用指数和小于 $1/2$ 的素因子组构造短除数和，再加入乘积超过平方根的两枚素因子。
 将这两种权的方差估计代入 Cauchy 下界，所得数值仍不足以证明 \eqref{eq:lpf-goal}。
 
 进一步的做法是记录 $R$ 在实际余因子上能取哪些值。
@@ -537,14 +517,15 @@ $(C,D,N_{\rm th},R_{\rm th},S_{\rm th})=(C_0,D_0',Y,Z,1)$ 的结论。
 困难在于 $H$ 自己所用的标记可以同已固定的那一组重合，也可以另取。
 对子集作差分可以处理重合，下一条平移公式处理另取的标记。
 
-固定 $0.49<B<1/2$。对实多项式 $g$ 和标记集 $T$ 设
+固定 $0.49<B<1/2$。令 $g$ 为实多项式，或由 $\lambda\ge0$ 的指数函数 $e^{\lambda t}$ 组成的有限实线性组合。
+对标记集 $T$ 设
 \begin{align}
  \Delta_T g(x)&=\sum_{S\subseteq T}(-1)^{|T|-|S|}g(x+t_S),\notag\\
  F_g(T)&=\Delta_T g(0)-(B-t_T)\Delta_T g'(0),\qquad H_g=P_{F_g}.
  \label{eq:lpf-difference}
 \end{align}
 写 $d\mu$ 表示在 \eqref{eq:lpf-mu} 中撤去 $\epsilon$ 后的无序积分。
-以下涉及 $d\mu$ 的差分公式只对多项式使用。
+两类函数都满足以下平移公式。
 
 \begin{lemma}[平移与截断]\label{lem:lpf-translation}
 若 $b\ge0$ 且 $[x,x+b]\subseteq[0,1/2]$，则
@@ -560,14 +541,16 @@ $(C,D,N_{\rm th},R_{\rm th},S_{\rm th})=(C_0,D_0',Y,Z,1)$ 的结论。
 
 \begin{proof}[\normalfont 证明]
 $|T|=j$ 时，差分可写成 $g^{(j)}$ 在边长为各个 $u_i$ 的长方体上的积分。
-所以 $j>\deg g$ 时它为零，其余情形有
+对多项式，$j>\deg g$ 时差分为零。两类函数均有
 \[
  |\Delta_T g(x)|\le \|g^{(j)}\|_\infty\prod_i u_i .
 \]
 这恰好抵消了测度在零处的奇性。两个差分相乘时，共用标记还多出一个因子 $u_i$。
-因此本节一、二阶矩中涉及差分的积分只有有限层，且绝对可积，允许撤去 $\epsilon$ 和交换次序。
+对固定的指数函数和，导数的范数至多为 $C M^j$，其中 $C,M$ 固定。
+无序测度中的 $1/j!$ 因子保证每组标记的积分绝对收敛，允许撤去 $\epsilon$ 和交换次序。
 
-在 $x$ 处展开 Taylor 多项式。交替求和后，留下来的每个变量的次数 $k_i$ 都至少为一。
+在 $x$ 处展开 $g$ 的 Taylor 级数。对单个指数函数，保留下来的项系数均非负，
+一般情形由线性性得到。交替求和后，留下来的每个变量的次数 $k_i$ 都至少为一。
 若 $k=\sum k_i$，逐次作一维积分得到
 \[
  \int_{\substack{u_i>0\\\sum u_i\le b}}\prod_i u_i^{k_i-1}du_i
@@ -608,11 +591,96 @@ $\int_{t_T}^{1/2}\lpone_{s<c}\,ds=f_0(t_T)$。
 故在 \eqref{eq:lpf-inner} 中分别用 $l=g$ 和 $l=f_0$ 即可。
 
 
+\subsection{实际整数行上的一致公式}\label{sec:lpf-integer-projection}
+
+取指数函数作基，可以在实际整数上直接证明投影公式。这里说明细节，特别是指定若干枚标记后，
+怎样控制余下除数接近上限时的取整误差。
+
+令 $\mathcal P$ 为满足 $r\nmid N$ 和 $\epsilon<u_r\le1/2$ 的素数集。
+对 $T\subseteq\mathcal P$ 记 $d_T=\prod_{r\in T}r$。
+固定 $\lambda\ge0$，对 $g(t)=e^{\lambda t}$ 有
+\[
+ D_\lambda(T):=\Delta_Tg(0)=\prod_{r\in T}(e^{\lambda u_r}-1)\ge0,
+ \qquad F_g(T)=(1-\lambda(B-t_T))D_\lambda(T).
+\]
+记
+\[
+ W_\lambda(b)=\sum_{\substack{T\subseteq\mathcal P\\t_T\le b}}
+                 \frac{D_\lambda(T)}{d_T}.
+\]
+依次令 $N\to\infty$、$\epsilon\downarrow0$，则
+$W_\lambda(b)\to e^{\lambda b}$ 对 $0\le b\le1/2$ 一致成立。
+
+事实上，令 $T(m)=\{r\in\mathcal P:r\mid m\}$，取 $X=\lfloor N^b\rfloor$。
+展开 $T(m)$ 上的乘积，用 $\lfloor X/d_T\rfloor\le X/d_T$ 得
+\[
+ W_\lambda(b)\ge \frac1X\sum_{m\le X}\exp(\lambda t_{T(m)}).
+\]
+取 $0<\eta<b$ 和 $\epsilon<b-\eta$，仅用
+$\epsilon<u_r\le b-\eta$ 中的素数就有
+$X^{-1}\sum_{m\le X}t_{T(m)}\ge b-\eta-\epsilon+o(1)$。
+这是逐个素数数倍数后对带权 $u_r$ 的倒数和使用 Mertens 公式的结果。
+如引理~\ref{lem:lpf-one} 所示，排除整除 $N$ 的素数只损失 $o(1)$。
+在 $b$ 处用指数函数的切线下估，最后令 $\eta$ 趋于零，即得下界。
+上估时取 $X=\lfloor N^{b+\eta}\rfloor$，同样展开后用
+$\lfloor X/d_T\rfloor\ge X/d_T-1$ 得
+\[
+ (1-N^b/X)W_\lambda(b)\le \frac1X\sum_{m\le X}\exp(\lambda t_{T(m)})
+ \le e^{\lambda(b+\eta)}.
+\]
+在 $b=0$ 处原和与极限都等于一。利用 $W_\lambda$ 的单调性和极限函数的连续性，
+在有限分割的端点上比较，即得一致性。
+
+对于 $0\le b\le A_0\le1/2$，分部求和遂给出一致公式
+\begin{align}
+ \sum_{\substack{T\subseteq\mathcal P\\t_T\le b}}
+ \frac{(1-\lambda(A_0-t_T))D_\lambda(T)}{d_T}
+ &= (1-\lambda(A_0-b))W_\lambda(b)
+       -\lambda\int_0^b W_\lambda(v)\,dv\notag\\
+ &=1-\lambda(A_0-b)e^{\lambda b}+o(1).
+ \label{eq:lpf-exp-shift}
+\end{align}
+这就得到计入零处原子的截断平移公式。
+
+固定任意整数 $1\le d\le N$，记 $\mathcal R_d=T(d)$，
+$\tau=1-(\log d)/L$，$b_S=\min(B-t_S,\tau)$。
+当 $g$ 为上述指数函数的有限线性组合时，有
+\begin{align}
+ d\,\lpE[\lpone_{d\mid w}H_g(w)]
+  ={}&\sum_{\substack{S\subseteq\mathcal R_d\\t_S\le B}}
+   \big\{\Delta_Sg(0)-(B-t_S-b_S)\Delta_Sg'(b_S)\big\}\notag\\
+  &+O_g(d/N)+o(1).
+ \label{eq:lpf-fixed-d}
+\end{align}
+在同一逐次极限下，末项对 $d$ 一致。只需证明一个指数函数的情形。
+把 $H_g$ 中的除数拆成它与 $\mathcal R_d$ 的交集 $S$ 和余下的标记 $Y$。
+合并的整除条件是 $d\,d_Y\mid w$，从而必须有 $t_Y\le b_S$。
+每个 $Y$ 的整除概率乘以 $d$ 后为 $1/d_Y+O(d/N)$。
+对所有 $0\le b\le1/2$，满足 $t_Y\le b$ 的集合数一致地为
+$1+O_\epsilon(N^b/L)$，其中一计空集。
+若集合非空，抽去一枚素数，按余下的积 $d'$ 求和。
+当 $N^b/d'\ge N^\epsilon$ 时，抽去的素数有 $O_\epsilon(N^b/(Ld'))$ 种选择。
+固定 $\epsilon$ 后，余下各积的倒数和有界。
+因 $dN^{b_S}\le N$，总取整误差有 \eqref{eq:lpf-fixed-d} 中的形式。
+在倒数和中可以撤去 $Y$ 同 $\mathcal R_d$ 不交的限制。
+抽去一枚共有素数后按至多 $1/\epsilon$ 种选择求和，损失为 $O_{\epsilon,\lambda}(N^{-\epsilon})$。
+取 $A_0=B-t_S$ 应用 \eqref{eq:lpf-exp-shift}，再用
+$\sum_{S\subseteq\mathcal R_d}D_\lambda(S)=e^{\lambda t_{\mathcal R_d}}\le e^\lambda$，
+即得 \eqref{eq:lpf-fixed-d}。
+
+当 $d=d_T$ 且 $t_T\le B$，\eqref{eq:lpf-fixed-d} 中的和为 $g(t_T)$。
+乘以 $F_g(T)/d_T$ 求和，由 \eqref{eq:lpf-inner} 即得二阶矩。
+对 $W_\lambda$ 的估计保证 $|F_g|$ 的倒数加权和有界。
+当 $d=p>N^{1-c}$ 时，该和为 $g(0)-(B-s)g'(s)$，在 $0<s<c$ 上积分即得
+$\lpE[A H_g]$。此时 $O_g(d/N)$ 项合计为 $O_g(\pi(N)/N)$。
+对指数有固定正下界的两枚或三枚标记，将相同的乘积计数用到 $b\le1$，
+总取整误差仍为 $o(1)$。因此下文各个平均都可使用 \eqref{eq:lpf-fixed-d}。
+
 \subsection{先看不加双枚权的情形}
 
 为了先看清第一种权的作用，本小节暂取任意固定 $0<c<1/2$，并随之取 $D=1/2-c$。
-取 $g$ 逼近 $f_0$，保持 $g(0)=c$，使 $g'$ 一致有界且在 $c$ 外逐点收敛到 $f_0'$。
-先固定 $B>c$ 和 $g$，依次令 $N\to\infty$、$\epsilon\downarrow0$，再取多项式极限，
+取有限指数函数和 $g$ 逼近 $f_0$，保持 $g(0)=c$，使 $g'$ 一致有界且在 $c$ 外逐点收敛到 $f_0'$。
+先固定 $B>c$ 和 $g$，依次令 $N\to\infty$、$\epsilon\downarrow0$，再取逼近极限，
 最后令 $B\uparrow1/2$。由 \eqref{eq:lpf-inner} 得
 \[
  \lpE H_g^2=\lpE[A H_g]+o(1)=c^2+\int_0^c(1/2-b)\,db+o(1)
@@ -704,21 +772,33 @@ $2a\min(c,u)-a^2$ 在 $a=\min(c,u)$ 时最大。
 这个相关只在短除数同一对标记的指数和可能超过一时出现，故可以单独调整 $g$ 在靠近 $1/2$ 的部分。
 这就是在 $f_0$ 上加入 $-h$ 的理由。
 
-取多项式 $g$ 逼近 $f$，使 $g(0)=c$，$|g'|\le2$ 于 $[0,1/2]$，
-且 $g'$ 在 $c$ 外逐点收敛到 $f'$。
-具体可将 $f'$ 在 $c$ 两侧的窄带内线性接起，用 Weierstrass 逼近定理一致逼近这个连续函数，再从零积分。
-由此 $g\to f$ 一致。记
+以下给出逼近函数和截断水平的具体取法。对 $k\ge0$ 置
+\begin{align*}
+ B_k&=\tfrac12-\frac{1}{1000(k+1)},\\
+ h_k(t)&=10(t-0.4)_+-\min\{1,(k+1)(c-t)_+\}.
+\end{align*}
+由 Weierstrass 逼近定理，取实多项式 $P_k$ 在 $[1,e^{1/2}]$ 上一致逼近
+$h_k(\log y)/y$，误差小于 $e^{-1/2}/(k+1)$。置
+\[
+ q_k(t)=e^t P_k(e^t),\qquad
+ g_k(t)=c+\int_0^t q_k(v)\,dv .
+\]
+这两个函数都是 $e^{\lambda t}$ 的有限实线性组合，其中 $\lambda\ge0$，$g_k$ 允许常数项。
+在 $[0,1/2]$ 上有 $|q_k|\le2$，且 $q_k(t)$ 逐点趋于
+$10(t-0.4)_+-\lpone_{t<c}$，即在拐点 $c$ 处把极限斜率取为零。
+有界收敛给出 $g_k\to f$ 一致。去掉 $10(t-0.4)_+$ 项即得对 $f_0$ 的逼近。
+取 $B=B_k$、$g=g_k$，记
 \begin{equation}\label{eq:lpf-residual}
  H=H_g,\qquad C=H+Q,\qquad R=A-C .
 \end{equation}
 从这里起，$o(1)$ 统一按照
 \[
  N\longrightarrow\infty,\qquad \epsilon\downarrow0,\qquad
- g\longrightarrow f,\qquad B\uparrow1/2
+ k\longrightarrow\infty\quad (g_k\longrightarrow f,\ B_k\uparrow1/2)
 \]
 的次序理解，即误差绝对值的逐次上极限为零。
 在单边界中，只须违反该界的正部满足此约定。
-特别地，命题~\ref{prop:lpf-split} 的极限先于多项式次数增加。
+特别地，命题~\ref{prop:lpf-split} 的极限先于增加 $k$。
 
 \begin{proposition}\label{prop:lpf-var}
 有 $\lpE R=o(1)$ 和 $\lpE R^2=cD-\Delta+o(1)$，其中
@@ -1163,7 +1243,7 @@ $\beta_s$ 有界，使补回小于 $\epsilon$ 的积分仍只损失 $O(\epsilon)
 
 短除数同这三枚的交集只能是空集或一个单点。
 当 $B>0.492$ 时，无论取哪个交集，\eqref{eq:lpf-extra} 都可取 $b=\tau$。
-在这个积分中先令 $g\to f$，再令 $B\uparrow1/2$。
+在这个积分中令 $k\to\infty$，于是 $g_k\to f$ 且 $B_k\uparrow1/2$。
 由 $\tau<c<u_i+\tau$，有 $f'(\tau)=-1$，
 $f'(\tau+u_i)=10(0.1-z_i)_+$。
 空集贡献 $c+0.5-\tau$，第 $i$ 个单点贡献
@@ -1198,7 +1278,7 @@ $\lpone_{\lpC}\psi(r-c)\ge 2(r-c)t-t^2$。
 
 \section{合并常数并回到整数计数}\label{sec:lpf-finish}
 
-\begin{proof}[\normalfont 定理~\ref{thm:lpf-main} 的证明]
+\begin{proof}[\normalfont 定理~\ref{thm:lpf-moment} 的证明]
 合并 \eqref{eq:lpf-base}、\eqref{eq:lpf-I1}、\eqref{eq:lpf-I2} 和 \eqref{eq:lpf-I3}，
 每一端都有
 \[
@@ -1236,7 +1316,7 @@ $\lpone_{\lpC}\psi(r-c)\ge 2(r-c)t-t^2$。
  \end{tabular}
 \end{table}
 
-为明确这里的量词，先取 $B$ 充分接近 $1/2$，再选好多项式 $g$，再取 $\epsilon>0$ 充分小。
+为明确这里的量词，先取 $k$ 充分大，固定 $B_k$ 和 $g_k$，再取 $\epsilon>0$ 充分小。
 $J$ 不依赖这些选择。按前述逐次极限，以上参数可以固定到使下列要求对所有充分大的偶数 $N$ 同时成立。
 \begin{enumerate}
 \item 三个类别的质量不超过 \eqref{eq:lpf-averaged} 所用的上界，且
@@ -1271,7 +1351,7 @@ $(0.432+1.120+1+1+1.191)10^{-7}<5\cdot10^{-7}$。
 最后的 $1806$ 只与区间取整有关。
 选取截断以及让各项分布误差同时足够小的起点并未定量化。
 若把大素数的下限改为 $N/3$，中央区间的两个余因子都只能为一。
-这将要求 $c=\log 3/\log N$ 趋于零，本文的固定系数和误差估计不涵盖这一情形。
+这将要求 $c=\log 3/\log N$ 趋于零，这一方法的固定系数和误差估计不涵盖这一情形。
 
 \appendix
 \ctexset{section={name={附录~,},number=\Alph{section}}}
@@ -1582,20 +1662,34 @@ $b(u_\ell)-(c-u_\ell)_+-5(u_\ell-0.4)_+^2$ 和每个含 $z_\ell$ 的正项
 逐格向下取整到 $10^{-4}Q_*^{-2}$ 的倍数后合计。
 这里分母来自三个 $du/u$ 在各格上的质量下界。
 
-\section{计算复核与形式化范围}\label{app:lpf-checks}
+\section{有理数证书及证明范围}\label{app:lpf-checks}
 
-\subsection{有理积分的复算}
+\subsection{联合分布与整数计数}
 
-在随文代码的根目录内，使用安装了 NumPy 的 Python 3，启用断言，运行
-\begin{center}
- \lpfcode{python3 -B checks/certificate.py}
-\end{center}
-输出的前一行是双枚格数、三枚格数和无序顶点对数。
-对随后每项程序所算出的有理数 $x$，两列整数为
-$\lfloor10^{12}x\rfloor$ 和 $\lceil10^{12}x\rceil$。
-例如 \lpfcode{uncut} 对应的是 $I_1$ 的一个下界，故只能用它的左列下估 $I_1$。
-\lpfcode{joint\_lo} 用逐项取界后、尚未按十二位小数舍入的有理数代入
-\eqref{eq:lpf-constant} 得到。其两列为 $121149346$ 和 $121149347$。
+文献 \cite{lp-joint} 的 \jointref{Joint} 中，
+\decl{FixedSum.joint_law} 给出定理~\ref{thm:lpf-joint}。
+\decl{FixedSum.large_factors} 给出推论~\ref{cor:lpf-pair}。
+在该文献的 \decl{FixedSum.ReflectSample} 中，
+\decl{matrix_graph_full} 和 \decl{matrix_graph_mean} 分别给出逐项换元及平均误差，
+\decl{moving_cut_bound} 给出候选边平均后的割范数界。
+\decl{FixedSum.Grid.amplifier_graph} 证明矩形逼近。
+余类均方所用的素数和见 \decl{PrimeEstimates.log_polynomial}，
+其零点依据为 \decl{PrimeEstimates.dirichlet_line} 和文献 \cite{lp-erh}
+的 \decl{OAI.NumberTheory.GRH.generalized_riemann_hypothesis}。
+
+在 \decl{LargeFactors} 中，\decl{hits_eq_joint} 对 $N\ge3$ 逐项核对 $H_N$，
+\decl{hits_limit} 和 \decl{hits_constant} 分别给出 \eqref{eq:lpf-main} 的极限及严格余量，
+\decl{central_splits_all} 给出全部充分大正整数的 $N/100$ 下界和逐项分解，
+\decl{central_splits} 则给出充分大偶数的 $N/50000$ 下界。
+这些结论均未附加解析假设。以下各节说明独立的矩方法所用的证书与估计。
+
+\subsection{有理积分界的精度}
+
+证书包含双枚格、三枚格和无序顶点对的计数。对其中每个有理数 $x$，
+两列整数分别为 $\lfloor10^{12}x\rfloor$ 和 $\lceil10^{12}x\rceil$。
+例如 \lpfcode{uncut} 给出 $I_1$ 的一个下界，故取左列才能保留下界。
+\lpfcode{joint\_lo} 在十二位小数舍入之前，将有理数界直接代入
+\eqref{eq:lpf-constant}。所得两列为 $121149346$ 和 $121149347$。
 若先用表~\ref{tab:lpf-numerics} 中 $\Delta,I_1,I_2,I_3$ 四个界再合并，
 仍严格得到 \eqref{eq:lpf-K}。
 
@@ -1618,6 +1712,96 @@ $\lfloor10^{12}x\rfloor$ 和 $\lceil10^{12}x\rceil$。
  对 $k$ 求和前先除以大于 $700^3$ 的格分母，段长小于 $4000$，
  然后转为 Python 整数合计。
 \end{enumerate}
+
+\subsection{实积分的 Lean 取界}\label{app:lpf-kernel-integrals}
+
+Lean 采用第~\ref{sec:lpf-projection}、\ref{sec:lpf-integrals} 节中的双枚权和实积分。
+为减少内核求值次数，格子的合并方式与 \lpfcode{certificate.py} 有所不同。
+入口为 \lpfcode{LargeFactors.Numerical}，以下声明均在
+\lpfcode{LargeFactors.Projection.Numerical} 中。
+
+\paragraph{截面与方差改进量。}
+固定较小指数后，较大指数的积分区间有附录~\ref{app:lpf-grid} 中的两个极端位置。
+固定较大指数时，设两枚格号为 $j,k$，则和指数的格号只能是 $j+k$ 或 $j+k+1$。
+要求两者都合格得到内区间，允许其中之一合格得到外区间。
+当 $Wu<4440$ 时，$Wa$ 介于 $Wu+999$ 和 $Wu+1000$ 之间。
+越过分界后 $Wa=5440$。固定 $t$ 时，对这些一次函数取界后作部分分式分解，
+只需求对数。对 $0<a\le b$，取 $z=(b-a)/(b+a)$，
+在 $\log(b/a)$ 中保留附录~\ref{app:lpf-vertices} 的五项奇次幂，
+用 $2z^{11}/(1-z^2)$ 控制余项。区间较宽时先提出二的整次幂。
+这一步取整的放大倍数为 $10^{11}$。
+
+两份截面给出 $\beta$ 的界以及更窄的区间
+$0.046736092484<L_a<0.046763488797$。
+在含 $v+t'>1$ 的交叉项中令
+$y=9999-\lfloor Wv\rfloor$、$z=\lfloor Wt'\rfloor-10000$，则 $y\le z$。
+把三角形拆成两个较小的三角形和一个长方形，长方形上的和就能写成两个和的乘积。
+\lpfcode{weightBounds} 与 \lpfcode{delta\_bound} 分别给出
+\eqref{eq:lpf-beta} 与 $\Delta$ 的所需下界。
+
+\paragraph{条件方差。}
+对 $l_s(m(s))$ 的贡献用步长 $1/5000$ 积分，在 $m(s)$ 所在区间的左端取切线。
+方差部分改用步长 $1/2500$，保留整格的规则与附录~\ref{app:lpf-corrections} 相同。
+令 $X(u)=3000000+2000000a_s(u)$，以 $P_j$ 和 $e_j$ 为第 $j$ 格上
+$X$ 的一个中心和半径。对保留的格对有
+\[
+ (X(u)-X(v))^2\ge
+ (P_j-P_k)(2X(u)-P_j)+(P_k-P_j)(2X(v)-P_k).
+\]
+积分后利用对称性，第 $j$ 格上 $X$ 的均值的系数为
+$q_j=\sum_k(P_j-P_k)$ 的两倍，其中只对保留的邻格求和。
+所以用 $P_j$ 代替这个均值至多损失 $2e_j|q_j|$。
+全部 $q_j$ 可由前缀和算出。$I_1$ 中两项贡献分别大于
+$-0.009040836452$ 和 $0.005979696450$。
+
+\paragraph{延迟方程和二阶矩。}
+从非负半轴为一、负半轴为零的函数出发，将延迟方程的积分式迭代六次，
+每步多确定一个单位区间。对 $1\le a\le b\le6$，所得函数满足
+$\rho(b)=\rho(a)-\int_a^b\rho(v-1)\,dv/v$。
+写 $500v=i+r$，其中 $0\le r\le1$。对 $10^9\rho(v)$ 的上、下界各取
+$F(r)=(1-r)A_i+rA_{i+1}-Cr(1-r)$，其中 $0\le C\le2000$。
+内核检验 $3001$ 个节点以及一以上 $2500$ 格的斜率不等式。
+事实上，$-(i+r)F'(r)$ 比它的弦高 $2Cr(1-r)$。
+取下界时该弦不低于前一个单位区间对应格的上界弦。
+取上界时该弦至少比前一区间对应格的下界弦低 $6000$，足以抵消两项曲率误差。
+逐格积分即得上下界。\lpfcode{prob\_bound} 给出的 $\lpV$ 极限质量积分小于
+$0.0727144840503$。
+
+对二阶矩，记第 $j$ 格上 $\beta_s$ 的上界乘 $10^6$ 后为 $h_j$。
+取 $H(X)=\sum_{j=0}^d h_jX^j$ 和
+$D(X)=\sum_{j=0}^d(j+1)h_j^2X^j$。
+在 $R(X)$ 中，$X^k$ 的系数为 $10^9\rho((k-3)_+/(d+1))$ 的一个上界，
+$0\le k\le i+2$。$H^2R$ 中 $X^{i+1}$ 的系数给出有序对项，
+$DR$ 中 $X^{i+2}$ 的系数给出对角项。取 $X=2^{96}$ 求值。
+各系数至多为 $1400^2(2\cdot10^6)^2(2\cdot10^9)<2^{96}$，
+所以取出的数位不受进位影响。
+
+\paragraph{第三项修正的格子分组。}
+在 \eqref{eq:lpf-boxes} 的每个格子中，$-\tau$ 中的三个坐标取格内平均。
+对 $b(u)=u\beta(u)$，把 $u$ 换成左端点，再将 $\beta$ 在五个细格上积分。
+对含 $z_\ell$ 的项，设另外两枚的格号之和减去 $S/2$ 为 $g$。
+因 $z_\ell\ge g/S$ 且其格内均值为 $(g+1)/S$，
+$10z_\ell(0.1-z_\ell)_+$ 的均值至少为 $10g(0.1S-g-1)_+/S^2$。
+记由此得到的 $10^6Y_3$ 格内均值的下界为 $M_{ijk}$。
+
+固定 $i,j$ 后，沿第三个方向把连续格号 $a\le k<b$ 分成每组至多 $50$ 格。
+在 $\psi$ 的切线不等式中取 $t=T(k+1)/10^{10}$。
+非负整数 $T$ 若满足 $Tb\le3\cdot10^9$，则 $t\le0.3$。
+因子 $k+1$ 恰好抵消格质量下界中的最后一个分母。
+令 $M=(\sum_{k=a}^{b-1}M_{ijk})_+$，取
+\[
+ T=\min\left(\left\lfloor\frac{20000M}{(b-a)(a+b+1)}\right\rfloor,
+             \left\lfloor\frac{3\cdot10^9}{b}\right\rfloor\right).
+\]
+当组内和为负时，$T=0$。分组下界可由前缀和求出，
+得到 $I_3\ge410665375816263304/(2\cdot10^{20})$。
+
+\lpfcode{checks/} 下的 \lpfcode{slice\_table.py}、
+\lpfcode{variance\_table.py}、\lpfcode{dickman\_table.py}、
+\lpfcode{corrected\_table.py} 和 \lpfcode{triple\_table.py}
+生成待核的表与分段和。内核核验表值并执行整数求和。
+\lpfcode{integrals} 与 \lpfcode{margin} 无需数值假设，分别证明
+表~\ref{tab:lpf-numerics} 的四个积分下界和 \eqref{eq:lpf-K}。
 
 \subsection{小素数平均的有限形式}\label{app:lpf-katai}
 
@@ -1662,77 +1846,91 @@ $\lfloor10^{12}x\rfloor$ 和 $\lceil10^{12}x\rceil$。
 因 $m_N\sim N/6$，先选足够大的固定 $Z$，再让 $N$ 充分大，
 即可使 \eqref{eq:lpf-finite-test} 的左侧条件对指定的 $\tau>0$ 成立。
 
-\subsection{Lean 声明与解析前提}
+\subsection{矩方法的长模数估计}
 \begingroup\raggedright\setlength{\parindent}{2em}
 
-随附的 Lean 4.36.0 源码以 \lpfcode{LargeFactors.lean} 为入口。
-其中 \lpfcode{LargeFactors.central\_splits} 的前提是对所有充分大的偶数 $N$ 有
-\lpfcode{LargeFactors.MomentBounds}$(N)$。
-这个命题在 \lpfcode{LargeFactors/ProjectionArithmetic.lean} 中展开为
-\lpfcode{LargeFactors.Projection.ActualInputs}$(N)$。
-它使用同一个 $\epsilon$、同一组权以及在 $\mathcal I_N$ 上实际整除 $n$ 和 $N-n$ 的素数，
-并要求下列估计。
-\begin{itemize}
- \item $L_a$ 和 $\beta$ 满足 \eqref{eq:lpf-beta}，四个积分满足
- 表~\ref{tab:lpf-numerics} 中相应的下界。
- \item 两端的 \lpfcode{Moments} 分别要求 $R$ 的前两阶矩、$r-R$ 的平均绝对值、
- 三个单端修正项和三个事件的质量界。
- \item 两个方向的 \lpfcode{Separated} 要求任意绝对值至多为三的标记函数
- 与对端 $H-c,Q,U-1/2$ 的平均满足所列单边界。
-\end{itemize}
-所需精度在第~\ref{sec:lpf-finish} 节给出。上述条件对所有充分大的偶数成立的依据是
-本文的解析证明和有理积分计算。以下列出 Lean 内核具体核验的部分。
-各组先给出共同的命名空间，组内省略此前缀。
+独立的矩方法在 \decl{LargeFactors.central_splits_of_long_moduli} 中
+以 \decl{LargeFactors.Projection.LongModuli} 为前提。该估计的准确形式如下。
+
+固定 $0<\epsilon<1/100$ 和不同奇素数 $p,q$，令 $I$ 为 $w/N$ 所在的两个区间之一。置
+\[
+ \mathcal K=\{k\in\mathbb N:pk/N,qk/N\in I\}.
+\]
+当 $d=r\ell$，其中 $N^\epsilon<r<\ell\le\sqrt N$ 为不同素数且 $(d,N)=1$，
+令 $a_d=a(u_r,u_\ell)$，权由 \eqref{eq:lpf-choice} 的整格给定。
+其余 $d$ 令 $a_d=0$。所需估计为
+\begin{equation}\label{eq:lpf-long-input}
+ \sum_{(d_1,d_2)=1}a_{d_1}a_{d_2}
+ \left(
+ \#\{k\in\mathcal K:d_1\mid N-pk,\ d_2\mid N-qk\}
+ -\frac{|\mathcal K|}{d_1d_2}
+ \right)=o(N).
+\end{equation}
+这条声明对全部正整数 $N$ 取极限。第~\ref{sec:lpf-separation} 节证明该式时
+没有用到 $N$ 的奇偶性。定理~\ref{thm:lpf-moment} 只需其中的偶数情形。
+在 Lean 的 \lpfcode{CrtLimit} 中，模数按素因子集编号，
+\lpfcode{pairTerm} 只在两元素集合上可能非零。
+由素因子分解唯一性和 $a$ 的支撑，所求的和恰为 \eqref{eq:lpf-long-input}。
 
 \paragraph{同余与尺度。}
 在 \lpfcode{LargeFactors.Distribution} 中，
-\lpfcode{common\_divisor}、\lpfcode{reflected\_phase} 核验 \eqref{eq:lpf-crt} 的公因子条件和
-\eqref{eq:lpf-phase} 的复指数等式。
+\lpfcode{common\_divisor} 和 \lpfcode{reflected\_phase} 核验公因子条件与
+\eqref{eq:lpf-phase} 的相位等式。
 \lpfcode{square\_phase}、\lpfcode{frequency\_zero\_iff} 和
-\lpfcode{frequency\_injective} 核验平方展开、零差和不同素数时频率的唯一性。
-\lpfcode{doubled\_coprime}、\lpfcode{doubled\_phase} 核验
-引理~\ref{lem:lpf-abl} 中分子分母同乘二的步骤。
-\lpfcode{Scales.spectral\_bound}、\lpfcode{Scales.dyadic\_bound}
-核验从尺度条件及相应估计合并幂次、两次开方的计算。
-谱定理和分布的渐近形式使用第~\ref{sec:lpf-separation} 节的书面论证。
+\lpfcode{frequency\_injective} 核验相位差与频率重合的条件。
+\lpfcode{doubled\_coprime} 和 \lpfcode{doubled\_phase} 核验分子、分母同乘二。
+\lpfcode{Scales.spectral\_bound} 和 \lpfcode{Scales.dyadic\_bound}
+在给定相应估计时合并幂次并两次开方。从两个同余经谱定理得到
+\eqref{eq:lpf-long-input} 的论证见正文的书面证明。
 
-\paragraph{小素数平均。}
-\lpfcode{LargeFactors.Katai.regroup} 核验 $w_n=pk$ 的重排，
-\lpfcode{energy\_eq} 展开 $E$，\lpfcode{square\_bound} 和 \lpfcode{uniform}
-证明 \eqref{eq:lpf-finite-test}。在 \lpfcode{LargeFactors.count\_of\_correlations}
-中，两端的单端矩保持不变，两个方向的分离估计分别由三份平方和界推出。
+\paragraph{两端分离。}
+在 \lpfcode{LargeFactors.Katai} 中，\lpfcode{regroup}、
+\lpfcode{square\_bound}、\lpfcode{variance\_bound} 和
+\lpfcode{diagonal\_bound} 给出有限平方不等式、辅助计数的方差以及对角项的界。
+\lpfcode{test\_of\_offDiagonal} 用素数倒数和的发散性选取辅助集合。
+本段余下声明和以下两段以 \lpfcode{LargeFactors.Projection} 为共同命名空间。
+\lpfcode{offDiagonal\_of\_crt} 控制有公素因子的两模数项以及单个同余的取整误差。
+\lpfcode{crt\_short}、\lpfcode{against\_short} 和 \lpfcode{against\_U}
+证明短除数和及 $U$ 的分离估计。\lpfcode{against\_Q} 将双枚部分归到
+\eqref{eq:lpf-long-input}。
 
-\paragraph{顶点与插值。}
-在 \lpfcode{LargeFactors.Certificate} 中，\lpfcode{table\_range} 和
-\lpfcode{table\_audit} 用内核计算核验顶点及全部整数点对。
-\lpfcode{check\_iff} 将 \eqref{eq:lpf-vertex-int} 还原为实数不等式，
-\lpfcode{valid\_bound}、\lpfcode{vertex\_bound} 将结论延伸至插值和两条外射线。
-\lpfcode{realize}、\lpfcode{select\_valid}、\lpfcode{select\_range}
-证明各允许状态可以独立选择一对乘子，且其绝对值分别至多为二和三。
-\lpfcode{numerical} 从四个有理前提推出 \eqref{eq:lpf-K}。
+\paragraph{单端分布。}
+从 Mathlib 素数定理的 \lpfcode{Chebyshev.tendsto\_theta\_div\_atTop} 出发，
+\lpfcode{primeMass\_limit} 证明对数加权的素数指数测度趋于长度测度。
+\lpfcode{picked\_limit} 和 \lpfcode{tuple\_sample\_limit} 按这些质量分割区间。
+\lpfcode{selected\_tuple\_limit} 和 \lpfcode{marks\_tuple\_limit}
+在实际整数行上数有序互异标记，允许删去整除 $N$ 的素数。
+\lpfcode{observable\_limit} 用有限差分处理整个标记集的函数，计入了空集项。
 
-\paragraph{单端投影与实际标记。}
-在 \lpfcode{LargeFactors.Projection} 中，\lpfcode{short\_expansion} 和
-\lpfcode{Weights.H\_full} 核验 \eqref{eq:lpf-Hrow} 的有限差分展开。
-\lpfcode{pair\_square}、\lpfcode{residual\_square} 和 \lpfcode{triple\_projection}
-核验二阶矩与三枚标记的代数合并。
-\lpfcode{Marks.admissible} 核验四类状态的范围。
-\lpfcode{actual\_weight}、\lpfcode{total\_exponent}、\lpfcode{actual\_good} 和
-\lpfcode{actual\_mul} 从实际整除关系得到对数权、指数和上界及小素数乘法不变性。
-\lpfcode{Endpoint.single}、\lpfcode{Separated.mixed}、\lpfcode{joint\_rows} 和
-\lpfcode{joint\_actual} 在给定上述定量条件时证明 \eqref{eq:lpf-goal}。
+\paragraph{投影与修正项。}
+\lpfcode{translation\_uniform}、\lpfcode{adjusted\_error} 和
+\lpfcode{conditioned\_uniform} 实现第~\ref{sec:lpf-integer-projection} 小节的指数函数论证。
+\lpfcode{projection\_product\_limit}、\lpfcode{A\_projection\_limit} 和
+\lpfcode{Q\_projection\_limit} 给出这组基上的混合矩。
+\lpfcode{Q\_square\_mean}、\lpfcode{AQ\_mean} 和 \lpfcode{gain\_from\_pairs}
+计算双枚修正的贡献。\lpfcode{curve\_exists}、\lpfcode{Curve.saving\_limit}
+和 \lpfcode{Curve.close\_eventually} 证明逼近、方差改进和所需的平均绝对误差界。
+子命名空间 \lpfcode{Numerical} 下的 \lpfcode{uncut\_limit}、
+\lpfcode{corrected\_limit} 和 \lpfcode{excluded\_limit} 计算前两次修正和
+$\lpV$ 的概率。\lpfcode{triple\_estimate} 利用三枚标记的唯一性和两个条件线性平均。
+\lpfcode{continuum\_estimates} 合并各极限并选定截断。
+\lpfcode{Numerical.integrals} 给出四个有理界。
 
-\paragraph{整数计数。}
-在 \lpfcode{LargeFactors} 中，\lpfcode{many\_of\_average} 以 $N\ge2000$ 吸收取整误差，
-\lpfcode{count\_of\_moments} 证明合格位置的计数界，\lpfcode{split\_hit} 给出每个位置的分解。
-其中门槛直接用整数幂 $N^{389}<p^{500}$ 和 $a^{500}<N^{111}$ 表示。
-因此形式证明从明确的分析前提接到原整数计数，
-而 \eqref{eq:lpf-union}、\eqref{eq:lpf-split} 的渐近估计以及连续积分的数值取界仍需本文的证明。
+\paragraph{插值与整数计数。}
+在 \lpfcode{LargeFactors.Certificate} 中，内核用 \lpfcode{table\_audit}
+核验全部顶点对。\lpfcode{vertex\_bound} 和 \lpfcode{select\_valid}
+将不等式延伸到插值点和两条外射线。
+在 \lpfcode{LargeFactors} 中，\lpfcode{many\_of\_average} 以 $N\ge2000$
+吸收取整误差，\lpfcode{split\_hit} 给出每个位置的分解，
+门槛直接用整数幂 $N^{389}<p^{500}$ 和 $a^{500}<N^{111}$ 表示。
 
 \endgroup
 
-\clearpage
+\par\bigskip
+\phantomsection
+\addcontentsline{toc}{section}{\refname}
 \begin{thebibliography}{9}
+\raggedright
 \bibitem{lp-abl}
 E. Assing, V. Blomer and J. Li.
 \emph{Uniform Titchmarsh divisor problems}.
@@ -1757,4 +1955,23 @@ F. Mertens.
 \emph{Ein Beitrag zur analytischen Zahlentheorie}.
 Journal f\"ur die reine und angewandte Mathematik \textbf{78} (1874), 46--62.
 \href{https://doi.org/10.1515/crll.1874.78.46}{doi:10.1515/crll.1874.78.46}.
+
+\bibitem{lp-joint}
+Neutron.
+\href{https://github.com/Proton1917/neutron-math/tree/3e617209b75a5fca54ea2714f7513a3abaf09a7e/results/fixed-sum-dickman}{\emph{A joint Dickman law for a prescribed sum}}.
+\href{https://github.com/Proton1917/neutron-math/blob/3e617209b75a5fca54ea2714f7513a3abaf09a7e/results/fixed-sum-dickman/Joint.lean}{\decl{FixedSum.joint_law}}.
+
+\bibitem{lp-adjacent}
+OpenAI.
+\href{https://github.com/openai/math/tree/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/NumberTheory/JointDickman}{\emph{The joint Dickman law for consecutive integers}},
+Lean sources, family 012. 见 \mbox{\decl{Counting/BlockCandidates.lean}}
+和 \mbox{\decl{Probability/CandidateRootKernel.lean}}.
+
+\bibitem{lp-erh}
+OpenAI.
+\href{https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis}{\emph{Extended Riemann hypothesis}},
+Lean sources, family 384.
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/FormalConjectures.lean}{\mbox{\decl{FormalConjectures.lean}}},
+\mbox{\decl{OAI.NumberTheory.GRH.generalized_riemann_hypothesis}}.
+
 \end{thebibliography}

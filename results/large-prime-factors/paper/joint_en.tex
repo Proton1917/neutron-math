@@ -1,0 +1,347 @@
+\section{Introduction}\label{sec:lpf-road}
+
+For a positive integer $N$ consider the pairs $(n,N-n)$ with
+\[
+ n\in\mathcal I_N=\{n\in\mathbb Z:N/3<n<N/2\}.
+\]
+Both summands lie in the middle third of $[0,N]$, and the smaller one
+specifies the pair uniquely. How often do both summands have a large
+prime factor? Write $P^+(w)$ for the largest prime factor of $w\ge2$
+and put $P^+(1)=1$. We count the set
+\[
+ H_N=\{n\in\mathcal I_N:\min(P^+(n),P^+(N-n))>N^{389/500}\}.
+\]
+
+\begin{theorem}\label{thm:lpf-main}
+As $N$ tends to infinity through all positive integers,
+\begin{equation}\label{eq:lpf-main}
+ \frac{|H_N|}{N}\longrightarrow
+ \frac16\left(\log\frac{500}{389}\right)^2>\frac1{100}.
+\end{equation}
+In particular, for every sufficiently large $N$ there are more than
+$N/100$ distinct values of $n$ for which
+\[
+ N=ap+bq,\qquad \frac N3<n=ap<\frac N2<bq<\frac{2N}3,
+\]
+where $p,q$ are primes exceeding $N^{389/500}$ and $a,b$ are positive
+integers less than $N^{111/500}$.
+\end{theorem}
+
+The cofactors $a,b$ may exceed one. There is no coprimality condition on
+them. The limit in \eqref{eq:lpf-main} counts positions for each individual
+sum, with the same constant for both parities. All logarithms are natural.
+
+\subsection{The overlap of two sets of multiples}
+
+Place $n$ and $m=N-n$ in two columns, one row for each $n\in\mathcal I_N$.
+Let $\lpP$ be the uniform probability on the rows and write $w$ for
+either entry. For fixed $1/2\le\theta<1$, at most one prime $p>N^\theta$
+can divide $w$. Each column runs over an open interval of length $N/6$,
+so counting multiples and using Mertens' formula \cite{lp-mertens} gives
+\begin{equation}\label{eq:lpf-marginal}
+ \lpP\{P^+(w)>N^\theta\}
+ =\sum_{N^\theta<p\le N}\left(\frac1p+O\!\left(\frac1N\right)\right)
+ =-\log\theta+o(1).
+\end{equation}
+Here the sum runs over primes and $\pi(N)\ll N/\log N$ absorbs the
+rounding errors. The two marginals alone yield a lower bound
+$-2\log\theta-1+o(1)$ for the probability of their intersection.
+This proves positivity when $\theta<e^{-1/2}$. At $\theta=389/500$
+each set occupies about a quarter of the rows. Their sizes are compatible
+with disjointness.
+
+A direct attempt to count the intersection leads to
+$n\equiv0\pmod p$, $n\equiv N\pmod q$. For distinct primes beyond this
+threshold the modulus $pq$ exceeds $N^{778/500}$, while our interval has
+length $N/6$. A separate rounding error of order one for each pair is
+too costly. We instead use the joint Dickman law of \cite{lp-joint} to
+count the complements of both events. Section~\ref{sec:lpf-joint}
+gives the deduction, including the endpoint conditions. The factor $1/6$
+comes from the window, and each logarithm comes from one strict upper tail.
+
+Section~\ref{sec:lpf-reflection} describes the estimates behind the joint
+law, in particular the role of reflection at a prescribed sum. The
+second argument, starting in Section~\ref{sec:lpf-moments}, proves a
+weaker lower bound without using that law. The exponent $389/500$
+allows a direct comparison of the two methods. The first applies to
+every fixed exponent in $[1/2,1)$. The
+second uses the specific length of the cofactor range to obtain a strict
+numerical margin.
+
+\section{The joint law and the strict upper tails}\label{sec:lpf-joint}
+
+For $0\le u<v\le1$ put $I=I_N(u,v)=\{n\in\mathbb N:uN<n<vN\}$.
+Define
+\[
+ S_\alpha(w)=\mathbf 1_{\{P^+(w)\le N^\alpha\}},\quad
+ R(\alpha)=\rho(1/\alpha),\quad
+ L_N(\alpha,\beta)=\frac1N\sum_{n\in I}S_\alpha(n)S_\beta(N-n).
+\]
+The dependence on $N$ in the indicators is understood.
+The Dickman function is given by $\rho(t)=1$ for $0\le t\le1$ and
+$\rho(t)=1-\int_1^t\rho(s-1)\,ds/s$ for $t>1$.
+
+\begin{theorem}[Joint Dickman law {\cite{lp-joint}}]\label{thm:lpf-joint}
+For every fixed $0\le u<v\le1$ and $0<\alpha,\beta<1$,
+\begin{equation}\label{eq:lpf-joint}
+ L_N(\alpha,\beta)\longrightarrow(v-u)R(\alpha)R(\beta)
+ \qquad(N\to\infty).
+\end{equation}
+The limit is along the full sequence of positive integers.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lpf-main}]
+Put $\theta=389/500$. First recover the marginals from the open range
+of exponents in Theorem~\ref{thm:lpf-joint}.
+Take $0<t<1$ and use
+\[
+ L_N(\alpha,t)\le L_N(\alpha,1)
+ \le L_N(\alpha,t)+|I|/N-L_N(t,t).
+\]
+Indeed, any missing position has $S_t(N-n)=0$. Take lower and upper limits in $N$
+first, using $|I|/N\to v-u$. Then let $t$ increase to one.
+For $1/2\le t\le1$ the defining integral gives $R(t)=1-\log(1/t)$,
+so both bounds tend to $(v-u)R(\alpha)$. Reflection in $N/2$
+takes the open window to $I_N(1-v,1-u)$ and gives the other marginal.
+On the central window, inclusion and exclusion now yield
+\[
+ \frac{|H_N|}{N}
+ =\frac{|I|}{N}-L_N(\theta,1)-L_N(1,\theta)+L_N(\theta,\theta)
+ \longrightarrow \frac{(1-R(\theta))^2}{6}.
+\]
+The complements of the two weak inequalities are strict, including
+when $N^\theta$ is integral. The rational comparisons
+\[
+ \theta\le(9591/10000)^6,\quad
+ \log(1/\theta)\ge -6\log(9591/10000)\ge2454/10000,\quad
+ 100\cdot2454^2>6\cdot10000^2
+\]
+prove the strict margin. The middle estimate uses $\log x\le x-1$.
+
+For $N\ge3$ both summands on this window exceed one. The condition
+$P^+(w)>N^\theta$ holds exactly when some prime $p\mid w$ satisfies
+$N^{389}<p^{500}$, by strict monotonicity of the $500$th power.
+The integer window is given by $N<3n$ and $2n<N$. Thus the two descriptions give exactly the same set $H_N$.
+Taking $p=P^+(n)$ and $q=P^+(N-n)$ gives $a=n/p$ and $b=(N-n)/q$.
+For example $a^{500}=n^{500}/p^{500}<N^{500-389}$, and the same
+calculation applies to $b$. The count assigns one unit to each distinct smaller summand.
+\end{proof}
+
+\begin{corollary}\label{cor:lpf-pair}
+For fixed $0\le u<v\le1$ and $1/2\le\alpha,\beta<1$ one has
+\[
+ \#\{n\in I_N(u,v): P^+(n)>N^\alpha,\ P^+(N-n)>N^\beta\}
+ \sim (v-u)\log(1/\alpha)\log(1/\beta)\,N .
+\]
+\end{corollary}
+\begin{proof}
+Use exponents $\alpha$ and $\beta$ in the two complements above and
+replace the central window factor by $|I_N(u,v)|/N\to v-u$.
+The resulting coefficient is positive.
+\end{proof}
+
+In particular one can take $\alpha=\beta=1-\epsilon$ for each fixed
+$0<\epsilon\le1/2$. The error here need not be uniform as $\epsilon$
+decreases to zero. If each central summand had a prime divisor greater than $N/3$,
+both would be prime, since each is less than $2N/3$. This would
+require $\epsilon=\log 3/\log N$, outside the fixed-exponent range.
+
+\section{Cancellation at a prescribed sum}\label{sec:lpf-reflection}
+
+To explain how Theorem~\ref{thm:lpf-joint} controls each $N$, we
+describe the principal estimates of \cite{lp-joint} and their dependencies.
+Write $F_\beta(w)=S_\beta(w)-R(\beta)$ and $K=1+|R(\beta)|$.
+Using the marginals and reflection, \eqref{eq:lpf-joint} is equivalent to
+\begin{equation}\label{eq:lpf-center}
+ \frac1N\sum_{n\in I}S_\alpha(n)F_\beta(N-n)\longrightarrow0
+ \quad(0<\alpha\le1,\ 0<\beta<1).
+\end{equation}
+Allowing $\alpha=1$ recovers a marginal. For positive integers $d,w$,
+the identity $P^+(dw)=\max(P^+(d),P^+(w))$ implies
+\[
+ P^+(d)\le N^\gamma \ \Longrightarrow\
+ S_\gamma(dw)=S_\gamma(w),\qquad F_\gamma(dw)=F_\gamma(w).
+\]
+In particular this holds for all $d\le e^{4B}$ at any fixed $\gamma>0$
+once $B^{50}\le\log N$ and $B$ is sufficiently large.
+
+\subsection{Multiplicative labels and the reflected graph}
+
+Take an integer $B$ with $B^{50}\le\log N\le B^{100}$. Set $T=\lfloor B^{8/25}\rfloor$ and consider a divisor row $(c,m)$.
+Its columns $d$ satisfy $Tc<d<2Tc$, $dm\in I$ and $c\mid N-dm$.
+The support also requires $(cd,N)=1$ and $B<\log c<2B$.
+The first label is constant on the row, since $S_\alpha(dm)=S_\alpha(m)$.
+For two columns $d>e$ we have $(c,m)=1$, hence $d-e=jc$ with
+$0<j<T$. In the square of the sum along the row the two right labels
+can be evaluated at
+\[
+ z=e\frac{N-dm}{c},\qquad z'=d\frac{N-em}{c},\qquad z'-z=jN.
+\]
+Indeed $c,d,e\le\exp(4B)$ for large $B$. Thus deleting $c$ and inserting
+the other column coefficient preserves each label. Write
+$z=r+1+iN$ with $0\le r<N$. Since $0<z,z'<2TN$, the edge joins
+$i$ to $i+j$ in the same block of $3T$ sites. Conversely
+\[
+ m=\frac{eN-cz}{de},\qquad
+ (1-v)\frac e{Tc}<\frac z{TN}<(1-u)\frac e{Tc}-\frac{uj}T .
+\]
+The two strict comparisons encode $dm<vN$ and $em>uN$.
+They exclude both boundary points before the graph is averaged.
+
+Let $A_r$ denote the off-diagonal matrix of the square with both test
+vectors normalized by $K$, and $G_r$ the reflected graph built from the
+auxiliary primes $B^{1000}<p\le\exp(4B)$ with all positive lags retained.
+The graph records prime divisors of each site and tests
+$pde\mid eN-cz$ to recover those of $m$. Use
+\[
+ \|A\|_\square=\frac1{3T}\max_{|x_i|,|y_k|\le1}
+ \left|\sum_{i,k<3T}A_{ik}x_i y_k\right|.
+\]
+The maximum can be taken over signs by linearity in each coordinate.
+The change of variables in \cite{lp-joint} gives $A_r=K^2G_r$ unless an auxiliary
+prime square divides a site or an auxiliary prime dividing $N$ occurs
+at a site or in a candidate quotient $c$. For fixed regularity parameters
+$L\ge1$ and $0\le\tau\le1/1000$,
+the square-divisor bound and sampling on a complete period give
+\[
+ B^{10}\frac{\#\{\text{exceptional rows}\}}N
+ \le 4B^{10}\exp(-B)+4B^{-790}.
+\]
+This holds for all sufficiently large integral $B$, uniformly over
+$B^{50}\le\log N\le B^{100}$ and the real truncation parameter.
+The divisor entries are bounded by $K^2B^2$ and the graph has total
+absolute mass at most $2(3T)^2B^2$ before normalization. Consequently
+$N^{-1}\sum_{r<N}\|A_r-K^2G_r\|_\square=o(1)$.
+
+\subsection{From mean squares to the joint law}
+
+Let $w_{cm}$ and $u_{cm,d}$ be the nonnegative row and column weights,
+with the support specified above. At scale $B$ write
+\[
+ D_B(n)=\frac{N}{B}\sum_{c,m}w_{cm}\sum_{d:\,dm=n}u_{cm,d},
+ \qquad U_{cm}=\sum_d u_{cm,d}F_\beta(N-dm).
+\]
+The constancy of the first label on a row gives
+\[
+ \frac1N\sum_{n\in I}D_B(n)S_\alpha(n)F_\beta(N-n)
+ =\frac1B\sum_{c,m}w_{cm}S_\alpha(m)U_{cm}.
+\]
+Set $f_{r,i}=F_\beta(r+1+iN)/K$. Expanding $U_{cm}^2$ and using
+the reflected positions in the off-diagonal terms gives
+\[
+ \frac1{BT}\sum_{c,m}w_{cm}U_{cm}^2
+ =\mathcal E_{\rm diag}
+   +\frac1{NT}\sum_{r<N}\sum_{i,k<3T} A_r(i,k) f_{r,i} f_{r,k},
+\]
+where $\mathcal E_{\rm diag}$ collects terms with the same column
+twice. This identity connects a lower bound for the correlation to
+the cut norm of the reflected graph.
+
+For a fixed family of $J\ge1$ scales denote these divisor weights by $D_s$.
+Take expectations over $I$ and suppose
+\[
+ \mathbb E D_s\ge d_0-\eta,\quad
+ \mathbb E D_s^2\le V,\quad
+ \mathbb E D_sD_t\le d_0^2+\varepsilon\quad(s\ne t)
+\]
+with $d_0>0$, $\varepsilon\ge0$. For $J$ scales the mean of the
+weights differs from $d_0$ in mean square by at most
+$\varepsilon+2d_0\eta+V/J$. If the absolute correlation in
+\eqref{eq:lpf-center} is at least $\delta>0$ and
+\[
+ K^2(\varepsilon+2d_0\eta+V/J)\le(d_0\delta/2)^2,
+\]
+Cauchy--Schwarz retains a weighted correlation of magnitude at least $d_0\delta/2$ at some scale.
+Indeed the label $(|I|/N)S_\alpha(n)F_\beta(N-n)$ is bounded by $K$.
+If $\sum_{c,m}w_{cm}\le C_*B/T$, a second application of
+Cauchy--Schwarz to the row expansion gives
+\[
+ \frac1{BT}\sum_{c,m}w_{cm} U_{cm}^2
+ \ge \frac{(d_0\delta/2)^2}{C_*}.
+\]
+
+Conversely, suppose $\mathcal E_{\rm diag}\to0$ and
+$A_r$ admits a finite rectangle approximation with mean cut error
+eventually at most $\xi+\sigma$ for each fixed $\sigma>0$.
+Each rectangle is a product of two functions of the respective sites
+divided by $T$, restricted on each side by an index class modulo a fixed
+$D$ and an interval for $i/T$. The coefficients are eventually bounded.
+On each side let $h_N$ be the site function times $F_\beta/K$.
+The required input is $|h_N|\le1$ and, for its interval $[l,u')$,
+\[
+ \frac1{DN}\sum_{a=1}^{DN}
+ \left|\frac1T\!\!\sum_{\substack{1\le w\le3TN,\ w\equiv a\pmod{DN}\\
+                       l\le w/(TN)<u'}} h_N(w)\right|^2\longrightarrow0.
+\]
+The change from $i/T$ to $(r+1+iN)/(TN)$ moves an endpoint by at most
+$1/T$. Cauchy--Schwarz over $r$ makes the contribution of each fixed
+rectangle tend to zero. The normalization of the quadratic form is
+$1/T$, so the upper limit of the energy is at most $3\xi$.
+Choosing $3\xi<(d_0\delta/2)^2/C_*$ contradicts the lower bound. The scales and rectangles must be fixed
+at the requested precision before passing to the limit.
+
+\subsection{The analytic inputs}
+
+We describe how \cite{lp-joint} supplies these estimates. For the
+arithmetic weights it uses the upper-bound sieve, a Selberg--Delange
+expansion for squarefree integers weighted by $z^{\omega(n)}$ with
+$z=1/4,1/2$, and both Mertens formulas for primes. The mean before
+the regularity restriction is bounded away from zero. Dividing by
+this mean gives the normalization $d_0=1$. This multiplies each row
+weight and its graph by the same bounded factor, so the required cut
+precision can be chosen before the truncation parameter. For a given error one
+first fixes the regularity test, then makes the loss $\eta$ small by
+increasing its truncation constant. After fixing the second moment
+bound $V$, one chooses enough scales to make $V/J$ small. They can be
+taken of the form
+\[
+ B_s=\left\lfloor(\log N)^{\,1/50-1/(200+s)}\right\rfloor,\qquad
+ 0\le s<J.
+\]
+For each fixed $s<t$ the ratio $B_s\log B_s/B_t$ tends to zero. The mixed
+moment estimate uses this separation, with both weights evaluated
+on the same pair $(n,N-n)$.
+
+For the graph, the argument adapts the candidate and sampling estimates
+for consecutive integers in \cite{lp-adjacent}. The step of the
+progression here is $N$. At primes dividing $N$ the step fails to
+permute the residue classes, which accounts for the exceptional rows
+above. Averaging the divisibility record of $m$ in each candidate
+edge costs $o(1)$ in mean cut norm. For a fixed positive integer $A$,
+discarding $j\le T/A$ and replacing the two sharp inequalities by
+piecewise linear functions on a mesh of width $1/A$ costs $O(1/A)$.
+The resulting kernel admits finite rectangle approximations at
+arbitrarily small further cost. In making this choice, $A$ is fixed
+before the regularity cutoff and independently of the scale sequence.
+These are the estimates which allow $\xi$ to be prescribed in advance.
+
+The progression estimate for each side of a rectangle uses, among
+other weights, the functions
+\[
+ \frac{F_\beta(w)}K
+ \prod_{\substack{p\in\mathcal P\\p\mid w}}\frac{1+p^{-\lambda/B}}{2},
+\]
+where $\lambda\ge0$ is fixed and $\mathcal P$ is an interval of primes
+up to $\exp(4B)$. Here we indicate the dependence of the nonprincipal
+character estimate on the extended Riemann hypothesis (ERH) results
+of \cite{lp-erh}. The result used is the critical-line theorem for
+primitive Dirichlet characters, obtained there from the Artin
+$L$-function theorem by specialization to cyclotomic fields, with
+modulus one covered by the Riemann zeta function. Passing to the
+conductor preserves the zeros in $0<\Re s<1$, since the additional
+Euler factors are nonzero there.
+
+More precisely, for $H\ge8$, $q,X+1\le\exp H$, $X$ a nonnegative integer,
+$\chi$ nonprincipal modulo $q$, and $t\in\mathbb R$, the prime sum used
+in \cite{lp-joint} satisfies
+\[
+ \left|\sum_{p\le X}\chi(p)p^{-1/2-1/H-\mathrm it}\right|
+ \ll H^4(1+|t|)^{1/H}.
+\]
+The critical-line result permits a contour shift for the logarithmic
+derivative. Removing powers $p^k$ with $k\ge2$ and applying partial
+summation gives the stated prime sum. The proof of the joint law
+imports the zero-location theorem with its proof. Thus
+Theorem~\ref{thm:lpf-main} has no additional zero-location hypothesis.
+The independent argument below uses the spectral estimate of
+\cite{lp-abl} in place of the joint law.

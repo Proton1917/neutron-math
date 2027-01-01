@@ -1,0 +1,1451 @@
+\newcommand{\lpfcode}[1]{{\small\sffamily #1}}
+\newcommand{\lpE}{\mathbb E}
+\newcommand{\lpP}{\mathbb P}
+\newcommand{\lpone}{\mathbf 1}
+\newcommand{\lpA}{\mathcal A}
+\newcommand{\lpM}{\mathcal M}
+\newcommand{\lpV}{\mathcal V}
+\newcommand{\lpC}{\mathcal C}
+\newcommand{\lpD}{\mathcal D}
+\newcommand{\lpT}{\mathcal T}
+
+\input{joint_en}
+
+\section{An independent argument by moments}\label{sec:lpf-moments}
+
+For a positive lower bound one can dispense with the joint distribution.
+We give a separate proof by estimating a mixed logarithmic moment, using
+the spectral estimate of Assing, Blomer and Li \cite[Theorem 2.3]{lp-abl}.
+The smaller constant below quantifies what one can obtain from a few
+one-variable moments and a restricted family of congruence sums.
+
+\begin{theorem}\label{thm:lpf-moment}
+For every sufficiently large even integer $N$,
+\[
+ \#\left\{ n\in\mathbb Z:\ \frac N3<n<\frac N2,\quad
+   \min\{P^+(n),P^+(N-n)\}>N^{389/500}\right\}>\frac{N}{50000}.
+\]
+Each such $n$ gives a representation
+\[
+ N=ap+bq,\qquad \frac N3<ap<\frac N2<bq<\frac{2N}3,
+\]
+where $p,q$ are primes greater than $N^{389/500}$ and $a,b$ are positive integers less than $N^{111/500}$.
+\end{theorem}
+
+In this section and through Section~\ref{sec:lpf-finish} we fix an even
+integer $N$ and write $L=\log N$. Put $m=N-n$ and choose $n$ uniformly
+from $\mathcal I_N$. Write $w$ for either entry of this row and $w^*=N-w$
+for the other. Let $\lpP,\lpE$ denote probability and expectation under this
+choice. Unless specified otherwise, limits in this argument run through
+the even integers.
+
+\subsection{A logarithmic weight for the large prime}
+
+From now on fix
+\[
+ c=\frac{111}{500}=0.222,\qquad D=\frac12-c=0.278,\qquad \theta=1-c.
+\]
+When $w=kp$ with $p>\sqrt N$ prime, define
+\begin{equation}\label{eq:lpf-A}
+ s=1-\frac{\log p}{L},\qquad U=1-s,\qquad
+ A=U\lpone_{s<c},\qquad M=U-A .
+\end{equation}
+If there is no such prime, put all three weights equal to zero. Subscripts $n,m$ indicate the column.
+Our intermediate goal is to prove
+\begin{equation}\label{eq:lpf-goal}
+ J:=\lpE[A_nA_m]>\frac{1204}{10^7}.
+\end{equation}
+Since $0\le A\le1$, each integer $n$ contributes at most one to the sum before normalization.
+The slight excess over the required proportion $6/50000$ absorbs rounding at the endpoints.
+
+The logarithmic weight serves two purposes. First, in the variable $u=\log p/L$ the reciprocal primes
+give the measure $du/u$. Multiplication by $U=u$ leaves $du$, so the substitution $s=1-u$ gives
+$\lpE A=c+o(1)$. Second, suppose we specify some prime divisors of $k$ whose logarithms sum to $tL$.
+Then the available range for $s$ shrinks from $(0,c)$ to $[t,c)$. Its length
+\[
+ f_0(t)=(c-t)_+,\qquad x_+=\max(x,0)
+\]
+determines the coefficients of the short divisor sum below.
+
+\subsection{What the cofactor reveals}
+
+Suppose we can construct a weight $C$ from one column with $\lpE C=c+o(1)$, such that replacing
+$C$ by $c$ in its average against certain functions $G$ of the opposite entry costs $o(1)$.
+Write $R=A-C$. If both $A$ and $C$ are admissible choices of $G$, then
+\[
+ \lpE[R_nR_m]=J-c^2+o(1).
+\]
+Subtracting $C$ changes the second moment in one column while preserving the correlation we seek.
+For example, if $\lpE R_w^2\le V+o(1)$, the Cauchy--Schwarz inequality gives
+$J\ge c^2-V+o(1)$. We first construct a short divisor sum from sets of prime factors whose exponents
+sum to less than $1/2$. We then include pairs of prime factors whose product exceeds $\sqrt N$.
+Even with both weights, the resulting variance bound leaves the Cauchy--Schwarz estimate short of
+\eqref{eq:lpf-goal}.
+
+We can gain more by keeping track of the possible values of $R$ for the actual cofactor.
+If $A>0$, for instance, the cofactor is less than $N^c$ and cannot contain a pair of primes whose
+product exceeds $\sqrt N$. If $M>0$, the sign constraints on $R$ depend on whether one prime
+factor accounts for a large part of the logarithm of the cofactor.
+These observations lead to four classes of states for each entry. For a pair of states we construct
+a lower bound for $2A_nA_m$ that retains $G_n(C_m-c)$ and its reverse, together with two terms
+involving $U-1/2$. Each term may be large on an individual row, but its average tends to zero.
+The rest of the bound requires integration over only one column at a time.
+
+Sections~\ref{sec:lpf-laws} and~\ref{sec:lpf-separation} establish the distribution estimates.
+Section~\ref{sec:lpf-projection} constructs $C$ and evaluates the second moments.
+Section~\ref{sec:lpf-row} gives the inequality on each row, and Section~\ref{sec:lpf-integrals}
+computes its average in each column. Section~\ref{sec:lpf-finish} concludes the proof.
+The appendices give the finite numerical bounds and the verification of the multiplier tables.
+
+\section{Divisibility events and their averages}\label{sec:lpf-laws}
+
+\subsection{Distinct prime factors in one column}
+
+Fix $0<\epsilon<0.01$. Call a prime $r$ a \emph{mark} if $r>N^\epsilon$ and $r\nmid N$, and put
+$u_r=(\log r)/L$. Let $K(w)$ be the set of distinct marks dividing $w$. For a set $T$ of marks put
+$t_T=\sum_{r\in T}u_r$, with $t_\varnothing=0$.
+For fixed $N$, distinct primes have distinct exponents, so we sometimes identify a mark with its exponent.
+
+\begin{lemma}\label{lem:lpf-one}
+Fix $j\ge1$. Let $F$ be bounded on $[\epsilon,1]^j$ and continuous outside a set of measure zero. Then
+\begin{equation}\label{eq:lpf-union}
+ \lpE\!\!\sum_{\substack{r_1,\ldots,r_j\in K(w)\\\text{ordered and distinct}}}
+ F(u_{r_1},\ldots,u_{r_j})
+ =
+ \int_{\substack{u_i>\epsilon\\\sum u_i\le1}}
+ F(u_1,\ldots,u_j)\prod_{i=1}^j\frac{du_i}{u_i}+o(1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We need only consider tuples with $d=\prod r_i\le N$. For each of these the probability that
+$d\mid w$ is $1/d+O(1/N)$. To control rounding even when $d$ is close to $N$, fix the first
+$j-1$ primes and denote their product by $d'$. If a further prime is possible, then
+$N/d'\ge N^\epsilon$, so there are $O_\epsilon(N/(Ld'))$ choices for it.
+Since $\sum_{N^\epsilon<r\le N}1/r=O_\epsilon(1)$, the total rounding error is $O_{\epsilon,j,F}(1/L)$.
+In the reciprocal sum the errors from repeated primes and from primes dividing $N$ are controlled,
+respectively, by
+\[
+ \sum_{r>N^\epsilon}\frac1{r^2}=o(1),\qquad
+ \sum_{\substack{r\mid N\\r>N^\epsilon}}\frac1r\le\epsilon^{-1}N^{-\epsilon}
+\]
+For fixed $\epsilon\le a<b\le1$ we have
+$\sum_{N^a<r\le N^b}1/r=\log(b/a)+o(1)$, where all these sums run over primes.
+Taking products of the measures on rectangles and approximating from above and below by step
+functions proves \eqref{eq:lpf-union}. The boundary hyperplane $\sum u_i=1$ has measure zero.
+\end{proof}
+
+For a permutation-invariant weight the measure for unordered sets is given by
+\begin{equation}\label{eq:lpf-mu}
+ \int_{t_T\le b} F(T)\,d\mu_\epsilon(T)
+ :=
+ \sum_{j\ge0}\frac1{j!}
+ \int_{\substack{u_i>\epsilon\\\sum u_i\le b}} F(u_1,\ldots,u_j)
+                       \prod_i\frac{du_i}{u_i}.
+\end{equation}
+The empty set contributes once. Only finitely many values of $j$ occur for fixed $\epsilon$ and $b$.
+When multiplying two sums over marks in the same column, first fix the intersection and apply
+Lemma~\ref{lem:lpf-one} to the union. For example, if the two sets are $S\cup T$ and $S\cup Y$,
+with $S,T,Y$ pairwise disjoint, use the product of three unordered measures subject to
+$t_S+t_T+t_Y\le1$. Integrate each shared mark just once. Grouping the ordered tuples gives this rule,
+since permutations within each of the three groups account for the three factorials.
+
+\begin{corollary}\label{cor:lpf-s}
+When $U>0$, put $K=K(k)$. Suppose $F(s,T)$ is bounded, symmetric in $T$, and continuous almost
+everywhere for each fixed cardinality of $T$. Then
+\begin{equation}\label{eq:lpf-s}
+ \lpE\left[U\sum_{T\subseteq K}F(s,T)\right]
+ =\int_0^{1/2}\int_{t_T\le s}F(s,T)\,d\mu_\epsilon(T)\,ds+o(1).
+\end{equation}
+The integrand on the left is taken to be zero when $U=0$.
+Omitting the weight $U$ on the event $U>0$ replaces $ds$ by $ds/(1-s)$.
+\end{corollary}
+
+\begin{proof}
+In \eqref{eq:lpf-union}, specify a prime with exponent $1-s>1/2$. It is unique, and $U$ cancels
+its denominator in the measure. The remaining constraint is $t_T\le s$.
+A prime of this size dividing $N$ was excluded from the marks. There is at most one such prime,
+its multiples account for $O(N^{-1/2})$ of the rows, and the number of subsets is bounded for fixed $\epsilon$.
+\end{proof}
+
+We write $\lpE_s$ for the average prescribed by the inner integral on the right of \eqref{eq:lpf-s}
+and always use it under the integral in $s$. To average a function of the entire set $K$, use the
+coefficient $\sum_{S\subseteq T}(-1)^{|T|-|S|}F(s,S)$ in the subset sum on the left. Summing over $T$
+then recovers $F(s,K)$. Under this convention, averaging with some marks fixed means leaving them
+as outer variables of integration. This gives an average over a region, with no claim of a pointwise
+estimate for a prescribed prime.
+
+\subsection{Three weights that separate from the opposite column}
+
+Take $0<B<1/2$. The first weight is the short divisor sum
+\begin{equation}\label{eq:lpf-P}
+ P_F(w)=\sum_{\substack{T\subseteq K(w)\\t_T\le B}}F(T).
+\end{equation}
+where $F$ is symmetric and bounded for each cardinality of $T$.
+The corresponding squarefree divisor is at most $N^B$.
+
+The second weight involves larger moduli. Write $u<v$ for the exponents of two marks and put $t=u+v$.
+Choose a region $\lpD$ contained in
+\begin{equation}\label{eq:lpf-domain}
+ 0.5\le t\le0.597,\qquad v\le0.49,\qquad
+ u+2v\le0.9999,\qquad 5u+2v\le1.7811
+\end{equation}
+These conditions imply $u\ge0.01$. Let $a$ be a bounded real Borel function on $\lpD$ whose extension
+by zero is continuous almost everywhere. Put
+\begin{align}
+ d\nu&=\frac{du\,dv}{uv}=\frac{dt\,du}{u(t-u)},&
+ L_a&=\int_{\lpD}a\,d\nu,&
+ b(u)&=\int_0^{1/2}\big(a(u,v)+a(v,u)\big)\frac{dv}{v},\label{eq:lpf-slice}\\
+ T_2(w)&=\sum_{\substack{r,l\in K(w)\\r<l}}a(u_r,u_l),&
+ T_1(w)&=\sum_{r\in K(w)} b(u_r),&
+ Q(w)&=T_2(w)-T_1(w)+L_a .\label{eq:lpf-Q}
+\end{align}
+Each pair contributes in two positions, so $\int b(u)\,du/u=2L_a$.
+Fubini's theorem and bounded convergence give continuity of $b$ almost everywhere.
+Lemma~\ref{lem:lpf-one} therefore gives $\lpE Q=o(1)$.
+Subtracting $T_1$ also cancels the contribution to the second moment from pairs sharing just one mark.
+\resultfigure{Admissible pairs of marks. For each horizontal coordinate $t=u+v$, the vertical coordinate
+$u$ ranges from $\max(t-0.49,2t-0.9999)$ to $\min(t/2,(1.7811-2t)/3)$.
+The numerical calculation uses only cells lying entirely in the polygon.}{fig:lpf-domain}
+
+The third weight is $U$ from \eqref{eq:lpf-A}. The following proposition supplies the link between the two columns.
+
+\begin{proposition}[Separation of the two columns]\label{prop:lpf-split}
+Fix the parameters above. Suppose $G_N(w)$ depends only on $K(w)$, on whether $w$ has a prime factor
+greater than $\sqrt N$, and on the value of that factor when it exists. The functions may depend on
+$N$ and must have a common absolute bound. Then
+\begin{equation}\label{eq:lpf-split}
+ \begin{aligned}
+ \lpE[G_N(w)(P_F(w^*)-\lpE P_F(w^*))]&=o(1),\\
+ \lpE[G_N(w)Q(w^*)]&=o(1),\\
+ \lpE[G_N(w)(U(w^*)-1/2)]&=o(1).
+ \end{aligned}
+\end{equation}
+The errors are uniform over $G_N$ with the given bound. The roles of the two columns may be interchanged.
+\end{proposition}
+
+The third estimate follows directly from the first. Choose $0<\delta<\epsilon$ and $\delta<B'<1/2$, and put
+\[
+ W(w^*)=1-\sum_{\substack{r\mid w^*,\,r\nmid N\\ \delta<u_r\le B'}}u_r ,
+\]
+where the sum runs over primes. On each row $W\ge U$, since the product of distinct prime divisors
+is at most the original integer. By \eqref{eq:lpf-union} and \eqref{eq:lpf-s},
+$\lpE|W-U|=1/2-B'+\delta+o(1)$.
+Apply the first estimate with lower cutoff $\delta$ to separate $W$, then let $\delta\downarrow0$ and
+$B'\uparrow1/2$. The larger set of marks at the lower cutoff still determines the original $G_N$.
+
+
+\section{Separation for a prescribed sum}\label{sec:lpf-separation}
+
+\subsection{Multiplication by fixed small primes}
+
+The difficulty in Proposition~\ref{prop:lpf-split} is that $G_N$ can be highly irregular.
+For instance, it can record the value of a short divisor sum, the interval containing the largest
+prime factor, and whether the cofactor has a prime factor in a given range.
+Expanding all this information into divisibility conditions would give excessively large products of moduli.
+For each fixed small prime $p$, however, we have $G_N(pk)=G_N(k)$ once $N$ is large enough.
+Indeed, $p<N^\epsilon$, so multiplying by $p$ changes neither the marks nor any prime factor
+greater than $\sqrt N$. This allows us to eliminate $G_N$ before estimating a sum of squares.
+
+For the first two estimates in \eqref{eq:lpf-split}, consider
+\begin{equation}\label{eq:lpf-D}
+ D_0(v)=\sum_d c_d\left(\lpone_{d\mid v}-\frac1d\right).
+\end{equation}
+It suffices to handle the following two cases separately.
+\begin{enumerate}
+\item The modulus $d\le N^B$ is a product of distinct marks, with $|c_d|\ll1$.
+\item The modulus $d=rl$ is a product of two marks. The pair $(u_r,u_l)$ lies in a rectangle
+whose closure satisfies \eqref{eq:lpf-domain}, with $u_r<u_l$ throughout.
+The coefficients have the form $c_d=\lambda_r\nu_l$, where both sequences are bounded.
+\end{enumerate}
+Unique factorization puts $P_F$ in the first case, which also covers $T_1$ with $B=0.49$.
+For the second case, approximate $a$ by constants on finitely many rectangles inside the polygon
+in \eqref{eq:lpf-domain}. The boundary consists of finitely many line segments and $a$ is continuous
+almost everywhere, so the integral of the absolute error can be made arbitrarily small.
+By \eqref{eq:lpf-union}, the same holds for the mean absolute error of the actual divisor sum
+and for the corresponding reciprocal sum. In both cases we have
+\[
+ \sum_d\frac{|c_d|}{d}\ll_\epsilon1,\qquad
+ \sup_{1\le v\le N}|D_0(v)|\ll_\epsilon1,\qquad \lpE D_0(w^*)=o(1).
+\]
+The second bound uses the fact that each entry has at most $1/\epsilon$ marks.
+The third follows by summing the rounding error $O(1/N)$ per modulus.
+The implied constants may also depend on the common bound for the coefficients.
+It therefore suffices to prove $\lpE[G_N(w)D_0(N-w)]=o(1)$.
+The first two estimates then follow from $\lpE Q=o(1)$ and the approximation above.
+
+We prove the version of the square argument in Kátai's criterion \cite{lp-katai} that we need.
+Let $I$ be the open interval for $w/N$. We claim that it suffices to prove, for each fixed pair of distinct odd primes $p,q$,
+\begin{equation}\label{eq:lpf-katai}
+ \sum_{\substack{k\ge1\\pk/N,\,qk/N\in I}}
+ D_0(N-pk)\overline{D_0(N-qk)}=o(N).
+\end{equation}
+Fix $P\ge3$. For the moment let $p,q$ run through the odd primes at most $P$. Put
+\[
+ Y(w)=\sum_p\lpone_{p\mid w},\qquad Z=\sum_p\frac1p .
+\]
+Counting multiples of each prime and each product of two distinct primes gives
+$\lpE(Y-Z)^2=\sum_p(1/p-1/p^2)+o_P(1)$.
+By Cauchy--Schwarz, inserting the factor $Y/Z$ in the desired average costs
+$O(Z^{-1/2})+o_P(1)$. The resulting numerator is
+\[
+ \sum_{k\le N}G_N(k)\sum_{p:\,pk/N\in I}D_0(N-pk),
+\]
+and the denominator is $|\mathcal I_N|Z$. If $k$ itself lies outside the interval,
+use the marks of any admissible $pk$ to define $G_N(k)$. All such choices agree.
+If no $pk$ qualifies, set the value to zero.
+Apply Cauchy--Schwarz in $k$. In the sum of squares of the inner sums, the terms with $p=q$
+contribute $O(NZ)$ in total and those with $p\ne q$ contribute $o_P(N)$ by \eqref{eq:lpf-katai}.
+Hence the absolute value of the average is again $O(Z^{-1/2})+o_P(1)$.
+Both $O$-constants can be chosen independently of $P$ and uniformly for $G_N$ with the given bound.
+Let $N\to\infty$ first and then $P\to\infty$. Since $Z\to\infty$, this proves the reduction.
+In particular, the auxiliary primes $p,q$ may divide $N$.
+
+\subsection{Two congruences and the nonzero frequencies}
+
+Fix $p\ne q$. Replace the interval indicator in \eqref{eq:lpf-katai} by $g(k/N)$,
+where $g$ is smooth with compact support in the open interval defined by $px,qx\in I$.
+Since $D_0$ is bounded, we can let the widths of the omitted strips at the two endpoints tend to zero
+at the end. The implied constants below may depend on $p,q,g$. Write
+$e(x)=\exp(2\pi i x)$ and $\widehat g(y)=\int_{\mathbb R}g(x)e(-xy)\,dx$.
+
+Expand both copies of \eqref{eq:lpf-D} and write $d_1,d_2$ for the moduli.
+For sufficiently large $N$ we have $(pq,d_i)=1$. A single congruence gives
+$N\widehat g(0)/d_i+O_g(1)$. With the weights $c_{d_1}\overline{c_{d_2}}$, the quantity left to estimate is
+\begin{equation}\label{eq:lpf-crt}
+ \sum_{\substack{k\in\mathbb Z\\pk\equiv N\bmod d_1\\qk\equiv N\bmod d_2}}
+       g(k/N)-\frac{N\widehat g(0)}{d_1d_2}.
+\end{equation}
+The other errors are $O_g(1/d_1+1/d_2)$ per pair and $O(N^{0.597})$ in total.
+If $\ell$ is a common prime factor of the two moduli, simultaneous congruences require
+$\ell\mid N(p-q)$. This contradicts $\ell\nmid N$ and $\ell>N^\epsilon>|p-q|$.
+For these moduli, the total contribution of the subtracted term in \eqref{eq:lpf-crt} is at most
+\[
+ O\left(N\sum_{\ell>N^\epsilon}
+       \left(\sum_{\ell\mid d}\frac{|c_d|}d\right)^2\right)
+ \ll_\epsilon N\sum_{\ell>N^\epsilon}\ell^{-2}=o(N).
+\]
+Indeed, after removing $\ell$ the reciprocal sum over the remaining marks is still bounded.
+Each remaining pair of moduli gives a unique residue class modulo $d_1d_2$.
+In the first case the error is $O_g(1)$ per pair, hence $O_g(N^{2B})=o(N)$ in total.
+In the second case $d_1d_2$ may exceed $N$, so we must estimate the errors together.
+
+We now consider only the second case, temporarily using $s,t$ for primes.
+Split the variables into dyadic intervals, writing $s\sim S$ for $S<s\le2S$.
+Each modulus has two prime factors. Interchange the two moduli and take the complex conjugate
+if necessary so that the modulus with the larger product of dyadic scales is
+$d_1=st$, where $s\sim S$, $t\sim T$, and $s<t$.
+Let $R$ be the product of the two scales for the other modulus.
+Every nonempty block satisfies
+\begin{equation}\label{eq:lpf-scale}
+ \begin{gathered}
+ R<d_2\le4R,\qquad N^{1/2}/4\le R\le ST,\qquad T\le N^{0.49},\\
+ ST\le N^{0.597},\qquad ST^2\le N^{0.9999},\qquad S^5T^2\le N^{1.7811}.
+ \end{gathered}
+\end{equation}
+The last three inequalities follow from \eqref{eq:lpf-domain} for any actual pair of primes in the first modulus.
+In particular, $T\le R$ for sufficiently large $N$.
+
+Take $\eta=10^{-5}$ and put $H_0=N^\eta STR/N$.
+Writing $k_0$ for the solution class, apply Poisson summation to \eqref{eq:lpf-crt}.
+The zero frequency cancels exactly, leaving
+\begin{equation}\label{eq:lpf-poisson}
+ \frac{N}{st d_2}\sum_{0<|h|\le H_0}
+   \widehat g\left(\frac{hN}{st d_2}\right)
+               e\left(\frac{hk_0}{st d_2}\right)
+\end{equation}
+together with a negligible tail. Beyond the cutoff the absolute value of the Fourier variable
+is at least $N^\eta/16$. Since $\widehat g$ decays faster than any fixed negative power,
+the sum of the tails over all blocks does too. The retained frequencies satisfy
+\begin{equation}\label{eq:lpf-frequency}
+ H_0/S=N^{\eta-1}TR\le N^{\eta-0.0001}.
+\end{equation}
+This is why we imposed $u+2v\le0.9999$.
+
+Write $pk_0=N+st j_1$ and $qk_0=N+d_2j_2$.
+Eliminating $k_0$ gives $qst j_1-pd_2j_2=N(p-q)$. Since $(qst,pd_2)=1$,
+\begin{equation}\label{eq:lpf-phase}
+ \frac{k_0}{st d_2}\equiv
+ \frac{N}{p st d_2}+\frac{N(p-q)\overline{qst}}{p d_2}\pmod1.
+\end{equation}
+A bar in a fraction denotes an inverse modulo its denominator.
+We treat the first term together with the Fourier weight. In the second term we retain the full numerator
+$\mathfrak a=N(p-q)$, which need not be coprime to the denominator.
+
+\subsection{Keeping two outer variables outside the square}
+
+Let $E$ denote the sum of \eqref{eq:lpf-poisson} in the current block with both coefficient sequences.
+Choose a fixed nonnegative smooth function $G$ with compact support in the positive quadrant and
+$G\ge1$ throughout the range of $(b/T,d/R)$ corresponding to $b=qt,\ d=pd_2$.
+For $|\xi_{s,h}|\le1$ define
+\begin{equation}\label{eq:lpf-W}
+ \mathcal W(\xi)=
+ \sum_{\substack{b,d\ge1\\ b\ \text{odd},\ (b,d)=1}}
+ G(b/T,d/R)\left|
+   \sum_{\substack{s\sim S\ \text{odd prime}\\ (s,d)=1,\ 1\le h\le H_0}}
+     \xi_{s,h}\,e\left(\frac{\mathfrak a h\overline{bs}}d\right)
+             \right|^2 .
+\end{equation}
+Then
+\begin{equation}\label{eq:lpf-Wbound}
+ |E|^2\ll (\log N)^2\frac{N^2}{S^2TR}\sup_\xi\mathcal W(\xi).
+\end{equation}
+
+To see why the inner coefficients can be taken independent of $b,d$, separate the frequencies
+by sign and into dyadic intervals $|h|\sim H_1$. Put $x=s/S$ and $y=|h|/H_1$.
+After extracting $N/(STR)$ and the bounded outer factor $TR/(td_2)$, the Fourier weight
+combined with the first term in \eqref{eq:lpf-phase} becomes
+\[
+ x^{-1}\widehat g(z)e(z/p),\qquad
+ z=\pm\frac{H_1N}{S t d_2}\frac yx .
+\]
+Multiply by a fixed smooth cutoff in $x,y$, equal to one on $[1,2]^2$ and compactly supported in the
+positive quadrant. Differentiating in $x,y$ introduces only bounded factors and fixed powers of $z$.
+Hence derivatives of every order are bounded uniformly in $t,d_2,H_1$.
+Apply two-dimensional Fourier inversion. The Fourier coefficients may depend on the outer variables,
+but their absolute values have a common integrable majorant. At fixed inversion frequencies the
+inner coefficients are bounded functions of $s,h$ alone, incorporating $\lambda_s$, the frequency
+factors and the interval indicators. Conjugation handles the negative phase.
+Apply Cauchy--Schwarz over the $O(TR)$ choices of $t,d_2$. The coprimality conditions are now
+exactly $(b,d)=1$ and $(s,d)=1$, with $b$ odd.
+Enlarge the nonnegative outer sum of squares to \eqref{eq:lpf-W}, integrate over the frequencies
+and combine the $O(\log N)$ blocks to obtain \eqref{eq:lpf-Wbound}.
+
+Expand the square and put
+\[
+ y=h_1s_2-h_2s_1,\qquad z=s_1s_2,\qquad Y_0=4H_0S,\qquad Z_0=S^2 .
+\]
+By \eqref{eq:lpf-frequency}, $H_0<S$. If $y=0$ and $s_1\ne s_2$, then $s_1\mid h_1$,
+which is impossible. Thus a zero difference requires $s_1=s_2$ and $h_1=h_2$.
+Its total contribution is $O(TRH_0S)$.
+
+For $y\ne0$ group the terms $\xi_{s_1,h_1}\overline{\xi_{s_2,h_2}}$ by $(y,z)$ and denote
+their sum by $B_{y,z}$. The phase is $e(\mathfrak a y\overline{bz}/d)$.
+For each fixed nonzero $y$ we have
+\begin{equation}\label{eq:lpf-norm}
+ \sum_z |B_{y,z}|^2\ll N^{o(1)}H_0S .
+\end{equation}
+Indeed, if $s_1\ne s_2$, each $z$ gives at most two orderings. Each ordering permits at most
+one pair $h_1,h_2$, since the difference between two possible values of $h_1$ is a multiple of $s_1$.
+For fixed $h_1,s_2$, the elementary divisor bound gives at most $N^{o(1)}$ factorizations
+of the positive integer $h_1s_2-y=h_2s_1$.
+If $s_1=s_2$, this prime divides $y$. Each such prime accounts for at most $H_0$ terms,
+so the sum of the squares is $\ll N^{o(1)}H_0^2$, within the stated bound.
+
+Separate the two signs of $y$ and take $y>0$ from now on.
+Write $j\mid a^\infty$ if every prime factor of $j$ divides $a$ and put $\vartheta=7/32$.
+By \eqref{eq:lpf-norm} and $y\le Y_0$,
+\begin{align}
+ \sum_{j\mid(2|\mathfrak a|)^\infty}j^\vartheta\sum_{y,z}|B_{jy,z}|^2
+ &\ll N^{o(1)}H_0S\,Y_0
+       \prod_{\ell\mid2|\mathfrak a|}(1-\ell^{\vartheta-1})^{-1}
+ \ll N^{o(1)}(H_0S)^2 .\label{eq:lpf-dilations}
+\end{align}
+The product runs over primes. For any $\gamma>0$, each factor for sufficiently large $\ell$
+is at most $\ell^\gamma$. The remaining factors have a bounded product.
+Since $|\mathfrak a|\ll_{p,q}N$, this estimate is uniform in the factorization of $N$.
+
+
+\subsection{The spectral estimate and the two strict margins}
+
+We state the case of the theorem of Assing, Blomer and Li used here.
+Throughout the rest of this section, $N^{o(1)}$ allows a loss of any prescribed small positive
+power of $N$. All scales and numerators are bounded by fixed powers of $N$.
+
+\begin{lemma}[A special case of Assing, Blomer and Li, Theorem 2.3]\label{lem:lpf-abl}
+Let $a$ be a positive integer and let $C_0,D_0',Y,Z\ge1$.
+Let $b_{n,r}$ be complex coefficients supported on $0<n\le Y$, $Z<r\le2Z$.
+Suppose that $g_0(c',d',n,r,s')$ is smooth with compact support in
+$(C_0,2C_0]\times(D_0',2D_0']\times\mathbb R_{>0}^3$ and that for every multi-index $\nu$,
+$|\partial^\nu g_0(\boldsymbol x)|\ll_\nu\prod_{i=1}^5 x_i^{-\nu_i}$.
+Write $\|b_j\|_2^2=\sum_{n,r}|b_{jn,r}|^2$. Then
+\begin{align}
+ &\left|\sum_{\substack{c',d',n,r\ge1\\(rd',2c')=1}}
+ b_{n,r}\,g_0(c',d',n,r,2)
+ e\left(\frac{an\overline{rd'}}{2c'}\right)\right|^2
+ \ll N^{o(1)}\Bigg[
+ \notag\\[-2pt]
+ &\quad a^\vartheta\!
+ \sum_{\substack{j\mid a^\infty\\j\le2Y}}
+ j^\vartheta
+ \left\{C_0(Z+Y/j)(C_0+ZD_0')+aYZ\right\}\|b_j\|_2^2
+ \notag\\
+ &\quad+\left\{C_0^2 D_0'\sqrt{Z(Z+Y)}+(D_0')^2YZ\right\}\|b_1\|_2^2
+ \Bigg].\label{eq:lpf-abl}
+\end{align}
+\end{lemma}
+
+This is \cite[pp.~3--5]{lp-abl} with $q=c_0=d_0=1$ and
+$(C,D,N_{\rm th},R_{\rm th},S_{\rm th})=(C_0,D_0',Y,Z,1)$.
+The variable $s'$ takes only the value $2$, and the spectral exponent is
+$\theta_{\rm th}=7/64$, so that $2\theta_{\rm th}=\vartheta$.
+The original smoothness hypothesis allows the derivative exponents to be relaxed to
+$-\nu_i(1-\epsilon_0)$ at the cost of the product of the parameters raised to the power
+$\epsilon+O(\epsilon_0)$. All five variables below have fixed positive lower bounds on the
+support of the cutoffs, so we may first choose these two parameters sufficiently small.
+Crucially, \eqref{eq:lpf-abl} imposes no further coprimality condition on the positive integer $a$.
+
+Write $\mathcal W_*$ for the contribution of nonzero differences to \eqref{eq:lpf-W}.
+In Lemma~\ref{lem:lpf-abl} take
+\[
+ (c',d',n,r,s')=(d,b,y,z,2),\quad a=2|\mathfrak a|,\quad
+ C_0\asymp R,\quad D_0'\asymp T,\quad Y=Y_0,\quad Z\asymp Z_0 .
+\]
+Since $z$ is odd, the condition $(bz,2d)=1$ is equivalent to $b$ odd and $(bz,d)=1$.
+An inverse modulo $2d$ remains an inverse modulo $d$, so
+\[
+ e\left(\frac{2|\mathfrak a|y\overline{bz}}{2d}\right)
+   =e\left(\frac{|\mathfrak a|y\overline{bz}}d\right).
+\]
+Conjugation treats a negative numerator.
+Split $z\in(Z_0,4Z_0]$ into two dyadic intervals. Apply a fixed smooth partition of unity to $G$
+in $b,d$ so that each piece is compactly supported inside the corresponding dyadic intervals.
+For each of the other three variables insert a smooth cutoff equal to one on the coefficient support.
+For $y$ we may use a function equal to one on $[1,Y_0]$, supported in $[1/2,2Y_0]$,
+with transition widths of constant order at the lower end and of order $Y_0$ at the upper end.
+All five variables satisfy the required derivative bounds.
+On each $z$-interval, $\|b_j\|_2^2$ is precisely the corresponding sum $\sum_{y,z}|B_{jy,z}|^2$.
+Using $Y_0/j\le Y_0$ and \eqref{eq:lpf-dilations} gives
+\begin{align}
+ |\mathcal W_*|^2 \ll N^{o(1)}(H_0S)^2\Big[&
+ N^\vartheta\{R(Z_0+Y_0)(R+TZ_0)+N Y_0 Z_0\}
+ \notag\\
+ &+R^2T\sqrt{Z_0(Z_0+Y_0)}+T^2Y_0 Z_0\Big].\label{eq:lpf-spec}
+\end{align}
+
+By \eqref{eq:lpf-frequency}, $Y_0\ll S^2=Z_0$. Since $T\le R\le ST$, we have
+\[
+ \begin{aligned}
+ R(Z_0+Y_0)(R+TZ_0)&\ll RTS^4,&
+ NY_0Z_0&\ll N^\eta RTS^4,\\
+ R^2T\sqrt{Z_0(Z_0+Y_0)}&\ll R^2TS^2,&
+ T^2Y_0Z_0&\ll RTS^4.
+ \end{aligned}
+\]
+Substituting $H_0=N^{\eta-1}STR$ into \eqref{eq:lpf-spec} yields
+\begin{align*}
+ \frac{|\mathcal W_*|^2}{(TRS^2)^2}
+ &\ll N^{o(1)}\left(N^{\vartheta+3\eta-2}TRS^4+
+                         N^{2\eta-2}TR^2S^2\right)\\
+ &\le N^{o(1)}\left(N^{\vartheta+3\eta-2}T^2S^5+
+                         N^{2\eta-2}T^3S^4\right).
+\end{align*}
+For the first term, the exponent of $S^5T^2$ must be strictly less than $2-7/32=1.78125$.
+This explains the constant $1.7811$ in \eqref{eq:lpf-domain}.
+For the second term, use
+\[
+ T^3S^4=(ST^2)^{7/8}(S^5T^2)^{5/8}\le N^{1.9881}
+\]
+By \eqref{eq:lpf-scale}, the respective exponents of the two terms in parentheses are at most
+\[
+ 7/32+3\eta-2+1.7811=-0.00012,\qquad 2\eta-2+1.9881=-0.01188 .
+\]
+The zero-difference contribution divided by $TRS^2$ is $O(N^{-0.00009})$.
+Taking a square root gives $\mathcal W\ll TRS^2N^{-0.00006+o(1)}$.
+Taking another square root in \eqref{eq:lpf-Wbound} gives $|E|\ll N^{1-0.00003+o(1)}$.
+Summing over the $O((\log N)^4)$ dyadic blocks still gives $o(N)$.
+Removing the smooth cutoff proves \eqref{eq:lpf-katai} and hence Proposition~\ref{prop:lpf-split}.
+Keeping the two prime scales separate before squaring is related to the decomposition in
+\cite[Lemma~5.1 and Proposition~5.2]{lp-lichtman}. The reduction above requires only two fixed
+auxiliary primes, so we can apply Lemma~\ref{lem:lpf-abl} directly with the full numerator.
+
+\section{The short divisor projection and a correction from pairs of marks}\label{sec:lpf-projection}
+
+\subsection{Recovering the divisor coefficients from prescribed averages}
+
+We return to the variable $s$ in \eqref{eq:lpf-A}. Suppose we have specified a short divisor of one
+entry, with marked exponents summing to $t_T$. By \eqref{eq:lpf-s}, the average of $A$ in the
+integral with these marks fixed is $f_0(t_T)$. We want a short divisor sum $H$ with the same average.
+This makes $A-H$ orthogonal to the short divisor weights used in the approximation, removing this
+part of the covariance. The marks in $H$ may overlap the prescribed ones or may be new.
+Differences over subsets handle the overlap. The next translation formula handles the new marks.
+
+Fix $0.49<B<1/2$. For a real polynomial $g$ or a finite real linear combination
+of $e^{\lambda t}$ with $\lambda\ge0$, and for a set $T$ of marks, put
+\begin{align}
+ \Delta_T g(x)&=\sum_{S\subseteq T}(-1)^{|T|-|S|}g(x+t_S),\notag\\
+ F_g(T)&=\Delta_T g(0)-(B-t_T)\Delta_T g'(0),\qquad H_g=P_{F_g}.
+ \label{eq:lpf-difference}
+\end{align}
+Write $d\mu$ for the unordered integral in \eqref{eq:lpf-mu} with the cutoff $\epsilon$ removed.
+Both classes of functions admit the following translation formula.
+
+\begin{lemma}[Translation and truncation]\label{lem:lpf-translation}
+If $b\ge0$ and $[x,x+b]\subseteq[0,1/2]$, then
+\begin{equation}\label{eq:lpf-translation}
+ \int_{t_T\le b}\Delta_T g(x)\,d\mu(T)=g(x+b).
+\end{equation}
+For fixed $S$, additional marks $Y$, and $0\le b\le B-t_S$, we have
+\begin{equation}\label{eq:lpf-extra}
+ \int_{t_Y\le b} F_g(S\cup Y)\,d\mu(Y)
+ =\Delta_S g(0)-(B-t_S-b)\Delta_S g'(b).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+When $|T|=j$, the difference is the integral of $g^{(j)}$ over a box with side lengths $u_i$,
+with the argument of the derivative equal to $x$ plus the sum of the coordinates.
+For a polynomial the difference vanishes for $j>\deg g$. In either class we have
+\[
+ |\Delta_T g(x)|\le \|g^{(j)}\|_\infty\prod_i u_i .
+\]
+This cancels the singularity of the measure at zero. In a product of two differences,
+each shared mark leaves an extra factor $u_i$.
+For a fixed exponential sum, the derivative norms are bounded by $C M^j$ for fixed $C,M$.
+The factors $1/j!$ in the unordered measures give absolute convergence in every group
+of marks. We can therefore remove $\epsilon$ and interchange the integrations.
+
+Expand $g$ in a Taylor series at $x$. For a single exponential the surviving terms
+have nonnegative coefficients, and the general case follows by linearity.
+After alternating summation, the degree $k_i$ of
+each variable in every surviving monomial is at least one. For $k=\sum k_i$, successive
+one-dimensional integrations give
+\[
+ \int_{\substack{u_i>0\\\sum u_i\le b}}\prod_i u_i^{k_i-1}du_i
+      =\frac{b^k}{k!}\prod_i(k_i-1)! .
+\]
+Thus the coefficient of $g^{(k)}(x)b^k/k!$ on the left of \eqref{eq:lpf-translation} is
+\[
+ \sum_{j\ge0}\frac1{j!}\!
+ \sum_{\substack{k_1+\cdots+k_j=k\\k_i\ge1}}\prod_i\frac1{k_i}.
+\]
+This is the coefficient of $z^k$ in the formal power series
+$\exp(\sum_{l\ge1}z^l/l)=(1-z)^{-1}$, hence equals one. This proves the first identity.
+For the second, write $B-t_S-t_Y=(B-t_S-b)+(b-t_Y)$.
+On $t_Y\le b$, use $b-t_Y=\int_0^b\lpone_{t_Y\le v}\,dv$ and apply the first identity
+to $\Delta_Sg$ and $\Delta_Sg'$. The last integral is
+$\int_0^b\Delta_Sg'(v)\,dv=\Delta_Sg(b)-\Delta_Sg(0)$.
+Cancellation gives \eqref{eq:lpf-extra}.
+\end{proof}
+
+When $b=B-t_S$, the derivative term in \eqref{eq:lpf-extra} vanishes.
+Fix a set of marks with $t_T\le B$ and group the terms of $H_g$ by their intersection $S$ with $T$.
+Since $2B<1$, the other marks can always be integrated up to $B-t_S$.
+The total is therefore $\sum_{S\subseteq T}\Delta_Sg(0)=g(t_T)$.
+This explains the derivative term in \eqref{eq:lpf-difference}.
+For any bounded short divisor test with total exponent at most $B$ and a fixed positive lower
+bound on the marked exponents, this average approaches the corresponding average of $A$
+as $g$ approaches $f_0$.
+
+A second form is convenient for computation. Take $S=\varnothing$ in \eqref{eq:lpf-extra}
+and push the signed measure $F_g(T)d\mu(T)$ forward under $T\mapsto t_T$.
+Its cumulative mass up to $b$, including the atom at zero, is $g(0)-(B-b)g'(b)$.
+Integration by parts against an absolutely continuous function $l$ gives
+\begin{equation}\label{eq:lpf-inner}
+ \int_{t_T\le B}F_g(T)l(t_T)\,d\mu(T)
+ =g(0)l(0)+\int_0^B(B-b)g'(b)l'(b)\,db .
+\end{equation}
+For $\lpE H_g^2$, fix the first set $T$. The argument above gives $g(t_T)$ for the
+average over the second set. For $\lpE[A H_g]$, \eqref{eq:lpf-s} gives
+$\int_{t_T}^{1/2}\lpone_{s<c}\,ds=f_0(t_T)$.
+We thus use $l=g$ and $l=f_0$, respectively, in \eqref{eq:lpf-inner}.
+
+
+\subsection{A uniform formula on the integer rows}\label{sec:lpf-integer-projection}
+
+The exponential basis gives a direct proof of the projection formulas on the original
+integers. We give the details because the error near the upper limit for a divisor must
+remain small when several marks have already been fixed.
+
+Let $\mathcal P$ be the primes $r\nmid N$ with $\epsilon<u_r\le1/2$.
+For $T\subseteq\mathcal P$ put $d_T=\prod_{r\in T}r$.
+For $g(t)=e^{\lambda t}$ with fixed $\lambda\ge0$, we have
+\[
+ D_\lambda(T):=\Delta_Tg(0)=\prod_{r\in T}(e^{\lambda u_r}-1)\ge0,
+ \qquad F_g(T)=(1-\lambda(B-t_T))D_\lambda(T).
+\]
+Write
+\[
+ W_\lambda(b)=\sum_{\substack{T\subseteq\mathcal P\\t_T\le b}}
+                 \frac{D_\lambda(T)}{d_T}.
+\]
+As $N\to\infty$ and then $\epsilon\downarrow0$, we claim that
+$W_\lambda(b)\to e^{\lambda b}$ uniformly for $0\le b\le1/2$.
+
+Indeed, let $T(m)=\{r\in\mathcal P:r\mid m\}$ and $X=\lfloor N^b\rfloor$.
+Expanding the product over $T(m)$ and using $\lfloor X/d_T\rfloor\le X/d_T$ gives
+\[
+ W_\lambda(b)\ge \frac1X\sum_{m\le X}\exp(\lambda t_{T(m)}).
+\]
+For $0<\eta<b$ and $\epsilon<b-\eta$, the primes with
+$\epsilon<u_r\le b-\eta$ alone give
+$X^{-1}\sum_{m\le X}t_{T(m)}\ge b-\eta-\epsilon+o(1)$.
+This follows by counting their multiples and applying Mertens' formula with the weight
+$u_r$. The excluded primes dividing $N$ contribute $o(1)$ as in Lemma~\ref{lem:lpf-one}.
+The tangent line to the exponential at $b$ now gives the lower limit upon sending $\eta$ to zero.
+For the upper limit take $X=\lfloor N^{b+\eta}\rfloor$.
+The same expansion with $\lfloor X/d_T\rfloor\ge X/d_T-1$ gives
+\[
+ (1-N^b/X)W_\lambda(b)\le \frac1X\sum_{m\le X}\exp(\lambda t_{T(m)})
+ \le e^{\lambda(b+\eta)}.
+\]
+At $b=0$ both sides of the claimed limit are one. Monotonicity of $W_\lambda$ and continuity
+of the limit give uniformity by comparison on a finite partition.
+
+For $0\le b\le A_0\le1/2$, summation by parts therefore gives, uniformly,
+\begin{align}
+ \sum_{\substack{T\subseteq\mathcal P\\t_T\le b}}
+ \frac{(1-\lambda(A_0-t_T))D_\lambda(T)}{d_T}
+ &= (1-\lambda(A_0-b))W_\lambda(b)
+       -\lambda\int_0^b W_\lambda(v)\,dv\notag\\
+ &=1-\lambda(A_0-b)e^{\lambda b}+o(1).
+ \label{eq:lpf-exp-shift}
+\end{align}
+This is the truncated translation formula including the atom at zero.
+
+Fix any integer $1\le d\le N$, let $\mathcal R_d=T(d)$, and put
+$\tau=1-(\log d)/L$, $b_S=\min(B-t_S,\tau)$.
+For a finite linear combination of our exponentials the resulting formula is
+\begin{align}
+ d\,\lpE[\lpone_{d\mid w}H_g(w)]
+  ={}&\sum_{\substack{S\subseteq\mathcal R_d\\t_S\le B}}
+   \big\{\Delta_Sg(0)-(B-t_S-b_S)\Delta_Sg'(b_S)\big\}\notag\\
+  &+O_g(d/N)+o(1).
+ \label{eq:lpf-fixed-d}
+\end{align}
+The last error is uniform in $d$ in the same successive limits.
+To prove this, take one exponential and split the divisor in $H_g$ into its intersection
+$S$ with $\mathcal R_d$ and a disjoint remainder $Y$.
+The combined divisibility condition is $d\,d_Y\mid w$ and requires $t_Y\le b_S$.
+For each $Y$ the normalized count after multiplication by $d$ is $1/d_Y+O(d/N)$.
+Uniformly in $0\le b\le1/2$, the number of possible $Y$ with $t_Y\le b$ is
+$1+O_\epsilon(N^b/L)$. The one counts the empty set.
+For a nonempty set, remove one prime and sum over the remaining product $d'$.
+There are $O_\epsilon(N^b/(Ld'))$ possible primes whenever $N^b/d'\ge N^\epsilon$,
+and the sum of the reciprocals of the remaining products is bounded for fixed $\epsilon$.
+Since $dN^{b_S}\le N$, the total rounding cost has the form in \eqref{eq:lpf-fixed-d}.
+In the reciprocal sum we may drop the disjointness condition on $Y$.
+An overlap costs $O_{\epsilon,\lambda}(N^{-\epsilon})$ by extracting a prescribed marked
+prime and summing over at most $1/\epsilon$ choices.
+Apply \eqref{eq:lpf-exp-shift} with $A_0=B-t_S$ and use
+$\sum_{S\subseteq\mathcal R_d}D_\lambda(S)=e^{\lambda t_{\mathcal R_d}}\le e^\lambda$.
+This proves \eqref{eq:lpf-fixed-d}.
+
+For $d=d_T$ with $t_T\le B$, the sum in \eqref{eq:lpf-fixed-d} is $g(t_T)$.
+Multiplying by $F_g(T)/d_T$ and summing gives the second moment by
+\eqref{eq:lpf-inner}. The reciprocal sum of $|F_g|$ stays bounded by the estimate for
+$W_\lambda$. For $d=p>N^{1-c}$ the sum is $g(0)-(B-s)g'(s)$, which gives
+$\lpE[A H_g]$ by integration over $0<s<c$. The $O_g(d/N)$ term contributes
+$O_g(\pi(N)/N)$ in this last application.
+For pairs or triples of marks bounded away from zero, the same count of products
+with $b\le1$ makes the total rounding cost $o(1)$.
+Thus we can use \eqref{eq:lpf-fixed-d} in each of the averages below.
+
+\subsection{The short divisor sum on its own}
+
+To see the effect of the first weight, temporarily take any fixed $0<c<1/2$ and put $D=1/2-c$.
+Approximate $f_0$ by finite exponential sums $g$ with $g(0)=c$, keeping $g'$ uniformly bounded and
+converging pointwise to $f_0'$ away from $c$. For fixed $B>c$ and $g$, first let $N\to\infty$,
+then $\epsilon\downarrow0$, then take the approximation limit, and finally let $B\uparrow1/2$.
+Equation~\eqref{eq:lpf-inner} gives
+\[
+ \lpE H_g^2=\lpE[A H_g]+o(1)=c^2+\int_0^c(1/2-b)\,db+o(1)
+ =c/2+c^2/2+o(1).
+\]
+By \eqref{eq:lpf-s}, $\lpE A^2=\int_0^c(1-s)\,ds+o(1)=c-c^2/2+o(1)$.
+Consequently $\lpE(A-H_g)^2=cD+o(1)$.
+With all cutoffs fixed, take $G_N$ in Proposition~\ref{prop:lpf-split} to be $A$ or $H_g$
+from the opposite column. Both are then bounded independently of $N$, so
+\[
+ \lpE[(A_n-H_g(n))(A_m-H_g(m))]=J-c^2+o(1).
+\]
+Nonnegativity of a square now gives $J\ge c^2-cD+o(1)$.
+The constant is strictly positive for $1/4<c<1/2$. Thus short divisor sums alone take the
+threshold $e^{-1/2}$ from the marginal count up to any fixed $\theta<3/4$.
+Returning to $c=0.222$, we still have a deficit of $cD-c^2=0.012432$.
+
+\subsection{Why two large marks help}
+
+A pair of marks whose exponents sum to at least $1/2$ cannot both divide the cofactor when $U>0$.
+In particular, $A T_2$ vanishes identically. At the same time, \eqref{eq:lpf-domain} leaves enough
+room for all three primes in two pairs sharing one mark to divide the same entry.
+Both facts enter the variance calculation.
+
+From now on put $W=20000$. In the $(t,u)$-plane use the cells
+\[
+ i\le Wt<i+1,\qquad j\le Wu<j+1 .
+\]
+Let $\lpD$ be the union of all full cells whose closures satisfy \eqref{eq:lpf-domain}
+and $u\le v=t-u$, retaining only $u<v$.
+The union of cells is part of the definition of the weight, which is zero outside this region.
+Put
+\begin{equation}\label{eq:lpf-choice}
+ a(u,v)=\min(c,j/W)+0.05,\qquad
+ h(x)=-5(x-0.4)_+^2,\qquad f=f_0-h .
+\end{equation}
+Keep $b,L_a,Q$ as in \eqref{eq:lpf-slice} and \eqref{eq:lpf-Q}, and write
+\[
+ \beta(u)=b(u)/u\quad(u>0),\qquad \beta(0)=0,\qquad
+ C_a=\iint_{\lpD^2}aa'\lpone_{v+t'>1}\,d\nu\,d\nu'.
+\]
+Primes on variables denote a second pair $(u',v')$ with $t'=u'+v'$.
+Let $K_a=\int_{\lpD}a^2d\nu$ and $K_b=\int_0^{1/2} b(u)^2\,du/u$.
+We obtain the following second moments.
+\begin{lemma}\label{lem:lpf-QQ}
+We have
+\begin{equation}\label{eq:lpf-QQ}
+ \lpE Q^2=K_a-L_a^2+2C_a+o(1),\qquad
+ \lpE[AQ]=\int_{\lpD} a\min(c,u)\,d\nu+o(1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Expand according to the overlaps in Lemma~\ref{lem:lpf-one}. Suppressing the $o(1)$ terms for the moment, we obtain
+\begin{equation}\label{eq:lpf-pair-expand}
+ \begin{aligned}
+ \lpE T_2&=L_a,& \lpE T_1&=2L_a,& \lpE T_1^2&=4L_a^2+K_b,\\
+ \lpE T_2^2&=K_a+K_b,& \lpE[T_2T_1]&=2L_a^2-C_a+K_b .
+ \end{aligned}
+\end{equation}
+The last identity in the first line uses the fact that any two exponents in the support of $b$
+sum to at most $0.98$. In $T_2^2$, identical pairs contribute $K_a$.
+Disjoint pairs have total exponent at least one, so their product cannot divide $w<N$.
+Suppose the pairs share just one mark and it is the smaller mark in both pairs.
+Averaging $u+2v\le0.9999$ and $u+2v'\le0.9999$ gives $u+v+v'\le0.9999$ for the union.
+If the shared mark is the larger one in at least one pair, its exponent is at least $0.25$.
+The union then has total exponent at most $2\cdot0.597-0.25<1$.
+Once the shared mark is fixed, the other two may therefore be integrated independently, giving $K_b$.
+
+In $T_2T_1$, the cases where the single mark belongs to the pair contribute
+$\int_{\lpD} a(u,v)(b(u)+b(v))\,d\nu=K_b$.
+Three distinct marks would contribute $2L_a^2$ without the constraint on the total exponent.
+Expand the single-mark weight $b$. If the single mark is the smaller member of its auxiliary pair,
+its exponent is at most $0.597/2$, which still gives a sum less than one after adding $t'\le0.597$.
+If it is the larger member, we must subtract precisely the part with $v+t'>1$, namely $C_a$.
+The partner in the auxiliary pair enters only in the coefficient and need not divide $w$.
+Substituting \eqref{eq:lpf-pair-expand} into the expansion of $(T_2-T_1+L_a)^2$
+cancels the three terms involving $K_b$.
+
+Both members of each pair are at most $\sqrt N$, so $A T_2=0$.
+By \eqref{eq:lpf-s}, once a mark of exponent $u$ in $T_1$ is fixed, $A$ contributes $(c-u)_+$.
+Hence
+\[
+ \lpE[AQ]=\int_{\lpD} a\{c-(c-u)_+-(c-v)_+\}\,d\nu+o(1).
+\]
+The second identity follows from $v\ge0.25>c$.
+\end{proof}
+
+\subsection{The interaction between the short divisor sum and the pair weight}
+
+Looking only at the linear and quadratic integrals in \eqref{eq:lpf-QQ},
+we would maximize $2a\min(c,u)-a^2$ by taking $a=\min(c,u)$.
+The choice in \eqref{eq:lpf-choice} is constant on each cell and close to this value.
+It also exploits the correlation of $Q$ with the short divisor sum.
+That correlation arises only where the combined exponent of a short divisor and a pair of marks
+can exceed one. This allows us to adjust $g$ near $1/2$ separately, which is why we add $-h$ to $f_0$.
+
+Here is an explicit choice of the approximating functions and levels. For $k\ge0$ put
+\begin{align*}
+ B_k&=\tfrac12-\frac{1}{1000(k+1)},\\
+ h_k(t)&=10(t-0.4)_+-\min\{1,(k+1)(c-t)_+\}.
+\end{align*}
+By the Weierstrass approximation theorem choose a real polynomial $P_k$ approximating
+$h_k(\log y)/y$ on $[1,e^{1/2}]$ with uniform error less than $e^{-1/2}/(k+1)$.
+Set
+\[
+ q_k(t)=e^t P_k(e^t),\qquad
+ g_k(t)=c+\int_0^t q_k(v)\,dv .
+\]
+Both are finite sums of exponentials with nonnegative exponents, including the constant
+term in $g_k$. On $[0,1/2]$ we have $|q_k|\le2$, and $q_k(t)$ tends pointwise to
+$10(t-0.4)_+-\lpone_{t<c}$. In particular, the limiting slope at the corner $c$
+is taken to be zero. Bounded convergence gives $g_k\to f$ uniformly.
+The same construction without the term $10(t-0.4)_+$ approximates $f_0$.
+Take $B=B_k$, $g=g_k$ and put
+\begin{equation}\label{eq:lpf-residual}
+ H=H_g,\qquad C=H+Q,\qquad R=A-C .
+\end{equation}
+From now on, every $o(1)$ refers to the successive limits
+\[
+ N\longrightarrow\infty,\qquad \epsilon\downarrow0,\qquad
+ k\longrightarrow\infty\quad (g_k\longrightarrow f,\ B_k\uparrow1/2)
+\]
+in the order shown. The successive upper limits of the absolute error are zero.
+For a one-sided bound this convention applies to the positive part of the violation.
+In particular, we take the limit in Proposition~\ref{prop:lpf-split} before increasing $k$.
+
+\begin{proposition}\label{prop:lpf-var}
+We have $\lpE R=o(1)$ and $\lpE R^2=cD-\Delta+o(1)$, where
+\begin{equation}\label{eq:lpf-delta}
+ \begin{aligned}
+ \Delta={}&\int_{\lpD}a(2\min(c,u)-a)\,d\nu+L_a^2-2C_a\\
+ &+20\int_{\lpD}(t-0.5)(0.6-t)a\,d\nu-1/1200 .
+ \end{aligned}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By \eqref{eq:lpf-inner} and bounded convergence,
+\begin{align*}
+ \lpE H&=c+o(1),\qquad \lpE[AH]=c/2+c^2/2+o(1),\\
+ \lpE H^2&=c^2+\int_0^{1/2}(1/2-b)f'(b)^2\,db+o(1)
+           =c/2+c^2/2+1/1200+o(1).
+\end{align*}
+The additional term in the second line is $100\int_0^{0.1}(0.1-x)x^2\,dx$,
+since the intervals on which $f_0'$ and $h'$ are nonzero are disjoint.
+
+It remains to evaluate $\lpE[HQ]$. With a mark $u$ in $T_1$ fixed, the short divisor sum
+gives $g(u)$ because $u\le0.49<B$. With $(u,v)$ in $T_2$ fixed, a short divisor cannot
+select both marks. For terms selecting only $u$, the inequality $B+v<1$ lets us integrate
+the remaining marks up to $B-u$ in \eqref{eq:lpf-extra}, giving $g(u)-g(0)$.
+Selecting only $v$ gives $g(v)-g(0)$.
+For terms selecting neither mark the upper limit is $\min(B,1-t)$. The three contributions sum to
+\[
+ g(u)+g(v)-g(0)-(B+t-1)_+g'(1-t).
+\]
+Subtracting the $T_1$ contribution and adding back the $L_a$ contribution leaves only the last term.
+Since $1-t\ge0.403>c$, we have $f'(1-t)=10(0.6-t)$, so
+\[
+ \lpE[HQ]=-10\int_{\lpD}(t-0.5)(0.6-t)a\,d\nu+o(1).
+\]
+Combine this with Lemma~\ref{lem:lpf-QQ} and $\lpE A^2=c-c^2/2+o(1)$.
+The cross terms in $R^2$ are $+2HQ$, $-2AH$ and $-2AQ$, giving \eqref{eq:lpf-delta}.
+\end{proof}
+
+With the cutoffs fixed, both $A$ and $C$ qualify as $G_N$ in Proposition~\ref{prop:lpf-split}.
+Thus $\lpE[R_nR_m]=J-c^2+o(1)$.
+Proposition~\ref{prop:lpf-var} and $\lpE(R_n+R_m)^2\ge0$ give $J\ge c^2-cD+\Delta+o(1)$.
+The lower bound $0.007200724107$ for $\Delta$ in the appendix still falls short of the deficit $0.012432$.
+We next use the joint restrictions on the possible values of $R$ at the two ends of a row.
+
+
+\section{Comparing the two entries in a row}\label{sec:lpf-row}
+
+\subsection{How the cofactor determines the residual}
+
+On rows with $U>0$, the marks $K$ of the cofactor $k=w/p$ satisfy
+$t_K\le(\log k)/L<s<1/2$. The large prime $p$ is outside the pair region,
+so $T_2=0$ and $Q=L_a-\sum_{u\in K}b(u)$.
+From here on, $u\in K$ in a sum denotes the exponent of a mark.
+The single-mark average in \eqref{eq:lpf-s} gives
+\begin{equation}\label{eq:lpf-cap}
+ \lpE[U(s-t_K)]=\int_0^{1/2}\big(s-(s-\epsilon)_+\big)\,ds+o(1).
+\end{equation}
+The expression on the left is taken to be zero when $U=0$.
+On the other rows $U\ge1/2$, so the unweighted mean absolute value of $s-t_K$ on those rows
+also tends to zero. This already accounts for losses from repeated factors, small prime factors
+and prime factors dividing $N$.
+
+If $s<B$, every subset of $K$ occurs in $H$.
+The summation identities $\sum_{T\subseteq K}\Delta_T g(0)=g(t_K)$ and
+\[
+ \sum_{\substack{T\subseteq K\\u\in T}}\Delta_T g'(0)
+ =g'(t_K)-g'(t_K-u)
+\]
+give the identity
+\begin{equation}\label{eq:lpf-Hrow}
+ H=g(t_K)-(B-t_K)g'(t_K)-\sum_{u\in K}u\,g'(t_K-u).
+\end{equation}
+Fix $g$ first. By \eqref{eq:lpf-cap}, boundedness of its derivatives and $\sum_{u\in K}u\le1/2$,
+we can replace $t_K$ by $s$ with mean absolute error tending to zero.
+Next let $g\to f$. Bounded convergence applies to the term containing $g'(s)$.
+The error from the last term is controlled by
+\[
+ \int_0^{1/2}\int_0^s |g'(s-u)-f'(s-u)|\,du\,\frac{ds}{1-s}
+\]
+The jumps in slope at $s=c$ and $s-u=c$ thus occur only on null boundaries.
+The event $U>0$, $s\ge B$ has mass $O(1/2-B)+o(1)$.
+Use the bound for $\lpE H^2$ and Cauchy--Schwarz to control the mean of $|H|$ on this event,
+then let $B\uparrow1/2$.
+
+When $s<c$, inserting $f(s)=c-s$ and $f'(s-u)=-1$ gives the approximation $c+1/2-s$ for $H$.
+For $s\ge c$, we have $f_0'(s-u)=-\lpone_{u>s-c}$, with the value at the jump taken to be zero.
+This singles out the prime factors of the cofactor with exponent greater than $s-c$ in the formula for $R$.
+Put
+\begin{align}
+ V&=\sum_{\substack{u\in K\\u>s-c}}u,\qquad
+ \beta_s(u)=\beta(u)+10(s-u-0.4)_+,\qquad B_s(u)=u\beta_s(u),\notag\\
+ w_0(s)&=-L_a+h(s)-(1/2-s)h'(s)
+        =-L_a+(s-0.4)_+-15(s-0.4)_+^2 .\label{eq:lpf-w0}
+\end{align}
+Define a real number on every row by
+\begin{equation}\label{eq:lpf-r}
+ r=\begin{cases}
+ D-L_a+\sum_{u\in K}b(u),& A>0,\\
+ w_0(s)-V+\sum_{u\in K}B_s(u),& M>0,\\
+ R,& U=0.
+ \end{cases}
+\end{equation}
+The argument leading to \eqref{eq:lpf-Hrow} gives $\lpE|r-R|=o(1)$.
+On rows with $U=0$ we keep the full $R$ at the fixed cutoffs and require no pointwise limit for it.
+
+\subsection{Ranges of the four classes of states}
+
+When $M>0$, each mark $u>s-c$ contributes a deduction of $u$ from $r$.
+If all marks are at most $s-c$, there is no such deduction.
+To avoid a very small threshold near $s=c$, we group together the cases with $s<c+0.05$.
+More precisely, define four disjoint events by
+\[
+ \begin{aligned}
+ \lpA&=\{A>0\},& \lpC&=\{U=0\},\\
+ \lpV&=\{M>0,\ s\ge c+0.05,\ V=0\},&
+ \lpM&=\{M>0\}\setminus\lpV .
+ \end{aligned}
+\]
+Write $X=(j,r,U,A)$ for a state, where $j$ is its class.
+The event determines $j$ even when the closed ranges overlap.
+
+For example, take $s=0.31$, so $s-c=0.088$, and compare the two lists of exponents
+\[
+ (0.120,0.070,0.055,0.050),\qquad (0.080,0.077,0.070,0.068).
+\]
+Both sum to $0.295$. If each list gives all the marks of its cofactor, the first has $V=0.120$
+and belongs to $\lpM$, whereas the second has $V=0$ and belongs to $\lpV$.
+Keeping only the sum of the exponents would lose this distinction.
+
+\begin{lemma}\label{lem:lpf-class}
+Put $x=0.231$. Every state lies in the corresponding range in the following table.
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+Class & $U$ & $A$ & $r$\\
+\midrule
+$\lpA$ & $1-c\le U\le1$ & $U$ & $x\le r\le x+0.001+0.37(1-U)$\\
+$\lpM$ & $1/2\le U\le1-c$ & $0$ & $-0.6\le r\le0$\\
+$\lpV$ & $1/2\le U\le1-c$ & $0$ & $-0.1\le r\le0.5$\\
+$\lpC$ & $0$ & $0$ & $r\in\mathbb R$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{lemma}
+
+\begin{proof}
+We use the pointwise bounds proved in Appendix~\ref{app:lpf-grid},
+\begin{equation}\label{eq:lpf-beta}
+ \begin{gathered}
+ 0.046<L_a<0.047,\qquad 0\le\beta(u)\le0.35,\\
+ \beta(u)\le0.14\quad(0\le u\le0.05),\qquad
+ \beta(u)\le10u\quad(0\le u\le0.1).
+ \end{gathered}
+\end{equation}
+On $\lpA$, the first row follows from $0.231<D-L_a<0.232$ and $\sum b(u)\le0.35s$.
+Put $z=(s-0.4)_+\le0.1$. Since $-0.05\le z-15z^2\le1/60$, we have $-0.1<w_0(s)<0$.
+If $u<z$, then $\beta_s(u)\le10u+10(z-u)=10z$. Otherwise $\beta_s(u)=\beta(u)$.
+Thus $0\le\beta_s(u)\le\max(0.35,10z)\le1$.
+This gives both bounds on $\lpV$ and the lower bound on $\lpM$.
+
+On $\lpM$, if $s<c+0.05$, the marks $u\le s-c$ contribute at most $0.14s$ in all.
+Each remaining mark contributes $u(\beta_s(u)-1)\le0$, so $r\le-L_a+0.14s<0$.
+Otherwise there is at least one mark $u>s-c$. Since $s-u<c$, this mark contributes at most
+$-0.65u$, and the other exponents sum to less than $c$. Hence
+\[
+ r\le w_0(s)-0.65(s-c)+c\max(0.35,10z).
+\]
+For $s\le0.4$ the right side is less than $-0.046-0.65\cdot0.05+0.35c=-0.0008$.
+For $s>0.4$ it is less than
+\[
+ \max\{-0.084+0.35z-15z^2,\ -0.1617+2.57z-15z^2\}.
+\]
+The two maxima are $-0.084+0.35^2/60$ and $-0.1617+2.57^2/60$, respectively. Both are negative.
+\end{proof}
+
+Since either $|r|\le1$ or $r=R$, we have $r^2\le R^2+2|r-R|$ on each row.
+By Proposition~\ref{prop:lpf-var},
+\begin{equation}\label{eq:lpf-rmom}
+ \lpE r=o(1),\qquad \lpE r^2\le cD-\Delta+o(1).
+\end{equation}
+This argument only needs the first absolute moment of the approximation error.
+
+\subsection{Choosing the inequality on each row}
+
+For each state put
+\[
+ P(X)=A-r-c,\qquad B_0(X)=U-1/2.
+\]
+For bounded functions $g_1,g_2$ of the state, in either direction we have
+\begin{equation}\label{eq:lpf-cross}
+ \lpE[g_1(X_w)P(X_{w^*})]=o(1),\qquad
+ \lpE[g_2(X_w)B_0(X_{w^*})]=o(1).
+\end{equation}
+Indeed, $P=(H-c)+Q+(R-r)$. For the first two terms use Proposition~\ref{prop:lpf-split}
+and $\lpE H=c+o(1)$, and for the last use $\lpE|R-r|=o(1)$.
+The second estimate follows from the separation of $U$.
+The marks in $K(w)$ at most $\sqrt N$, together with the information about the large prime $p$,
+determine $X_w$. This also holds when $U=0$, since every term of $H$ then depends only on subsets
+of the marks at the fixed cutoffs. Multiplication by a positive integer less than $N^\epsilon$
+preserves divisibility by every candidate prime, and we continue to normalize exponents by the
+original $\log N$. Thus \eqref{eq:lpf-cross} applies even to discontinuous multipliers.
+
+To bound $J$ from below, choose a function $F(X)$ with an accessible average in one column.
+We require $F(X)+F(X')$, after adding the four directed terms in \eqref{eq:lpf-cross},
+to be at most $2AA'$ on every row. On a fixed grid of states this gives linear inequalities
+in the coefficients of $F$ and the entries of two multiplier tables.
+For the first three classes, \eqref{eq:lpf-r} allows us to evaluate the first and second moments
+of $r$, so $F$ may include quadratic terms. On $\lpC$, \eqref{eq:lpf-rmom} controls a negative
+quadratic term. Three marks will also give a lower bound for the average of a convex function.
+We choose
+\begin{equation}\label{eq:lpf-psi}
+ \psi(y)=(y_+)^2-(y-0.3)_+^2
+          =\max_{0\le t\le0.3}(2yt-t^2).
+\end{equation}
+Its linear growth for large positive arguments makes the unbounded range easy to check.
+We need only one feasible set of coefficients and make no claim of optimality.
+
+Write $F_j$ for the restriction of $F$ to each class. Table~\ref{tab:lpf-F} gives the numerators
+in the indicated monomial order, with common denominator $10^7$.
+\begin{table}[htbp]
+ \centering\small
+ \caption{Coefficients of the function for one entry}\label{tab:lpf-F}
+ \setlength{\tabcolsep}{5pt}
+ \begin{tabular}{clrrrrr}
+  \toprule
+  Class & Monomials & \multicolumn{5}{c}{Coefficient numerators}\\
+  \midrule
+  $\lpA$ & $1$ & $1048882$ & & & &\\
+  $\lpM$ & $1,r,r^2,U,rU$ & $916387$ & $7562446$ & $-2117044$ & $-351617$ & $50714$\\
+  $\lpV$ & $1,r,r^2,U,rU$ & $839807$ & $6250701$ & $-43452310$ & $-198458$ & $2222630$\\
+  $\lpC$ & $1,r,r^2,\psi(r-c)$ & $631627$ & $4316904$ & $-11193167$ & $11909503$ &\\
+  \bottomrule
+ \end{tabular}
+\end{table}
+Let $q_j$ be the coefficient of $r^2$, with $q_{\lpA}=0$, and put $e_j=-q_j/(4\cdot40^2)$.
+
+\begin{proposition}[Lower bound on each row]\label{prop:lpf-row}
+There are two functions $g_1,g_2$ of the state, with $|g_1|\le2$ and $|g_2|\le3$,
+such that any two states $X,X'$ in the ranges of Lemma~\ref{lem:lpf-class} satisfy
+\begin{equation}\label{eq:lpf-row}
+ \begin{aligned}
+ 2AA'\ge{}&F(X)+F(X')+g_1(X)P(X')+g_1(X')P(X)\\
+           &+g_2(X)B_0(X')+g_2(X')B_0(X)-e_j-e_{j'}-2\cdot10^{-7}.
+ \end{aligned}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For $\lpA$, take the four vertices of the trapezoid. For each rectangle $\lpM,\lpV$,
+take both endpoints of the $U$-interval and all multiples of $1/40$ in the corresponding
+$r$-interval. For $\lpC$, take all multiples of $1/40$ in $[-1.2,1.2]$.
+This gives $4+50+50+97=201$ points.
+Appendix~\ref{app:lpf-vertices} specifies their order, the multiplier tables, and the integer check.
+Before subtracting $e_j,e_{j'}$ and the final error term, the maximum of the right side minus the
+left over all pairs of grid points is $0.000000183005<2\cdot10^{-7}$.
+
+On $\lpA$, let
+\[
+ \lambda=\frac{U-(1-c)}c,\qquad
+ \alpha=\frac{r-x}{0.001+0.37(1-U)} .
+\]
+Both numbers lie in $[0,1]$. Interpolate at the relative height $\alpha$ on each vertical edge
+at the two endpoints of the $U$-interval, then mix the two results with weight $\lambda$.
+Since both boundaries are affine in $U$, this recovers $(U,r)$ exactly and leaves $F$ constant.
+
+On $\lpM,\lpV$, first fix an endpoint of the $U$-interval and interpolate between the adjacent
+$r$-nodes $a_0,b_0$, then interpolate in $U$. The bounded part of $\lpC$ needs only the first step.
+Use the same coefficients for both multipliers and for $A,P,B_0$.
+By convexity of $\psi$ and positivity of its coefficient, the excess of $F$ over its linear
+interpolant is at most
+\[
+ -q_j(r-a_0)(b_0-r)\le e_j .
+\]
+Interpolation in $U$ is exact for $F$. Having chosen a convex combination for each entry,
+use the products of the two sets of coefficients to combine the grid inequalities.
+This gives the required products exactly in each cross term and on the left side,
+with just one charge of $e_j$ per entry.
+
+On the two outer rays of $\lpC$, keep the multipliers constant at their nearest endpoint values.
+With the other state fixed, the right side depends on $r$ through $F_{\lpC}(r)-g_1(X')r$
+up to an additive constant. This is concave on each ray, since $\psi(r-c)$ is zero on one and
+affine on the other. The table satisfies $-1.0977562\le g_1\le1.9407265$, a bound preserved
+by interpolation. Moreover,
+\[
+ \begin{aligned}
+ F_{\lpC}'(1.2)&=(4316904-2.4\cdot11193167+0.6\cdot11909503)/10^7
+                    \le-1.0977562,\\
+ F_{\lpC}'(-1.2)&=(4316904+2.4\cdot11193167)/10^7\ge1.9407265.
+ \end{aligned}
+\]
+Moving outwards can therefore only decrease the right side or leave it unchanged.
+The left side is constant. If both states lie beyond the grid, treat them in succession.
+\end{proof}
+
+Corollary~\ref{cor:lpf-s} gives $\lpP(\lpM\cup\lpV)=\log(2(1-c))+o(1)<0.45$
+and $\lpP(\lpC)=1-\log2+o(1)<0.307$. The next section will give $\lpP(\lpV)<0.074$.
+The events $\lpM,\lpV$ partition the event $M>0$, and $e_{\lpV}>e_{\lpM}$.
+We charge the smaller amount $e_{\lpM}$ to the whole event and the difference only to $\lpV$.
+Thus the mean interpolation error in either column is at most
+\[
+ E_{\rm int}=0.45e_{\lpM}+0.074(e_{\lpV}-e_{\lpM})+0.307e_{\lpC}.
+\]
+Insert the actual states from the two columns into \eqref{eq:lpf-row}, sum over the rows and use
+\eqref{eq:lpf-cross}. We obtain
+\begin{equation}\label{eq:lpf-averaged}
+ J\ge\frac12\sum_{w=n,m}\lpE F(X_w)-E_{\rm int}-10^{-7}+o(1).
+\end{equation}
+
+
+\section{Three corrections to the average in one column}\label{sec:lpf-integrals}
+
+Begin with the same quadratic polynomial on every row,
+\[
+ P_0(r)=\frac{631627+4316904r-11193167r^2}{10^7}.
+\]
+These are the first three terms of $F_{\lpC}$. Since $q_{\lpC}<0$, \eqref{eq:lpf-rmom} gives
+\begin{equation}\label{eq:lpf-base}
+ \lpE P_0(r)\ge P_0(0)+q_{\lpC}(cD-\Delta)+o(1).
+\end{equation}
+Three corrections suffice to recover $\lpE F$. On $U>0$, first distinguish $A>0$ from $M>0$,
+using $F_{\lpM}$ throughout the latter event. Next replace $F_{\lpM}$ by $F_{\lpV}$ on the part
+belonging to $\lpV$. Finally restore the $\psi$ term on $\lpC$.
+In this order the first two corrections require only integrals with one or two marks specified.
+The last requires only a lower bound obtained from a linear average.
+
+\subsection{Variance with the largest prime factor fixed}
+
+Put
+\[
+ l_s(r)=\begin{cases}
+ F_{\lpA}-P_0(r),&s<c,\\
+ F_{\lpM}(r,1-s)-P_0(r),&s\ge c.
+ \end{cases}
+\]
+Let $d_s$ denote the coefficient of the quadratic term. It is positive in both cases.
+We need the mean and variance of $r$ for given $s$.
+Apart from a deterministic term, the expression in \eqref{eq:lpf-r} is $\sum_{u\in K}u a_s(u)$, where
+\[
+ a_s(u)=\begin{cases}
+  \beta(u),&s<c,\\
+  \beta_s(u)-\lpone_{u>s-c},&s\ge c .
+ \end{cases}
+\]
+By the single-mark average in \eqref{eq:lpf-s}, the sum $\sum b(u)$ contributes
+$\int_0^s\beta(v)\,dv$. For $s\ge c$, we have $\lpE_s V=\int_{s-c}^sdu=c$
+and $\int_0^s10(s-u-0.4)_+du=-h(s)$. Thus
+\begin{equation}\label{eq:lpf-means}
+ m(s)=\lpE_s r=\int_0^s\beta(v)\,dv-L_a+
+ \begin{cases}
+  D,&s<c,\\
+  -c+10(0.5-s)(s-0.4)_+,&s\ge c.
+ \end{cases}
+\end{equation}
+Here and below we give values after removing the cutoff $\epsilon$.
+Since $|a_s|\le1$, restoring the range below $\epsilon$ costs only $O(\epsilon)$
+in the first and second moments.
+
+In the square, a repeated mark contributes $\int_0^s u a_s(u)^2du$, while two distinct marks
+give the integral of $a_s(u)a_s(v)$ over $u+v\le s$. The pairs are ordered, so there is no
+factor of $1/2$ in this term. Subtracting the square of the mean gives the variance
+\[
+ \int_0^s u a_s(u)^2du-
+ \iint_{\substack{0<u,v<s\\u+v>s}}a_s(u)a_s(v)\,du\,dv .
+\]
+In the remaining triangle, for fixed $u$ the interval $s-u<v<s$ has length exactly $u$.
+We can therefore write the variance as a nonnegative integral.
+The first correction is $I_1+o(1)$, where
+\begin{equation}\label{eq:lpf-I1}
+ \begin{aligned}
+ \sigma^2(s)&=\frac12\iint_{\substack{0<u,v<s\\u+v>s}}
+                  (a_s(u)-a_s(v))^2\,du\,dv,\\
+ I_1&=\int_0^{1/2}\big[l_s(m(s))+d_s\sigma^2(s)\big]\frac{ds}{1-s}.
+ \end{aligned}
+\end{equation}
+Nonnegativity lets us retain only whole cells contained in the triangle when computing a numerical lower bound.
+
+\subsection{Excluding large marks from the cofactor}
+
+Fix $s\ge c+0.05$ and put $y=s-c$. The event $\lpV$ excludes all marks with exponent greater than $y$.
+Suppose we have specified some marks whose exponents are all at most $y$ and sum to $v$.
+The remaining marked exponents can sum to at most $s-v$.
+Apply inclusion--exclusion to marks with exponent greater than $y$, integrate using \eqref{eq:lpf-s},
+and divide each exponent by $y$. The resulting factor is exactly $\rho((s-v)/y)$,
+where $\rho(t)=0$ for $t<0$ and, for $t\ge0$,
+\begin{equation}\label{eq:lpf-dickman}
+ \rho(t)=\sum_{j\ge0}\frac{(-1)^j}{j!}
+ \int_{\substack{v_i>1\\\sum_i v_i\le t}}\prod_i\frac{dv_i}{v_i}.
+\end{equation}
+The factorials come from unordered choices in inclusion--exclusion.
+Since $y\ge0.05$, the number of terms is bounded. The value zero when $v>s$ reflects the fact
+that a negative remaining allowance precludes the selection.
+
+To explain how to evaluate this function rigorously, we derive the differential equation for
+the Dickman function directly from \eqref{eq:lpf-dickman}. The function equals one on $[0,1]$.
+For $t>1$, differentiate and multiply the boundary integral by $t$.
+On the boundary $\sum v_i=t$, write $t=\sum v_i$ to cancel one reciprocal at a time.
+Cancelling the last reciprocal leaves variables whose sum is less than $t-1$.
+By symmetry all $j$ contributions agree, changing the factorial in the denominator to $(j-1)!$.
+Thus $t\rho'(t)=-\rho(t-1)$. Integrating gives
+\begin{equation}\label{eq:lpf-dickman-int}
+ t\rho(t)=\int_{t-1}^t\rho(v)\,dv\qquad(t\ge1).
+\end{equation}
+At a first positive zero, the right side would still be positive, a contradiction.
+Hence $\rho$ is positive and nonincreasing on the nonnegative half-line.
+
+On $\lpV$, put $Y=\sum_{u\in K}B_s(u)$ and write
+$m_j(s)=\lpE_s[\lpone_{\lpV}Y^j]$ for $j=0,1,2$.
+These moments include the mass of $\lpV$ without normalization.
+Specifying zero, one and two marks gives
+\begin{equation}\label{eq:lpf-dickman-mom}
+ \begin{aligned}
+ m_0(s)&=\rho(s/y),\\
+ m_1(s)&=\int_0^y\beta_s(u)\rho((s-u)/y)\,du,\\
+ m_2(s)&=\int_0^y u\beta_s(u)^2\rho((s-u)/y)\,du\\
+       &\quad+\int_0^y\!\int_0^y\beta_s(u)\beta_s(v)\rho((s-u-v)/y)\,du\,dv .
+ \end{aligned}
+\end{equation}
+The two terms of the second moment account for a repeated mark and for an ordered pair
+of distinct marks. Boundedness of $\beta_s$ again makes the error from restoring the range
+below $\epsilon$ only $O(\epsilon)$. The calculation in Appendix~\ref{app:lpf-corrections} gives
+\begin{equation}\label{eq:lpf-Vmass}
+ \int_{c+0.05}^{1/2}m_0(s)\,\frac{ds}{1-s}\le0.072830632045<0.074.
+\end{equation}
+This supplies the required upper bound on the mass of $\lpV$ in \eqref{eq:lpf-averaged}
+for sufficiently large $N$.
+
+Let $\lambda_s(r)=F_{\lpV}(r,1-s)-F_{\lpM}(r,1-s)$.
+On $\lpV$ we have $r=w_0(s)+Y$. Expanding this quadratic polynomial gives the second
+correction $I_2+o(1)$, where
+\begin{equation}\label{eq:lpf-I2}
+ \begin{aligned}
+ I_2=\int_{c+0.05}^{1/2}\Big[&
+       \lambda_s(w_0(s))m_0(s)+\lambda_s'(w_0(s))m_1(s)\\
+       &+(q_{\lpV}-q_{\lpM})m_2(s)\Big]\frac{ds}{1-s}.
+ \end{aligned}
+\end{equation}
+
+\subsection{When no prime factor exceeds the square root}
+
+On $\lpC$, $r$ is still the residual from the short divisor sum and the pair weight.
+For a lower bound on $\lpE[\lpone_{\lpC}\psi(r-c)]$, we can choose a subevent on which we
+can evaluate the mean of $r-c$, and use a supporting line from \eqref{eq:lpf-psi} only on that subevent.
+We want to specify primes so that no pair contributing to the pair weight is present and the short
+divisor can select at most one of the specified primes. Three primes suffice and also impose a strict
+bound on the sum of the remaining exponents.
+
+Consider the ordered region
+\begin{equation}\label{eq:lpf-triple}
+ \begin{gathered}
+ \lpT:\quad 0.195<u_1<u_2<u_3<0.5,\qquad 5u_1+2u_2>1.7811,\\
+ \tau=1-u_1-u_2-u_3,\qquad 0<\tau<\min(u_1,c),\qquad u_1+\tau>c .
+ \end{gathered}
+\end{equation}
+If an entry has three such marks, the remaining factors have total exponent less than $\tau<u_1$.
+Thus the selected marks must be the three largest prime factors, the choice is unique,
+and the entry belongs to $\lpC$. Since $3.5(u_1+u_2)\ge5u_1+2u_2>1.7811$,
+every pair has exponent sum greater than $0.508$ and violates the last constraint of \eqref{eq:lpf-domain}.
+Moreover, $\tau+u_i<0.492$, so the exponent sum of any one of the three with any remaining mark
+is less than $1/2$. The remaining marks alone have total exponent less than $\tau<c$.
+It follows that $T_2=0$.
+
+Fix the three marks and put $z_i=0.5-\tau-u_i>0$, so $\sum_i z_i=0.5-2\tau$.
+The averages below are understood after multiplication by any fixed bounded piecewise continuous
+test function on $\lpT$ and integration against $\prod_i du_i/u_i$.
+For $T_1$, the marks other than the selected three are integrated up to $\tau$ by \eqref{eq:lpf-union}.
+Thus the conditional average of $Q$ is
+\[
+ L_a-\sum_i b(u_i)-\int_0^\tau\beta(v)\,dv .
+\]
+
+The short divisor can intersect the three selected marks only in the empty set or a singleton.
+When $B>0.492$, we may take $b=\tau$ in \eqref{eq:lpf-extra} for each such intersection.
+In this integral let $k\to\infty$, so $g_k\to f$ and $B_k\uparrow1/2$.
+Since $\tau<c<u_i+\tau$, we have $f'(\tau)=-1$ and $f'(\tau+u_i)=10(0.1-z_i)_+$.
+The empty intersection contributes $c+0.5-\tau$, and the $i$th singleton contributes
+\[
+ (c-u_i)_++5(u_i-0.4)_+^2-c-z_i\{1+10(0.1-z_i)_+\}.
+\]
+Adding these terms gives the conditional average of $H$,
+\[
+ -2c+\tau+\sum_i\{(c-u_i)_++5(u_i-0.4)_+^2-10z_i(0.1-z_i)_+\}.
+\]
+Since $A=0$, we have $r=R=-H-Q$. Hence the conditional average of $r-c$ is
+\begin{equation}\label{eq:lpf-Y3}
+ \begin{aligned}
+ Y_3={}&c-\tau-L_a+\int_0^\tau\beta(v)\,dv\\
+ &+\sum_i\{b(u_i)-(c-u_i)_+-5(u_i-0.4)_+^2+10z_i(0.1-z_i)_+\}.
+ \end{aligned}
+\end{equation}
+
+On an actual row, if the three marks in \eqref{eq:lpf-triple} are present,
+take $t=\min((Y_3)_+,0.3)$. Otherwise take $t=0$. By \eqref{eq:lpf-psi} and uniqueness of
+the triple, $\lpone_{\lpC}\psi(r-c)\ge 2(r-c)t-t^2$.
+The right side is affine in $r-c$, and $t$ is a bounded function of the three marks alone.
+It therefore meets the testing requirements of the preceding conditional averages. We obtain
+\begin{equation}\label{eq:lpf-I3}
+ \lpE[\lpone_{\lpC}\psi(r-c)]\ge I_3+o(1),\qquad
+ I_3=\int_{\lpT}\psi(Y_3)\prod_{i=1}^3\frac{du_i}{u_i}.
+\end{equation}
+The strict ordering of the three marks accounts for all permutations, so there is no division by $3!$.
+Applying the affine lower bound on the actual rows first avoids any need to assume convergence
+in distribution of the unbounded residual $r$ on $\lpC$.
+
+
+\section{Combining the constants and counting integers}\label{sec:lpf-finish}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lpf-moment}]
+Combining \eqref{eq:lpf-base}, \eqref{eq:lpf-I1}, \eqref{eq:lpf-I2} and \eqref{eq:lpf-I3} gives,
+for each column,
+\[
+ \lpE F(X_w)\ge \frac{631627}{10^7}-\frac{11193167}{10^7}(cD-\Delta)
+                  +I_1+I_2+\frac{11909503}{10^7}I_3+o(1).
+\]
+The integral $I_3$ is defined before multiplication by the positive coefficient in Table~\ref{tab:lpf-F}.
+By \eqref{eq:lpf-averaged}, $J\ge\mathfrak K+o(1)$, where
+\begin{equation}\label{eq:lpf-constant}
+ \mathfrak K=\frac{631627}{10^7}-\frac{11193167}{10^7}(cD-\Delta)
+       +I_1+I_2+\frac{11909503}{10^7}I_3-E_{\rm int}-10^{-7}.
+\end{equation}
+Table~\ref{tab:lpf-numerics} collects the rational bounds proved in the appendices.
+Adding the three corrections to the initial term shows how the third correction brings the
+lower bound above zero. Even after subtracting the interpolation error and $10^{-7}$, we have
+\begin{equation}\label{eq:lpf-K}
+ \mathfrak K>0.00012114 .
+\end{equation}
+
+\begin{table}[htbp]
+ \centering
+ \caption{One-sided bounds for the marginal averages and interpolation}\label{tab:lpf-numerics}
+ \begin{tabular}{lr}
+ \toprule
+ Quantity & Rational bound\\
+ \midrule
+ $\Delta$ & $>0.007200724107$\\
+ $P_0(0)+q_{\lpC}(cD-\Delta)$ & $>0.002142841288$\\
+ $I_1$ & $>-0.003062495543$\\
+ $I_2$ & $>-0.001285510683$\\
+ $I_3$ & $>0.002051123269$\\
+ $11909503 I_3/10^7$ & $>0.002442785873$\\
+ $E_{\rm int}$ & $<0.000116371590$\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+To make the quantifiers explicit, first choose $k$ sufficiently large, fixing both $B_k$
+and $g_k$, then choose $\epsilon>0$ sufficiently small. The quantity $J$ is independent
+of these choices. The successive limits above allow us to fix the parameters so that the following
+requirements hold simultaneously for all sufficiently large even $N$.
+\begin{enumerate}
+\item The three class probabilities satisfy the upper bounds used in \eqref{eq:lpf-averaged}, and
+\[
+ \lpE R\ge-10^{-8},\qquad
+ \lpE R^2\le cD-\Delta+10^{-8},\qquad
+ \lpE|r-R|\le10^{-8}.
+\]
+Thus each of the two one-sided errors in \eqref{eq:lpf-rmom} is at most $3\cdot10^{-8}$.
+\item For any $G_N$ depending only on the marks and the large prime in its own column, with
+$|G_N|\le3$, the averages of its products with $H-c$ and with $Q$ in the opposite column
+have absolute value at most $10^{-8}$ each. The analogous bound for $U-1/2$ is $10^{-7}$.
+These statements follow from uniformity in \eqref{eq:lpf-split} and $\lpE H=c+o(1)$.
+Since $|g_1|\le2$, the first error in \eqref{eq:lpf-cross} is at most $4\cdot10^{-8}$.
+We may therefore bound each of the two errors there by $10^{-7}$.
+\item The first two corrections in each column are at least $I_1-10^{-7}$ and $I_2-10^{-7}$,
+respectively, and $\lpE[\lpone_{\lpC}\psi(r-c)]\ge I_3-10^{-7}$.
+\end{enumerate}
+
+The total loss in the average for each column is less than
+$(0.432+1.120+1+1+1.191)10^{-7}<5\cdot10^{-7}$.
+After division by two in \eqref{eq:lpf-averaged}, the four cross terms cost at most a further
+$2\cdot10^{-7}$. Thus
+\[
+ J>0.00012114-7\cdot10^{-7}>1204/10^7 .
+\]
+The open central interval contains at least $N/6-1$ integers.
+The condition $A_n A_m>0$ holds exactly when both entries have a prime factor greater than
+$N^{389/500}$. Hence the number of distinct qualifying $n$ exceeds $(1204/10^7)(N/6-1)$.
+For $N>1806$ this is greater than $N/50000$, proving the theorem.
+\end{proof}
+
+The number $1806$ concerns only the rounding of the interval endpoints.
+We have not quantified the threshold needed to choose the cutoffs and make all distribution
+errors sufficiently small at the same time.
+If we raised the lower bound for the large primes to $N/3$, both cofactors in the central interval
+would have to be one. This would require $c=\log 3/\log N$ to tend to zero, a regime outside
+the scope of the fixed coefficients and error estimates used here.

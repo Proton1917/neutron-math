@@ -1,0 +1,736 @@
+\appendix
+
+\section{An integer check of the row inequality}\label{app:lpf-vertices}
+
+\subsection{Vertex indices and the two multipliers}
+
+The accompanying program \lpfcode{checks/certificate.py} gives the data for
+an independent check. The integer arrays \lpfcode{G} and \lpfcode{J} each
+have length $201$ and contain $10^7g_1$ and $10^7g_2$, respectively.
+The list \lpfcode{multipliers} in \lpfcode{LargeFactors/CertificateVertices.lean}
+pairs the same entries in the same order. Both files number the vertices
+from zero. At each vertex we compute $F$ from Table~\ref{tab:lpf-F}
+and initially set the cost to zero. The index $i$ determines the remaining
+coordinates as follows.
+\begin{enumerate}
+ \item The indices $0\le i<4$ belong to $\lpA$. The first two have $U=0.778$
+ and the last two have $U=1$. All four have $A=U$. For even $i$ we put
+ $r=0.231$ and for odd $i$ we put $r=0.232+0.37(1-U)$.
+ \item For $4\le i<104$ we have $A=0$, with $U=0.5$ if $i<54$ and
+ $U=0.778$ otherwise. Let $k$ be the least nonnegative residue of $i-4$
+ modulo $50$. If $k<25$, the vertex belongs to $\lpM$ and $40r=k-24$.
+ Otherwise it belongs to $\lpV$ and $40r=k-29$.
+ \item The indices $104\le i\le200$ belong to $\lpC$, with $A=U=0$
+ and $40r=i-152$.
+\end{enumerate}
+
+\begin{center}
+\small
+\begin{tabular}{rrrrrr}
+ \toprule
+ $i$ & $10^7g_1$ & $10^7g_2$ & $i$ & $10^7g_1$ & $10^7g_2$\\
+ \midrule
+ $0$ & $4044467$ & $10819404$ & $54$ & $-9874110$ & $8116068$\\
+ $1$ & $2995848$ & $8078497$ & $79$ & $-4718497$ & $-6293435$\\
+ $4$ & $-855284$ & $8008410$ & $104$ & $11272310$ & $1216321$\\
+ $29$ & $4561958$ & $-6235359$ & $152$ & $19194038$ & $-6995522$\\
+ $53$ & $-1705504$ & $-30000000$ & $200$ & $10578209$ & $-30000000$\\
+ \bottomrule
+\end{tabular}
+\end{center}
+
+For instance, vertex $29$ belongs to $\lpV$ with $U=1/2$ and $r=-1/10$,
+whereas vertex $152$ belongs to $\lpC$ with $r=0$.
+The routine \lpfcode{dual\_bound} uses rational arithmetic to compare all
+$201\cdot202/2=20301$ unordered pairs, including the diagonal.
+The largest excess before subtracting the error is $183005/10^{12}$.
+The multipliers satisfy $-1.0977562\le g_1\le1.9407265$ and $|g_2|\le3$.
+
+\subsection{An equivalent check over the natural numbers}
+
+For a check that the Lean kernel can evaluate directly, put
+\[
+ a=10^3 A,\quad u=10^3 U,\quad p=10^5 P(X),\quad
+ f=10^{13}F,\quad g=10^7g_1,\quad j=10^7g_2 .
+\]
+at each vertex. These quantities are integers. Introduce the shifts
+\[
+ \begin{aligned}
+ \bar p&=p+142200,& \bar g&=10g+110000000,\\
+ \bar j&=1000j+30000000000,&
+ \bar f&=f+10^{15}-1422000g-500000j\\
+ &&&\hspace{1.8em}{}-110000000\bar p-30000000000u .
+ \end{aligned}
+\]
+We first check that $a,u,\bar p,\bar g,\bar j,\bar f$ are nonnegative
+at each vertex. We then check the inequality
+\begin{equation}\label{eq:lpf-vertex-int}
+ \bar f+\bar f'+\bar g\bar p'+\bar g'\bar p+\bar j u'+\bar j'u
+ \le20000000aa'+2\cdot10^{15}+2000000 .
+\end{equation}
+for every unordered pair. Expanding the left side cancels the shifts.
+Subtracting $2\cdot10^{15}$ from both sides and dividing by $10^{13}$
+gives exactly \eqref{eq:lpf-row} with both costs set to zero.
+The kernel therefore needs only to certify the upper bound $2\cdot10^{-7}$
+on the error. The rational comparison above gives the exact maximum excess.
+
+The total interpolation cost is bounded by
+\[
+ E_{\rm int}=
+ \frac{0.45\cdot2117044+0.074\cdot(43452310-2117044)+0.307\cdot11193167}
+ {4\cdot40^2\cdot10^7}
+\]
+To verify the two mass bounds involving logarithms, take $x=2(1-c)$
+and $x=2$ in turn. With $z=(x-1)/(x+1)$ we have
+\[
+ 0\le \log x-2\sum_{j=0}^4\frac{z^{2j+1}}{2j+1}
+ \le\frac{2z^{11}}{11(1-z^2)}.
+\]
+This gives $\log(2(1-c))<0.45$ and $1-\log 2<0.307$.
+
+\section{Bounds for the pair integrals and the slice function}\label{app:lpf-grid}
+
+All terminating decimals denote rational numbers. We bound the integrands
+from above or below on entire cells and specify the rounding direction
+for each division. This procedure requires no assumption about how
+little the integrand varies within a cell.
+
+\subsection{The grid for pairs and the improvement in the variance}
+
+With $W=20000$ as in \eqref{eq:lpf-choice}, set
+$i=\lfloor Wt\rfloor,\ j=\lfloor Wu\rfloor,\ k=i-j$.
+The entire closed cell satisfies \eqref{eq:lpf-domain} and $u\le v$
+if and only if
+\begin{equation}\label{eq:lpf-grid}
+ \begin{aligned}
+ &10000\le i<11940,\\
+ &\max(i+1-9800,2(i+1)-19998)\le j\\
+ &\hspace{7em}{}<\min\left(\left\lfloor i/2\right\rfloor,
+        \left\lfloor(35622-2(i+1))/3\right\rfloor\right).
+ \end{aligned}
+\end{equation}
+For example, $u\le v$ throughout the cell requires $2(j+1)\le i$.
+Similarly, maximizing $2t-u$ gives $2(i+1)-j\le19998$.
+There are $5039084$ such cells.
+
+Set $P_*=10^{13}$. Since $k-1\le Wv\le k+1$, the $\nu$-mass
+of each cell, multiplied by $P_*$, lies between the integers
+\[
+ w^-_{ij}=\left\lfloor\frac{P_*}{(j+1)(k+1)}\right\rfloor,\qquad
+ w^+_{ij}=\left\lceil\frac{P_*}{j(k-1)}\right\rceil.
+\]
+Write $l=\min(4440,j)$, so that $Wa=l+1000$.
+Summing $a w^-_{ij}/P_*$ and $a w^+_{ij}/P_*$ gives the two bounds
+on $L_a$. For a lower bound in \eqref{eq:lpf-delta}, we use
+\[
+ \begin{aligned}
+ W^2a(2\min(c,u)-a)&\ge l^2-1000^2,\\
+ W^2(t-0.5)(0.6-t)&\ge(i-10000)(12000-i-1).
+ \end{aligned}
+\]
+For the first line we multiply by the lower mass bound when the right
+side is nonnegative and by the upper mass bound otherwise. The right
+side of the second line is nonnegative, so we multiply it by $a$ and
+the lower mass bound.
+
+We use the lower bound for $L_a^2$ and the upper bound for $C_a$,
+whose coefficient is negative. For the latter, if $v+t'>1$, then
+$Wv\le k+1$ and $Wt'\le i'+1$ imply $i'\ge W-k-1$.
+We group the terms $a w^+_{ij}/P_*$ for the first cell by $k$.
+For each $k$ we multiply the resulting sum by the sum of the upper
+bounds for the weights of all second cells with $i'\ge W-k-1$.
+Summing over $k$ completes the estimate.
+The routines \lpfcode{grid} and \lpfcode{baseline} give
+\[
+ 0.046732901683<L_a<0.046766682094,\qquad
+ \Delta>0.007200724107.
+\]
+
+\subsection{Integration with one exponent fixed}
+
+Both \eqref{eq:lpf-beta} and the three correction integrals require bounds
+on $b(u)$ that hold throughout a cell. We now fix the index $j$ of the
+smaller exponent. By \eqref{eq:lpf-grid} the allowable indices $i$
+satisfy $i_0\le i<i_1$, where
+\[
+ \begin{aligned}
+ i_0&=\max(10000,2j+2),\\
+ i_1&=\min\left(11940,9800+j,
+            \left\lfloor\frac{19998+j}{2}\right\rfloor,
+            \left\lfloor\frac{35622-3j-3}{2}\right\rfloor\right).
+ \end{aligned}
+\]
+We omit empty intervals. Set $l_0=i_0-j$ and $l_1=i_1-j$.
+If $Wu=j+\alpha$ with $0\le\alpha<1$, then
+$Wv\in[l_0-\alpha,l_1-\alpha)$. We distinguish the two positions
+of the specified exponent in the pair.
+
+\begin{enumerate}
+ \item Fix the smaller exponent $u$. The integral of $dv/v$ over this
+ interval increases with $\alpha$. Moving the interval to $\alpha=0$
+ and $\alpha=1$ thus gives lower and upper bounds, respectively.
+ On each unit cell we use the reciprocals of the endpoints to bound
+ the integrand.
+ \item Fix the larger exponent $v$ and write $k'=\lfloor Wv\rfloor$.
+ If $l_0\le k'\le l_1-2$, the entire $j$th cell contributes to the
+ lower bound. Only cells with $l_0-1\le k'\le l_1-1$ can contribute,
+ so we count all of them in full for the upper bound. The $du/u$-mass
+ of a full cell lies between $1/(j+1)$ and $1/j$.
+\end{enumerate}
+
+For either position we multiply the lower and upper reciprocal bounds
+on each unit cell by $P_*$ and round down and up, respectively.
+We then multiply by the constant numerator $Wa$ and sum.
+Writing $j$ now for the cell of the specified exponent, we obtain integers
+$B_j^-,B_j^+$ such that
+\begin{equation}\label{eq:lpf-bounds-b}
+ \frac{B_j^-}{WP_*}\le b(u)\le\frac{B_j^+}{WP_*}\qquad (j\le Wu<j+1).
+\end{equation}
+For $j\ge1$ the corresponding bounds on $\beta(u)$ are
+$B_j^-/((j+1)P_*)$ and $B_j^+/(jP_*)$. The function vanishes on
+cell zero and at $u=1/2$. We multiply the bounds by $Q_*=10^6$ and
+round outwards. For each group of four consecutive cells we take the
+minimum of the lower bounds and the maximum of the upper bounds.
+This gives a table with mesh $1/Z$, where $Z=5000$.
+
+The routine \lpfcode{beta\_table} checks \eqref{eq:lpf-beta} on every
+cell of this table. For $\beta(u)\le10u$ it takes $10u$ at the left
+endpoint. Both local bounds include the cell starting at the cutoff,
+so the checks cover the endpoints as well.
+
+\section{Rational lower bounds for the three correction integrals}\label{app:lpf-corrections}
+
+\subsection{The variance in the first correction}
+
+For $s\in[i/Z,(i+1)/Z)$ we integrate the lower bounds in the $\beta$
+table from zero to the left endpoint and the upper bounds from zero to
+the right endpoint. We bound the two nonnegative factors in
+$10(0.5-s)(s-0.4)_+$ separately. Together with the bounds on $L_a$,
+equation~\eqref{eq:lpf-means} then gives an interval containing $m(s)$.
+The expression $l_s(r)$ is affine in $U=1-s$ and quadratic and convex
+in $r$. At either endpoint of the interval for $U$ we minimize this
+quadratic over the interval for $m(s)$ by projecting its vertex onto
+that interval. The smaller of the two minima bounds $l_s(m(s))$ from below.
+
+In \eqref{eq:lpf-I1} we keep full cell pairs with $0\le j,k<i$ and
+$j+k\ge i+1$. Thus $u,v\le s$ and $u+v\ge s$, and the boundaries
+where equality holds have measure zero. If $s\ge c$, we discard pairs
+with $j=i-cZ$ or $k=i-cZ$, since the jump at $s-c$ may occur in
+that cell. The indicator is constant on each remaining cell.
+Let $\mathcal U_i$ be the set of retained ordered pairs and put
+$n_j=\#\{k:(j,k)\in\mathcal U_i\}$.
+
+Set $R_*=10^5$. The $\beta$ table, the extreme values of
+$10(s-u-0.4)_+$ and the indicator give bounds on $R_*a_s(u)$,
+which we round outwards to integers $l_j,h_j$. When $s<c$, the
+positive part is already zero. Put
+\[
+ p_j=\left\lfloor(l_j+h_j)/2\right\rfloor,\qquad
+ \delta_j=\left\lceil(h_j-l_j)/2\right\rceil .
+\]
+Since $|p_j|\le R_*$, expanding the square gives
+\[
+ \tfrac12R_*^2(a_s(u)-a_s(v))^2
+ \ge\tfrac12(p_j-p_k)^2-2R_*(\delta_j+\delta_k).
+\]
+Symmetry of $\mathcal U_i$ and nonnegativity of the variance now give
+\[
+ \sigma^2(s)\ge\frac{1}{Z^2R_*^2}
+ \max\left\{0,\sum_j\left(n_jp_j^2-p_j
+         \sum_{k:\,(j,k)\in\mathcal U_i}p_k-4R_*n_j\delta_j\right)\right\}.
+\]
+We accumulate the inner sum in decreasing order of $k$, omitting
+discarded cells from both the sum and $n_j$. Multiplying this bound
+by the positive coefficient $d_s$ and adding it to the minimum above
+gives the lower bound used by \lpfcode{uncut} on each cell for $s$.
+
+\subsection{The Dickman function in the second correction}
+
+Set $H_*=50000$ and $\rho_i=\rho(i/H_*)$. By
+\eqref{eq:lpf-dickman-int} and monotonicity, for $i>H_*$ we have
+\begin{equation}\label{eq:lpf-rho-grid}
+ \sum_{k=i-H_*+1}^{i-1}\rho_k\le(i-1)\rho_i,\qquad
+ i\rho_i\le\sum_{k=i-H_*}^{i-1}\rho_k.
+\end{equation}
+For the first inequality we take the right endpoint sum and move
+the term $\rho_i$ to the right side. The initial values are one for
+$0\le i\le H_*$. The routine \lpfcode{dickman} proceeds up to $6H_*$,
+using the first inequality for lower bounds and the second for upper
+bounds. At each step it multiplies by $Q_*$ and rounds outwards.
+For $z\ge0$ let $\rho^-(z)$ denote the lower bound at index
+$\lceil H_*z\rceil$ and $\rho^+(z)$ the upper bound at index
+$\lfloor H_*z\rfloor$.
+
+Again fix $i/Z\le s<(i+1)/Z$, now starting at $i=(c+0.05)Z$.
+Put $d=i-cZ$, so that $d/Z\le y=s-c<(d+1)/Z$.
+Adding the two bounds for the positive part to the corresponding
+entries of the $\beta$ table gives lower and upper bounds $l_j,h_j$
+for $\beta_s(u)$ on cell $j$. In \eqref{eq:lpf-dickman-mom} we
+include only cells lying entirely in $u\le y$ for $m_1$, and include
+the cell cut by $y$ as well for $m_2$. This gives
+\begin{align*}
+ \rho^-((i+1)/d)&\le m_0(s)\le \rho^+(i/(d+1)),\\
+ m_1(s)&\ge \frac1Z\sum_{j<d}l_j\rho^-\!\left(\frac{i+1-j}{d}\right),\\
+ m_2(s)&\le\frac1{Z^2}\Bigg[
+ \sum_{j\le d}(j+1)h_j^2\rho^+\!\left(\frac{i-j-1}{d+1}\right)\\
+ &\hspace{5em}{}+\sum_{t\le i+1}(h*h)_t\rho^+\!\left(\frac{(i-t-2)_+}{d+1}\right)\Bigg].
+\end{align*}
+All sums start at zero, and
+$(h*h)_t=\sum_{j+k=t,\ 0\le j,k\le d}h_jh_k$.
+When $j+k>i+1$ we have $u+v>s$ and $\rho$ vanishes at negative
+arguments. On cells where the argument crosses zero we use the upper
+bound one. Every nonnegative argument is at most six, since
+$(i+1)/d$ attains its maximum in the first cell.
+
+We bound $w_0=-L_a-5(s-0.4)_+^2+10(0.5-s)(s-0.4)_+$ term by term.
+The expression $\lambda_s(w_0)$ is concave in $w_0$ and affine in
+$1-s$, so its minimum over the rectangle occurs at a corner. If
+the minimum is nonnegative we multiply it by the lower bound on $m_0$,
+and otherwise by the upper bound. We check that the lower bound on
+$\lambda_s'(w_0)$ is positive on each cell and multiply it by the
+lower bound on $m_1$. The quadratic coefficient $q_{\lpV}-q_{\lpM}$
+is negative, so we multiply it by the upper bound on $m_2$.
+For \eqref{eq:lpf-Vmass} we divide the upper bound on $m_0$ by
+$Z-i-1$, round up to a multiple of $Q_*^{-2}$ and sum.
+
+Both \lpfcode{uncut} and \lpfcode{corrected} finally integrate against
+$ds/(1-s)$. Let $v_i$ be the lower bound on the function on cell $i$
+before applying this measure. We use $v_i/(Z-i)$ for $v_i\ge0$
+and $v_i/(Z-i-1)$ for $v_i<0$. In either case we round down to a
+multiple of $Q_*^{-3}$ before summing.
+
+\subsection{The three-dimensional grid in the third correction}
+
+Set $S=4000$. Write $i<j<k$ for the indices of the cells of width $1/S$
+containing $u_1,u_2,u_3$, and set $R_0=S-i-j-k$. We retain only boxes
+satisfying
+\begin{equation}\label{eq:lpf-boxes}
+ \begin{gathered}
+ 0.195S\le i<j<k<S/2,\qquad 5i+2j>1.7811S,\\
+ 3\le R_0\le\min(cS,i),\qquad S-j-k-2\ge cS
+ \end{gathered}
+\end{equation}
+Since $(R_0-3)/S<\tau<R_0/S$ and
+$u_1+\tau=1-u_2-u_3>(S-j-k-2)/S$ in the interior, each retained
+box has its interior in \eqref{eq:lpf-triple}. For fixed $i,j$ the
+range of $k$ is given by
+\[
+ \begin{aligned}
+ k&\ge \max(j+1,S-cS-i-j,S-2i-j),\\
+ k&\le \min(S-i-j-3,S-cS-j-2).
+ \end{aligned}
+\]
+The inequality $i+j>S/2$ ensures $k<S/2$. This leaves $40453815$
+boxes. Discarding the others cannot increase the lower bound, since
+$\psi$ is nonnegative.
+
+Each exponent cell comprises exactly five fine cells of width $1/W$.
+For $b(u_\ell)$ in \eqref{eq:lpf-Y3} we take the least of the five
+lower bounds in \eqref{eq:lpf-bounds-b}. For the integral we have
+\[
+ \int_0^\tau\beta(v)\,dv\ge
+ \sum_{0\le j'<5(R_0-3)}
+       \frac{B_{j'}^-}{(j'+1)WP_*}.
+\]
+We round each term down to a multiple of $Q_*^{-2}$ and the sum down
+to a multiple of $Q_*^{-1}$. We replace $-\tau$ by $-R_0/S$ and
+$-L_a$ by the negative of the upper bound on $L_a$. Before subtracting
+$(c-u_\ell)_+$ and $5(u_\ell-0.4)_+^2$, we take their upper bounds
+at the left and right endpoints, respectively. If the other two cell
+indices sum to $S/2+g$, then $g/S\le z_\ell\le(g+2)/S$, whence
+\[
+ 10z_\ell(0.1-z_\ell)_+\ge \frac{10g(0.1S-g-2)_+}{S^2}.
+\]
+The routine \lpfcode{triples} rounds down the bound for $c-L_a$,
+the bound for the three terms
+$b(u_\ell)-(c-u_\ell)_+-5(u_\ell-0.4)_+^2$ taken together for
+each $\ell$, and the bound for each positive term involving $z_\ell$.
+Each is rounded to a multiple of $Q_*^{-1}$. The sum is a lower
+bound $m/Q_*$ on $Y_3$. By monotonicity of $\psi$, the contribution of each retained
+box to \eqref{eq:lpf-I3} is at least
+\[
+ \frac{\psi(m/Q_*)}{(i+1)(j+1)(k+1)}.
+\]
+We round each contribution down to a multiple
+of $10^{-4}Q_*^{-2}$ and sum. The denominator comes from the lower
+bounds on the three $du/u$-masses of the cells.
+
+\section{Rational certificates and scope of the proofs}\label{app:lpf-checks}
+
+\subsection{The joint law and the integer count}
+
+In \jointref{Joint} of \cite{lp-joint}, \decl{FixedSum.joint_law} proves
+Theorem~\ref{thm:lpf-joint} and \decl{FixedSum.large_factors} gives
+Corollary~\ref{cor:lpf-pair}. In the namespace \decl{FixedSum.ReflectSample},
+\decl{matrix_graph_full} and \decl{matrix_graph_mean} give the entrywise
+identity and the mean error. The estimate after averaging the candidate
+edges is \decl{moving_cut_bound}. The rectangle approximation is
+\decl{FixedSum.Grid.amplifier_graph}. The prime sum in the progression
+argument is \decl{PrimeEstimates.log_polynomial}, using the critical-line
+theorem \decl{PrimeEstimates.dirichlet_line} and its primitive
+counterpart \decl{OAI.NumberTheory.GRH.generalized_riemann_hypothesis}
+in \cite{lp-erh}.
+
+In the namespace \decl{LargeFactors}, \decl{hits_eq_joint} identifies
+$H_N$ term by term for $N\ge3$. The limit and strict inequality
+in \eqref{eq:lpf-main} are \decl{hits_limit} and \decl{hits_constant}. The bound $N/100$ and the decompositions for all
+sufficiently large positive integers are \decl{central_splits_all}.
+The bound $N/50000$ for sufficiently large even integers follows in
+\decl{central_splits}. These conclusions have no additional
+analytic hypotheses. The rest of this appendix concerns the separate
+argument by moments.
+
+\subsection{Precision of the rational bounds}
+
+The certificate records the numbers of pair cells, triple boxes and
+unordered vertex pairs. Each rational value $x$ has two entries,
+$\lfloor10^{12}x\rfloor$ and $\lceil10^{12}x\rceil$.
+For example, \lpfcode{uncut} computes a lower bound on $I_1$, so only
+the left entry preserves that bound. The value \lpfcode{joint\_lo}
+uses the rational bounds in \eqref{eq:lpf-constant} before rounding
+to twelve decimal places. Its two entries are $121149346$ and
+$121149347$. Combining the four rounded bounds for $\Delta,I_1,I_2,I_3$
+in Table~\ref{tab:lpf-numerics} still gives the strict inequality
+\eqref{eq:lpf-K}.
+
+Scalar calculations use Python integers and rational numbers. For vector
+operations we must rule out overflow of signed $64$-bit integers at
+every intermediate step.
+\begin{enumerate}
+ \item For pairs we have $j\ge200$ and $k-1\ge5000$, so
+ $w^+_{ij}\le10^7$. The numerator of the weight is at most $5500$,
+ and each row contains at most $6000$ cells. Even for the quadratic
+ term the sum of the absolute values is at most
+ $6000\cdot10^7\cdot5500^2<2^{63}$. Within a row the values of $k$
+ are distinct. For fixed $k$ the vertical sum runs over only $1940$
+ rows. We convert to Python integers before taking products across
+ rows or summing squares across rows.
+ \item The reciprocals, differences and prefix sums for the slices
+ use Python integers. We check that the scaled bounds on $\beta$
+ lie in $[0,0.35Q_*]$ before converting them to integer vectors.
+ For the variance, $|p_j|,\delta_j\le R_*$, and the terms and partial
+ sums are bounded in absolute value by $4Z^2R_*^2<2^{63}$.
+ Each input to the convolution lies between $0$ and $2Q_*$.
+ Each output coefficient is at most $4ZQ_*^2<2^{63}$. We convert to
+ Python integers before multiplying by the integer bounds on $\rho$.
+ \item For triples, the scaled terms in one variable and the scaled
+ prefix sums for the integral have absolute value at most $Q_*$.
+ Before division by $S^2$ the terms involving $z_\ell$ are at most
+ $10S^2Q_*<2^{63}$. The program checks $0\le m_+<Q_*$ on every box,
+ so the difference of squares multiplied by $10^4$ is at most $10^{16}$.
+ Before summing over $k$ we divide by the cell denominator, which
+ exceeds $700^3$. Each such sum has fewer than $4000$ terms. We then
+ convert to Python integers for the final sum.
+\end{enumerate}
+
+\subsection{Bounding the real integrals in Lean}\label{app:lpf-kernel-integrals}
+
+The Lean proof uses the same pair weight and the same real integrals as
+Sections~\ref{sec:lpf-projection} and~\ref{sec:lpf-integrals}. To reduce
+the number of kernel evaluations it groups the cells differently from
+\lpfcode{certificate.py}. The entry point is \lpfcode{LargeFactors.Numerical}.
+The declarations below lie in \lpfcode{LargeFactors.Projection.Numerical}.
+
+\paragraph{Slices and the gain in variance.}
+For fixed smaller exponent, the interval for the larger exponent has
+the two extreme positions described in Appendix~\ref{app:lpf-grid}.
+For fixed larger exponent, write $j,k$ for the two cell indices. The
+sum index is either $j+k$ or $j+k+1$. Requiring both choices to be
+admissible gives an inner interval, and allowing either gives an outer
+interval. Below the cutoff $Wu=4440$ we bound $Wa$ between $Wu+999$
+and $Wu+1000$. Above it $Wa=5440$. At fixed $t$ these affine bounds
+reduce the integrals to logarithms by partial fractions. To evaluate
+$\log(b/a)$ with $0<a\le b$, we use the five odd powers in
+Appendix~\ref{app:lpf-vertices} with $z=(b-a)/(b+a)$ and the upper
+remainder $2z^{11}/(1-z^2)$. For wide intervals we first extract a
+power of two. The scale for rounding these bounds is $10^{11}$.
+
+The two slices give the bounds on $\beta$ and the sharper enclosure
+$0.046736092484<L_a<0.046763488797$. In the cross term with $v+t'>1$,
+put $y=9999-\lfloor Wv\rfloor$ and $z=\lfloor Wt'\rfloor-10000$.
+The inequality implies $y\le z$. Splitting the resulting triangle into
+two smaller triangles and a rectangle allows the sum over the rectangle
+to be evaluated as a product. The declarations \lpfcode{weightBounds}
+and \lpfcode{delta\_bound} give \eqref{eq:lpf-beta} and the required
+lower bound on $\Delta$.
+
+\paragraph{Conditional variance.}
+We integrate the contribution of $l_s(m(s))$ on a grid of mesh $1/5000$,
+using the tangent at the left endpoint of the interval for $m(s)$.
+The variance uses mesh $1/2500$ and the same rule for retaining full
+cells as in Appendix~\ref{app:lpf-corrections}. Set
+$X(u)=3000000+2000000a_s(u)$, and let $P_j$ and $e_j$ be a center
+and a radius for $X$ on cell $j$. For a retained pair,
+\[
+ (X(u)-X(v))^2\ge
+ (P_j-P_k)(2X(u)-P_j)+(P_k-P_j)(2X(v)-P_k).
+\]
+After integration and symmetry, the coefficient of the mean of $X$
+on cell $j$ is twice $q_j=\sum_k(P_j-P_k)$, with the sum over retained
+neighbors. Replacing that mean by $P_j$ thus costs at most $2e_j|q_j|$.
+Prefix sums evaluate all the $q_j$. The two contributions to $I_1$
+exceed $-0.009040836452$ and $0.005979696450$, respectively.
+
+\paragraph{The delay equation and the second moment.}
+Starting with one on the nonnegative half-line and zero elsewhere,
+we iterate the integrated delay equation six times. Each step fixes
+one more unit interval. For $1\le a\le b\le6$, the resulting function
+satisfies $\rho(b)=\rho(a)-\int_a^b\rho(v-1)\,dv/v$.
+Write $500v=i+r$ with $0\le r\le1$. Each bound for $10^9\rho(v)$
+has the form $F(r)=(1-r)A_i+rA_{i+1}-Cr(1-r)$, where
+$0\le C\le2000$. The kernel checks the $3001$ knots and the slope
+inequalities on the $2500$ cells above one. Indeed,
+$-(i+r)F'(r)$ exceeds its chord by $2Cr(1-r)$. For the lower solution
+the chord dominates the upper chord one unit earlier. For the upper
+solution it lies at least $6000$ below the earlier lower chord, enough
+to cover the two curvature errors. Integration proves the bounds on
+each successive cell. The theorem \lpfcode{prob\_bound} shows that the
+limiting mass of $\lpV$ is less than $0.0727144840503$.
+
+For the second moment let $h_j$ be the upper bound for $\beta_s$ on
+cell $j$, multiplied by $10^6$. Form the polynomials
+$H(X)=\sum_{j=0}^d h_j X^j$ and
+$D(X)=\sum_{j=0}^d(j+1)h_j^2X^j$. In $R(X)$ the coefficient of $X^k$,
+$0\le k\le i+2$, bounds $10^9\rho((k-3)_+/(d+1))$ from above.
+The coefficient of $X^{i+1}$ in $H^2R$ counts ordered pairs, and that
+of $X^{i+2}$ in $DR$ gives the diagonal. We evaluate at $X=2^{96}$.
+Every coefficient is at most
+$1400^2(2\cdot10^6)^2(2\cdot10^9)<2^{96}$, so no carry can affect
+the extracted digits.
+
+\paragraph{Grouping boxes for the third correction.}
+On each box of \eqref{eq:lpf-boxes} we average the three coordinates
+in $-\tau$. For $b(u)=u\beta(u)$ we take the left endpoint for $u$
+and integrate $\beta$ over the five fine cells. In a term involving
+$z_\ell$, put $g$ equal to the sum of the other two indices minus $S/2$.
+Since $z_\ell\ge g/S$ and its box average is $(g+1)/S$, the average
+of $10z_\ell(0.1-z_\ell)_+$ is at least $10g(0.1S-g-1)_+/S^2$.
+Write $M_{ijk}$ for the resulting lower bound on the box average
+of $10^6Y_3$.
+
+Fix $i,j$ and group consecutive indices $a\le k<b$ in sets of at most
+$50$. In the tangent inequality for $\psi$ take $t=T(k+1)/10^{10}$.
+An integer $T\ge0$ with $Tb\le3\cdot10^9$ ensures $t\le0.3$.
+The factor $k+1$ cancels the last denominator in the lower mass bound.
+Writing $M=(\sum_{k=a}^{b-1}M_{ijk})_+$, we take
+\[
+ T=\min\left(\left\lfloor\frac{20000M}{(b-a)(a+b+1)}\right\rfloor,
+             \left\lfloor\frac{3\cdot10^9}{b}\right\rfloor\right).
+\]
+When the sum is negative this gives $T=0$. Prefix sums now suffice
+to evaluate the grouped bound. The result is
+$I_3\ge410665375816263304/(2\cdot10^{20})$.
+
+Five programs in \lpfcode{checks/} generate candidate data.
+The routines \lpfcode{slice\_table.py} and \lpfcode{dickman\_table.py}
+supply the two function tables. The routines \lpfcode{variance\_table.py},
+\lpfcode{corrected\_table.py} and \lpfcode{triple\_table.py} supply
+data for the three corrections. The kernel checks the entries and evaluates the
+integer sums. The declarations \lpfcode{integrals} and \lpfcode{margin}
+prove the four lower bounds in Table~\ref{tab:lpf-numerics} and
+\eqref{eq:lpf-K} without numerical hypotheses.
+
+\subsection{A finite form of the small-prime average}\label{app:lpf-katai}
+
+The purpose of \eqref{eq:lpf-katai} is to make the distribution estimate
+independent of the complexity of the function $G_N$ of the marks.
+Here is a finite inequality that can be checked directly. Write
+$m_N=|\mathcal I_N|$ and take $w_n=n$ or $N-n$. Let $D_n$ be a real
+weight on the opposite side, for instance $H(w_n^*)-c$, and let $d_n$
+approximate it. Take a nonempty finite set $\mathcal P$ of odd primes
+$p\le N^\epsilon$. Write $Y(w)=\sum_{p\in\mathcal P}\lpone_{p\mid w}$
+and $Z=\sum_{p\in\mathcal P}1/p$, and put
+\[
+ B_n=ZD_n-Y(w_n)d_n,\qquad
+ A_{p,k}=\sum_{\substack{n\in\mathcal I_N\\w_n=pk}}d_n,\qquad
+ E=\sum_{k=0}^N\left(\sum_{p\in\mathcal P}A_{p,k}\right)^2 .
+\]
+The sum defining each $A_{p,k}$ contains at most one term.
+Suppose $G$ depends only on the marks and the large prime of $w_n$,
+with $|G|\le3$. Since $G(pk)=G(k)$, we have
+\[
+ Z\sum_n G(w_n)D_n=\sum_n G(w_n)B_n+\sum_{k=0}^N G(k)\sum_{p\in\mathcal P} A_{p,k}.
+\]
+Applying Cauchy--Schwarz to each sum and then using
+$(a+b)^2\le2(a^2+b^2)$ gives, for $\tau\ge0$,
+\begin{equation}\label{eq:lpf-finite-test}
+ 18\left(m_N\sum_n B_n^2+(N+1)E\right)\le (Zm_N\tau)^2
+ \quad\Longrightarrow\quad
+ \left|\lpE[G(w_n)D_n]\right|\le\tau
+\end{equation}
+The condition on the left uses only two sums of squares and is
+independent of $G$.
+
+To connect these sums to Section~\ref{sec:lpf-separation}, let $d_n$
+be a finite linear combination of weights of the form \eqref{eq:lpf-D}.
+For a prescribed accuracy, first make $\lpE(D_n-d_n)^2$ sufficiently
+small. For $H-c$ we need only replace the main term from the sum of
+reciprocals of short divisors by $c$. Equation~\eqref{eq:lpf-inner}
+controls the error. For $Q$ we approximate by rectangles and subtract
+the corresponding main term from the reciprocals. The number of marks
+is bounded and the rectangle weights admit a common bound, so convergence
+in mean absolute error implies convergence in mean square. For $U-1/2$
+we use the weight $W$ introduced after Proposition~\ref{prop:lpf-split},
+which satisfies $0\le W-U\le1$, and subtract its reciprocal main term.
+Once these choices are fixed, $|d_n|$ is bounded independently of $N$.
+Consequently,
+\[
+ \frac{\lpE B_n^2}{Z^2}
+ \le 2\lpE(D_n-d_n)^2+\frac{2\sup_n|d_n|^2}{Z^2}\lpE(Y-Z)^2 .
+\]
+Take $\mathcal P$ to consist of all odd primes up to a fixed cutoff.
+The second term is $O(1/Z)+o_{\mathcal P}(1)$. Expanding $E$ for
+one weight of the form \eqref{eq:lpf-D}, we obtain $O(NZ)$ from
+equal primes and $o_{\mathcal P}(N)$ from the remaining terms by
+\eqref{eq:lpf-katai}. For finitely many weights we first separate the
+squares by Cauchy--Schwarz, with constants allowed to depend on the
+fixed approximation. Since $m_N\sim N/6$, we can meet the condition
+on the left of \eqref{eq:lpf-finite-test} for any prescribed $\tau>0$
+by first fixing a sufficiently large $Z$ and then taking $N$ sufficiently
+large.
+
+\subsection{The long moduli in the moment argument}
+\begingroup\raggedright\setlength{\parindent}{2em}
+
+The independent argument \decl{LargeFactors.central_splits_of_long_moduli}
+takes \decl{LargeFactors.Projection.LongModuli} as input.
+This estimate is specific to the proof by moments of
+Theorem~\ref{thm:lpf-moment}. We record its precise form.
+
+Fix $0<\epsilon<1/100$, distinct odd primes $p,q$, and either of the two intervals $I$
+for $w/N$. Put
+\[
+ \mathcal K=\{k\in\mathbb N:pk/N,qk/N\in I\}.
+\]
+For $d=r\ell$ with distinct primes $N^\epsilon<r<\ell\le\sqrt N$ and $(d,N)=1$,
+put $a_d=a(u_r,u_\ell)$ with the cell weight from \eqref{eq:lpf-choice}.
+For all other $d$ put $a_d=0$. The required estimate is
+\begin{equation}\label{eq:lpf-long-input}
+ \sum_{(d_1,d_2)=1}a_{d_1}a_{d_2}
+ \left(
+ \#\{k\in\mathcal K:d_1\mid N-pk,\ d_2\mid N-qk\}
+ -\frac{|\mathcal K|}{d_1d_2}
+ \right)=o(N).
+\end{equation}
+The limit in this declaration runs through all positive integers $N$.
+The argument of Section~\ref{sec:lpf-separation} for this estimate uses no parity
+restriction on $N$. Theorem~\ref{thm:lpf-moment} uses it for even integers.
+In the Lean definition \lpfcode{CrtLimit}, the moduli are indexed by sets of prime
+factors, and \lpfcode{pairTerm} vanishes except on two-element sets.
+Unique factorization and the support of $a$ give exactly \eqref{eq:lpf-long-input}.
+
+\paragraph{Congruences and scales.}
+In \lpfcode{LargeFactors.Distribution}, the declarations
+\lpfcode{common\_divisor} and \lpfcode{reflected\_phase} verify the common divisor
+condition and the identity of phases in \eqref{eq:lpf-phase}.
+\lpfcode{square\_phase}, \lpfcode{frequency\_zero\_iff} and
+\lpfcode{frequency\_injective} check the difference of phases and the coincidences
+of frequencies. \lpfcode{doubled\_coprime} and
+\lpfcode{doubled\_phase} justify doubling both numerator and denominator.
+\lpfcode{Scales.spectral\_bound} and \lpfcode{Scales.dyadic\_bound}
+combine the powers and take the two square roots under the specified estimates.
+The passage from the simultaneous congruences through the spectral theorem to
+\eqref{eq:lpf-long-input} is a written proof.
+
+\paragraph{The two columns.}
+In \lpfcode{LargeFactors.Katai}, \lpfcode{regroup},
+\lpfcode{square\_bound}, \lpfcode{variance\_bound} and \lpfcode{diagonal\_bound}
+give the finite inequality, the variance of the auxiliary count and the diagonal estimate.
+\lpfcode{test\_of\_offDiagonal} uses divergence of the sum of reciprocal
+primes to choose the auxiliary set. The remaining names in this paragraph and the next
+two are in \lpfcode{LargeFactors.Projection}.
+\lpfcode{offDiagonal\_of\_crt} bounds the shared-prime terms and the
+single-congruence errors. \lpfcode{crt\_short},
+\lpfcode{against\_short} and \lpfcode{against\_U} prove separation for the short sums
+and for $U$. \lpfcode{against\_Q} isolates the pair contribution
+in \eqref{eq:lpf-long-input}.
+
+\paragraph{Single-column distribution.}
+Starting from Mathlib's prime number theorem in the form
+\lpfcode{Chebyshev.tendsto\_theta\_div\_atTop}, the declaration
+\lpfcode{primeMass\_limit} gives convergence to length for the logarithmically weighted
+prime exponents. \lpfcode{picked\_limit} and \lpfcode{tuple\_sample\_limit}
+use a partition into intervals of the corresponding masses. The declarations
+\lpfcode{selected\_tuple\_limit} and \lpfcode{marks\_tuple\_limit} count ordered distinct marks
+on the actual integer rows. They allow the removal of primes dividing $N$.
+\lpfcode{observable\_limit} treats functions of the whole set by finite
+differences, including the term for the empty set.
+
+\paragraph{Projection and correction terms.}
+\lpfcode{translation\_uniform}, \lpfcode{adjusted\_error} and
+\lpfcode{conditioned\_uniform} implement the exponential argument of
+Section~\ref{sec:lpf-integer-projection}. The declarations
+\lpfcode{projection\_product\_limit}, \lpfcode{A\_projection\_limit} and
+\lpfcode{Q\_projection\_limit} give the cross moments on this basis.
+\lpfcode{Q\_square\_mean}, \lpfcode{AQ\_mean} and
+\lpfcode{gain\_from\_pairs} compute the pair contribution. The declarations
+\lpfcode{curve\_exists}, \lpfcode{Curve.saving\_limit} and
+\lpfcode{Curve.close\_eventually} justify the approximation, its variance gain and the
+required mean absolute error.
+In the subnamespace \lpfcode{Numerical}, \lpfcode{uncut\_limit},
+\lpfcode{corrected\_limit} and \lpfcode{excluded\_limit} evaluate the first two corrections
+and the probability of $\lpV$. \lpfcode{triple\_estimate}
+uses uniqueness of the three marks and the two conditional linear averages.
+\lpfcode{continuum\_estimates} combines the limits and chooses the
+cutoffs. \lpfcode{Numerical.integrals} supplies the four rational bounds.
+
+\paragraph{Interpolation and the integer count.}
+In \lpfcode{LargeFactors.Certificate}, the kernel evaluates \lpfcode{table\_audit}
+on all pairs of vertices. \lpfcode{vertex\_bound} and
+\lpfcode{select\_valid} extend the inequalities to the interpolated states and the
+two outer rays. In \lpfcode{LargeFactors}, \lpfcode{many\_of\_average}
+uses $N\ge2000$ to absorb rounding. \lpfcode{split\_hit} supplies
+the decomposition with the strict integer inequalities $N^{389}<p^{500}$ and
+$a^{500}<N^{111}$.
+
+\endgroup
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{\refname}
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{lp-abl}
+E. Assing, V. Blomer and J. Li.
+\emph{Uniform Titchmarsh divisor problems}.
+Advances in Mathematics \textbf{393} (2021), 108076.
+\href{https://doi.org/10.1016/j.aim.2021.108076}{doi:10.1016/j.aim.2021.108076}.
+The theorem numbers follow \href{https://arxiv.org/pdf/2005.13915v1}{arXiv:2005.13915v1}.
+
+\bibitem{lp-katai}
+I. Kátai.
+\emph{A remark on a theorem of H. Daboussi}.
+Acta Mathematica Hungarica \textbf{47} (1986), 223--225.
+\href{https://doi.org/10.1007/BF01949145}{doi:10.1007/BF01949145}.
+
+\bibitem{lp-lichtman}
+J. D. Lichtman.
+\emph{Primes in arithmetic progressions to large moduli, and Goldbach beyond the square-root barrier}.
+Appendix by S. Drappeau and J. D. Lichtman.
+\href{https://arxiv.org/pdf/2309.08522v1}{arXiv:2309.08522v1} (2023).
+
+\bibitem{lp-mertens}
+F. Mertens.
+\emph{Ein Beitrag zur analytischen Zahlentheorie}.
+Journal f\"ur die reine und angewandte Mathematik \textbf{78} (1874), 46--62.
+\href{https://doi.org/10.1515/crll.1874.78.46}{doi:10.1515/crll.1874.78.46}.
+
+\bibitem{lp-joint}
+Neutron.
+\href{https://github.com/Proton1917/neutron-math/tree/3e617209b75a5fca54ea2714f7513a3abaf09a7e/results/fixed-sum-dickman}{\emph{A joint Dickman law for a prescribed sum}}.
+\href{https://github.com/Proton1917/neutron-math/blob/3e617209b75a5fca54ea2714f7513a3abaf09a7e/results/fixed-sum-dickman/Joint.lean}{\decl{FixedSum.joint_law}}.
+
+\bibitem{lp-adjacent}
+OpenAI.
+\href{https://github.com/openai/math/tree/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/NumberTheory/JointDickman}{\emph{The joint Dickman law for consecutive integers}},
+Lean sources, family 012. See \mbox{\decl{Counting/BlockCandidates.lean}}
+and \mbox{\decl{Probability/CandidateRootKernel.lean}}.
+
+\bibitem{lp-erh}
+OpenAI.
+\href{https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis}{\emph{Extended Riemann hypothesis}},
+Lean sources, family 384.
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/FormalConjectures.lean}{\mbox{\decl{FormalConjectures.lean}}},
+\mbox{\decl{OAI.NumberTheory.GRH.generalized_riemann_hypothesis}}.
+
+\end{thebibliography}

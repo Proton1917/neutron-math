@@ -5,6 +5,57 @@ import Lean.Util.CollectAxioms
 
 #check LargeFactors.central_splits
 #print axioms LargeFactors.central_splits
+#check LargeFactors.central_splits_all
+#print axioms LargeFactors.central_splits_all
+#check LargeFactors.hits_limit
+#print axioms LargeFactors.hits_limit
+#check LargeFactors.hits_constant
+#print axioms LargeFactors.hits_constant
+#check LargeFactors.central_splits_of_long_moduli
+#print axioms LargeFactors.central_splits_of_long_moduli
+#check LargeFactors.central_splits_of_joint
+#print axioms LargeFactors.central_splits_of_joint
+#check LargeFactors.hits_eq_joint
+#print axioms LargeFactors.hits_eq_joint
+#print LargeFactors.central
+#print LargeFactors.large
+#print LargeFactors.hits
+#check FixedSum.joint_law
+#print axioms FixedSum.joint_law
+#check LargeFactors.Projection.Numerical.integrals
+#print axioms LargeFactors.Projection.Numerical.integrals
+#check LargeFactors.Projection.Numerical.margin
+#check LargeFactors.Projection.translation
+#print axioms LargeFactors.Projection.translation
+#check LargeFactors.Projection.integral_Q
+#check LargeFactors.Projection.Q_square_mean
+#check LargeFactors.Projection.projection_product_limit
+#check LargeFactors.Projection.Curve.saving_limit
+#check LargeFactors.Projection.Curve.close_eventually
+#check LargeFactors.Projection.Numerical.uncut_limit
+#check LargeFactors.Projection.Numerical.corrected_limit
+#check LargeFactors.Projection.triple_estimate
+#print axioms LargeFactors.Projection.triple_estimate
+#check LargeFactors.Projection.continuum_estimates
+#print axioms LargeFactors.Projection.continuum_estimates
+#print LargeFactors.Projection.TripleEstimate
+#print LargeFactors.Projection.ContinuumEstimates
+#print LargeFactors.Projection.IntegralEstimates
+#print LargeFactors.Projection.configurationIntegral
+#check LargeFactors.Projection.observable_limit
+#print axioms LargeFactors.Projection.observable_limit
+#print LargeFactors.Projection.OneColumnEstimates
+#print LargeFactors.Projection.Approximation
+#print LargeFactors.Projection.LongModuli
+#print LargeFactors.Projection.CrtLimit
+#check LargeFactors.Projection.marks_tuple_limit
+#print axioms LargeFactors.Projection.marks_tuple_limit
+#check LargeFactors.Projection.against_short
+#check LargeFactors.Projection.against_U
+#check LargeFactors.Projection.against_Q
+#check LargeFactors.Projection.A_square
+#check LargeFactors.Katai.test_of_offDiagonal
+#check LargeFactors.central_splits_of_moments
 #print LargeFactors.MomentBounds
 #print LargeFactors.Projection.ActualInputs
 #print LargeFactors.Projection.Moments

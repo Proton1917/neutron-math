@@ -1,0 +1,2021 @@
+module
+
+public import LargeFactors.FiniteIntegralCorrected
+
+/-! 第二项修正的逐段内核求值。每次至多合并四行，限制卷积整数的同时驻留量。
+求和范围与常数由 checks/corrected_table.py 生成。 -/
+
+@[expose] public section
+namespace LargeFactors.Projection.Numerical.Corrected
+
+set_option maxHeartbeats 100000000
+
+def PartialSum (a n : ℕ) (v : ℤ) := (∑ i ∈ Finset.range n, value (a+i)) = v
+
+theorem merge {a n m : ℕ} {x y : ℤ} (h : PartialSum a n x) (g : PartialSum (a+n) m y) :
+    PartialSum a (n+m) (x+y) := by
+  unfold PartialSum at *
+  rw [Finset.sum_range_add, h]
+  simp only [add_assoc] at g
+  rw [g]
+
+theorem partialSum {a d : ℕ} {x : ℤ} (h : signedBlock value d a = x) :
+    PartialSum a (2^d) x := by
+  rw [signedBlock_eq] at h
+  exact h
+
+private theorem sum0_4 : PartialSum 0 4 (-1262295059466565434108188430346) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum4_4 : PartialSum 4 4 (-1198766507821453595446866555968) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum0_8 : PartialSum 0 8 (-2461061567288019029555054986314) :=
+  merge (a := 0) (n := 4) (m := 4) (x := -1262295059466565434108188430346) (y := -1198766507821453595446866555968)
+    sum0_4 sum4_4
+
+private theorem sum8_4 : PartialSum 8 4 (-1104382185638970589681965437807) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum12_4 : PartialSum 12 4 (-972191573214024857810750868901) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum8_8 : PartialSum 8 8 (-2076573758852995447492716306708) :=
+  merge (a := 8) (n := 4) (m := 4) (x := -1104382185638970589681965437807) (y := -972191573214024857810750868901)
+    sum8_4 sum12_4
+
+private theorem sum0_16 : PartialSum 0 16 (-4537635326141014477047771293022) :=
+  merge (a := 0) (n := 8) (m := 8) (x := -2461061567288019029555054986314) (y := -2076573758852995447492716306708)
+    sum0_8 sum8_8
+
+private theorem sum16_4 : PartialSum 16 4 (-792811878223608605426244433595) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum20_4 : PartialSum 20 4 (-557152441786400565571625868169) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum16_8 : PartialSum 16 8 (-1349964320010009170997870301764) :=
+  merge (a := 16) (n := 4) (m := 4) (x := -792811878223608605426244433595) (y := -557152441786400565571625868169)
+    sum16_4 sum20_4
+
+private theorem sum24_4 : PartialSum 24 4 (-253791911894148390257398748443) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum28_4 : PartialSum 28 4 (128981583060040120495272531898) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum24_8 : PartialSum 24 8 (-124810328834108269762126216545) :=
+  merge (a := 24) (n := 4) (m := 4) (x := -253791911894148390257398748443) (y := 128981583060040120495272531898)
+    sum24_4 sum28_4
+
+private theorem sum16_16 : PartialSum 16 16 (-1474774648844117440759996518309) :=
+  merge (a := 16) (n := 8) (m := 8) (x := -1349964320010009170997870301764) (y := -124810328834108269762126216545)
+    sum16_8 sum24_8
+
+private theorem sum0_32 : PartialSum 0 32 (-6012409974985131917807767811331) :=
+  merge (a := 0) (n := 16) (m := 16) (x := -4537635326141014477047771293022) (y := -1474774648844117440759996518309)
+    sum0_16 sum16_16
+
+private theorem sum32_4 : PartialSum 32 4 (604520429771412610888390320215) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum36_4 : PartialSum 36 4 (1187265981054462196780383908841) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum32_8 : PartialSum 32 8 (1791786410825874807668774229056) :=
+  merge (a := 32) (n := 4) (m := 4) (x := 604520429771412610888390320215) (y := 1187265981054462196780383908841)
+    sum32_4 sum36_4
+
+private theorem sum40_4 : PartialSum 40 4 (1893377627841518356549448654292) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum44_4 : PartialSum 44 4 (2740236435136192346648983635246) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum40_8 : PartialSum 40 8 (4633614062977710703198432289538) :=
+  merge (a := 40) (n := 4) (m := 4) (x := 1893377627841518356549448654292) (y := 2740236435136192346648983635246)
+    sum40_4 sum44_4
+
+private theorem sum32_16 : PartialSum 32 16 (6425400473803585510867206518594) :=
+  merge (a := 32) (n := 8) (m := 8) (x := 1791786410825874807668774229056) (y := 4633614062977710703198432289538)
+    sum32_8 sum40_8
+
+private theorem sum48_4 : PartialSum 48 4 (3745771216216097263019969406580) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum52_4 : PartialSum 52 4 (4929406622437105995472732901025) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum48_8 : PartialSum 48 8 (8675177838653203258492702307605) :=
+  merge (a := 48) (n := 4) (m := 4) (x := 3745771216216097263019969406580) (y := 4929406622437105995472732901025)
+    sum48_4 sum52_4
+
+private theorem sum56_4 : PartialSum 56 4 (6311891137027230600198734130758) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum60_4 : PartialSum 60 4 (7914117792871402135123420703387) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum56_8 : PartialSum 56 8 (14226008929898632735322154834145) :=
+  merge (a := 56) (n := 4) (m := 4) (x := 6311891137027230600198734130758) (y := 7914117792871402135123420703387)
+    sum56_4 sum60_4
+
+private theorem sum48_16 : PartialSum 48 16 (22901186768551835993814857141750) :=
+  merge (a := 48) (n := 8) (m := 8) (x := 8675177838653203258492702307605) (y := 14226008929898632735322154834145)
+    sum48_8 sum56_8
+
+private theorem sum32_32 : PartialSum 32 32 (29326587242355421504682063660344) :=
+  merge (a := 32) (n := 16) (m := 16) (x := 6425400473803585510867206518594) (y := 22901186768551835993814857141750)
+    sum32_16 sum48_16
+
+private theorem sum0_64 : PartialSum 0 64 (23314177267370289586874295849013) :=
+  merge (a := 0) (n := 32) (m := 32) (x := -6012409974985131917807767811331) (y := 29326587242355421504682063660344)
+    sum0_32 sum32_32
+
+private theorem sum64_4 : PartialSum 64 4 (9758307661378243056562831670842) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum68_4 : PartialSum 68 4 (11867338770272001792307132357633) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum64_8 : PartialSum 64 8 (21625646431650244848869964028475) :=
+  merge (a := 64) (n := 4) (m := 4) (x := 9758307661378243056562831670842) (y := 11867338770272001792307132357633)
+    sum64_4 sum68_4
+
+private theorem sum72_4 : PartialSum 72 4 (14264530624645440753533295855935) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum76_4 : PartialSum 76 4 (16974286546812857210452522670274) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum72_8 : PartialSum 72 8 (31238817171458297963985818526209) :=
+  merge (a := 72) (n := 4) (m := 4) (x := 14264530624645440753533295855935) (y := 16974286546812857210452522670274)
+    sum72_4 sum76_4
+
+private theorem sum64_16 : PartialSum 64 16 (52864463603108542812855782554684) :=
+  merge (a := 64) (n := 8) (m := 8) (x := 21625646431650244848869964028475) (y := 31238817171458297963985818526209)
+    sum64_8 sum72_8
+
+private theorem sum80_4 : PartialSum 80 4 (20020862482204866676160309436046) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum84_4 : PartialSum 84 4 (23430069895638074080307236728896) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum80_8 : PartialSum 80 8 (43450932377842940756467546164942) :=
+  merge (a := 80) (n := 4) (m := 4) (x := 20020862482204866676160309436046) (y := 23430069895638074080307236728896)
+    sum80_4 sum84_4
+
+private theorem sum88_4 : PartialSum 88 4 (27226851991152747005812503797061) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum92_4 : PartialSum 92 4 (31437758800989311269768886291237) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum88_8 : PartialSum 88 8 (58664610792142058275581390088298) :=
+  merge (a := 88) (n := 4) (m := 4) (x := 27226851991152747005812503797061) (y := 31437758800989311269768886291237)
+    sum88_4 sum92_4
+
+private theorem sum80_16 : PartialSum 80 16 (102115543169984999032048936253240) :=
+  merge (a := 80) (n := 8) (m := 8) (x := 43450932377842940756467546164942) (y := 58664610792142058275581390088298)
+    sum80_8 sum88_8
+
+private theorem sum64_32 : PartialSum 64 32 (154980006773093541844904718807924) :=
+  merge (a := 64) (n := 16) (m := 16) (x := 52864463603108542812855782554684) (y := 102115543169984999032048936253240)
+    sum64_16 sum80_16
+
+private theorem sum96_4 : PartialSum 96 4 (36088202757200037314235311941560) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum100_4 : PartialSum 100 4 (41205074345440760694498435919669) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum96_8 : PartialSum 96 8 (77293277102640798008733747861229) :=
+  merge (a := 96) (n := 4) (m := 4) (x := 36088202757200037314235311941560) (y := 41205074345440760694498435919669)
+    sum96_4 sum100_4
+
+private theorem sum104_4 : PartialSum 104 4 (46814749593989238432098247816465) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum108_4 : PartialSum 108 4 (52943554948198317013856992889729) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum104_8 : PartialSum 104 8 (99758304542187555445955240706194) :=
+  merge (a := 104) (n := 4) (m := 4) (x := 46814749593989238432098247816465) (y := 52943554948198317013856992889729)
+    sum104_4 sum108_4
+
+private theorem sum96_16 : PartialSum 96 16 (177051581644828353454688988567423) :=
+  merge (a := 96) (n := 8) (m := 8) (x := 77293277102640798008733747861229) (y := 99758304542187555445955240706194)
+    sum96_8 sum104_8
+
+private theorem sum112_4 : PartialSum 112 4 (59617795435282446772239405318446) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum116_4 : PartialSum 116 4 (66864786636591388322089091705356) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum112_8 : PartialSum 112 8 (126482582071873835094328497023802) :=
+  merge (a := 112) (n := 4) (m := 4) (x := 59617795435282446772239405318446) (y := 66864786636591388322089091705356)
+    sum112_4 sum116_4
+
+private theorem sum120_4 : PartialSum 120 4 (74709986424650864385469857467294) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum124_4 : PartialSum 124 4 (83180496140769650962992091378431) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum120_8 : PartialSum 120 8 (157890482565420515348461948845725) :=
+  merge (a := 120) (n := 4) (m := 4) (x := 74709986424650864385469857467294) (y := 83180496140769650962992091378431)
+    sum120_4 sum124_4
+
+private theorem sum112_16 : PartialSum 112 16 (284373064637294350442790445869527) :=
+  merge (a := 112) (n := 8) (m := 8) (x := 126482582071873835094328497023802) (y := 157890482565420515348461948845725)
+    sum112_8 sum120_8
+
+private theorem sum96_32 : PartialSum 96 32 (461424646282122703897479434436950) :=
+  merge (a := 96) (n := 16) (m := 16) (x := 177051581644828353454688988567423) (y := 284373064637294350442790445869527)
+    sum96_16 sum112_16
+
+private theorem sum64_64 : PartialSum 64 64 (616404653055216245742384153244874) :=
+  merge (a := 64) (n := 32) (m := 32) (x := 154980006773093541844904718807924) (y := 461424646282122703897479434436950)
+    sum64_32 sum96_32
+
+private theorem sum0_128 : PartialSum 0 128 (639718830322586535329258449093887) :=
+  merge (a := 0) (n := 64) (m := 64) (x := 23314177267370289586874295849013) (y := 616404653055216245742384153244874)
+    sum0_64 sum64_64
+
+private theorem sum128_4 : PartialSum 128 4 (92304106196559468199365026379077) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum132_4 : PartialSum 132 4 (102107670420162520731430396692321) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum128_8 : PartialSum 128 8 (194411776616721988930795423071398) :=
+  merge (a := 128) (n := 4) (m := 4) (x := 92304106196559468199365026379077) (y := 102107670420162520731430396692321)
+    sum128_4 sum132_4
+
+private theorem sum136_4 : PartialSum 136 4 (112614484533329305121844093936961) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum140_4 : PartialSum 140 4 (123846745828025763337195532452991) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum136_8 : PartialSum 136 8 (236461230361355068459039626389952) :=
+  merge (a := 136) (n := 4) (m := 4) (x := 112614484533329305121844093936961) (y := 123846745828025763337195532452991)
+    sum136_4 sum140_4
+
+private theorem sum128_16 : PartialSum 128 16 (430873006978077057389835049461350) :=
+  merge (a := 128) (n := 8) (m := 8) (x := 194411776616721988930795423071398) (y := 236461230361355068459039626389952)
+    sum128_8 sum136_8
+
+private theorem sum144_4 : PartialSum 144 4 (135825789984304598879511501190593) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum148_4 : PartialSum 148 4 (148569272076655145088735695874791) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum144_8 : PartialSum 144 8 (284395062060959743968247197065384) :=
+  merge (a := 144) (n := 4) (m := 4) (x := 135825789984304598879511501190593) (y := 148569272076655145088735695874791)
+    sum144_4 sum148_4
+
+private theorem sum152_4 : PartialSum 152 4 (162094398647357994613822196188343) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum156_4 : PartialSum 156 4 (176415938144534314412727538656546) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum152_8 : PartialSum 152 8 (338510336791892309026549734844889) :=
+  merge (a := 152) (n := 4) (m := 4) (x := 162094398647357994613822196188343) (y := 176415938144534314412727538656546)
+    sum152_4 sum156_4
+
+private theorem sum144_16 : PartialSum 144 16 (622905398852852052994796931910273) :=
+  merge (a := 144) (n := 8) (m := 8) (x := 284395062060959743968247197065384) (y := 338510336791892309026549734844889)
+    sum144_8 sum152_8
+
+private theorem sum128_32 : PartialSum 128 32 (1053778405830929110384631981371623) :=
+  merge (a := 128) (n := 16) (m := 16) (x := 430873006978077057389835049461350) (y := 622905398852852052994796931910273)
+    sum128_16 sum144_16
+
+private theorem sum160_4 : PartialSum 160 4 (191547425970924023893505586197054) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum164_4 : PartialSum 164 4 (207500598346508414265680469768754) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum160_8 : PartialSum 160 8 (399048024317432438159186055965808) :=
+  merge (a := 160) (n := 4) (m := 4) (x := 191547425970924023893505586197054) (y := 207500598346508414265680469768754)
+    sum160_4 sum164_4
+
+private theorem sum168_4 : PartialSum 168 4 (224283549609811108353618599559026) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum172_4 : PartialSum 172 4 (241906752893958276043492892790235) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum168_8 : PartialSum 168 8 (466190302503769384397111492349261) :=
+  merge (a := 168) (n := 4) (m := 4) (x := 224283549609811108353618599559026) (y := 241906752893958276043492892790235)
+    sum168_4 sum172_4
+
+private theorem sum160_16 : PartialSum 160 16 (865238326821201822556297548315069) :=
+  merge (a := 160) (n := 8) (m := 8) (x := 399048024317432438159186055965808) (y := 466190302503769384397111492349261)
+    sum160_8 sum168_8
+
+private theorem sum176_4 : PartialSum 176 4 (260371783700900379155108559623781) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum180_4 : PartialSum 180 4 (279686356345626258032634986928102) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum176_8 : PartialSum 176 8 (540058140046526637187743546551883) :=
+  merge (a := 176) (n := 4) (m := 4) (x := 260371783700900379155108559623781) (y := 279686356345626258032634986928102)
+    sum176_4 sum180_4
+
+private theorem sum184_4 : PartialSum 184 4 (299852044545661281976533711667435) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum188_4 : PartialSum 188 4 (320864935499718873520351695683372) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum184_8 : PartialSum 184 8 (620716980045380155496885407350807) :=
+  merge (a := 184) (n := 4) (m := 4) (x := 299852044545661281976533711667435) (y := 320864935499718873520351695683372)
+    sum184_4 sum188_4
+
+private theorem sum176_16 : PartialSum 176 16 (1160775120091906792684628953902690) :=
+  merge (a := 176) (n := 8) (m := 8) (x := 540058140046526637187743546551883) (y := 620716980045380155496885407350807)
+    sum176_8 sum184_8
+
+private theorem sum160_32 : PartialSum 160 32 (2026013446913108615240926502217759) :=
+  merge (a := 160) (n := 16) (m := 16) (x := 865238326821201822556297548315069) (y := 1160775120091906792684628953902690)
+    sum160_16 sum176_16
+
+private theorem sum128_64 : PartialSum 128 64 (3079791852744037725625558483589382) :=
+  merge (a := 128) (n := 32) (m := 32) (x := 1053778405830929110384631981371623) (y := 2026013446913108615240926502217759)
+    sum128_32 sum160_32
+
+private theorem sum192_4 : PartialSum 192 4 (342728800997629392193004251654126) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum196_4 : PartialSum 196 4 (365435398768890437945853077770150) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum192_8 : PartialSum 192 8 (708164199766519830138857329424276) :=
+  merge (a := 192) (n := 4) (m := 4) (x := 342728800997629392193004251654126) (y := 365435398768890437945853077770150)
+    sum192_4 sum196_4
+
+private theorem sum200_4 : PartialSum 200 4 (388980592126819973790067010120196) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum204_4 : PartialSum 204 4 (413356638598326735934866426234307) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum200_8 : PartialSum 200 8 (802337230725146709724933436354503) :=
+  merge (a := 200) (n := 4) (m := 4) (x := 388980592126819973790067010120196) (y := 413356638598326735934866426234307)
+    sum200_4 sum204_4
+
+private theorem sum192_16 : PartialSum 192 16 (1510501430491666539863790765778779) :=
+  merge (a := 192) (n := 8) (m := 8) (x := 708164199766519830138857329424276) (y := 802337230725146709724933436354503)
+    sum192_8 sum200_8
+
+private theorem sum208_4 : PartialSum 208 4 (438552931727876604247004370606193) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum212_4 : PartialSum 212 4 (464557748197666500453828492124194) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum208_8 : PartialSum 208 8 (903110679925543104700832862730387) :=
+  merge (a := 208) (n := 4) (m := 4) (x := 438552931727876604247004370606193) (y := 464557748197666500453828492124194)
+    sum208_4 sum212_4
+
+private theorem sum216_4 : PartialSum 216 4 (491355286521386787042038256154935) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum220_4 : PartialSum 220 4 (518930642115005060546414357561524) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum216_8 : PartialSum 216 8 (1010285928636391847588452613716459) :=
+  merge (a := 216) (n := 4) (m := 4) (x := 491355286521386787042038256154935) (y := 518930642115005060546414357561524)
+    sum216_4 sum220_4
+
+private theorem sum208_16 : PartialSum 208 16 (1913396608561934952289285476446846) :=
+  merge (a := 208) (n := 8) (m := 8) (x := 903110679925543104700832862730387) (y := 1010285928636391847588452613716459)
+    sum208_8 sum216_8
+
+private theorem sum192_32 : PartialSum 192 32 (3423898039053601492153076242225625) :=
+  merge (a := 192) (n := 16) (m := 16) (x := 1510501430491666539863790765778779) (y := 1913396608561934952289285476446846)
+    sum192_16 sum208_16
+
+private theorem sum224_4 : PartialSum 224 4 (547264787374726539665519890768135) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum228_4 : PartialSum 228 4 (576335508562208487707778307643209) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum224_8 : PartialSum 224 8 (1123600295936935027373298198411344) :=
+  merge (a := 224) (n := 4) (m := 4) (x := 547264787374726539665519890768135) (y := 576335508562208487707778307643209)
+    sum224_4 sum228_4
+
+private theorem sum232_4 : PartialSum 232 4 (606122388711793398499472659639469) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum236_4 : PartialSum 236 4 (636595911340952833086631470975804) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum232_8 : PartialSum 232 8 (1242718300052746231586104130615273) :=
+  merge (a := 232) (n := 4) (m := 4) (x := 606122388711793398499472659639469) (y := 636595911340952833086631470975804)
+    sum232_4 sum236_4
+
+private theorem sum224_16 : PartialSum 224 16 (2366318595989681258959402329026617) :=
+  merge (a := 224) (n := 8) (m := 8) (x := 1123600295936935027373298198411344) (y := 1242718300052746231586104130615273)
+    sum224_8 sum232_8
+
+private theorem sum240_4 : PartialSum 240 4 (667730580656587628305927735676922) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum244_4 : PartialSum 244 4 (699495023317181773250885912293929) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum240_8 : PartialSum 240 8 (1367225603973769401556813647970851) :=
+  merge (a := 240) (n := 4) (m := 4) (x := 667730580656587628305927735676922) (y := 699495023317181773250885912293929)
+    sum240_4 sum244_4
+
+private theorem sum248_4 : PartialSum 248 4 (731856151088980003458951306932028) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum252_4 : PartialSum 252 4 (764779481353086980312071323460031) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum248_8 : PartialSum 248 8 (1496635632442066983771022630392059) :=
+  merge (a := 248) (n := 4) (m := 4) (x := 731856151088980003458951306932028) (y := 764779481353086980312071323460031)
+    sum248_4 sum252_4
+
+private theorem sum240_16 : PartialSum 240 16 (2863861236415836385327836278362910) :=
+  merge (a := 240) (n := 8) (m := 8) (x := 1367225603973769401556813647970851) (y := 1496635632442066983771022630392059)
+    sum240_8 sum248_8
+
+private theorem sum224_32 : PartialSum 224 32 (5230179832405517644287238607389527) :=
+  merge (a := 224) (n := 16) (m := 16) (x := 2366318595989681258959402329026617) (y := 2863861236415836385327836278362910)
+    sum224_16 sum240_16
+
+private theorem sum192_64 : PartialSum 192 64 (8654077871459119136440314849615152) :=
+  merge (a := 192) (n := 32) (m := 32) (x := 3423898039053601492153076242225625) (y := 5230179832405517644287238607389527)
+    sum192_32 sum224_32
+
+private theorem sum128_128 : PartialSum 128 128 (11733869724203156862065873333204534) :=
+  merge (a := 128) (n := 64) (m := 64) (x := 3079791852744037725625558483589382) (y := 8654077871459119136440314849615152)
+    sum128_64 sum192_64
+
+private theorem sum0_256 : PartialSum 0 256 (12373588554525743397395131782298421) :=
+  merge (a := 0) (n := 128) (m := 128) (x := 639718830322586535329258449093887) (y := 11733869724203156862065873333204534)
+    sum0_128 sum128_128
+
+private theorem sum256_4 : PartialSum 256 4 (798223068419888713573394530295431) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum260_4 : PartialSum 260 4 (832153771198599512576119830044853) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum256_8 : PartialSum 256 8 (1630376839618488226149514360340284) :=
+  merge (a := 256) (n := 4) (m := 4) (x := 798223068419888713573394530295431) (y := 832153771198599512576119830044853)
+    sum256_4 sum260_4
+
+private theorem sum264_4 : PartialSum 264 4 (866517065868414323861963437316652) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum268_4 : PartialSum 268 4 (901277695147793034929732180438969) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum264_8 : PartialSum 264 8 (1767794761016207358791695617755621) :=
+  merge (a := 264) (n := 4) (m := 4) (x := 866517065868414323861963437316652) (y := 901277695147793034929732180438969)
+    sum264_4 sum268_4
+
+private theorem sum256_16 : PartialSum 256 16 (3398171600634695584941209978095905) :=
+  merge (a := 256) (n := 8) (m := 8) (x := 1630376839618488226149514360340284) (y := 1767794761016207358791695617755621)
+    sum256_8 sum264_8
+
+private theorem sum272_4 : PartialSum 272 4 (936383130748684740089570206380585) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum276_4 : PartialSum 276 4 (971778709165129266399002730348599) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum272_8 : PartialSum 272 8 (1908161839913814006488572936729184) :=
+  merge (a := 272) (n := 4) (m := 4) (x := 936383130748684740089570206380585) (y := 971778709165129266399002730348599)
+    sum272_4 sum276_4
+
+private theorem sum280_4 : PartialSum 280 4 (1007409119508223537665446358310266) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum284_4 : PartialSum 284 4 (1043218304377304109099537681795480) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum280_8 : PartialSum 280 8 (2050627423885527646764984040105746) :=
+  merge (a := 280) (n := 4) (m := 4) (x := 1007409119508223537665446358310266) (y := 1043218304377304109099537681795480)
+    sum280_4 sum284_4
+
+private theorem sum272_16 : PartialSum 272 16 (3958789263799341653253556976834930) :=
+  merge (a := 272) (n := 8) (m := 8) (x := 1908161839913814006488572936729184) (y := 2050627423885527646764984040105746)
+    sum272_8 sum280_8
+
+private theorem sum256_32 : PartialSum 256 32 (7356960864434037238194766954930835) :=
+  merge (a := 256) (n := 16) (m := 16) (x := 3398171600634695584941209978095905) (y := 3958789263799341653253556976834930)
+    sum256_16 sum272_16
+
+private theorem sum288_4 : PartialSum 288 4 (1079150565497046637656656120593211) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum292_4 : PartialSum 292 4 (1115131080838842150317158480030325) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum288_8 : PartialSum 288 8 (2194281646335888787973814600623536) :=
+  merge (a := 288) (n := 4) (m := 4) (x := 1079150565497046637656656120593211) (y := 1115131080838842150317158480030325)
+    sum288_4 sum292_4
+
+private theorem sum296_4 : PartialSum 296 4 (1151100946294901089431484366518409) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum300_4 : PartialSum 300 4 (1186982398810717543101041631479033) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum296_8 : PartialSum 296 8 (2338083345105618632532525997997442) :=
+  merge (a := 296) (n := 4) (m := 4) (x := 1151100946294901089431484366518409) (y := 1186982398810717543101041631479033)
+    sum296_4 sum300_4
+
+private theorem sum288_16 : PartialSum 288 16 (4532364991441507420506340598620978) :=
+  merge (a := 288) (n := 8) (m := 8) (x := 2194281646335888787973814600623536) (y := 2338083345105618632532525997997442)
+    sum288_8 sum296_8
+
+private theorem sum304_4 : PartialSum 304 4 (1222716533780652725195736730039755) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum308_4 : PartialSum 308 4 (1258270524204801078834145877883805) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum304_8 : PartialSum 304 8 (2480987057985453804029882607923560) :=
+  merge (a := 304) (n := 4) (m := 4) (x := 1222716533780652725195736730039755) (y := 1258270524204801078834145877883805)
+    sum304_4 sum308_4
+
+private theorem sum312_4 : PartialSum 312 4 (1293588130215976161099284662138975) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum316_4 : PartialSum 316 4 (1328580141323742618091731077697153) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum312_8 : PartialSum 312 8 (2622168271539718779191015739836128) :=
+  merge (a := 312) (n := 4) (m := 4) (x := 1293588130215976161099284662138975) (y := 1328580141323742618091731077697153)
+    sum312_4 sum316_4
+
+private theorem sum304_16 : PartialSum 304 16 (5103155329525172583220898347759688) :=
+  merge (a := 304) (n := 8) (m := 8) (x := 2480987057985453804029882607923560) (y := 2622168271539718779191015739836128)
+    sum304_8 sum312_8
+
+private theorem sum288_32 : PartialSum 288 32 (9635520320966680003727238946380666) :=
+  merge (a := 288) (n := 16) (m := 16) (x := 4532364991441507420506340598620978) (y := 5103155329525172583220898347759688)
+    sum288_16 sum304_16
+
+private theorem sum256_64 : PartialSum 256 64 (16992481185400717241922005901311501) :=
+  merge (a := 256) (n := 32) (m := 32) (x := 7356960864434037238194766954930835) (y := 9635520320966680003727238946380666)
+    sum256_32 sum288_32
+
+private theorem sum320_4 : PartialSum 320 4 (1363156806428745880922665290068818) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum324_4 : PartialSum 324 4 (1397221670082384939676737118260734) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum320_8 : PartialSum 320 8 (2760378476511130820599402408329552) :=
+  merge (a := 320) (n := 4) (m := 4) (x := 1363156806428745880922665290068818) (y := 1397221670082384939676737118260734)
+    sum320_4 sum324_4
+
+private theorem sum328_4 : PartialSum 328 4 (1430684819819212684292582428681622) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum332_4 : PartialSum 332 4 (1463452603531836646081255410696165) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum328_8 : PartialSum 328 8 (2894137423351049330373837839377787) :=
+  merge (a := 328) (n := 4) (m := 4) (x := 1430684819819212684292582428681622) (y := 1463452603531836646081255410696165)
+    sum328_4 sum332_4
+
+private theorem sum320_16 : PartialSum 320 16 (5654515899862180150973240247707339) :=
+  merge (a := 320) (n := 8) (m := 8) (x := 2760378476511130820599402408329552) (y := 2894137423351049330373837839377787)
+    sum320_8 sum328_8
+
+private theorem sum336_4 : PartialSum 336 4 (1495420770611742519488610540951749) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum340_4 : PartialSum 340 4 (1526498503336868514391840022147240) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum336_8 : PartialSum 336 8 (3021919273948611033880450563098989) :=
+  merge (a := 336) (n := 4) (m := 4) (x := 1495420770611742519488610540951749) (y := 1526498503336868514391840022147240)
+    sum336_4 sum340_4
+
+private theorem sum344_4 : PartialSum 344 4 (1556581065168623759824256666087958) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum348_4 : PartialSum 348 4 (1585569880885601276450114742305637) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum344_8 : PartialSum 344 8 (3142150946054225036274371408393595) :=
+  merge (a := 344) (n := 4) (m := 4) (x := 1556581065168623759824256666087958) (y := 1585569880885601276450114742305637)
+    sum344_4 sum348_4
+
+private theorem sum336_16 : PartialSum 336 16 (6164070220002836070154821971492584) :=
+  merge (a := 336) (n := 8) (m := 8) (x := 3021919273948611033880450563098989) (y := 3142150946054225036274371408393595)
+    sum336_8 sum344_8
+
+private theorem sum320_32 : PartialSum 320 32 (11818586119865016221128062219199923) :=
+  merge (a := 320) (n := 16) (m := 16) (x := 5654515899862180150973240247707339) (y := 6164070220002836070154821971492584)
+    sum320_16 sum336_16
+
+private theorem sum352_4 : PartialSum 352 4 (1613356767075672193283925067659159) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum356_4 : PartialSum 356 4 (1639840513363129481728860930910347) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum352_8 : PartialSum 352 8 (3253197280438801675012785998569506) :=
+  merge (a := 352) (n := 4) (m := 4) (x := 1613356767075672193283925067659159) (y := 1639840513363129481728860930910347)
+    sum352_4 sum356_4
+
+private theorem sum360_4 : PartialSum 360 4 (1664912721856697095268216900713001) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum364_4 : PartialSum 364 4 (1688464651782656568824640394355356) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum360_8 : PartialSum 360 8 (3353377373639353664092857295068357) :=
+  merge (a := 360) (n := 4) (m := 4) (x := 1664912721856697095268216900713001) (y := 1688464651782656568824640394355356)
+    sum360_4 sum364_4
+
+private theorem sum352_16 : PartialSum 352 16 (6606574654078155339105643293637863) :=
+  merge (a := 352) (n := 8) (m := 8) (x := 3253197280438801675012785998569506) (y := 3353377373639353664092857295068357)
+    sum352_8 sum360_8
+
+private theorem sum368_4 : PartialSum 368 4 (1710381823160069849989736967918215) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum372_4 : PartialSum 372 4 (1730559359869798880789319329006210) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum368_8 : PartialSum 368 8 (3440941183029868730779056296924425) :=
+  merge (a := 368) (n := 4) (m := 4) (x := 1710381823160069849989736967918215) (y := 1730559359869798880789319329006210)
+    sum368_4 sum372_4
+
+private theorem sum376_4 : PartialSum 376 4 (1748876926592828555660292837394626) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum380_4 : PartialSum 380 4 (1765217448107037390890431520143002) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum376_8 : PartialSum 376 8 (3514094374699865946550724357537628) :=
+  merge (a := 376) (n := 4) (m := 4) (x := 1748876926592828555660292837394626) (y := 1765217448107037390890431520143002)
+    sum376_4 sum380_4
+
+private theorem sum368_16 : PartialSum 368 16 (6955035557729734677329780654462053) :=
+  merge (a := 368) (n := 8) (m := 8) (x := 3440941183029868730779056296924425) (y := 3514094374699865946550724357537628)
+    sum368_8 sum376_8
+
+private theorem sum352_32 : PartialSum 352 32 (13561610211807890016435423948099916) :=
+  merge (a := 352) (n := 16) (m := 16) (x := 6606574654078155339105643293637863) (y := 6955035557729734677329780654462053)
+    sum352_16 sum368_16
+
+private theorem sum320_64 : PartialSum 320 64 (25380196331672906237563486167299839) :=
+  merge (a := 320) (n := 32) (m := 32) (x := 11818586119865016221128062219199923) (y := 13561610211807890016435423948099916)
+    sum320_32 sum352_32
+
+private theorem sum256_128 : PartialSum 256 128 (42372677517073623479485492068611340) :=
+  merge (a := 256) (n := 64) (m := 64) (x := 16992481185400717241922005901311501) (y := 25380196331672906237563486167299839)
+    sum256_64 sum320_64
+
+private theorem sum384_4 : PartialSum 384 4 (1779470431926076736974616403085090) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum388_4 : PartialSum 388 4 (1791504308821742924793356830385884) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum384_8 : PartialSum 384 8 (3570974740747819661767973233470974) :=
+  merge (a := 384) (n := 4) (m := 4) (x := 1779470431926076736974616403085090) (y := 1791504308821742924793356830385884)
+    sum384_4 sum388_4
+
+private theorem sum392_4 : PartialSum 392 4 (1801207075891219716267983349247059) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum396_4 : PartialSum 396 4 (1808448230700032991223742815992415) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum392_8 : PartialSum 392 8 (3609655306591252707491726165239474) :=
+  merge (a := 392) (n := 4) (m := 4) (x := 1801207075891219716267983349247059) (y := 1808448230700032991223742815992415)
+    sum392_4 sum396_4
+
+private theorem sum384_16 : PartialSum 384 16 (7180630047339072369259699398710448) :=
+  merge (a := 384) (n := 8) (m := 8) (x := 3570974740747819661767973233470974) (y := 3609655306591252707491726165239474)
+    sum384_8 sum392_8
+
+private theorem sum400_4 : PartialSum 400 4 (1813101982400531379305082463230507) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum404_4 : PartialSum 404 4 (1815041019572893153610512233552674) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum400_8 : PartialSum 400 8 (3628143001973424532915594696783181) :=
+  merge (a := 400) (n := 4) (m := 4) (x := 1813101982400531379305082463230507) (y := 1815041019572893153610512233552674)
+    sum400_4 sum404_4
+
+private theorem sum408_4 : PartialSum 408 4 (1814133534069186048140144950040089) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum412_4 : PartialSum 412 4 (1810246406655803171309510073625912) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum408_8 : PartialSum 408 8 (3624379940724989219449655023666001) :=
+  merge (a := 408) (n := 4) (m := 4) (x := 1814133534069186048140144950040089) (y := 1810246406655803171309510073625912)
+    sum408_4 sum412_4
+
+private theorem sum400_16 : PartialSum 400 16 (7252522942698413752365249720449182) :=
+  merge (a := 400) (n := 8) (m := 8) (x := 3628143001973424532915594696783181) (y := 3624379940724989219449655023666001)
+    sum400_8 sum408_8
+
+private theorem sum384_32 : PartialSum 384 32 (14433152990037486121624949119159630) :=
+  merge (a := 384) (n := 16) (m := 16) (x := 7180630047339072369259699398710448) (y := 7252522942698413752365249720449182)
+    sum384_16 sum400_16
+
+private theorem sum416_4 : PartialSum 416 4 (1803244389858133118590493812797368) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum420_4 : PartialSum 420 4 (1792990239375004111320940254278288) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum416_8 : PartialSum 416 8 (3596234629233137229911434067075656) :=
+  merge (a := 416) (n := 4) (m := 4) (x := 1803244389858133118590493812797368) (y := 1792990239375004111320940254278288)
+    sum416_4 sum420_4
+
+private theorem sum424_4 : PartialSum 424 4 (1779344168445386321212279687399586) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum428_4 : PartialSum 428 4 (1762161125299889082241918971921306) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum424_8 : PartialSum 424 8 (3541505293745275403454198659320892) :=
+  merge (a := 424) (n := 4) (m := 4) (x := 1779344168445386321212279687399586) (y := 1762161125299889082241918971921306)
+    sum424_4 sum428_4
+
+private theorem sum416_16 : PartialSum 416 16 (7137739922978412633365632726396548) :=
+  merge (a := 416) (n := 8) (m := 8) (x := 3596234629233137229911434067075656) (y := 3541505293745275403454198659320892)
+    sum416_8 sum424_8
+
+private theorem sum432_4 : PartialSum 432 4 (1741296248027612336339643848878522) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum436_4 : PartialSum 436 4 (1716602950079413591320831297212322) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum432_8 : PartialSum 432 8 (3457899198107025927660475146090844) :=
+  merge (a := 432) (n := 4) (m := 4) (x := 1741296248027612336339643848878522) (y := 1716602950079413591320831297212322)
+    sum432_4 sum436_4
+
+private theorem sum440_4 : PartialSum 440 4 (1687937844656411195845414424084354) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum444_4 : PartialSum 444 4 (1655133678854581207440482449639348) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum440_8 : PartialSum 440 8 (3343071523510992403285896873723702) :=
+  merge (a := 440) (n := 4) (m := 4) (x := 1687937844656411195845414424084354) (y := 1655133678854581207440482449639348)
+    sum440_4 sum444_4
+
+private theorem sum432_16 : PartialSum 432 16 (6800970721618018330946372019814546) :=
+  merge (a := 432) (n := 8) (m := 8) (x := 3457899198107025927660475146090844) (y := 3343071523510992403285896873723702)
+    sum432_8 sum440_8
+
+private theorem sum416_32 : PartialSum 416 32 (13938710644596430964312004746211094) :=
+  merge (a := 416) (n := 16) (m := 16) (x := 7137739922978412633365632726396548) (y := 6800970721618018330946372019814546)
+    sum416_16 sum432_16
+
+private theorem sum384_64 : PartialSum 384 64 (28371863634633917085936953865370724) :=
+  merge (a := 384) (n := 32) (m := 32) (x := 14433152990037486121624949119159630) (y := 13938710644596430964312004746211094)
+    sum384_32 sum416_32
+
+private theorem sum448_4 : PartialSum 448 4 (1618051886485655075000461062563513) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum452_4 : PartialSum 452 4 (1576521062417982969319201370367505) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum448_8 : PartialSum 448 8 (3194572948903638044319662432931018) :=
+  merge (a := 448) (n := 4) (m := 4) (x := 1618051886485655075000461062563513) (y := 1576521062417982969319201370367505)
+    sum448_4 sum452_4
+
+private theorem sum456_4 : PartialSum 456 4 (1530393692372932489130573314499889) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum460_4 : PartialSum 460 4 (1479488461490645639258787277296264) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum456_8 : PartialSum 456 8 (3009882153863578128389360591796153) :=
+  merge (a := 456) (n := 4) (m := 4) (x := 1530393692372932489130573314499889) (y := 1479488461490645639258787277296264)
+    sum456_4 sum460_4
+
+private theorem sum448_16 : PartialSum 448 16 (6204455102767216172709023024727171) :=
+  merge (a := 448) (n := 8) (m := 8) (x := 3194572948903638044319662432931018) (y := 3009882153863578128389360591796153)
+    sum448_8 sum456_8
+
+private theorem sum464_4 : PartialSum 464 4 (1423667922294795630824924405387447) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum468_4 : PartialSum 468 4 (1362733515425992705132526654380715) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum464_8 : PartialSum 464 8 (2786401437720788335957451059768162) :=
+  merge (a := 464) (n := 4) (m := 4) (x := 1423667922294795630824924405387447) (y := 1362733515425992705132526654380715)
+    sum464_4 sum468_4
+
+private theorem sum472_4 : PartialSum 472 4 (1296525106705354606216985138238263) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum476_4 : PartialSum 476 4 (1224876826771495252188552383030810) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum472_8 : PartialSum 472 8 (2521401933476849858405537521269073) :=
+  merge (a := 472) (n := 4) (m := 4) (x := 1296525106705354606216985138238263) (y := 1224876826771495252188552383030810)
+    sum472_4 sum476_4
+
+private theorem sum464_16 : PartialSum 464 16 (5307803371197638194362988581037235) :=
+  merge (a := 464) (n := 8) (m := 8) (x := 2786401437720788335957451059768162) (y := 2521401933476849858405537521269073)
+    sum464_8 sum472_8
+
+private theorem sum448_32 : PartialSum 448 32 (11512258473964854367072011605764406) :=
+  merge (a := 448) (n := 16) (m := 16) (x := 6204455102767216172709023024727171) (y := 5307803371197638194362988581037235)
+    sum448_16 sum464_16
+
+private theorem sum480_4 : PartialSum 480 4 (1147607929669269594579345165827602) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum484_4 : PartialSum 484 4 (1064535561562840165012472306343149) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum480_8 : PartialSum 480 8 (2212143491232109759591817472170751) :=
+  merge (a := 480) (n := 4) (m := 4) (x := 1147607929669269594579345165827602) (y := 1064535561562840165012472306343149)
+    sum480_4 sum484_4
+
+private theorem sum488_4 : PartialSum 488 4 (975473068450315548036626716662393) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum492_4 : PartialSum 492 4 (880233038973854940454093566952547) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum488_8 : PartialSum 488 8 (1855706107424170488490720283614940) :=
+  merge (a := 488) (n := 4) (m := 4) (x := 975473068450315548036626716662393) (y := 880233038973854940454093566952547)
+    sum488_4 sum492_4
+
+private theorem sum480_16 : PartialSum 480 16 (4067849598656280248082537755785691) :=
+  merge (a := 480) (n := 8) (m := 8) (x := 2212143491232109759591817472170751) (y := 1855706107424170488490720283614940)
+    sum480_8 sum488_8
+
+private theorem sum496_4 : PartialSum 496 4 (778632084347954808489864900091546) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum500_4 : PartialSum 500 4 (670473072995391896461452170629813) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum496_8 : PartialSum 496 8 (1449105157343346704951317070721359) :=
+  merge (a := 496) (n := 4) (m := 4) (x := 778632084347954808489864900091546) (y := 670473072995391896461452170629813)
+    sum496_4 sum500_4
+
+private theorem sum504_4 : PartialSum 504 4 (555559425724282909961621413354255) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum508_4 : PartialSum 508 4 (433695660331730780699421816058740) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum504_8 : PartialSum 504 8 (989255086056013690661043229412995) :=
+  merge (a := 504) (n := 4) (m := 4) (x := 555559425724282909961621413354255) (y := 433695660331730780699421816058740)
+    sum504_4 sum508_4
+
+private theorem sum496_16 : PartialSum 496 16 (2438360243399360395612360300134354) :=
+  merge (a := 496) (n := 8) (m := 8) (x := 1449105157343346704951317070721359) (y := 989255086056013690661043229412995)
+    sum496_8 sum504_8
+
+private theorem sum480_32 : PartialSum 480 32 (6506209842055640643694898055920045) :=
+  merge (a := 480) (n := 16) (m := 16) (x := 4067849598656280248082537755785691) (y := 2438360243399360395612360300134354)
+    sum480_16 sum496_16
+
+private theorem sum448_64 : PartialSum 448 64 (18018468316020495010766909661684451) :=
+  merge (a := 448) (n := 32) (m := 32) (x := 11512258473964854367072011605764406) (y := 6506209842055640643694898055920045)
+    sum448_32 sum480_32
+
+private theorem sum384_128 : PartialSum 384 128 (46390331950654412096703863527055175) :=
+  merge (a := 384) (n := 64) (m := 64) (x := 28371863634633917085936953865370724) (y := 18018468316020495010766909661684451)
+    sum384_64 sum448_64
+
+private theorem sum256_256 : PartialSum 256 256 (88763009467728035576189355595666515) :=
+  merge (a := 256) (n := 128) (m := 128) (x := 42372677517073623479485492068611340) (y := 46390331950654412096703863527055175)
+    sum256_128 sum384_128
+
+private theorem sum0_512 : PartialSum 0 512 (101136598022253778973584487377964936) :=
+  merge (a := 0) (n := 256) (m := 256) (x := 12373588554525743397395131782298421) (y := 88763009467728035576189355595666515)
+    sum0_256 sum256_256
+
+private theorem sum512_4 : PartialSum 512 4 (304682123903044837796411952497168) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum516_4 : PartialSum 516 4 (168317309759533706902006487914706) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum512_8 : PartialSum 512 8 (472999433662578544698418440411874) :=
+  merge (a := 512) (n := 4) (m := 4) (x := 304682123903044837796411952497168) (y := 168317309759533706902006487914706)
+    sum512_4 sum516_4
+
+private theorem sum520_4 : PartialSum 520 4 (24390584922508104134111418839212) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum524_4 : PartialSum 524 4 (-127369024677785508519928052040598) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum520_8 : PartialSum 520 8 (-102978439755277404385816633201386) :=
+  merge (a := 520) (n := 4) (m := 4) (x := 24390584922508104134111418839212) (y := -127369024677785508519928052040598)
+    sum520_4 sum524_4
+
+private theorem sum512_16 : PartialSum 512 16 (370020993907301140312601807210488) :=
+  merge (a := 512) (n := 8) (m := 8) (x := 472999433662578544698418440411874) (y := -102978439755277404385816633201386)
+    sum512_8 sum520_8
+
+private theorem sum528_4 : PartialSum 528 4 (-287132397801095911918227052771311) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum532_4 : PartialSum 532 4 (-455096666470295987453279510037181) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum528_8 : PartialSum 528 8 (-742229064271391899371506562808492) :=
+  merge (a := 528) (n := 4) (m := 4) (x := -287132397801095911918227052771311) (y := -455096666470295987453279510037181)
+    sum528_4 sum532_4
+
+private theorem sum536_4 : PartialSum 536 4 (-631522018073651473947825059955362) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum540_4 : PartialSum 540 4 (-816596872428822334205932191873669) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum536_8 : PartialSum 536 8 (-1448118890502473808153757251829031) :=
+  merge (a := 536) (n := 4) (m := 4) (x := -631522018073651473947825059955362) (y := -816596872428822334205932191873669)
+    sum536_4 sum540_4
+
+private theorem sum528_16 : PartialSum 528 16 (-2190347954773865707525263814637523) :=
+  merge (a := 528) (n := 8) (m := 8) (x := -742229064271391899371506562808492) (y := -1448118890502473808153757251829031)
+    sum528_8 sum536_8
+
+private theorem sum512_32 : PartialSum 512 32 (-1820326960866564567212662007427035) :=
+  merge (a := 512) (n := 16) (m := 16) (x := 370020993907301140312601807210488) (y := -2190347954773865707525263814637523)
+    sum512_16 sum528_16
+
+private theorem sum544_4 : PartialSum 544 4 (-1010579633406039506807389922617065) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum548_4 : PartialSum 548 4 (-1213683892466670548816157587748937) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum544_8 : PartialSum 544 8 (-2224263525872710055623547510366002) :=
+  merge (a := 544) (n := 4) (m := 4) (x := -1010579633406039506807389922617065) (y := -1213683892466670548816157587748937)
+    sum544_4 sum548_4
+
+private theorem sum552_4 : PartialSum 552 4 (-1426166179420526468840424642268691) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum556_4 : PartialSum 556 4 (-1648246681735708232870618172737376) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum552_8 : PartialSum 552 8 (-3074412861156234701711042815006067) :=
+  merge (a := 552) (n := 4) (m := 4) (x := -1426166179420526468840424642268691) (y := -1648246681735708232870618172737376)
+    sum552_4 sum556_4
+
+private theorem sum544_16 : PartialSum 544 16 (-5298676387028944757334590325372069) :=
+  merge (a := 544) (n := 8) (m := 8) (x := -2224263525872710055623547510366002) (y := -3074412861156234701711042815006067)
+    sum544_8 sum552_8
+
+private theorem sum560_4 : PartialSum 560 4 (-1880196535678651064079224794289128) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum564_4 : PartialSum 564 4 (-2122237537461474752334134042403640) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum560_8 : PartialSum 560 8 (-4002434073140125816413358836692768) :=
+  merge (a := 560) (n := 4) (m := 4) (x := -1880196535678651064079224794289128) (y := -2122237537461474752334134042403640)
+    sum560_4 sum564_4
+
+private theorem sum568_4 : PartialSum 568 4 (-2374640221779675143209050619311061) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum572_4 : PartialSum 572 4 (-2637664709489888866392609072705417) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum568_8 : PartialSum 568 8 (-5012304931269564009601659692016478) :=
+  merge (a := 568) (n := 4) (m := 4) (x := -2374640221779675143209050619311061) (y := -2637664709489888866392609072705417)
+    sum568_4 sum572_4
+
+private theorem sum560_16 : PartialSum 560 16 (-9014739004409689826015018528709246) :=
+  merge (a := 560) (n := 8) (m := 8) (x := -4002434073140125816413358836692768) (y := -5012304931269564009601659692016478)
+    sum560_8 sum568_8
+
+private theorem sum544_32 : PartialSum 544 32 (-14313415391438634583349608854081315) :=
+  merge (a := 544) (n := 16) (m := 16) (x := -5298676387028944757334590325372069) (y := -9014739004409689826015018528709246)
+    sum544_16 sum560_16
+
+private theorem sum512_64 : PartialSum 512 64 (-16133742352305199150562270861508350) :=
+  merge (a := 512) (n := 32) (m := 32) (x := -1820326960866564567212662007427035) (y := -14313415391438634583349608854081315)
+    sum512_32 sum544_32
+
+private theorem sum576_4 : PartialSum 576 4 (-2911560935241603548269333474301959) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum580_4 : PartialSum 580 4 (-3196597999798126097789603611461518) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum576_8 : PartialSum 576 8 (-6108158935039729646058937085763477) :=
+  merge (a := 576) (n := 4) (m := 4) (x := -2911560935241603548269333474301959) (y := -3196597999798126097789603611461518)
+    sum576_4 sum580_4
+
+private theorem sum584_4 : PartialSum 584 4 (-3493050827760433457549430166104093) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum588_4 : PartialSum 588 4 (-3801190941898525784415037782114245) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum584_8 : PartialSum 584 8 (-7294241769658959241964467948218338) :=
+  merge (a := 584) (n := 4) (m := 4) (x := -3493050827760433457549430166104093) (y := -3801190941898525784415037782114245)
+    sum584_4 sum588_4
+
+private theorem sum576_16 : PartialSum 576 16 (-13402400704698688888023405033981815) :=
+  merge (a := 576) (n := 8) (m := 8) (x := -6108158935039729646058937085763477) (y := -7294241769658959241964467948218338)
+    sum576_8 sum584_8
+
+private theorem sum592_4 : PartialSum 592 4 (-4121296467109182270699133291970287) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum596_4 : PartialSum 596 4 (-4453651312637664737420887751548307) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum592_8 : PartialSum 592 8 (-8574947779746847008120021043518594) :=
+  merge (a := 592) (n := 4) (m := 4) (x := -4121296467109182270699133291970287) (y := -4453651312637664737420887751548307)
+    sum592_4 sum596_4
+
+private theorem sum600_4 : PartialSum 600 4 (-4798541604414153850347738317437551) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum604_4 : PartialSum 604 4 (-5156259161109203074797322701804830) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum600_8 : PartialSum 600 8 (-9954800765523356925145061019242381) :=
+  merge (a := 600) (n := 4) (m := 4) (x := -4798541604414153850347738317437551) (y := -5156259161109203074797322701804830)
+    sum600_4 sum604_4
+
+private theorem sum592_16 : PartialSum 592 16 (-18529748545270203933265082062760975) :=
+  merge (a := 592) (n := 8) (m := 8) (x := -8574947779746847008120021043518594) (y := -9954800765523356925145061019242381)
+    sum592_8 sum600_8
+
+private theorem sum576_32 : PartialSum 576 32 (-31932149249968892821288487096742790) :=
+  merge (a := 576) (n := 16) (m := 16) (x := -13402400704698688888023405033981815) (y := -18529748545270203933265082062760975)
+    sum576_16 sum592_16
+
+private theorem sum608_4 : PartialSum 608 4 (-5527101073171362210289417268902953) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum612_4 : PartialSum 612 4 (-5911368732310861901538239150589290) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum608_8 : PartialSum 608 8 (-11438469805482224111827656419492243) :=
+  merge (a := 608) (n := 4) (m := 4) (x := -5527101073171362210289417268902953) (y := -5911368732310861901538239150589290)
+    sum608_4 sum612_4
+
+private theorem sum616_4 : PartialSum 616 4 (-6309368631651591120121636471278336) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum620_4 : PartialSum 620 4 (-6721411362320623617275783796202050) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum616_8 : PartialSum 616 8 (-13030779993972214737397420267480386) :=
+  merge (a := 616) (n := 4) (m := 4) (x := -6309368631651591120121636471278336) (y := -6721411362320623617275783796202050)
+    sum616_4 sum620_4
+
+private theorem sum608_16 : PartialSum 608 16 (-24469249799454438849225076686972629) :=
+  merge (a := 608) (n := 8) (m := 8) (x := -11438469805482224111827656419492243) (y := -13030779993972214737397420267480386)
+    sum608_8 sum616_8
+
+private theorem sum624_4 : PartialSum 624 4 (-7147815971600900927070462343589527) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum628_4 : PartialSum 628 4 (-7588896249419929423971200322217362) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum624_8 : PartialSum 624 8 (-14736712221020830351041662665806889) :=
+  merge (a := 624) (n := 4) (m := 4) (x := -7147815971600900927070462343589527) (y := -7588896249419929423971200322217362)
+    sum624_4 sum628_4
+
+private theorem sum632_4 : PartialSum 632 4 (-8044983507972079326958243554148193) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum636_4 : PartialSum 636 4 (-8516402235517793077165843516482059) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum632_8 : PartialSum 632 8 (-16561385743489872404124087070630252) :=
+  merge (a := 632) (n := 4) (m := 4) (x := -8044983507972079326958243554148193) (y := -8516402235517793077165843516482059)
+    sum632_4 sum636_4
+
+private theorem sum624_16 : PartialSum 624 16 (-31298097964510702755165749736437141) :=
+  merge (a := 624) (n := 8) (m := 8) (x := -14736712221020830351041662665806889) (y := -16561385743489872404124087070630252)
+    sum624_8 sum632_8
+
+private theorem sum608_32 : PartialSum 608 32 (-55767347763965141604390826423409770) :=
+  merge (a := 608) (n := 16) (m := 16) (x := -24469249799454438849225076686972629) (y := -31298097964510702755165749736437141)
+    sum608_16 sum624_16
+
+private theorem sum576_64 : PartialSum 576 64 (-87699497013934034425679313520152560) :=
+  merge (a := 576) (n := 32) (m := 32) (x := -31932149249968892821288487096742790) (y := -55767347763965141604390826423409770)
+    sum576_32 sum608_32
+
+private theorem sum512_128 : PartialSum 512 128 (-103833239366239233576241584381660910) :=
+  merge (a := 512) (n := 64) (m := 64) (x := -16133742352305199150562270861508350) (y := -87699497013934034425679313520152560)
+    sum512_64 sum576_64
+
+private theorem sum640_4 : PartialSum 640 4 (-9558581107427193173181020953482429) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum644_4 : PartialSum 644 4 (-10641478642089551319568295000442160) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum640_8 : PartialSum 640 8 (-20200059749516744492749315953924589) :=
+  merge (a := 640) (n := 4) (m := 4) (x := -9558581107427193173181020953482429) (y := -10641478642089551319568295000442160)
+    sum640_4 sum644_4
+
+private theorem sum648_4 : PartialSum 648 4 (-11775148295412726479618861825364472) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum652_4 : PartialSum 652 4 (-12959688693382124530283534812869680) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum648_8 : PartialSum 648 8 (-24734836988794851009902396638234152) :=
+  merge (a := 648) (n := 4) (m := 4) (x := -11775148295412726479618861825364472) (y := -12959688693382124530283534812869680)
+    sum648_4 sum652_4
+
+private theorem sum640_16 : PartialSum 640 16 (-44934896738311595502651712592158741) :=
+  merge (a := 640) (n := 8) (m := 8) (x := -20200059749516744492749315953924589) (y := -24734836988794851009902396638234152)
+    sum640_8 sum648_8
+
+private theorem sum656_4 : PartialSum 656 4 (-14195181327884242047213569402526552) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum660_4 : PartialSum 660 4 (-15481695841325048580286618834978723) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum656_8 : PartialSum 656 8 (-29676877169209290627500188237505275) :=
+  merge (a := 656) (n := 4) (m := 4) (x := -14195181327884242047213569402526552) (y := -15481695841325048580286618834978723)
+    sum656_4 sum660_4
+
+private theorem sum664_4 : PartialSum 664 4 (-16819269954573131085270862270247389) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum668_4 : PartialSum 668 4 (-18207923669651246822015067670137243) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum664_8 : PartialSum 664 8 (-35027193624224377907285929940384632) :=
+  merge (a := 664) (n := 4) (m := 4) (x := -16819269954573131085270862270247389) (y := -18207923669651246822015067670137243)
+    sum664_4 sum668_4
+
+private theorem sum656_16 : PartialSum 656 16 (-64704070793433668534786118177889907) :=
+  merge (a := 656) (n := 8) (m := 8) (x := -29676877169209290627500188237505275) (y := -35027193624224377907285929940384632)
+    sum656_8 sum664_8
+
+private theorem sum640_32 : PartialSum 640 32 (-109638967531745264037437830770048648) :=
+  merge (a := 640) (n := 16) (m := 16) (x := -44934896738311595502651712592158741) (y := -64704070793433668534786118177889907)
+    sum640_16 sum656_16
+
+private theorem sum672_4 : PartialSum 672 4 (-19647675063062728607267279467472407) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum676_4 : PartialSum 676 4 (-21138504025733321609716864112067279) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum672_8 : PartialSum 672 8 (-40786179088796050216984143579539686) :=
+  merge (a := 672) (n := 4) (m := 4) (x := -19647675063062728607267279467472407) (y := -21138504025733321609716864112067279)
+    sum672_4 sum676_4
+
+private theorem sum680_4 : PartialSum 680 4 (-22680379453688248474641399473130431) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum684_4 : PartialSum 684 4 (-24273255781729190845304655666283372) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum680_8 : PartialSum 680 8 (-46953635235417439319946055139413803) :=
+  merge (a := 680) (n := 4) (m := 4) (x := -22680379453688248474641399473130431) (y := -24273255781729190845304655666283372)
+    sum680_4 sum684_4
+
+private theorem sum672_16 : PartialSum 672 16 (-87739814324213489536930198718953489) :=
+  merge (a := 672) (n := 8) (m := 8) (x := -40786179088796050216984143579539686) (y := -46953635235417439319946055139413803)
+    sum672_8 sum680_8
+
+private theorem sum688_4 : PartialSum 688 4 (-25917064821647019975284663393250117) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum692_4 : PartialSum 692 4 (-27611738932498462883366229991710791) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum688_8 : PartialSum 688 8 (-53528803754145482858650893384960908) :=
+  merge (a := 688) (n := 4) (m := 4) (x := -25917064821647019975284663393250117) (y := -27611738932498462883366229991710791)
+    sum688_4 sum692_4
+
+private theorem sum696_4 : PartialSum 696 4 (-29357190594365820536067885180337941) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum700_4 : PartialSum 700 4 (-31153330383970261967834798458156304) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum696_8 : PartialSum 696 8 (-60510520978336082503902683638494245) :=
+  merge (a := 696) (n := 4) (m := 4) (x := -29357190594365820536067885180337941) (y := -31153330383970261967834798458156304)
+    sum696_4 sum700_4
+
+private theorem sum688_16 : PartialSum 688 16 (-114039324732481565362553577023455153) :=
+  merge (a := 688) (n := 8) (m := 8) (x := -53528803754145482858650893384960908) (y := -60510520978336082503902683638494245)
+    sum688_8 sum696_8
+
+private theorem sum672_32 : PartialSum 672 32 (-201779139056695054899483775742408642) :=
+  merge (a := 672) (n := 16) (m := 16) (x := -87739814324213489536930198718953489) (y := -114039324732481565362553577023455153)
+    sum672_16 sum688_16
+
+private theorem sum640_64 : PartialSum 640 64 (-311418106588440318936921606512457290) :=
+  merge (a := 640) (n := 32) (m := 32) (x := -109638967531745264037437830770048648) (y := -201779139056695054899483775742408642)
+    sum640_32 sum672_32
+
+private theorem sum704_4 : PartialSum 704 4 (-33000046635547092501365287257602266) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum708_4 : PartialSum 708 4 (-34897214283130952521245453017668101) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum704_8 : PartialSum 704 8 (-67897260918678045022610740275270367) :=
+  merge (a := 704) (n := 4) (m := 4) (x := -33000046635547092501365287257602266) (y := -34897214283130952521245453017668101)
+    sum704_4 sum708_4
+
+private theorem sum712_4 : PartialSum 712 4 (-36844702185462424127847386016831286) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum716_4 : PartialSum 716 4 (-38842355532109839997591795208770874) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum712_8 : PartialSum 712 8 (-75687057717572264125439181225602160) :=
+  merge (a := 712) (n := 4) (m := 4) (x := -36844702185462424127847386016831286) (y := -38842355532109839997591795208770874)
+    sum712_4 sum716_4
+
+private theorem sum704_16 : PartialSum 704 16 (-143584318636250309148049921500872527) :=
+  merge (a := 704) (n := 8) (m := 8) (x := -67897260918678045022610740275270367) (y := -75687057717572264125439181225602160)
+    sum704_8 sum712_8
+
+private theorem sum720_4 : PartialSum 720 4 (-40888479361718128151507163560747134) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum724_4 : PartialSum 724 4 (-42977236503129026405767148667513620) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum720_8 : PartialSum 720 8 (-83865715864847154557274312228260754) :=
+  merge (a := 720) (n := 4) (m := 4) (x := -40888479361718128151507163560747134) (y := -42977236503129026405767148667513620)
+    sum720_4 sum724_4
+
+private theorem sum728_4 : PartialSum 728 4 (-45103587789326205132803987924840382) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum732_4 : PartialSum 732 4 (-47250725065286701638336769352104163) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum728_8 : PartialSum 728 8 (-92354312854612906771140757276944545) :=
+  merge (a := 728) (n := 4) (m := 4) (x := -45103587789326205132803987924840382) (y := -47250725065286701638336769352104163)
+    sum728_4 sum732_4
+
+private theorem sum720_16 : PartialSum 720 16 (-176220028719460061328415069505205299) :=
+  merge (a := 720) (n := 8) (m := 8) (x := -83865715864847154557274312228260754) (y := -92354312854612906771140757276944545)
+    sum720_8 sum728_8
+
+private theorem sum704_32 : PartialSum 704 32 (-319804347355710370476464991006077826) :=
+  merge (a := 704) (n := 16) (m := 16) (x := -143584318636250309148049921500872527) (y := -176220028719460061328415069505205299)
+    sum704_16 sum720_16
+
+private theorem sum736_4 : PartialSum 736 4 (-49413840442964927017209990850637899) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum740_4 : PartialSum 740 4 (-51591174292892125418290459739730206) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum736_8 : PartialSum 736 8 (-101005014735857052435500450590368105) :=
+  merge (a := 736) (n := 4) (m := 4) (x := -49413840442964927017209990850637899) (y := -51591174292892125418290459739730206)
+    sum736_4 sum740_4
+
+private theorem sum744_4 : PartialSum 744 4 (-53780976234147437059955669690048701) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum748_4 : PartialSum 748 4 (-55981476422844578912667094379983754) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum744_8 : PartialSum 744 8 (-109762452656992015972622764070032455) :=
+  merge (a := 744) (n := 4) (m := 4) (x := -53780976234147437059955669690048701) (y := -55981476422844578912667094379983754)
+    sum744_4 sum748_4
+
+private theorem sum736_16 : PartialSum 736 16 (-210767467392849068408123214660400560) :=
+  merge (a := 736) (n := 8) (m := 8) (x := -101005014735857052435500450590368105) (y := -109762452656992015972622764070032455)
+    sum736_8 sum744_8
+
+private theorem sum752_4 : PartialSum 752 4 (-58190913361427337360015649854361911) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum756_4 : PartialSum 756 4 (-60407501526546394161683073571680506) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum752_8 : PartialSum 752 8 (-118598414887973731521698723426042417) :=
+  merge (a := 752) (n := 4) (m := 4) (x := -58190913361427337360015649854361911) (y := -60407501526546394161683073571680506)
+    sum752_4 sum756_4
+
+private theorem sum760_4 : PartialSum 760 4 (-62629464562944320745860861664008991) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum764_4 : PartialSum 764 4 (-64855009577541126461160746178611209) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum760_8 : PartialSum 760 8 (-127484474140485447207021607842620200) :=
+  merge (a := 760) (n := 4) (m := 4) (x := -62629464562944320745860861664008991) (y := -64855009577541126461160746178611209)
+    sum760_4 sum764_4
+
+private theorem sum752_16 : PartialSum 752 16 (-246082889028459178728720331268662617) :=
+  merge (a := 752) (n := 8) (m := 8) (x := -118598414887973731521698723426042417) (y := -127484474140485447207021607842620200)
+    sum752_8 sum760_8
+
+private theorem sum736_32 : PartialSum 736 32 (-456850356421308247136843545929063177) :=
+  merge (a := 736) (n := 16) (m := 16) (x := -210767467392849068408123214660400560) (y := -246082889028459178728720331268662617)
+    sum736_16 sum752_16
+
+private theorem sum704_64 : PartialSum 704 64 (-776654703777018617613308536935141003) :=
+  merge (a := 704) (n := 32) (m := 32) (x := -319804347355710370476464991006077826) (y := -456850356421308247136843545929063177)
+    sum704_32 sum736_32
+
+private theorem sum640_128 : PartialSum 640 128 (-1088072810365458936550230143447598293) :=
+  merge (a := 640) (n := 64) (m := 64) (x := -311418106588440318936921606512457290) (y := -776654703777018617613308536935141003)
+    sum640_64 sum704_64
+
+private theorem sum512_256 : PartialSum 512 256 (-1191906049731698170126471727829259203) :=
+  merge (a := 512) (n := 128) (m := 128) (x := -103833239366239233576241584381660910) (y := -1088072810365458936550230143447598293)
+    sum512_128 sum640_128
+
+private theorem sum768_4 : PartialSum 768 4 (-67082340329499004397597365468373989) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum772_4 : PartialSum 772 4 (-69309657067976259855052136416781846) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum768_8 : PartialSum 768 8 (-136391997397475264252649501885155835) :=
+  merge (a := 768) (n := 4) (m := 4) (x := -67082340329499004397597365468373989) (y := -69309657067976259855052136416781846)
+    sum768_4 sum772_4
+
+private theorem sum776_4 : PartialSum 776 4 (-71535159851754371309301563134131409) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum780_4 : PartialSum 780 4 (-73757046839081367824608356946607389) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum776_8 : PartialSum 776 8 (-145292206690835739133909920080738798) :=
+  merge (a := 776) (n := 4) (m := 4) (x := -71535159851754371309301563134131409) (y := -73757046839081367824608356946607389)
+    sum776_4 sum780_4
+
+private theorem sum768_16 : PartialSum 768 16 (-281684204088311003386559421965894633) :=
+  merge (a := 768) (n := 8) (m := 8) (x := -136391997397475264252649501885155835) (y := -145292206690835739133909920080738798)
+    sum768_8 sum776_8
+
+private theorem sum784_4 : PartialSum 784 4 (-75973513347098096862925135855745073) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum788_4 : PartialSum 788 4 (-78182759439929354839723802059885116) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum784_8 : PartialSum 784 8 (-154156272787027451702648937915630189) :=
+  merge (a := 784) (n := 4) (m := 4) (x := -75973513347098096862925135855745073) (y := -78182759439929354839723802059885116)
+    sum784_4 sum788_4
+
+private theorem sum792_4 : PartialSum 792 4 (-80382988775790624030260822056279539) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum796_4 : PartialSum 796 4 (-82572413631886786837518211868350623) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum792_8 : PartialSum 792 8 (-162955402407677410867779033924630162) :=
+  merge (a := 792) (n := 4) (m := 4) (x := -80382988775790624030260822056279539) (y := -82572413631886786837518211868350623)
+    sum792_4 sum796_4
+
+private theorem sum784_16 : PartialSum 784 16 (-317111675194704862570427971840260351) :=
+  merge (a := 784) (n := 8) (m := 8) (x := -154156272787027451702648937915630189) (y := -162955402407677410867779033924630162)
+    sum784_8 sum792_8
+
+private theorem sum768_32 : PartialSum 768 32 (-598795879283015865956987393806154984) :=
+  merge (a := 768) (n := 16) (m := 16) (x := -281684204088311003386559421965894633) (y := -317111675194704862570427971840260351)
+    sum768_16 sum784_16
+
+private theorem sum800_4 : PartialSum 800 4 (-84749249220933511917735167083737729) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum804_4 : PartialSum 804 4 (-86911723372194445078678022577251515) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum800_8 : PartialSum 800 8 (-171660972593127956996413189660989244) :=
+  merge (a := 800) (n := 4) (m := 4) (x := -84749249220933511917735167083737729) (y := -86911723372194445078678022577251515)
+    sum800_4 sum804_4
+
+private theorem sum808_4 : PartialSum 808 4 (-89058069308220311119164795399874991) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum812_4 : PartialSum 812 4 (-91186533104619371481385639366004219) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum808_8 : PartialSum 808 8 (-180244602412839682600550434765879210) :=
+  merge (a := 808) (n := 4) (m := 4) (x := -89058069308220311119164795399874991) (y := -91186533104619371481385639366004219)
+    sum808_4 sum812_4
+
+private theorem sum800_16 : PartialSum 800 16 (-351905575005967639596963624426868454) :=
+  merge (a := 800) (n := 8) (m := 8) (x := -171660972593127956996413189660989244) (y := -180244602412839682600550434765879210)
+    sum800_8 sum808_8
+
+private theorem sum816_4 : PartialSum 816 4 (-93295378665816427433449471357636838) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum820_4 : PartialSum 820 4 (-95382879950396302624696135055833326) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum816_8 : PartialSum 816 8 (-188678258616212730058145606413470164) :=
+  merge (a := 816) (n := 4) (m := 4) (x := -93295378665816427433449471357636838) (y := -95382879950396302624696135055833326)
+    sum816_4 sum820_4
+
+private theorem sum824_4 : PartialSum 824 4 (-97447331632231057750942358261302334) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum828_4 : PartialSum 828 4 (-99487043495258044457167916800726213) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum824_8 : PartialSum 824 8 (-196934375127489102208110275062028547) :=
+  merge (a := 824) (n := 4) (m := 4) (x := -97447331632231057750942358261302334) (y := -99487043495258044457167916800726213)
+    sum824_4 sum828_4
+
+private theorem sum816_16 : PartialSum 816 16 (-385612633743701832266255881475498711) :=
+  merge (a := 816) (n := 8) (m := 8) (x := -188678258616212730058145606413470164) (y := -196934375127489102208110275062028547)
+    sum816_8 sum824_8
+
+private theorem sum800_32 : PartialSum 800 32 (-737518208749669471863219505902367165) :=
+  merge (a := 800) (n := 16) (m := 16) (x := -351905575005967639596963624426868454) (y := -385612633743701832266255881475498711)
+    sum800_16 sum816_16
+
+private theorem sum768_64 : PartialSum 768 64 (-1336314088032685337820206899708522149) :=
+  merge (a := 768) (n := 32) (m := 32) (x := -598795879283015865956987393806154984) (y := -737518208749669471863219505902367165)
+    sum768_32 sum800_32
+
+private theorem sum832_4 : PartialSum 832 4 (-101500348597962914077966488710828536) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum836_4 : PartialSum 836 4 (-103485608641160407691065257121251663) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum832_8 : PartialSum 832 8 (-204985957239123321769031745832080199) :=
+  merge (a := 832) (n := 4) (m := 4) (x := -101500348597962914077966488710828536) (y := -103485608641160407691065257121251663)
+    sum832_4 sum836_4
+
+private theorem sum840_4 : PartialSum 840 4 (-105441201036428327133430131341567341) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum844_4 : PartialSum 844 4 (-107365534992461455936698806443952566) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum840_8 : PartialSum 840 8 (-212806736028889783070128937785519907) :=
+  merge (a := 840) (n := 4) (m := 4) (x := -105441201036428327133430131341567341) (y := -107365534992461455936698806443952566)
+    sum840_4 sum844_4
+
+private theorem sum832_16 : PartialSum 832 16 (-417792693268013104839160683617600106) :=
+  merge (a := 832) (n := 8) (m := 8) (x := -204985957239123321769031745832080199) (y := -212806736028889783070128937785519907)
+    sum832_8 sum840_8
+
+private theorem sum848_4 : PartialSum 848 4 (-109257045696252594859226029859697584) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum852_4 : PartialSum 852 4 (-111114209291350055905613400389556792) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum848_8 : PartialSum 848 8 (-220371254987602650764839430249254376) :=
+  merge (a := 848) (n := 4) (m := 4) (x := -109257045696252594859226029859697584) (y := -111114209291350055905613400389556792)
+    sum848_4 sum852_4
+
+private theorem sum856_4 : PartialSum 856 4 (-112935488247567457572812850842458592) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum860_4 : PartialSum 860 4 (-114717532806456240739954912113724034) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum856_8 : PartialSum 856 8 (-227653021054023698312767762956182626) :=
+  merge (a := 856) (n := 4) (m := 4) (x := -112935488247567457572812850842458592) (y := -114717532806456240739954912113724034)
+    sum856_4 sum860_4
+
+private theorem sum848_16 : PartialSum 848 16 (-448024276041626349077607193205437002) :=
+  merge (a := 848) (n := 8) (m := 8) (x := -220371254987602650764839430249254376) (y := -227653021054023698312767762956182626)
+    sum848_8 sum856_8
+
+private theorem sum832_32 : PartialSum 832 32 (-865816969309639453916767876823037108) :=
+  merge (a := 832) (n := 16) (m := 16) (x := -417792693268013104839160683617600106) (y := -448024276041626349077607193205437002)
+    sum832_16 sum848_16
+
+private theorem sum864_4 : PartialSum 864 4 (-116454659457413632402039020708864382) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum868_4 : PartialSum 868 4 (-118145737384395520453238266346729646) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum864_8 : PartialSum 864 8 (-234600396841809152855277287055594028) :=
+  merge (a := 864) (n := 4) (m := 4) (x := -116454659457413632402039020708864382) (y := -118145737384395520453238266346729646)
+    sum864_4 sum868_4
+
+private theorem sum872_4 : PartialSum 872 4 (-119789935960803912996602598679963674) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum876_4 : PartialSum 876 4 (-121386421576007899250709457681358895) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum872_8 : PartialSum 872 8 (-241176357536811812247312056361322569) :=
+  merge (a := 872) (n := 4) (m := 4) (x := -119789935960803912996602598679963674) (y := -121386421576007899250709457681358895)
+    sum872_4 sum876_4
+
+private theorem sum864_16 : PartialSum 864 16 (-475776754378620965102589343416916597) :=
+  merge (a := 864) (n := 8) (m := 8) (x := -234600396841809152855277287055594028) (y := -241176357536811812247312056361322569)
+    sum864_8 sum872_8
+
+private theorem sum880_4 : PartialSum 880 4 (-122934420363386886638549472463558748) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum884_4 : PartialSum 884 4 (-124433201185349173585332602268483930) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum880_8 : PartialSum 880 8 (-247367621548736060223882074732042678) :=
+  merge (a := 880) (n := 4) (m := 4) (x := -122934420363386886638549472463558748) (y := -124433201185349173585332602268483930)
+    sum880_4 sum884_4
+
+private theorem sum888_4 : PartialSum 888 4 (-125882086041424406640537868170032698) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum892_4 : PartialSum 892 4 (-127280446906696822861930007833601242) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum888_8 : PartialSum 888 8 (-253162532948121229502467876003633940) :=
+  merge (a := 888) (n := 4) (m := 4) (x := -125882086041424406640537868170032698) (y := -127280446906696822861930007833601242)
+    sum888_4 sum892_4
+
+private theorem sum880_16 : PartialSum 880 16 (-500530154496857289726349950735676618) :=
+  merge (a := 880) (n := 8) (m := 8) (x := -247367621548736060223882074732042678) (y := -253162532948121229502467876003633940)
+    sum880_8 sum888_8
+
+private theorem sum864_32 : PartialSum 864 32 (-976306908875478254828939294152593215) :=
+  merge (a := 864) (n := 16) (m := 16) (x := -475776754378620965102589343416916597) (y := -500530154496857289726349950735676618)
+    sum864_16 sum880_16
+
+private theorem sum832_64 : PartialSum 832 64 (-1842123878185117708745707170975630323) :=
+  merge (a := 832) (n := 32) (m := 32) (x := -865816969309639453916767876823037108) (y := -976306908875478254828939294152593215)
+    sum832_32 sum864_32
+
+private theorem sum768_128 : PartialSum 768 128 (-3178437966217803046565914070684152472) :=
+  merge (a := 768) (n := 64) (m := 64) (x := -1336314088032685337820206899708522149) (y := -1842123878185117708745707170975630323)
+    sum768_64 sum832_64
+
+private theorem sum896_4 : PartialSum 896 4 (-128627706962194514982490909705107122) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum900_4 : PartialSum 900 4 (-129923343664243077970014514443368168) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum896_8 : PartialSum 896 8 (-258551050626437592952505424148475290) :=
+  merge (a := 896) (n := 4) (m := 4) (x := -128627706962194514982490909705107122) (y := -129923343664243077970014514443368168)
+    sum896_4 sum900_4
+
+private theorem sum904_4 : PartialSum 904 4 (-131166890467240961191662260923053167) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum908_4 : PartialSum 908 4 (-132357931318764143090103383982121812) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum904_8 : PartialSum 904 8 (-263524821786005104281765644905174979) :=
+  merge (a := 904) (n := 4) (m := 4) (x := -131166890467240961191662260923053167) (y := -132357931318764143090103383982121812)
+    sum904_4 sum908_4
+
+private theorem sum896_16 : PartialSum 896 16 (-522075872412442697234271069053650269) :=
+  merge (a := 896) (n := 8) (m := 8) (x := -258551050626437592952505424148475290) (y := -263524821786005104281765644905174979)
+    sum896_8 sum904_8
+
+private theorem sum912_4 : PartialSum 912 4 (-133496108282218902528951936898573515) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum916_4 : PartialSum 916 4 (-134581128612525956607626005830843023) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum912_8 : PartialSum 912 8 (-268077236894744859136577942729416538) :=
+  merge (a := 912) (n := 4) (m := 4) (x := -133496108282218902528951936898573515) (y := -134581128612525956607626005830843023)
+    sum912_4 sum916_4
+
+private theorem sum920_4 : PartialSum 920 4 (-135612739966915695231948168697385576) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum924_4 : PartialSum 924 4 (-136590767643912092149913169765738627) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum920_8 : PartialSum 920 8 (-272203507610827787381861338463124203) :=
+  merge (a := 920) (n := 4) (m := 4) (x := -135612739966915695231948168697385576) (y := -136590767643912092149913169765738627)
+    sum920_4 sum924_4
+
+private theorem sum912_16 : PartialSum 912 16 (-540280744505572646518439281192540741) :=
+  merge (a := 912) (n := 8) (m := 8) (x := -268077236894744859136577942729416538) (y := -272203507610827787381861338463124203)
+    sum912_8 sum920_8
+
+private theorem sum896_32 : PartialSum 896 32 (-1062356616918015343752710350246191010) :=
+  merge (a := 896) (n := 16) (m := 16) (x := -522075872412442697234271069053650269) (y := -540280744505572646518439281192540741)
+    sum896_16 sum912_16
+
+private theorem sum928_4 : PartialSum 928 4 (-137515088609493066954653895547479652) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum932_4 : PartialSum 932 4 (-138385638321485759527868268024614278) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum928_8 : PartialSum 928 8 (-275900726930978826482522163572093930) :=
+  merge (a := 928) (n := 4) (m := 4) (x := -137515088609493066954653895547479652) (y := -138385638321485759527868268024614278)
+    sum928_4 sum932_4
+
+private theorem sum936_4 : PartialSum 936 4 (-139202426608218624599529851654969766) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum940_4 : PartialSum 940 4 (-139965514638127719352398904008454802) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum936_8 : PartialSum 936 8 (-279167941246346343951928755663424568) :=
+  merge (a := 936) (n := 4) (m := 4) (x := -139202426608218624599529851654969766) (y := -139965514638127719352398904008454802)
+    sum936_4 sum940_4
+
+private theorem sum928_16 : PartialSum 928 16 (-555068668177325170434450919235518498) :=
+  merge (a := 928) (n := 8) (m := 8) (x := -275900726930978826482522163572093930) (y := -279167941246346343951928755663424568)
+    sum928_8 sum936_8
+
+private theorem sum944_4 : PartialSum 944 4 (-140675045438600191249179001241541332) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum948_4 : PartialSum 948 4 (-141331207568289011499665876309583632) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum944_8 : PartialSum 944 8 (-282006253006889202748844877551124964) :=
+  merge (a := 944) (n := 4) (m := 4) (x := -140675045438600191249179001241541332) (y := -141331207568289011499665876309583632)
+    sum944_4 sum948_4
+
+private theorem sum952_4 : PartialSum 952 4 (-141934274406900783373578220956534646) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum956_4 : PartialSum 956 4 (-142484583435867440227191550920064772) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum952_8 : PartialSum 952 8 (-284418857842768223600769771876599418) :=
+  merge (a := 952) (n := 4) (m := 4) (x := -141934274406900783373578220956534646) (y := -142484583435867440227191550920064772)
+    sum952_4 sum956_4
+
+private theorem sum944_16 : PartialSum 944 16 (-566425110849657426349614649427724382) :=
+  merge (a := 944) (n := 8) (m := 8) (x := -282006253006889202748844877551124964) (y := -284418857842768223600769771876599418)
+    sum944_8 sum952_8
+
+private theorem sum928_32 : PartialSum 928 32 (-1121493779026982596784065568663242880) :=
+  merge (a := 928) (n := 16) (m := 16) (x := -555068668177325170434450919235518498) (y := -566425110849657426349614649427724382)
+    sum928_16 sum944_16
+
+private theorem sum896_64 : PartialSum 896 64 (-2183850395944997940536775918909433890) :=
+  merge (a := 896) (n := 32) (m := 32) (x := -1062356616918015343752710350246191010) (y := -1121493779026982596784065568663242880)
+    sum896_32 sum928_32
+
+private theorem sum960_4 : PartialSum 960 4 (-142982539142000761933959528668196301) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum964_4 : PartialSum 964 4 (-143428619050171230510658097027687533) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum960_8 : PartialSum 960 8 (-286411158192171992444617625695883834) :=
+  merge (a := 960) (n := 4) (m := 4) (x := -142982539142000761933959528668196301) (y := -143428619050171230510658097027687533)
+    sum960_4 sum964_4
+
+private theorem sum968_4 : PartialSum 968 4 (-143823377871064028217573320406002655) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum972_4 : PartialSum 972 4 (-144167439869037259960437154558501125) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum968_8 : PartialSum 968 8 (-287990817740101288178010474964503780) :=
+  merge (a := 968) (n := 4) (m := 4) (x := -143823377871064028217573320406002655) (y := -144167439869037259960437154558501125)
+    sum968_4 sum972_4
+
+private theorem sum960_16 : PartialSum 960 16 (-574401975932273280622628100660387614) :=
+  merge (a := 960) (n := 8) (m := 8) (x := -286411158192171992444617625695883834) (y := -287990817740101288178010474964503780)
+    sum960_8 sum968_8
+
+private theorem sum976_4 : PartialSum 976 4 (-144461507895450483082630800033645003) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum980_4 : PartialSum 980 4 (-144706363832672653971355630978274951) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum976_8 : PartialSum 976 8 (-289167871728123137053986431011919954) :=
+  merge (a := 976) (n := 4) (m := 4) (x := -144461507895450483082630800033645003) (y := -144706363832672653971355630978274951)
+    sum976_4 sum980_4
+
+private theorem sum984_4 : PartialSum 984 4 (-144902867037168809118260952408186553) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum988_4 : PartialSum 988 4 (-145051950164042439865904558150396831) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum984_8 : PartialSum 984 8 (-289954817201211248984165510558583384) :=
+  merge (a := 984) (n := 4) (m := 4) (x := -144902867037168809118260952408186553) (y := -145051950164042439865904558150396831)
+    sum984_4 sum988_4
+
+private theorem sum976_16 : PartialSum 976 16 (-579122688929334386038151941570503338) :=
+  merge (a := 976) (n := 8) (m := 8) (x := -289167871728123137053986431011919954) (y := -289954817201211248984165510558583384)
+    sum976_8 sum984_8
+
+private theorem sum960_32 : PartialSum 960 32 (-1153524664861607666660780042230890952) :=
+  merge (a := 960) (n := 16) (m := 16) (x := -574401975932273280622628100660387614) (y := -579122688929334386038151941570503338)
+    sum960_16 sum976_16
+
+private theorem sum992_4 : PartialSum 992 4 (-145154644915311470316871832924845032) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum996_4 : PartialSum 996 4 (-145212039406102689908392132318124639) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum992_8 : PartialSum 992 8 (-290366684321414160225263965242969671) :=
+  merge (a := 992) (n := 4) (m := 4) (x := -145154644915311470316871832924845032) (y := -145212039406102689908392132318124639)
+    sum992_4 sum996_4
+
+private theorem sum1000_4 : PartialSum 1000 4 (-145225438582147658652299578298660497) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum1004_4 : PartialSum 1004 4 (-145197459176547703645688197682128319) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum1000_8 : PartialSum 1000 8 (-290422897758695362297987775980788816) :=
+  merge (a := 1000) (n := 4) (m := 4) (x := -145225438582147658652299578298660497) (y := -145197459176547703645688197682128319)
+    sum1000_4 sum1004_4
+
+private theorem sum992_16 : PartialSum 992 16 (-580789582080109522523251741223758487) :=
+  merge (a := 992) (n := 8) (m := 8) (x := -290366684321414160225263965242969671) (y := -290422897758695362297987775980788816)
+    sum992_8 sum1000_8
+
+private theorem sum1008_4 : PartialSum 1008 4 (-145128138766951014525196134405109844) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum1012_4 : PartialSum 1012 4 (-145018938142953227759402926155679958) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum1008_8 : PartialSum 1008 8 (-290147076909904242284599060560789802) :=
+  merge (a := 1008) (n := 4) (m := 4) (x := -145128138766951014525196134405109844) (y := -145018938142953227759402926155679958)
+    sum1008_4 sum1012_4
+
+private theorem sum1016_4 : PartialSum 1016 4 (-144871395545501872534299683602130140) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum1020_4 : PartialSum 1020 4 (-144688977613022273065570399674083853) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum1016_8 : PartialSum 1016 8 (-289560373158524145599870083276213993) :=
+  merge (a := 1016) (n := 4) (m := 4) (x := -144871395545501872534299683602130140) (y := -144688977613022273065570399674083853)
+    sum1016_4 sum1020_4
+
+private theorem sum1008_16 : PartialSum 1008 16 (-579707450068428387884469143837003795) :=
+  merge (a := 1008) (n := 8) (m := 8) (x := -290147076909904242284599060560789802) (y := -289560373158524145599870083276213993)
+    sum1008_8 sum1016_8
+
+private theorem sum992_32 : PartialSum 992 32 (-1160497032148537910407720885060762282) :=
+  merge (a := 992) (n := 16) (m := 16) (x := -580789582080109522523251741223758487) (y := -579707450068428387884469143837003795)
+    sum992_16 sum1008_16
+
+private theorem sum960_64 : PartialSum 960 64 (-2314021697010145577068500927291653234) :=
+  merge (a := 960) (n := 32) (m := 32) (x := -1153524664861607666660780042230890952) (y := -1160497032148537910407720885060762282)
+    sum960_32 sum992_32
+
+private theorem sum896_128 : PartialSum 896 128 (-4497872092955143517605276846201087124) :=
+  merge (a := 896) (n := 64) (m := 64) (x := -2183850395944997940536775918909433890) (y := -2314021697010145577068500927291653234)
+    sum896_64 sum960_64
+
+private theorem sum768_256 : PartialSum 768 256 (-7676310059172946564171190916885239596) :=
+  merge (a := 768) (n := 128) (m := 128) (x := -3178437966217803046565914070684152472) (y := -4497872092955143517605276846201087124)
+    sum768_128 sum896_128
+
+private theorem sum512_512 : PartialSum 512 512 (-8868216108904644734297662644714498799) :=
+  merge (a := 512) (n := 256) (m := 256) (x := -1191906049731698170126471727829259203) (y := -7676310059172946564171190916885239596)
+    sum512_256 sum768_256
+
+private theorem sum0_1024 : PartialSum 0 1024 (-8767079510882390955324078157336533863) :=
+  merge (a := 0) (n := 512) (m := 512) (x := 101136598022253778973584487377964936) (y := -8868216108904644734297662644714498799)
+    sum0_512 sum512_512
+
+private theorem sum1024_4 : PartialSum 1024 4 (-144487244690879216497815825433726688) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum1028_4 : PartialSum 1028 4 (-144270368041027878448773414187576422) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum1024_8 : PartialSum 1024 8 (-288757612731907094946589239621303110) :=
+  merge (a := 1024) (n := 4) (m := 4) (x := -144487244690879216497815825433726688) (y := -144270368041027878448773414187576422)
+    sum1024_4 sum1028_4
+
+private theorem sum1032_4 : PartialSum 1032 4 (-144038757230364415982939209421655544) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum1036_4 : PartialSum 1036 4 (-143793032324307128436537691382016090) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum1032_8 : PartialSum 1032 8 (-287831789554671544419476900803671634) :=
+  merge (a := 1032) (n := 4) (m := 4) (x := -144038757230364415982939209421655544) (y := -143793032324307128436537691382016090)
+    sum1032_4 sum1036_4
+
+private theorem sum1024_16 : PartialSum 1024 16 (-576589402286578639366066140424974744) :=
+  merge (a := 1024) (n := 8) (m := 8) (x := -288757612731907094946589239621303110) (y := -287831789554671544419476900803671634)
+    sum1024_8 sum1032_8
+
+private theorem sum1040_4 : PartialSum 1040 4 (-143534163680897676883917643967217936) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum1044_4 : PartialSum 1044 4 (-143262760248023325939540951000880928) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum1040_8 : PartialSum 1040 8 (-286796923928921002823458594968098864) :=
+  merge (a := 1040) (n := 4) (m := 4) (x := -143534163680897676883917643967217936) (y := -143262760248023325939540951000880928)
+    sum1040_4 sum1044_4
+
+private theorem sum1048_4 : PartialSum 1048 4 (-142979815090211899044638532717081389) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum1052_4 : PartialSum 1052 4 (-142686092681979505473056820395636444) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum1048_8 : PartialSum 1048 8 (-285665907772191404517695353112717833) :=
+  merge (a := 1048) (n := 4) (m := 4) (x := -142979815090211899044638532717081389) (y := -142686092681979505473056820395636444)
+    sum1048_4 sum1052_4
+
+private theorem sum1040_16 : PartialSum 1040 16 (-572462831701112407341153948080816697) :=
+  merge (a := 1040) (n := 8) (m := 8) (x := -286796923928921002823458594968098864) (y := -285665907772191404517695353112717833)
+    sum1040_8 sum1048_8
+
+private theorem sum1024_32 : PartialSum 1024 32 (-1149052233987691046707220088505791441) :=
+  merge (a := 1024) (n := 16) (m := 16) (x := -576589402286578639366066140424974744) (y := -572462831701112407341153948080816697)
+    sum1024_16 sum1040_16
+
+private theorem sum1056_4 : PartialSum 1056 4 (-142382337046019947223142353410187171) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum1060_4 : PartialSum 1060 4 (-142069620110122142563043104023462510) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum1056_8 : PartialSum 1056 8 (-284451957156142089786185457433649681) :=
+  merge (a := 1056) (n := 4) (m := 4) (x := -142382337046019947223142353410187171) (y := -142069620110122142563043104023462510)
+    sum1056_4 sum1060_4
+
+private theorem sum1064_4 : PartialSum 1064 4 (-141748689216667043835615423705003051) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum1068_4 : PartialSum 1068 4 (-141420890328159410882107070545955752) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum1064_8 : PartialSum 1064 8 (-283169579544826454717722494250958803) :=
+  merge (a := 1064) (n := 4) (m := 4) (x := -141748689216667043835615423705003051) (y := -141420890328159410882107070545955752)
+    sum1064_4 sum1068_4
+
+private theorem sum1056_16 : PartialSum 1056 16 (-567621536700968544503907951684608484) :=
+  merge (a := 1056) (n := 8) (m := 8) (x := -284451957156142089786185457433649681) (y := -283169579544826454717722494250958803)
+    sum1056_8 sum1064_8
+
+private theorem sum1072_4 : PartialSum 1072 4 (-141086860639494645455524453436540751) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum1076_4 : PartialSum 1076 4 (-140747408935554208721890020574161639) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum1072_8 : PartialSum 1072 8 (-281834269575048854177414474010702390) :=
+  merge (a := 1072) (n := 4) (m := 4) (x := -141086860639494645455524453436540751) (y := -140747408935554208721890020574161639)
+    sum1072_4 sum1076_4
+
+private theorem sum1080_4 : PartialSum 1080 4 (-140403755339483667173673190138977835) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum1084_4 : PartialSum 1084 4 (-140056723257147516915662389931557076) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum1080_8 : PartialSum 1080 8 (-280460478596631184089335580070534911) :=
+  merge (a := 1080) (n := 4) (m := 4) (x := -140403755339483667173673190138977835) (y := -140056723257147516915662389931557076)
+    sum1080_4 sum1084_4
+
+private theorem sum1072_16 : PartialSum 1072 16 (-562294748171680038266750054081237301) :=
+  merge (a := 1072) (n := 8) (m := 8) (x := -281834269575048854177414474010702390) (y := -280460478596631184089335580070534911)
+    sum1072_8 sum1080_8
+
+private theorem sum1056_32 : PartialSum 1056 32 (-1129916284872648582770658005765845785) :=
+  merge (a := 1056) (n := 16) (m := 16) (x := -567621536700968544503907951684608484) (y := -562294748171680038266750054081237301)
+    sum1056_16 sum1072_16
+
+private theorem sum1024_64 : PartialSum 1024 64 (-2278968518860339629477878094271637226) :=
+  merge (a := 1024) (n := 32) (m := 32) (x := -1149052233987691046707220088505791441) (y := -1129916284872648582770658005765845785)
+    sum1024_32 sum1056_32
+
+private theorem sum1088_4 : PartialSum 1088 4 (-139707561163044079619444110689090819) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum1092_4 : PartialSum 1092 4 (-139357249268409547520338687351727777) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum1088_8 : PartialSum 1088 8 (-279064810431453627139782798040818596) :=
+  merge (a := 1088) (n := 4) (m := 4) (x := -139707561163044079619444110689090819) (y := -139357249268409547520338687351727777)
+    sum1088_4 sum1092_4
+
+private theorem sum1096_4 : PartialSum 1096 4 (-139006751139808726992738274893779653) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum1100_4 : PartialSum 1100 4 (-138657446785659736894020633803597716) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum1096_8 : PartialSum 1096 8 (-277664197925468463886758908697377369) :=
+  merge (a := 1096) (n := 4) (m := 4) (x := -139006751139808726992738274893779653) (y := -138657446785659736894020633803597716)
+    sum1096_4 sum1100_4
+
+private theorem sum1088_16 : PartialSum 1088 16 (-556729008356922091026541706738195965) :=
+  merge (a := 1088) (n := 8) (m := 8) (x := -279064810431453627139782798040818596) (y := -277664197925468463886758908697377369)
+    sum1088_8 sum1096_8
+
+private theorem sum1104_4 : PartialSum 1104 4 (-138310227661499226856114031015539798) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum1108_4 : PartialSum 1108 4 (-137966525954077602140002477390475891) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum1104_8 : PartialSum 1104 8 (-276276753615576828996116508406015689) :=
+  merge (a := 1104) (n := 4) (m := 4) (x := -138310227661499226856114031015539798) (y := -137966525954077602140002477390475891)
+    sum1104_4 sum1108_4
+
+private theorem sum1112_4 : PartialSum 1112 4 (-137627438658787287598957996735090362) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum1116_4 : PartialSum 1116 4 (-137294048511654176841848170181666929) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum1112_8 : PartialSum 1112 8 (-274921487170441464440806166916757291) :=
+  merge (a := 1112) (n := 4) (m := 4) (x := -137627438658787287598957996735090362) (y := -137294048511654176841848170181666929)
+    sum1112_4 sum1116_4
+
+private theorem sum1104_16 : PartialSum 1104 16 (-551198240786018293436922675322772980) :=
+  merge (a := 1104) (n := 8) (m := 8) (x := -276276753615576828996116508406015689) (y := -274921487170441464440806166916757291)
+    sum1104_8 sum1112_8
+
+private theorem sum1088_32 : PartialSum 1088 32 (-1107927249142940384463464382060968945) :=
+  merge (a := 1088) (n := 16) (m := 16) (x := -556729008356922091026541706738195965) (y := -551198240786018293436922675322772980)
+    sum1088_16 sum1104_16
+
+private theorem sum1120_4 : PartialSum 1120 4 (-136967905883410154593410052908735411) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum1124_4 : PartialSum 1124 4 (-136650024181197233067929994370194940) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum1120_8 : PartialSum 1120 8 (-273617930064607387661340047278930351) :=
+  merge (a := 1120) (n := 4) (m := 4) (x := -136967905883410154593410052908735411) (y := -136650024181197233067929994370194940)
+    sum1120_4 sum1124_4
+
+private theorem sum1128_4 : PartialSum 1128 4 (-136341997746947895873792137883507639) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum1132_4 : PartialSum 1132 4 (-136045050013244382879047698847110467) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum1128_8 : PartialSum 1128 8 (-272387047760192278752839836730618106) :=
+  merge (a := 1128) (n := 4) (m := 4) (x := -136341997746947895873792137883507639) (y := -136045050013244382879047698847110467)
+    sum1128_4 sum1132_4
+
+private theorem sum1120_16 : PartialSum 1120 16 (-546004977824799666414179884009548457) :=
+  merge (a := 1120) (n := 8) (m := 8) (x := -273617930064607387661340047278930351) (y := -272387047760192278752839836730618106)
+    sum1120_8 sum1128_8
+
+private theorem sum1136_4 : PartialSum 1136 4 (-135760426212860833189573390522419090) :=
+  partialSum (d := 2) (by decide +kernel)
+
+private theorem sum1120_20 : PartialSum 1120 20 (-681765404037660499603753274531967547) :=
+  merge (a := 1120) (n := 16) (m := 4) (x := -546004977824799666414179884009548457) (y := -135760426212860833189573390522419090)
+    sum1120_16 sum1136_4
+
+private theorem sum1088_52 : PartialSum 1088 52 (-1789692653180600884067217656592936492) :=
+  merge (a := 1088) (n := 32) (m := 20) (x := -1107927249142940384463464382060968945) (y := -681765404037660499603753274531967547)
+    sum1088_32 sum1120_20
+
+private theorem sum1024_116 : PartialSum 1024 116 (-4068661172040940513545095750864573718) :=
+  merge (a := 1024) (n := 64) (m := 52) (x := -2278968518860339629477878094271637226) (y := -1789692653180600884067217656592936492)
+    sum1024_64 sum1088_52
+
+private theorem sum0_1140 : PartialSum 0 1140 (-12835740682923331468869173908201107581) :=
+  merge (a := 0) (n := 1024) (m := 116) (x := -8767079510882390955324078157336533863) (y := -4068661172040940513545095750864573718)
+    sum0_1024 sum1024_116
+
+theorem value_total : (∑ i ∈ Finset.range 1140, value i) = -12835740682923331468869173908201107581 := by
+  simpa only [PartialSum, zero_add] using sum0_1140
+
+end LargeFactors.Projection.Numerical.Corrected

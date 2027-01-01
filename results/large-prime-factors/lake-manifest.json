@@ -3,6 +3,42 @@
   "packagesDir": ".lake/packages",
   "packages": [
     {
+      "name": "PrescribedSum",
+      "type": "path",
+      "scope": "",
+      "dir": "../fixed-sum-dickman",
+      "manifestFile": "lake-manifest.json",
+      "configFile": "lakefile.toml",
+      "inherited": false
+    },
+    {
+      "name": "DickmanModel",
+      "type": "path",
+      "scope": "",
+      "dir": "../../libraries/DickmanModel",
+      "manifestFile": "lake-manifest.json",
+      "configFile": "lakefile.toml",
+      "inherited": true
+    },
+    {
+      "name": "ERH",
+      "type": "path",
+      "scope": "",
+      "dir": "../../libraries/ERH",
+      "manifestFile": "lake-manifest.json",
+      "configFile": "lakefile.toml",
+      "inherited": true
+    },
+    {
+      "name": "PrimeEstimates",
+      "type": "path",
+      "scope": "",
+      "dir": "../../libraries/PrimeEstimates",
+      "manifestFile": "lake-manifest.json",
+      "configFile": "lakefile.toml",
+      "inherited": true
+    },
+    {
       "url": "https://github.com/leanprover-community/mathlib4.git",
       "type": "git",
       "subDir": null,

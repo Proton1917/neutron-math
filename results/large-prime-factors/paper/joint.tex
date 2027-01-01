@@ -1,0 +1,303 @@
+\section{引言}\label{sec:lpf-road}
+
+给定正整数 $N$，考虑所有形如 $(n,N-n)$ 的整数对，其中
+\[
+ n\in\mathcal I_N=\{n\in\mathbb Z:N/3<n<N/2\}.
+\]
+两个加数都在区间 $[0,N]$ 的中间三分之一内，较小加数唯一确定这一对。
+在多少对中，两个加数都具有大素因子？对 $w\ge2$，记 $P^+(w)$ 为其最大素因子，
+并约定 $P^+(1)=1$。本文考察集合
+\[
+ H_N=\{n\in\mathcal I_N:\min(P^+(n),P^+(N-n))>N^{389/500}\}.
+\]
+
+\begin{theorem}\label{thm:lpf-main}
+当 $N$ 沿全体正整数趋于无穷时，
+\begin{equation}\label{eq:lpf-main}
+ \frac{|H_N|}{N}\longrightarrow
+ \frac16\left(\log\frac{500}{389}\right)^2>\frac1{100}.
+\end{equation}
+特别地，对每个充分大的 $N$，有超过 $N/100$ 个不同的整数 $n$ 给出分解
+\[
+ N=ap+bq,\qquad \frac N3<n=ap<\frac N2<bq<\frac{2N}3,
+\]
+其中 $p,q$ 为大于 $N^{389/500}$ 的素数，$a,b$ 为小于 $N^{111/500}$ 的正整数。
+\end{theorem}
+
+余因子 $a,b$ 可以大于一，也不要求互素。
+式 \eqref{eq:lpf-main} 对每一个给定的和值计数，奇数和偶数有相同的渐近常数。
+全文的对数均为自然对数。
+
+\subsection{两组倍数的交集}
+
+把 $n$ 和 $m=N-n$ 排成两列，每个 $n\in\mathcal I_N$ 占一行。
+在各行上取等概率分布 $\lpP$，用 $w$ 表示任一列的整数。
+固定 $1/2\le\theta<1$，则大于 $N^\theta$ 的素数至多有一个能整除 $w$。
+每列恰好取遍长 $N/6$ 的开区间中的整数。逐个素数数倍数，
+用素数倒数的 Mertens 公式 \cite{lp-mertens} 得
+\begin{equation}\label{eq:lpf-marginal}
+ \lpP\{P^+(w)>N^\theta\}
+ =\sum_{N^\theta<p\le N}\left(\frac1p+O\!\left(\frac1N\right)\right)
+ =-\log\theta+o(1).
+\end{equation}
+这里 $p$ 遍历素数，$\pi(N)\ll N/\log N$ 足以控制全部取整误差。
+仅由两个边缘分布，可得交集概率的下界 $-2\log\theta-1+o(1)$。
+当 $\theta<e^{-1/2}$ 时，这就能保证正比例。但在 $\theta=389/500$ 时，
+每列合格的位置约占四分之一，仅凭个数仍允许这两组位置完全错开。
+
+若直接数交集，就要解 $n\equiv0\pmod p$ 和 $n\equiv N\pmod q$。
+对超过上述门槛的不同素数，模数 $pq$ 大于 $N^{778/500}$，而区间长仅为 $N/6$。
+若对每对素数都付出常数量级的取整误差，累积的代价就会过大。
+我们利用文献 \cite{lp-joint} 的固定和值联合 Dickman 分布定理，
+从两个事件的补集入手。第~\ref{sec:lpf-joint} 节给出推导并核对端点。
+渐近常数中的 $1/6$ 来自区间长度，两个对数分别来自两端的严格上尾。
+
+第~\ref{sec:lpf-reflection} 节说明联合分布定理背后的估计，特别是
+给定和值后反射换元的作用。第~\ref{sec:lpf-moments} 节起，另给一条不依赖
+联合分布定理的证明，得到较小的下界。选取 $389/500$ 便于在同一个指数下比较两种方法。
+第一种方法对 $[1/2,1)$ 中的每个固定指数都适用。第二种方法则利用余因子范围的具体长度，
+通过有理数估计得到严格的正余量。
+
+\section{联合分布与严格上尾}\label{sec:lpf-joint}
+
+对 $0\le u<v\le1$，令 $I=I_N(u,v)=\{n\in\mathbb N:uN<n<vN\}$。记
+\[
+ S_\alpha(w)=\mathbf 1_{\{P^+(w)\le N^\alpha\}},\quad
+ R(\alpha)=\rho(1/\alpha),\quad
+ L_N(\alpha,\beta)=\frac1N\sum_{n\in I}S_\alpha(n)S_\beta(N-n).
+\]
+标记 $S_\alpha$ 中省略了参数 $N$。
+Dickman 函数在 $0\le t\le1$ 时取值 $\rho(t)=1$，在 $t>1$ 时由
+$\rho(t)=1-\int_1^t\rho(s-1)\,ds/s$ 递推定义。
+
+\begin{theorem}[固定和值的联合 Dickman 分布 {\cite{lp-joint}}]\label{thm:lpf-joint}
+对任意固定的 $0\le u<v\le1$ 和 $0<\alpha,\beta<1$，都有
+\begin{equation}\label{eq:lpf-joint}
+ L_N(\alpha,\beta)\longrightarrow(v-u)R(\alpha)R(\beta)
+ \qquad(N\to\infty).
+\end{equation}
+极限沿全体正整数取得。
+\end{theorem}
+
+\begin{proof}[\normalfont 定理~\ref{thm:lpf-main} 的证明]
+取 $\theta=389/500$。先从定理~\ref{thm:lpf-joint} 的开区间指数条件恢复边缘分布。
+取 $0<t<1$，则
+\[
+ L_N(\alpha,t)\le L_N(\alpha,1)
+ \le L_N(\alpha,t)+|I|/N-L_N(t,t).
+\]
+这是因为第一项漏计的位置都满足 $S_t(N-n)=0$。先对 $N$ 取下极限与上极限，
+用 $|I|/N\to v-u$，再令 $t$ 从左侧趋于一。
+当 $1/2\le t\le1$ 时，积分递推直接给出 $R(t)=1-\log(1/t)$，
+故上下界同趋于 $(v-u)R(\alpha)$。关于 $N/2$ 的反射将原开区间映到
+$I_N(1-v,1-u)$，由此得到第二端的边缘分布。取中央区间，容斥给出
+\[
+ \frac{|H_N|}{N}
+ =\frac{|I|}{N}-L_N(\theta,1)-L_N(1,\theta)+L_N(\theta,\theta)
+ \longrightarrow \frac{(1-R(\theta))^2}{6}.
+\]
+两个条件取补集后都是严格不等式，即使 $N^\theta$ 为整数也不纳入等号。
+利用 $\log x\le x-1$ 和有理数比较，得到
+\[
+ \theta\le(9591/10000)^6,\quad
+ \log(1/\theta)\ge -6\log(9591/10000)\ge2454/10000.
+\]
+由于 $100\cdot2454^2>6\cdot10000^2$，极限严格大于 $1/100$。
+
+当 $N\ge3$ 时，中央区间内的两个加数均大于一。由五百次幂在正数上严格递增，
+$P^+(w)>N^\theta$ 等价于存在素数 $p\mid w$ 使 $N^{389}<p^{500}$。
+开区间条件正是 $N<3n$ 和 $2n<N$。所以这两种描述给出的集合 $H_N$ 逐项相同。取 $p=P^+(n)$、$q=P^+(N-n)$，
+令 $a=n/p$、$b=(N-n)/q$。于是
+$a^{500}=n^{500}/p^{500}<N^{500-389}$，对 $b$ 同理。
+每个不同的较小加数恰计一次。
+\end{proof}
+
+\begin{corollary}\label{cor:lpf-pair}
+对固定的 $0\le u<v\le1$ 和 $1/2\le\alpha,\beta<1$，有
+\[
+ \#\{n\in I_N(u,v): P^+(n)>N^\alpha,\ P^+(N-n)>N^\beta\}
+ \sim (v-u)\log(1/\alpha)\log(1/\beta)\,N .
+\]
+\end{corollary}
+\begin{proof}
+在上述容斥公式中分别取指数 $\alpha,\beta$，用 $|I_N(u,v)|/N\to v-u$
+替代中央区间的长度因子。所得常数严格为正。
+\end{proof}
+
+例如，固定 $0<\epsilon\le1/2$ 时可令 $\alpha=\beta=1-\epsilon$。
+所得结论无法直接令 $\epsilon$ 随 $N$ 趋于零。若两端的素因子均超过 $N/3$，
+则因两个加数都小于 $2N/3$，余因子只能为一。这对应
+$\epsilon=\log 3/\log N$，已超出固定指数的范围。
+
+\section{固定和值下的反射与消去}\label{sec:lpf-reflection}
+
+为说明定理~\ref{thm:lpf-joint} 为何能控制指定的 $N$，
+下面概述文献 \cite{lp-joint} 的主要估计及其依赖。
+记 $F_\beta(w)=S_\beta(w)-R(\beta)$，$K=1+|R(\beta)|$。
+由边缘分布与反射，式 \eqref{eq:lpf-joint} 等价于
+\begin{equation}\label{eq:lpf-center}
+ \frac1N\sum_{n\in I}S_\alpha(n)F_\beta(N-n)\longrightarrow0
+ \quad(0<\alpha\le1,\ 0<\beta<1).
+\end{equation}
+取 $\alpha=1$ 即可恢复边缘分布。对正整数 $d,w$，
+由 $P^+(dw)=\max(P^+(d),P^+(w))$ 可知
+\[
+ P^+(d)\le N^\gamma \ \Longrightarrow\
+ S_\gamma(dw)=S_\gamma(w),\qquad F_\gamma(dw)=F_\gamma(w).
+\]
+特别地，固定 $\gamma>0$，当 $B^{50}\le\log N$ 且 $B$ 足够大时，
+所有 $d\le\exp(4B)$ 均满足此条件。
+
+\subsection{乘法标记与反射图}
+
+取整数 $B$，满足 $B^{50}\le\log N\le B^{100}$。令 $T=\lfloor B^{8/25}\rfloor$，考虑一行除数参数 $(c,m)$。
+列指标 $d$ 满足 $Tc<d<2Tc$、$dm\in I$ 及 $c\mid N-dm$，
+权的支撑还要求 $(cd,N)=1$ 和 $B<\log c<2B$。
+由于 $S_\alpha(dm)=S_\alpha(m)$，同一行的第一端标记相同。
+任取两列 $d>e$，由 $(c,m)=1$ 得 $d-e=jc$，其中 $0<j<T$。
+展开行和的平方后，两列的第二端标记可以分别移到
+\[
+ z=e\frac{N-dm}{c},\qquad z'=d\frac{N-em}{c},\qquad z'-z=jN.
+\]
+事实上，$B$ 足够大时 $c,d,e\le\exp(4B)$，
+所以除去 $c$ 再乘以另一列的系数不改变标记。
+写 $z=r+1+iN$，其中 $0\le r<N$。由 $0<z,z'<2TN$，
+这两个位置在同一个长为 $3T$ 的块内连接下标 $i$ 与 $i+j$。
+反过来，原来的整数参数和区间条件由下式恢复
+\[
+ m=\frac{eN-cz}{de},\qquad
+ (1-v)\frac e{Tc}<\frac z{TN}<(1-u)\frac e{Tc}-\frac{uj}T .
+\]
+这两个严格比较分别来自 $dm<vN$ 和 $em>uN$，从一开始就排除了两个端点。
+
+把平方展开中两个检验向量都除以 $K$，记相应的非对角矩阵为 $A_r$。
+令 $G_r$ 为用辅助素数 $B^{1000}<p\le\exp(4B)$ 构成、保留全部正位移的反射图。
+图上记录每个站点的素因子，并用 $pde\mid eN-cz$ 恢复 $m$ 的素因子标记。
+取割范数
+\[
+ \|A\|_\square=\frac1{3T}\max_{|x_i|,|y_k|\le1}
+ \left|\sum_{i,k<3T}A_{ik}x_i y_k\right|.
+\]
+双线性型对每个坐标都是线性的，故取最大值时各坐标只需取正负一。
+由 \cite{lp-joint} 中的逐项换元可得 $A_r=K^2G_r$，所排除的行满足以下条件之一。
+某个站点被辅助素数的平方整除，或某个整除 $N$ 的辅助素数又整除站点或候选商 $c$。
+固定正则性参数 $L\ge1$ 和 $0\le\tau\le1/1000$，
+则由平方整除计数和完整周期上的抽样估计得
+\[
+ B^{10}\frac{\#\{\text{例外行}\}}N
+ \le 4B^{10}\exp(-B)+4B^{-790}.
+\]
+对充分大的整数 $B$，该界在 $B^{50}\le\log N\le B^{100}$ 及任意实截断参数上
+一致成立。除数矩阵每项绝对值至多为 $K^2B^2$，图矩阵归一化前各项
+绝对值之和至多为 $2(3T)^2B^2$。因此
+$N^{-1}\sum_{r<N}\|A_r-K^2G_r\|_\square=o(1)$。
+
+\subsection{从均方估计到联合分布}
+
+记 $w_{cm}$ 为非负行权，$u_{cm,d}$ 为列权，取值范围限于上面的支撑。
+在尺度 $B$ 上定义
+\[
+ D_B(n)=\frac{N}{B}\sum_{c,m}w_{cm}\sum_{d:\,dm=n}u_{cm,d},
+ \qquad U_{cm}=\sum_d u_{cm,d}F_\beta(N-dm).
+\]
+在左端标记不变的条件下，交换求和次序即得
+\[
+ \frac1N\sum_{n\in I}D_B(n)S_\alpha(n)F_\beta(N-n)
+ =\frac1B\sum_{c,m}w_{cm}S_\alpha(m)U_{cm}.
+\]
+将 $U_{cm}^2$ 展开，令 $f_{r,i}=F_\beta(r+1+iN)/K$。
+反射换元使非对角项可以写成
+\[
+ \frac1{BT}\sum_{c,m}w_{cm}U_{cm}^2
+ =\mathcal E_{\rm diag}
+   +\frac1{NT}\sum_{r<N}\sum_{i,k<3T} A_r(i,k) f_{r,i} f_{r,k},
+\]
+其中 $\mathcal E_{\rm diag}$ 收集两列相同的项。
+这就把相关和的下界与反射图的割范数联系起来。
+
+取非空有限个尺度，记其个数为 $J$，
+在第 $s$ 个尺度上把上述权简记为 $D_s$。以下期望均取遍 $I$。设 $d_0>0$、$\varepsilon\ge0$，且
+\[
+ \mathbb E D_s\ge d_0-\eta,\quad
+ \mathbb E D_s^2\le V,\quad
+ \mathbb E D_sD_t\le d_0^2+\varepsilon\quad(s\ne t).
+\]
+展开平方知，各尺度的平均权与 $d_0$ 的均方差至多为
+$\varepsilon+2d_0\eta+V/J$。若 \eqref{eq:lpf-center} 左侧的绝对值至少为
+$\delta>0$，且
+\[
+ K^2(\varepsilon+2d_0\eta+V/J)\le(d_0\delta/2)^2,
+\]
+则至少有一个尺度保留绝对值不小于 $d_0\delta/2$ 的加权相关。
+这是将柯西不等式用于平均权的偏差和模不超过 $K$ 的标记
+$(|I|/N)S_\alpha(n)F_\beta(N-n)$ 所得。若行权总和至多为 $C_*B/T$，
+对行展开再用一次柯西不等式即得
+\[
+ \frac1{BT}\sum_{c,m}w_{cm}U_{cm}^2
+ \ge \frac{(d_0\delta/2)^2}{C_*}.
+\]
+
+反过来，设 $\mathcal E_{\rm diag}\to0$。
+再假设对任意附加精度，可以用有限个矩形逼近 $A_r$，
+最终平均割范数误差至多为 $\xi$ 加上该精度。每个矩形都是两个站点函数
+的乘积除以 $T$，两侧各限制下标所属的模 $D$ 余类和 $i/T$ 所在的区间。
+这里 $D$ 固定，矩形展开的系数最终有界。每侧将站点函数与
+$F_\beta/K$ 相乘，记为 $h_N$。要求 $|h_N|\le1$，并对该侧区间 $[l,u')$ 有
+\[
+ \frac1{DN}\sum_{a=1}^{DN}
+ \left|\frac1T\!\!\sum_{\substack{1\le w\le3TN,\ w\equiv a\pmod{DN}\\
+                        l\le w/(TN)<u'}} h_N(w)\right|^2\longrightarrow0.
+\]
+将 $i/T$ 换成 $(r+1+iN)/(TN)$，每个端点移动至多 $1/T$。
+对 $r$ 用柯西不等式，每个固定矩形的贡献都趋于零。二次型以 $1/T$ 归一化，
+故能量上极限至多为 $3\xi$。选 $3\xi<(d_0\delta/2)^2/C_*$，
+便与前一步的下界矛盾。
+各尺度和矩形都要按所需精度在取极限前固定。
+
+\subsection{所用的解析估计}
+
+下面说明文献 \cite{lp-joint} 如何得到上述估计。处理算术权时，用到上界筛、
+平方自由整数上 $z^{\omega(n)}$ 的 Selberg--Delange 展开
+（$z=1/4,1/2$），以及素数倒数和与乘积的两个 Mertens 定理。
+施加正则性限制前的均值有一致的正下界，除以这一均值可取 $d_0=1$。这一操作使行权和图核同乘一个有界因子，
+故可先确定所需割范数精度，再选取截断参数。
+给定误差后，先固定正则性检验，再增大截断常数使损失 $\eta$ 充分小。
+选定二阶矩上界 $V$ 之后，增加尺度数使 $V/J$ 充分小。尺度可取
+\[
+ B_s=\left\lfloor(\log N)^{\,1/50-1/(200+s)}\right\rfloor,\qquad
+ 0\le s<J.
+\]
+对每对固定的 $s<t$，都有 $B_s\log B_s/B_t\to0$。异尺度混合矩的估计利用了这一分离，
+而两个权始终在同一对 $(n,N-n)$ 上取值。
+
+处理图核时，文献 \cite{lp-joint} 将相邻整数问题 \cite{lp-adjacent}
+中的候选边与抽样估计用于步长为 $N$ 的等差数列。在整除 $N$ 的素数处，
+乘以步长无法置换余类，因而需要单独估计上面的例外行。
+将每条候选边上 $m$ 的整除记录换成相应的平均，平均割范数误差为 $o(1)$。
+固定正整数 $A$，舍去 $j\le T/A$ 的边，再在步长为 $1/A$ 的网格上用
+分段线性函数代替两个严格比较，总代价为 $O(1/A)$。
+所得核可进一步用有限个矩形逼近，附加误差任意小。这里先选 $A$ 再选正则性截断，
+且 $A$ 与具体的尺度序列无关。这就允许预先指定割范数精度 $\xi$。
+
+矩形每一侧的余类均方估计用到下列一族权
+\[
+ \frac{F_\beta(w)}K
+ \prod_{\substack{p\in\mathcal P\\p\mid w}}\frac{1+p^{-\lambda/B}}{2},
+\]
+其中 $\lambda\ge0$ 固定，$\mathcal P$ 为不超过 $\exp(4B)$ 的一段连续素数。
+非主特征部分依赖文献 \cite{lp-erh} 关于扩展黎曼猜想（ERH）的结果。
+具体用到的是本原狄利克雷特征的临界线定理。
+该文献将 Artin $L$ 函数的定理用于分圆域，模一情形则归于黎曼 $\zeta$ 函数。
+对一般特征，改用其导子上的本原特征只差若干在 $0<\Re s<1$ 内非零的欧拉因子，
+故带内零点保持不变。
+
+具体地，设 $H\ge8$，$q,X+1\le\exp H$，$X$ 为非负整数，$\chi$ 为模 $q$
+的非主特征。对任意 $t\in\mathbb R$，文献 \cite{lp-joint} 中的素数和满足
+\[
+ \left|\sum_{p\le X}\chi(p)p^{-1/2-1/H-\mathrm it}\right|
+ \ll H^4(1+|t|)^{1/H}.
+\]
+临界线定理保证了对数导数积分的移线，扣除指数至少为二的素数幂并作分部求和，
+就得到上述素数和估计。联合分布的证明引入了零点定理及其证明，
+故定理~\ref{thm:lpf-main} 无须另设零点假设。下面的独立证明则用
+\cite{lp-abl} 的谱估计取代联合分布定理。
