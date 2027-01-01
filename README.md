@@ -10,11 +10,11 @@ Each directory in [results/](results/) contains one result or a closely related 
 | --- | --- | --- | --- |
 | [The excess of a sieve discrepancy at primorials](results/ross-comparison/) | [English](results/ross-comparison/paper.pdf) · [中文](results/ross-comparison/paper_zh.pdf) · [TeX](results/ross-comparison/paper/) | Unconditional | [Full](results/ross-comparison/Ross.lean) |
 | [Chen representations in every admissible residue class](results/chen-progressions/) | [English](results/chen-progressions/paper.pdf) · [中文](results/chen-progressions/paper_zh.pdf) · [TeX](results/chen-progressions/paper/) | Unconditional, uses ERH | [Full](results/chen-progressions/Chen.lean) |
-| [Large prime factors on both sides of a prescribed sum](results/large-prime-factors/) | [中文](results/large-prime-factors/paper.pdf) · [TeX](results/large-prime-factors/paper/) | Unconditional, uses the Assing–Blomer–Li estimate | [Partial](results/large-prime-factors/LargeFactors.lean) |
-| [A joint Dickman law in Cesàro mean and a lower density bound](results/fixed-sum-dickman/) | [English](results/fixed-sum-dickman/paper.pdf) · [中文](results/fixed-sum-dickman/paper_zh.pdf) · [TeX](results/fixed-sum-dickman/paper/) | Unconditional for the mean and density bound | [Mean](results/fixed-sum-dickman/JointAverage.lean) · [Density](results/fixed-sum-dickman/AverageTail.lean) |
+| [A joint Dickman law for a prescribed sum](results/fixed-sum-dickman/) | [English](results/fixed-sum-dickman/paper.pdf) · [中文](results/fixed-sum-dickman/paper_zh.pdf) · [TeX](results/fixed-sum-dickman/paper/) | Unconditional, uses ERH | [Full](results/fixed-sum-dickman/Joint.lean) |
+| [Large prime factors of both summands of a prescribed sum](results/large-prime-factors/) | [English](results/large-prime-factors/paper.pdf) · [中文](results/large-prime-factors/paper_zh.pdf) · [TeX](results/large-prime-factors/paper/) | Unconditional, uses the joint Dickman law | [Full](results/large-prime-factors/LargeFactors.lean) |
 | [Goldbach numbers and their multiplicities in short intervals](results/goldbach-intervals/) | [English](results/goldbach-intervals/paper.pdf) · [中文](results/goldbach-intervals/paper_zh.pdf) · [TeX](results/goldbach-intervals/paper/) | Unconditional, uses ERH | [Full](results/goldbach-intervals/Intervals.lean) |
 
-ERH refers to the [extended Riemann hypothesis for Dedekind zeta functions, proved in OpenAI’s family 384](https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis). The relevant papers cite its consequences for the Riemann zeta function and Dirichlet $`L`$-functions. The [MIT verification record](https://math.mit.edu/~drew/erh/) covers the upstream theorems. The [Lean 4.36 port](libraries/ERH/) and [uniform character estimates](libraries/PrimeEstimates/) are built from source for both applications. The verification scripts check the resulting proofs against `propext`, `Classical.choice` and `Quot.sound`.
+ERH refers to the [extended Riemann hypothesis for Dedekind zeta functions, proved in OpenAI’s family 384](https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis). The relevant papers cite its consequences for the Riemann zeta function and Dirichlet $`L`$-functions. The [MIT verification record](https://math.mit.edu/~drew/erh/) covers the upstream theorems. The [Lean 4.36 port](libraries/ERH/) and [uniform character estimates](libraries/PrimeEstimates/) are built from source. The prescribed-sum argument also uses the [divisor and sampling estimates](libraries/DickmanModel/) from the proof of the joint law for consecutive integers. The verification scripts check the resulting proofs against `propext`, `Classical.choice` and `Quot.sound`.
 
 ### The excess of a sieve discrepancy at primorials
 
@@ -51,27 +51,39 @@ The primes $`p,q,p',q'`$ exceed $`N^{0.50001}`$. Each of $`e,e'`$ is either $`1`
 
 [`Chen.all_moduli`](results/chen-progressions/Chen.lean) proves the assertion for the full interval. The same file gives `Chen.all_moduli_in` for any fixed nonempty open subinterval. The proof includes the prime character estimates, a linear sieve and the switching argument. [`Chen.Quadrature.positive_integrals`](results/chen-progressions/Chen/Integrals.lean) certifies the strict numerical margins directly for the real integrals.
 
-### Large prime factors on both sides of a prescribed sum
+### A joint Dickman law for a prescribed sum
 
-For every sufficiently large even integer $`N`$, more than $`N/50000`$ different integers $`n`$ in $`(N/3,N/2)`$ satisfy
-
-```math
-\min\bigl(P^+(n),P^+(N-n)\bigr)\gt N^{0.778},
-```
-
-where $`P^+`$ denotes the largest prime factor. Each side on its own qualifies at about a quarter of the positions. The [proof](results/large-prime-factors/paper.pdf) uses arithmetic information on the two summands at the same position to force an intersection.
-
-[`LargeFactors.central_splits`](results/large-prime-factors/LargeFactors.lean) takes moment, separation and integral estimates as inputs. Lean checks all 20,301 pairs of interpolation vertices. The [numerical certificate](results/large-prime-factors/checks/certificate.py) bounds the integrals using integer and rational arithmetic.
-
-### A joint Dickman law in Cesàro mean and a lower density bound
-
-Fix $`0\le u\lt v\le 1`$ and $`a,b\gt0`$. For each positive integer $`N`$, let $`F_N`$ be the number of integers $`uN\lt n\lt vN`$ with $`P^+(n)\le N^a`$ and $`P^+(N-n)\le N^b`$, divided by $`N`$. With $`\rho`$ denoting the Dickman function, [`FixedSum.Average.joint_cesaro`](results/fixed-sum-dickman/JointAverage.lean) proves
+How often are both summands smooth when their sum is prescribed? Write $`P^+(n)`$ for the largest prime factor, with $`P^+(1)=1`$, and $`\rho`$ for the Dickman function. Fix $`0\le u\lt v\le1`$ and $`a,b\gt0`$. For each positive integer $`N`$ put
 
 ```math
-\lim_{X\to\infty}\frac1X\sum_{N=1}^X F_N=(v-u)\rho(1/a)\rho(1/b).
+F_N=\frac1N\#\lbrace n:uN\lt n\lt vN,\ P^+(n)\le N^a,\ P^+(N-n)\le N^b\rbrace .
 ```
 
-For every sufficiently large $`X`$, more than $`3X/200`$ positive integers $`N\le X`$ have more than $`N/100`$ positions $`N/3\lt n\lt N/2`$ at which both largest prime factors exceed $`N^{0.778}`$. [`FixedSum.Average.central_778_density`](results/fixed-sum-dickman/AverageTail.lean) counts odd and even sums together. The pointwise joint limit remains open. [`FixedSum.Average.joint_iff_noDrop`](results/fixed-sum-dickman/FixedThreshold.lean) gives an equivalent one-sided condition with the thresholds held fixed.
+As $`N`$ tends to infinity through **all positive integers**,
+
+```math
+F_N\longrightarrow(v-u)\rho(1/a)\rho(1/b).
+```
+
+[`FixedSum.joint_law`](results/fixed-sum-dickman/Joint.lean) proves the [prescribed statement](results/fixed-sum-dickman/Law.lean) for $`0\lt a,b\lt1`$. The same file gives `joint_distribution` for all positive exponents and `upper_distribution` for the two strict upper tails. The proof uses a pair of reflected arguments at distance $`jN`$, a [mean square estimate modulo a fixed multiple of the sum](results/fixed-sum-dickman/ProofAP.lean), and a [finite rectangle approximation](results/fixed-sum-dickman/GateApprox.lean). An independent argument gives the [Cesàro and weighted limits](results/fixed-sum-dickman/JointAverage.lean) and a [lower density bound](results/fixed-sum-dickman/AverageTail.lean).
+
+### Large prime factors of both summands of a prescribed sum
+
+For each positive integer $`N`$ let $`H_N`$ be the set of integers $`N/3\lt n\lt N/2`$ for which
+
+```math
+\min\bigl(P^+(n),P^+(N-n)\bigr)\gt N^{389/500}.
+```
+
+Then
+
+```math
+\frac{\#H_N}{N}\longrightarrow\frac16\log^2(500/389)=0.0105025726\ldots\gt\frac1{100}.
+```
+
+Thus every sufficiently large $`N`$, odd or even, admits more than $`N/100`$ distinct smaller summands $`n=ap`$ with $`N=ap+bq`$, primes $`p,q\gt N^{0.778}`$ and positive integers $`a,b\lt N^{0.222}`$. The [paper](results/large-prime-factors/paper.pdf) derives the count by inclusion and exclusion from the joint distribution. [`LargeFactors.hits_limit`](results/large-prime-factors/LargeFactors.lean), `central_splits_all` and `central_splits` prove the limit, the stronger count and the original $`N/50000`$ bound for even sums.
+
+The paper also gives an independent proof of the weaker bound by moments. Its Lean version, `central_splits_of_long_moduli`, takes a [long-modulus estimate](results/large-prime-factors/LargeFactors/EndpointEstimates.lean) as an argument. The three theorems above use the joint law and are independent of that estimate.
 
 ### Goldbach numbers and their multiplicities in short intervals
 
@@ -94,9 +106,9 @@ lake exe cache get
 ./check.sh
 ~~~
 
-For the [joint Dickman mean](results/fixed-sum-dickman/), run `./check.sh --lemmas` to verify the proved results. The default `./check.sh` also tests the open pointwise conjecture and currently exits with status 3. The other directories use the commands above. The large-prime-factor calculation also requires NumPy. Skip the cache command if the pinned dependencies are already built. Each check compiles the library, inspects theorem statements and axiom dependencies and runs the accompanying computation. Kernel replay uses a fresh environment for the entry point and all its imports. For the Dickman project use `FRESH=1 ./check.sh --lemmas` for that mode, or `./check.sh --lemmas` for separate replays of the project modules.
+Use the same commands from any of the five result directories. The large-prime-factor calculation also requires NumPy. Skip the cache command if the pinned dependencies are already built. Each `./check.sh` compiles the proof, displays the main statements, checks their axiom dependencies and runs the accompanying computation. By default the checker replays the entry point and all its imports in a fresh Lean environment. The [joint Dickman project](results/fixed-sum-dickman/) also supports `./check.sh --lemmas` for separate replays of the local modules.
 
-To rebuild a paper, run `./paper/build.sh` from the result directory with XeLaTeX, Chinese fonts and ReportLab installed. The paper build is independent of the Lean check.
+To rebuild a paper, run `./paper/build.sh` from the result directory with XeLaTeX, Chinese fonts and, for papers with generated figures, ReportLab installed. The paper build is independent of the Lean check.
 
 ## Reading the evidence
 
