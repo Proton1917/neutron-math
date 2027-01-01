@@ -1,5 +1,11 @@
 # 固定和值的联合 Dickman 定律
 
+**汪瑞文（Ruiwen Wang）** · 上海中医药大学（Shanghai University of Traditional Chinese Medicine）
+
+Wang, R. (2027). *A joint Dickman law for a prescribed sum*. Zenodo 预印本，1.0.0 版。[10.5281/zenodo.25871210](https://doi.org/10.5281/zenodo.25871210) · [BibTeX](citation.bib)
+
+本文于 [2027 年 1 月 1 日](https://github.com/Proton1917/neutron-math/releases/tag/v1.0.0)以 Neutron 署名首次公开。中英文版共用上述预印本 DOI。原论文合集和 Lean 证明另存于[软件归档 v1.0.0](https://doi.org/10.5281/zenodo.25866442)。
+
 [English paper](paper.pdf) · [中文论文](paper_zh.pdf) · [双语源码](paper/) · [主定理](Joint.lean) · [Erdős 计数](ErdosCount.lean) · [题面](Law.lean) · [均值与归约](PrescribedSum.lean) · [核验](check.sh)
 
 对每个正整数 $`N`$，记 $`P^+(n)`$ 为最大素因子，约定 $`P^+(1)=1`$。固定 $`0\le u\lt v\le1`$ 和 $`a,b\gt0`$，定义
@@ -202,3 +208,9 @@ lake exe cache get
 `./check.sh --lemmas` 保留同样的题面和公理检查，改为用 [replay.py](checks/replay.py) 分别重放本项目的模块。可用 `REPLAY_JOBS=1` 串行运行，或用 `FRESH=1` 强制全依赖重放。
 
 [英文源码](paper/paper.tex)与[中文源码](paper/paper_zh.tex)使用 XeLaTeX、ctex、TeX Gyre Heros 和中文字体。支持 Noto CJK、宋体与黑体，或 TeX Live 的 Fandol。在成果目录运行 `./paper/build.sh`，生成[英文论文](paper.pdf)和[中文论文](paper_zh.pdf)。
+
+## 研究贡献与引用
+
+汪瑞文确定研究方向，提出将联合 Cesàro 均值与两个加数的大素因子问题联系起来，建议用 Dirichlet $`L`$ 函数零点定理控制特征和，并制定形式化核验标准。AI 工具深度参与了数学推导、Lean 证明、文献核查和中英文写作。
+
+引用数学结论时请使用本文的预印本 DOI。引用形式化证明时，可附上已通过[核验的版本](https://github.com/Proton1917/neutron-math/actions/runs/53131766679)中 [`FixedSum.joint_law`](https://github.com/Proton1917/neutron-math/blob/0230a6fd0b85c16d08be5d9989ad666f81d040e4/results/fixed-sum-dickman/Joint.lean#L12) 或 [`FixedSum.erdos_count`](https://github.com/Proton1917/neutron-math/blob/0230a6fd0b85c16d08be5d9989ad666f81d040e4/results/fixed-sum-dickman/ErdosCount.lean#L75-L81) 的固定链接。

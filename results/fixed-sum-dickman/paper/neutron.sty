@@ -17,12 +17,14 @@
   \IfFontExistsTF{Heiti SC}{\setCJKmonofont{Heiti SC}}{\setCJKmonofont{FandolHei-Regular.otf}}}
 \else
 \RequirePackage{fontspec}
+\IfFontExistsTF{Noto Serif CJK SC}{\newfontfamily\bylinefont{Noto Serif CJK SC}}{%
+  \IfFontExistsTF{Songti SC}{\newfontfamily\bylinefont{Songti SC}}{\newfontfamily\bylinefont{FandolSong-Regular.otf}}}
 \fi
 \setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf,ItalicFont=texgyreheros-italic.otf,BoldItalicFont=texgyreheros-bolditalic.otf]
 \definecolor{ink}{HTML}{111111}
 \definecolor{accent}{HTML}{153F58}
 \definecolor{subtle}{HTML}{2C3440}
-\hypersetup{unicode=true,colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,pdfauthor={Neutron},bookmarksnumbered=true}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,pdfauthor={Ruiwen Wang (汪瑞文)},pdfkeywords={joint Dickman law, smooth numbers, largest prime factors, Erdős, Lean 4},bookmarksnumbered=true}
 \urlstyle{same}
 \ifneutronzh
 \ctexset{
@@ -82,13 +84,36 @@
 \ifneutronzh
 \renewcommand{\contentsname}{目录}
 \fi
+\newcommand{\preprintdoi}{10.5281/zenodo.25871210}
+\newcommand{\proofdoi}{10.5281/zenodo.25866442}
 \newcommand{\paperopening}[2]{%
   \hypersetup{pdftitle={#1},pdfsubject={#2}}
   \begin{center}
     {\LARGE\bfseries #1\par}
-    \vspace{.75em}
-    {\large\href{https://github.com/Proton1917/neutron-math/tree/main/results/fixed-sum-dickman}{Neutron}\par}
+    \vspace{.5em}
+    \ifneutronzh
+      {\large 汪瑞文\quad Ruiwen Wang\par}
+      {\small 上海中医药大学\par}
+      {\small 预印本\enspace\href{https://doi.org/\preprintdoi}{\preprintdoi}
+       \quad Lean 证明归档\enspace\href{https://doi.org/\proofdoi}{\proofdoi}\par}
+    \else
+      {\large Ruiwen Wang\enspace{\bylinefont 汪瑞文}\par}
+      {\small Shanghai University of Traditional Chinese Medicine\par}
+      {\small Preprint\enspace\href{https://doi.org/\preprintdoi}{\preprintdoi}
+       \quad Lean archive\enspace\href{https://doi.org/\proofdoi}{\proofdoi}\par}
+    \fi
   \end{center}
+}
+\newcommand{\publicationnote}[1]{%
+  \par\smallskip\begingroup
+  \small\setlength{\parindent}{0pt}\leftskip=2em\rightskip=2em
+  \ifneutronzh
+    本文于 \href{https://github.com/Proton1917/neutron-math/releases/tag/v1.0.0}{2027 年 1 月 1 日}以 Neutron 署名首次公开。%
+  \else
+    First released under the name Neutron on
+    \href{https://github.com/Proton1917/neutron-math/releases/tag/v1.0.0}{1 January 2027}.
+  \fi
+  #1\par\endgroup
 }
 \newcommand{\paperabstract}[2]{%
   \begin{center}\bfseries #1\end{center}
@@ -99,6 +124,7 @@
 \newcommand{\articlecontents}{%
   \begingroup
   \small\setlength{\parskip}{0pt}%
+  \ifneutronzh\setlength{\baselineskip}{12.5pt}\fi
   \renewcommand*\l@section{\@dottedtocline{1}{0pt}{2.4em}}%
   \tableofcontents
   \endgroup

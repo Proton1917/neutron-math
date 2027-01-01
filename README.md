@@ -2,7 +2,11 @@
 
 [![Lean verification](https://github.com/Proton1917/neutron-math/actions/workflows/lean-verification.yml/badge.svg?branch=main&event=push)](https://github.com/Proton1917/neutron-math/actions/workflows/lean-verification.yml)
 
-Mathematical papers by Neutron, with Lean proofs and reproducible computations.
+Mathematical papers by **Ruiwen Wang (汪瑞文)**, Shanghai University of Traditional Chinese Medicine, with Lean proofs and reproducible computations. The [original collection](https://doi.org/10.5281/zenodo.25866442) appeared under the name **Neutron** on 1 January 2027.
+
+**[A joint Dickman law for a prescribed sum](https://doi.org/10.5281/zenodo.25871210)** · [English PDF](results/fixed-sum-dickman/paper.pdf) · [中文 PDF](results/fixed-sum-dickman/paper_zh.pdf) · [BibTeX](results/fixed-sum-dickman/citation.bib)
+
+This preprint proves Erdős’s 1976 counting prediction for sums of two smooth numbers. The [joint law](#a-joint-dickman-law-for-a-prescribed-sum) holds as the prescribed sum tends to infinity through all positive integers.
 
 Each directory in [results/](results/) contains one result or a closely related family of theorems. The paper links identify the English and Chinese editions. The title of each paper links to its statement, sources, and verification instructions.
 
@@ -54,6 +58,8 @@ The primes $`p,q,p',q'`$ exceed $`N^{0.50001}`$. Each of $`e,e'`$ is either $`1`
 [`Chen.all_moduli`](results/chen-progressions/Chen.lean) proves the assertion for the full interval. The same file gives `Chen.all_moduli_in` for any fixed nonempty open subinterval. The proof includes the prime character estimates, a linear sieve and the switching argument. [`Chen.Quadrature.positive_integrals`](results/chen-progressions/Chen/Integrals.lean) certifies the strict numerical margins directly for the real integrals.
 
 ### A joint Dickman law for a prescribed sum
+
+Ruiwen Wang (2027). *A joint Dickman law for a prescribed sum*. Zenodo preprint, version 1.0.0. [doi:10.5281/zenodo.25871210](https://doi.org/10.5281/zenodo.25871210)
 
 How often are both summands smooth when their sum is prescribed? Write $`P^+(n)`$ for the largest prime factor, with $`P^+(1)=1`$, and $`\rho`$ for the Dickman function. Fix $`0\le u\lt v\le1`$ and $`a,b\gt0`$. For each positive integer $`N`$ put
 
@@ -133,6 +139,15 @@ To rebuild a paper, run `./paper/build.sh` from the result directory with XeLaTe
 
 ## Citation and corrections
 
-For a stable citation, open the relevant proof on GitHub, press `y` to pin the file to a commit, and cite Neutron, the result title, the theorem or Lean declaration, and that permalink. To report a correction, please include the affected claim, the version, and a derivation, counterexample or reproducible check in [Issues](https://github.com/Proton1917/neutron-math/issues).
+| Work cited | Citation |
+| --- | --- |
+| Joint Dickman law and the Erdős count | Wang, R. (2027). *A joint Dickman law for a prescribed sum*. Preprint, version 1.0.0. Zenodo. [10.5281/zenodo.25871210](https://doi.org/10.5281/zenodo.25871210) · [BibTeX](results/fixed-sum-dickman/citation.bib) |
+| Five papers, Lean sources and verification scripts | Neutron (2027). *Neutron-math: Mathematical papers and machine-checked proofs*. Software, v1.0.0. Zenodo. [10.5281/zenodo.25866442](https://doi.org/10.5281/zenodo.25866442) · [GitHub release](https://github.com/Proton1917/neutron-math/releases/tag/v1.0.0) |
+
+The preferred citation in [CITATION.cff](CITATION.cff) is for the joint Dickman preprint. For a different paper, give its own title, author and theorem number. For a formal proof, include the declaration and a permanent link to the checked revision, such as [`FixedSum.erdos_count`](https://github.com/Proton1917/neutron-math/blob/0230a6fd0b85c16d08be5d9989ad666f81d040e4/results/fixed-sum-dickman/ErdosCount.lean#L75-L81) ([verification run](https://github.com/Proton1917/neutron-math/actions/runs/53131766679)).
+
+**Contributions to the joint Dickman preprint.** Wang directed the research, proposed studying the joint Cesàro mean alongside large prime factors in both summands, suggested using results on zeros of Dirichlet $`L`$-functions, and set the criteria for formal verification. AI tools contributed substantially to the mathematical arguments, Lean proofs, literature review and writing in both languages.
+
+To report a correction, please include the affected claim, the version, and a derivation, counterexample or reproducible check in [Issues](https://github.com/Proton1917/neutron-math/issues).
 
 [Repository conventions](AGENTS.md)

@@ -1,9 +1,16 @@
 cff-version: 1.2.0
-message: "Please cite the relevant paper title, theorem or Lean declaration, and its exact repository revision."
+message: "Use the preferred citation for the joint Dickman law and the Erdős count. Cite the software DOI for the full collection and the checked revision for individual Lean proofs."
 title: "Neutron-math: Mathematical papers and machine-checked proofs"
 type: software
 authors:
-  - family-names: Neutron
+  - family-names: Wang
+    given-names: Ruiwen
+    alias: Neutron
+    affiliation: Shanghai University of Traditional Chinese Medicine
+doi: "10.5281/zenodo.25866442"
+version: "v1.0.0"
+date-released: "2027-01-01"
+commit: "ad3474285ee28a37a4de6e65de87bf605faa3577"
 repository-code: "https://github.com/Proton1917/neutron-math"
 url: "https://github.com/Proton1917/neutron-math"
 keywords:
@@ -12,3 +19,22 @@ keywords:
   - formal mathematics
   - Goldbach
   - reproducible research
+  - Dickman function
+  - smooth numbers
+  - Erdős
+preferred-citation:
+  type: article
+  status: preprint
+  title: "A joint Dickman law for a prescribed sum"
+  authors:
+    - family-names: Wang
+      given-names: Ruiwen
+      affiliation: Shanghai University of Traditional Chinese Medicine
+  year: 2027
+  date-published: "2027-01-01"
+  version: "1.0.0"
+  publisher:
+    name: Zenodo
+  doi: "10.5281/zenodo.25871210"
+  url: "https://zenodo.org/records/25871210"
+  languages: [en, zh]

@@ -1,7 +1,23 @@
 {
   "title": "Neutron-math: Mathematical papers and machine-checked proofs",
-  "creators": [{"name": "Neutron"}],
+  "creators": [
+    {
+      "name": "Wang, Ruiwen",
+      "affiliation": "Shanghai University of Traditional Chinese Medicine"
+    }
+  ],
   "upload_type": "software",
-  "description": "Mathematical preprints, Lean proof sources and reproducible calculations. The repository distinguishes complete formalized results from partial proofs and open conjectures. See the README at the archived revision for the precise scope, assumptions and verification instructions of each result.",
-  "keywords": ["analytic number theory", "Lean", "formal mathematics", "Goldbach", "reproducible research"]
+  "description": "Mathematical papers in English and Chinese with Lean proof sources and reproducible computations. Ruiwen Wang first released the collection as Neutron. The separate preprint A joint Dickman law for a prescribed sum (https://doi.org/10.5281/zenodo.25871210) gives the ordered smooth-sum count predicted by Erdős in 1976. All rights reserved for the author's original papers and code. Third-party materials remain subject to their respective licenses.",
+  "keywords": [
+    "analytic number theory",
+    "Lean",
+    "formal mathematics",
+    "Goldbach",
+    "reproducible research",
+    "Dickman function",
+    "smooth numbers",
+    "Erdős"
+  ],
+  "access_right": "open",
+  "license": "other-closed"
 }
