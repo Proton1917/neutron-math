@@ -100,7 +100,7 @@ The [proof](results/goldbach-intervals/paper.pdf) counts different sums and allo
 
 ## Reproduce a result
 
-The [Lean verification workflow](.github/workflows/lean-verification.yml) automatically builds and checks the Ross comparison, Chen progressions, Goldbach intervals, and the proved Dickman mean and density results on Linux. It runs each project's verification script, including axiom audits, numerical checks and fresh kernel replay. The Dickman job checks the proved results; the open pointwise conjecture and the partial large-prime-factor proof are outside this badge's scope. A passing status applies to the tested revision.
+The [Lean verification workflow](.github/workflows/lean-verification.yml) runs the checks for all five results on Linux. The joint Dickman law and its application to large prime factors share a Mathlib checkout. Each result has its own axiom audit and fresh kernel replay. A passing badge applies to the tested revision. For the alternative proof by moments it covers the implication from the stated long-modulus estimate.
 
 Install [Elan](https://github.com/leanprover/elan), Git and Python 3. Each result has a Lake project. Keep the directories together so Lake can resolve the shared libraries by their relative paths. To check the primorial result from the repository root, run
 

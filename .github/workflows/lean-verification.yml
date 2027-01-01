@@ -29,7 +29,7 @@ jobs:
             directory: results/chen-progressions
           - name: Goldbach intervals (full)
             directory: results/goldbach-intervals
-          - name: Dickman mean and density (proved lemmas)
+          - name: Joint Dickman law and large prime factors (full)
             directory: results/fixed-sum-dickman
     env:
       LEAN_NUM_THREADS: '2'
@@ -58,8 +58,18 @@ jobs:
           set -euo pipefail
           lean --version
           lake --version
-          if [[ "${{ matrix.result.directory }}" == "results/fixed-sum-dickman" ]]; then
-            FRESH=1 bash ./check.sh --lemmas
-          else
-            bash ./check.sh
-          fi
+          bash ./check.sh
+
+      - name: Verify the large prime factor theorem using the same Mathlib checkout
+        if: matrix.result.directory == 'results/fixed-sum-dickman'
+        working-directory: results/large-prime-factors
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .lake/tmp
+          export TMPDIR="$PWD/.lake/tmp"
+          ln -s "$GITHUB_WORKSPACE/results/fixed-sum-dickman/.lake/packages" .lake/packages
+          python3 -m venv .lake/python
+          export PYTHON="$PWD/.lake/python/bin/python"
+          "$PYTHON" -m pip install --no-cache-dir --only-binary=:all: numpy==2.4.2
+          bash ./check.sh
