@@ -7,18 +7,25 @@
 \RequirePackage{fancyhdr}
 \RequirePackage{hyperref}
 \RequirePackage{xurl}
+\newif\ifneutronzh
+\@ifclassloaded{ctexart}{\neutronzhtrue}{\neutronzhfalse}
+\ifneutronzh
 \IfFontExistsTF{Noto Serif CJK SC}{\setCJKmainfont{Noto Serif CJK SC}}{%
   \IfFontExistsTF{Songti SC}{\setCJKmainfont{Songti SC}}{\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]}}
 \IfFontExistsTF{Noto Sans CJK SC}{\setCJKsansfont{Noto Sans CJK SC}}{%
   \IfFontExistsTF{Heiti SC}{\setCJKsansfont{Heiti SC}}{\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]}}
 \IfFontExistsTF{Noto Sans CJK SC}{\setCJKmonofont{Noto Sans CJK SC}}{%
   \IfFontExistsTF{Heiti SC}{\setCJKmonofont{Heiti SC}}{\setCJKmonofont{FandolHei-Regular.otf}}}
+\else
+\RequirePackage{fontspec}
+\fi
 \setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf,ItalicFont=texgyreheros-italic.otf,BoldItalicFont=texgyreheros-bolditalic.otf]
 \definecolor{ink}{HTML}{152A36}
 \definecolor{accent}{HTML}{086763}
 \definecolor{subtle}{HTML}{435968}
 \hypersetup{unicode=true,colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,pdfauthor={Neutron},bookmarksnumbered=true}
 \urlstyle{same}
+\ifneutronzh
 \ctexset{
   section={format=\Large\sffamily\bfseries\color{ink}\raggedright,name={,},number=\arabic{section},aftername=\quad,beforeskip=3.2ex plus 1ex minus .4ex,afterskip=1.25ex},
   subsection={format=\large\sffamily\bfseries\color{accent}\raggedright,beforeskip=2.5ex plus .5ex,afterskip=.9ex},
@@ -35,6 +42,28 @@
 \newtheorem{example}[theorem]{例}
 \renewcommand{\proofname}{\normalfont\sffamily 证明}
 \renewcommand{\refname}{参考文献}
+\else
+\renewcommand{\section}{\@startsection{section}{1}{0pt}%
+  {-3.2ex plus -1ex minus -.4ex}{1.25ex}%
+  {\Large\sffamily\bfseries\color{ink}\raggedright}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}%
+  {-2.5ex plus -.5ex}{.9ex}%
+  {\large\sffamily\bfseries\color{accent}\raggedright}}
+\renewcommand{\subsubsection}{\@startsection{subsubsection}{3}{0pt}%
+  {-2ex plus -.5ex}{.7ex}%
+  {\normalsize\sffamily\bfseries\color{ink}\raggedright}}
+\newtheoremstyle{mathtext}{8pt}{8pt}{\normalfont}{}{\sffamily\bfseries\color{accent}}{.}{.65em}{}
+\theoremstyle{mathtext}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\renewcommand{\proofname}{\normalfont\sffamily Proof}
+\renewcommand{\refname}{References}
+\fi
 \numberwithin{equation}{section}
 \allowdisplaybreaks[2]
 \setlist{nosep,leftmargin=2em,topsep=.4em}
@@ -80,3 +109,19 @@
 \newcommand{\resultfigure}[2]{\begin{figure}[htbp]\centering
   \includegraphics[width=.96\linewidth]{figure.pdf}
   \caption{#1}\label{#2}\end{figure}}
+\newcommand{\englisharticle}[3]{%
+  \renewcommand{\paperhead}{#2}
+  \hypersetup{pdftitle={#1},pdfsubject={Analytic Number Theory}}
+  \thispagestyle{opening}
+  \noindent{\color{accent}\rule{\linewidth}{1.2pt}}\par
+  \vspace{.4em}
+  \noindent{\small\sffamily\bfseries\color{accent}NEUTRON\quad{\color{subtle}/}\quad\href{https://github.com/Proton1917/neutron-math/tree/main/results/\resultslug}{Source and verification}\hfill ANALYTIC NUMBER THEORY}\par
+  \vspace{1.35em}
+  \begingroup\raggedright
+  {\color{ink}\sffamily\bfseries\fontsize{22pt}{26pt}\selectfont #1\par}
+  \endgroup
+  \vspace{1.05em}
+  \noindent{\sffamily\bfseries\color{accent}Abstract}\quad #3\par
+  \vspace{.45em}
+  \noindent{\color{accent}\rule{\linewidth}{.45pt}}\par
+}

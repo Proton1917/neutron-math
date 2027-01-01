@@ -1,0 +1,871 @@
+\section{The problem and the main theorem}\label{sec:main}
+
+Chen proved that every sufficiently large even integer is the sum of a prime and an integer with at most two prime factors, counted with multiplicity~\cite{chen}.
+We prescribe both the location of the smaller summand and its residue class. Given $N$, choose a modulus $m$ and a class $b\bmod m$.
+Among the positions $n\equiv b\pmod m$, how often can we take $n$ itself to be prime?
+How many choices remain in the same class if we require $N-n$ to be prime instead?
+
+Fix a nonempty open interval $I\subseteq (1/3,1/2)$, possibly the whole interval.
+For even $N$, write $L=\log N$ and put
+\[
+  \alpha=0.094,\qquad \nu=0.50001,\qquad
+  \mathcal E_N=\{1\}\cup\{\ell:\ell\text{ prime},\ \ell>N^\alpha\}.
+\]
+Restricting $n$ to the integers with $n/N\in I$ and $n\equiv b\pmod m$, define
+\begin{equation}\label{eq:directions}
+\begin{aligned}
+ T_+(N,m,b)&=\#\{n:(n,N-n)=(p,eq),\ e\in\mathcal E_N,\ p,q>N^\nu\},\\
+ T_-(N,m,b)&=\#\{n:(n,N-n)=(e'p',q'),\ e'\in\mathcal E_N,\ p',q'>N^\nu\}.
+\end{aligned}
+\end{equation}
+In both counts the two summands must be coprime and squarefree, and $p,q,p',q'$ must be prime.
+Since $2\nu>1$, an integer below $N$ can have at most one prime factor exceeding $N^\nu$.
+Thus counting positions in either line is equivalent to counting representations.
+
+A residue class $b\bmod m$ is \emph{admissible} if $\gcd(b(N-b),m)=1$. Set
+\begin{equation}\label{eq:unit}
+\begin{aligned}
+ \mathfrak S(N)&=\prod_{\ell\mid N}(1-1/\ell)^{-1}
+       \prod_{\ell\nmid N}\bigl(1-1/(\ell-1)^2\bigr),\\
+ R_m&=\varphi(m)\prod_{\substack{\ell\mid m\\ \ell\nmid N}}
+                         \left(1-\frac1{\ell-1}\right),&
+ \mathcal M&=\frac{|I|N\mathfrak S(N)}{R_mL^2}.
+\end{aligned}
+\end{equation}
+The products run over primes satisfying the indicated conditions. The number of admissible classes is exactly $R_m$.
+Indeed, for $\ell^a\Vert m$ we must exclude the two classes $0,N$ modulo $\ell$, which coincide if $\ell\mid N$.
+Each remaining class lifts to $\ell^{a-1}$ classes modulo $\ell^a$. Multiplying these counts gives $R_m$.
+In the range below, $m<N^\alpha$, so every prime factor of either summand exceeds $m$. This makes admissibility necessary.
+
+\begin{theorem}\label{thm:chen}
+Using the theorem on zeros in~\cite{erh}, we obtain the following bounds.
+For each pair $(\delta,c)$ in the table, there exists $N_0(I,\delta,c)$ such that for every even $N\ge N_0$, every positive integer $m\le N^\delta$ and every admissible $b\bmod m$,
+\[
+                \min\{T_+(N,m,b),T_-(N,m,b)\}>c\,\mathcal M .
+\]
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+Modulus exponent $\delta$ & Sieve exponent $h$ & Lower bound $c$\\
+\midrule
+$0.02685$ & $0.4731$ & $0.001$\\
+$0.02000$ & $0.4799$ & $0.10$\\
+$0.00001$ & $0.4990$ & $0.35$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+For the full interval, $\mathcal M=N\mathfrak S(N)/(6R_mL^2)$.
+The interval may be arbitrarily short, provided it is fixed as $N$ grows. The threshold is uniform in $m$ and $b$ for each such interval.
+The two counts can use different positions. A position occurs in both only when $n$ and $N-n$ are both prime.
+The theorem gives no lower bound for the size of this intersection.
+
+\subsection{Comparison with earlier results in arithmetic progressions}
+
+Li's preprint in its seventh version~\cite[p.~3, Theorems 1.4 and 1.5]{li} treats the more general sum $ap+bP_2$, where $P_2$ has at most two prime factors.
+To avoid a conflict of notation, we compare only the case where both multipliers are one.
+Li denotes the modulus by $c$, here written $m$, and prescribes a class $d$ for the prime summand.
+The corresponding classes in~\eqref{eq:directions} are $b$ and $N-b$, respectively.
+For classes satisfying the coprimality conditions in Li's equation~(13), equation~(3) there gives $C(N)=\mathfrak S(N)/2$.
+Thus the unit of measurement in those two theorems is
+\[
+ \prod_{\substack{\ell\mid m\\\ell\nmid N}}\frac{\ell-1}{\ell-2}
+          \frac{C(N)N}{\varphi(m)L^2}
+       =\frac{\mathfrak S(N)N}{2R_m L^2}.
+\]
+Li counts representations by a prime and a squarefree $P_2$ over the full range.
+Theorem~1.4 gives a lower bound of $0.8671$ times this quantity for $m\le L^C$.
+Theorem~1.5 gives a lower bound of the same order for $m\le N^{0.028}$, with at most $O(N^{0.028}L^{-A})$ exceptional moduli.
+Neither statement imposes the two thresholds on prime factors used here.
+We restrict the positions to a shorter interval and specify which summand must be prime.
+For $m\le N^{0.02685}$ our result covers every modulus and every admissible class.
+The intervals and the ranges of multipliers differ in the two results.
+The proof of Theorem~\ref{thm:chen} below is independent of Li's counting estimates.
+
+\subsection{How the modulus limits the sieve level}
+
+Write $P$ for the prime summand and $k=N-P$ for the other summand.
+If we impose $d\mid k$ in addition to prescribing a class for $P$, the combined modulus is typically $md$.
+Even a small set of moduli with large errors might contain many multiples of the particular $m$ we have chosen.
+For each fixed $m$ we therefore need a saving relative to $N/m$ after summing over the sieve moduli $d\le D=N^h$.
+
+For a sequence of primes, the theorem on zeros gives an error of size $\sqrt N$ times a fixed power of $\log N$ in each reduced class.
+If all the errors have this size, summing their absolute values gives, up to logarithmic factors, a relative error bounded by
+\begin{equation}\label{eq:budget}
+              \frac{mD\sqrt N}{N}\le N^{h+\delta-1/2}.
+\end{equation}
+This explains the restriction $h+\delta<1/2$. The terms with three prime factors pose a further difficulty.
+To remove them we first list the products $w$ of three primes and then apply an upper sieve to $N-w$.
+Estimating the error only in the last prime and summing over the other two primes individually would lose the saving in~\eqref{eq:budget}.
+The crucial observation is that once we fix a nonprincipal Dirichlet character, the same character occurs on every factor of the product.
+Separating the product and order constraints lets us multiply the square-root bounds for the individual factors.
+The next section proves this estimate and treats the principal character separately.
+
+\section{Products of primes in a prescribed residue class}\label{sec:dist}
+
+Fix $\eta>0$ and let $j=1,2,3$.
+In the region $\mathcal D$ each coordinate $x_i$ lies in a subinterval of $[N^\eta,N]$, and $w=x_1\cdots x_j$ lies in a subinterval of $[N/3,2N/3]$.
+We may impose up to two additional order conditions of the form $x_i<x_k$ or $x_i\le x_k$.
+Each interval may include or exclude either endpoint. Write
+\[
+ \begin{aligned}
+ V_{\mathcal D}&=\int_{\mathcal D}\prod_{i=1}^j\frac{dx_i}{\log x_i},\\
+ P_{\mathcal D}(Q,a)&=\#\{(p_1,\ldots,p_j)\in\mathcal D:
+                 p_i\text{ all prime},\ \prod_i p_i\equiv a\pmod Q\}.
+ \end{aligned}
+\]
+We count ordered tuples.
+
+\begin{proposition}\label{prop:dist}
+For $1\le Q\le N$ and $\gcd(a,Q)=1$,
+\begin{equation}\label{eq:dist}
+ P_{\mathcal D}(Q,a)=\frac{V_{\mathcal D}}{\varphi(Q)}
+  +O_\eta\left(L^{24}\left(\sqrt N+\frac{N^{1-\eta/2}}{\varphi(Q)}\right)\right).
+\end{equation}
+The implied constant is uniform over all such regions, moduli and residue classes. For $j=1$ we may take the error to be $O(\sqrt N L^4)$.
+\end{proposition}
+
+\subsection{Zeros on the critical line and twisted prime sums}
+
+We use the absence of zeros of $\zeta(s)$ and of all primitive nonprincipal Dirichlet $L(s,\xi)$ in $\Re s>1/2$, and the simple pole of $\zeta$ at $s=1$.
+Theorem~1.1 and Corollary~1.2 of~\cite{erh} locate the zeros of Dedekind zeta functions of number fields and of finite-order Hecke $L$-functions in the open critical strip.
+The cases of the rational field and the cyclotomic fields $\mathbb Q(\zeta_f)$ give the required conclusions within that strip.
+Indeed, the Galois group of the cyclotomic extension is $(\mathbb Z/f\mathbb Z)^\times$, and Frobenius at $p\nmid f$ acts on roots of unity by raising them to the $p$th power.
+The Dedekind zeta function factors into the primitive $L$-functions attached to the one-dimensional characters. Each factor is holomorphic in the open strip.
+The finitely many omitted Euler factors have no zeros for $\Re s>0$.
+The two specializations cited in Section~\ref{sec:lean} cover the whole half-plane in question, including nonvanishing on $\Re s=1$.
+The same result suffices for real characters, so there is no additional main term to subtract for a real zero close to one.
+
+\begin{lemma}\label{lem:twist}
+Let $\chi$ be a Dirichlet character modulo $Q\le N$, and let $\chi_0$ be the principal character.
+Allow any $|t|\le4N^4$ for $\chi\ne\chi_0$, and take only $t=0$ for $\chi=\chi_0$.
+Uniformly for $2\le Y\le N$ and every interval $U\subset[2,Y]$,
+\begin{equation}\label{eq:twist}
+ \sum_{p\in U}\chi(p)p^{it}
+    =\mathbf1_{\chi=\chi_0}\int_U\frac{dx}{\log x}
+                +O(\sqrt Y L^4).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\xi$ be the primitive character inducing $\chi$, let $f\mid Q$ be its conductor, and put $\epsilon_0=\mathbf1_{f=1}$.
+To remove the possible pole, set
+\[
+       G(s)=L(s,\xi)\left(\frac{s-1}{s+1}\right)^{\epsilon_0}.
+\]
+When $f=1$, analytic continuation gives $G(1)=1/2$.
+In $\Re s>1/2$ the function $G$ is holomorphic and nonvanishing, with $|G(s)|\ll f(1+|s|)$.
+For $f>1$ this follows from
+\[
+ L(s,\xi)=s\int_1^\infty\biggl(\sum_{n\le u}\xi(n)\biggr)u^{-s-1}\,du,
+ \qquad \left|\sum_{n\le u}\xi(n)\right|\le f
+\]
+since the sum over a full period vanishes. For $f=1$ use
+$\zeta(s)=s/(s-1)-s\int_1^\infty\{u\}u^{-s-1}\,du$.
+Absolute convergence of the Euler product on $\Re s=2$ gives $|G(2+iv)|\gg1$.
+
+In the open disc of radius $R=3/2$ centered at $s_0=2+iv$, choose the holomorphic branch of
+$H(s)=\log(G(s)/G(s_0))$ with $H(s_0)=0$.
+For $|v|\le2N^6$ the two preceding estimates give $\Re H\le C L$ for an absolute constant $C$.
+Applying Schwarz's lemma to $H/(2CL-H)$ gives, on the closed disc of radius $r=R-1/(2L)$,
+\[
+                  |H|\le 2CL\,\frac{r}{R-r}\le 6CL^2.
+\]
+For $1/2+1/L\le\sigma\le2$ the circle of radius $1/(2L)$ centered at $\sigma+iv$ lies in this closed disc.
+Cauchy's estimate gives $|H'(\sigma+iv)|\le12CL^3$. Hence
+\begin{equation}\label{eq:logder}
+     -\frac{L'}L(s,\xi)=\frac{\epsilon_0}{s-1}
+                  -\frac{\epsilon_0}{s+1}+O(L^3),\qquad s=\sigma+iv ,
+\end{equation}
+where at $s=1$ we take the difference after subtracting the polar part.
+The powers of $\log N$ absorb the dependence on the conductor and frequency.
+
+For $2\le y\le Y$, put $x=\lfloor y\rfloor+1/2,\ c_0=1+1/L,\ T=N^6$.
+The truncated Perron formula gives
+\begin{equation}\label{eq:perron}
+ \sum_{n\le y}\Lambda(n)\xi(n)n^{it}
+   =\frac{1}{2\pi i}\int_{c_0-iT}^{c_0+iT}
+       -\frac{L'}L(s-it,\xi)\frac{x^s}{s}\,ds
+      +O(N^2L^2/T).
+\end{equation}
+Here $\Lambda$ is the von Mangoldt function. To check the truncation error, take $u>0,\ u\ne1$ and apply Fourier inversion to
+$e^{-c_0 v}\mathbf1_{v>0}$ at $v=\log u$.
+The integral of $u^s/s$ along the full vertical line, divided by $2\pi i$, equals $\mathbf1_{u>1}$.
+Integrating by parts once on each tail gives an error $O(u^{c_0}/(T|\log u|))$.
+With $u=x/n$, the half-integer cutoff ensures $|\log(x/n)|\gg1/N$.
+Now $x^{c_0}\ll N$ and $\sum_{n\ge2}(\log n)n^{-c_0}\ll L^2$ give~\eqref{eq:perron}.
+
+Shift the contour to $\sigma_0=1/2+1/L$.
+Since $T+|t|\le2N^6$, estimate~\eqref{eq:logder} applies throughout the rectangle.
+The horizontal edges contribute $O(NL^3/T)$.
+On the new vertical side, $\int_{-T}^T|\sigma_0+iv|^{-1}dv\ll L$ gives a contribution $O(\sqrt y L^4)$.
+We cross a simple pole only if $f=1$, in which case $t=0$ and the residue is $x=y+O(1)$.
+Passing back from $\xi$ to $\chi$ changes only the terms supported on powers of primes dividing $Q$.
+Each such base prime contributes at most $\log y$, for a total of $O(L^2)$.
+The contribution of all prime powers of exponent at least two is at most $\sum_{p\le\sqrt y}\log y\le\sqrt y\log y$.
+We obtain
+\[
+       \sum_{p\le y}\chi(p)p^{it}\log p=\epsilon_0 y+O(\sqrt y L^4).
+\]
+Partial summation with $1/\log y$ followed by subtraction at the two endpoints gives~\eqref{eq:twist}. Including or excluding an endpoint changes at most one term.
+\end{proof}
+
+\subsection{Separating the product and order constraints}
+
+\begin{proof}[Proof of Proposition~\ref{prop:dist}]
+Character orthogonality gives
+\begin{equation}\label{eq:orthogonal}
+ P_{\mathcal D}(Q,a)=\frac1{\varphi(Q)}
+      \sum_{\chi\bmod Q}\overline{\chi(a)}
+            \sum_{\mathbf p\in\mathcal D}\prod_{i=1}^j\chi(p_i).
+\end{equation}
+For $j=1$, apply Lemma~\ref{lem:twist} directly.
+For $j=2,3$, intersect the coordinate intervals with dyadic intervals $(Y_i/2,Y_i]$ and keep only boxes meeting $\mathcal D$.
+There are $O(L^j)$ such boxes, each satisfying
+\[
+        Y_i\ge N^\eta,\qquad \prod_iY_i\le 2^jN .
+\]
+The actual right endpoint of the last interval is at most $N$.
+
+Consider the principal character first. In each coordinate in turn, replace the unit masses at primes not dividing $Q$ by the measure $dx_i/\log x_i$.
+With the other coordinates fixed, whether real or prime, the section in the $i$th coordinate is an interval or empty.
+Thus~\eqref{eq:twist} gives an error $O(\sqrt{Y_i}L^4)$ on each such section.
+Each other measure has total mass $O(Y_k)$, so one replacement costs
+\[
+             O\left(\frac{\prod_kY_k}{\sqrt{Y_i}}L^4\right)
+                            \ll N^{1-\eta/2}L^4 .
+\]
+Summing over the boxes, the inner sum for the principal character is $V_{\mathcal D}+O(N^{1-\eta/2}L^7)$.
+This error occurs only once and retains the denominator $\varphi(Q)$ in~\eqref{eq:orthogonal}.
+
+Now fix a nonprincipal $\chi$. The box already imposes all coordinate bounds. At most four inequalities remain.
+On integer tuples write each constraint as $\mathbf1_{v>0}$, where $v$ is a constant plus a linear combination of the $\log p_i$ with coefficients in $\{0,1,-1\}$.
+If the allowed integers in the interval for $w=\prod_i p_i$ are $a_1,\ldots,b_1$, use the following expressions at the upper and lower endpoints, respectively,
+\[
+       v=\log\frac{b_1+1/2}{w},\qquad v=\log\frac{w}{a_1-1/2}.
+\]
+The choices of $a_1,b_1$ respect the original open or closed endpoints. We can omit intervals containing no integers at this step.
+For $p_i<p_k$ take $v=\log((1-1/(2N))p_k/p_i)$.
+If $p_i\le p_k-1$, then $(1-1/(2N))p_k\ge p_i+1/2$. If $p_i\ge p_k$, the ratio is at most $1-1/(2N)$.
+For $p_i\le p_k$, use $1+1/(2N)$ in place of $1-1/(2N)$ to retain a gap.
+Since every tuple in the box satisfies $w\le2^jN$, each $v$ satisfies $1/(4\cdot 2^jN)\le |v|\ll L$. Consequently, uniformly in $v$,
+\begin{equation}\label{eq:sine}
+ \mathbf1_{v>0}
+    =\frac12+\frac1\pi\int_{N^{-4}}^{N^4}\frac{\sin(tv)}{t}\,dt
+       +O(N^{-3}).
+\end{equation}
+Indeed, inserting $e^{-\varepsilon t}$ and integrating from zero to infinity gives $\arctan(v/\varepsilon)$.
+As $\varepsilon\downarrow0$ this tends to $\frac\pi2\operatorname{sgn}(v)$, with uniform control of the upper tail by integration by parts.
+The truncation errors at the two ends are at most $N^{-4}|v|$ and $2N^{-4}/|v|$, respectively.
+
+Each truncated expression is uniformly bounded. We multiply at most four of them and sum over the $O(N)$ integer tuples in a box, for a total error $O(N^{-2})$.
+Write each sine as a combination of two exponentials. Once the frequencies are fixed, the inner sum becomes, up to a constant of absolute value one,
+\[
+           \prod_{i=1}^j\sum_{p_i\in U_i}\chi(p_i)p_i^{it_i},
+                 \qquad |t_i|\le 4N^4 ,
+\]
+where the $U_i$ are the coordinate intervals. Every factor still carries the nonprincipal character $\chi$.
+By~\eqref{eq:twist} this product is $O(\sqrt N L^{4j})$.
+Each integral has total absolute weight $O(L)$. Including the number of boxes yields
+\[
+       \left|\sum_{\mathbf p\in\mathcal D}\prod_i\chi(p_i)\right|
+               \ll \sqrt N L^{5j+4}\le\sqrt N L^{19}.
+\]
+In~\eqref{eq:orthogonal} there are at most $\varphi(Q)$ terms to offset the denominator. Combining this with the principal term gives~\eqref{eq:dist}.
+\end{proof}
+
+\begin{corollary}\label{cor:sum}
+Fix $h,\delta\ge0$ with $h+\delta<1/2$. For $m\le N^\delta$, put $Q=md$ and denote the error in~\eqref{eq:dist} by $E_d$.
+The region and reduced residue class may depend on $m,d$.
+Suppose the sum of the absolute values of the weights attached to each $d$ is at most $N^{o(1)}$. Then for every fixed $B>0$,
+\begin{equation}\label{eq:summed}
+ \sum_{d\le N^h}|\lambda_d E_d|
+    \ll N^{1/2+h+o(1)}+\frac{N^{1-\eta/2+o(1)}}{\varphi(m)}
+    =o\left(\frac{N}{m L^B}\right).
+\end{equation}
+If several terms correspond to the same $d$, the left-hand side sums their absolute values separately.
+\end{corollary}
+\begin{proof}
+Write $H_D=\sum_{n\le D}1/n$. Since $(1-1/p)^{-1}\le(1+1/p)^2$ for every prime, we have for $d\le D$
+\[
+ \frac d{\varphi(d)}
+ \le\prod_{p\mid d}(1+1/p)^2
+ =\left(\sum_{\substack{u\mid d\\u\text{ squarefree}}}\frac1u\right)^2
+ \le H_D^2,\qquad
+ \sum_{d\le D}\frac1{\varphi(d)}\le H_D^3.
+\]
+Take $D=N^h$ and use $\varphi(md)\ge\varphi(m)\varphi(d)$ for the first estimate in~\eqref{eq:summed}.
+The second follows from~\eqref{eq:budget} and $m/\varphi(m)\le (1+\log m)^2$.
+\end{proof}
+
+\section{Allowing at most one extra prime factor}\label{sec:combinatorics}
+
+Let $P$ denote the prime summand in~\eqref{eq:directions}, and put $k=N-P$.
+Take $(J,b_0)=(NI,b)$ for the first count and $(J,b_0)=(N(1-I),N-b)$ for the second,
+where $1-I=\{1-x:x\in I\}$. In either case we require
+\begin{equation}\label{eq:base}
+          P\in J,\qquad P\equiv b_0\pmod m,\qquad k\in J^*=N-J.
+\end{equation}
+In the two cases $N/P$ lies in $(2,3)$ and $(3/2,2)$, respectively, so $P\nmid N$.
+Hence $\gcd(P,k)=1$, and admissibility also gives $\gcd(k,Nm)=1$. The open intervals exclude $P=N/2$.
+
+Sieving $k$ up to its square root would require a level beyond the range of distribution available to the lower linear sieve.
+Chen's weight gives a sufficiently large positive contribution at a much smaller cutoff, then deducts a weight depending on the remaining prime factors.
+Take
+\begin{equation}\label{eq:thresholds}
+ z=N^\alpha,\qquad \beta=\frac{1-\alpha}{3}=0.302,\qquad
+ y=N^\beta,\qquad \lambda=0.49998.
+\end{equation}
+Write $P^-(k)$ for the least prime factor of $k>1$. First require $P^-(k)>z$.
+Mark each distinct prime divisor of $k$ at most $y$, and denote the number of marks by $j(k)$.
+We chose $\beta$ so that $zy^3=N$.
+If a squarefree $k$ had at least four prime factors but at most one mark, at least three of the factors would exceed $y$, forcing $k>N$.
+Thus subtracting half a unit for each mark suffices to make the weights of all such integers nonpositive.
+On the other hand, $y^3<N$, so three prime factors can all exceed $y$. In this case we must subtract a full unit separately.
+
+The table lists the three classes of products that require additional deductions. Every product must lie in $J^*$ and all coordinates are prime.
+\begin{center}
+\begin{tabular}{@{}cllc@{}}
+\toprule
+Set & Product & Factor ranges & Deduction\\
+\midrule
+$\mathcal T_1$ & $\ell u v$ & $z<\ell\le y<u<v$ & $1/2$\\
+$\mathcal T_0$ & $\ell u v$ & $y<\ell<u<v$ & $1$\\
+$\mathcal B$ & $\ell v$ & $N^\lambda<\ell<N^{1/2},\quad\ell<v\le N^\nu$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The increasing factorization is unique. Write $\mathbf1_{\mathcal D}(k)$ for the indicator that $k$ is the product of a tuple in $\mathcal D$.
+
+\begin{lemma}\label{lem:row}
+For the positions in~\eqref{eq:base}, put
+\[
+ W(k)=1-\frac{j(k)}2-\frac{\mathbf1_{\mathcal T_1}(k)}2
+             -\mathbf1_{\mathcal T_0}(k)-\mathbf1_{\mathcal B}(k).
+\]
+Then for the corresponding direction,
+\begin{equation}\label{eq:weighted}
+ T_\pm(N,m,b)\ \ge\
+      \sum_{\substack{P\in J,\ P\equiv b_0\bmod m\\ P^-(N-P)>z}} W(N-P)
+                  -\frac{2N}{z}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First suppose $k$ is squarefree. The relation $zy^3=N$ has already dealt with four or more factors.
+With three factors, two marks suffice to make the weight nonpositive. With exactly one mark or none, the deductions for $\mathcal T_1$ and $\mathcal T_0$, respectively, reduce the weight to zero.
+If $k=\ell v$ with $\ell<v\le N^\nu$, then $\ell<\sqrt N$ and
+\[
+          \ell>\tfrac13N^{1-\nu}>N^\lambda
+\]
+for sufficiently large $N$, since $1-\nu-\lambda=0.00001$.
+Thus $\mathcal B$ need only cover a narrow interval near the square root.
+All remaining semiprimes meet the required bounds. If $k$ itself is prime, then $k>N/3>N^\nu$.
+Each retained position has weight at most one.
+
+If a square divides $k$, its positive contribution is still at most one.
+Since $P^-(k)>z$, the number of these integers is at most
+$\sum_{z<r\le\sqrt N}\lfloor N/r^2\rfloor\le N/\lfloor z\rfloor\le2N/z$,
+using $1/r^2\le 1/(r-1)-1/r$.
+Since $\delta<\alpha$, $R_m\le m$ and $\mathfrak S(N)\ge\mathfrak S(2)>0$, the loss is uniformly $o(\mathcal M)$ for fixed $I$.
+\end{proof}
+
+\section{The linear sieve and the switching argument}\label{sec:sieve}
+
+\subsection{The form of the linear sieve}
+
+For a finite sequence of integers $\mathcal A$, let $\mathcal A_d$ consist of its terms divisible by $d$, counted with multiplicity.
+Given a set $\mathcal P$ of sieving primes, put
+\[
+     \Pi(t)=\prod_{\substack{\ell<t\\\ell\in\mathcal P}}\ell,\qquad
+     S(\mathcal A,t)=\#\{a\in\mathcal A:\gcd(a,\Pi(t))=1\}.
+\]
+We use the Rosser--Iwaniec linear sieve as stated by Wu~\cite[pp.~5--6, Lemma~2.2]{wu}.
+We record the precise form needed here to make the dependence of the remainder on the cutoff explicit.
+
+\begin{lemma}[Linear sieve]\label{lem:linear}
+Suppose $\#\mathcal A_d=X_0g(d)+r_d$, where $X_0>1$,
+$g$ is multiplicative on squarefree products of sieving primes, and $0\le g(\ell)<1$. Suppose also that
+\[
+ V(t)=\prod_{\ell\mid\Pi(t)}(1-g(\ell)),\qquad
+ \frac{V(t_1)}{V(t_2)}
+      \le\frac{\log t_2}{\log t_1}\left(1+\frac K{\log t_1}\right)
+                  \quad(2\le t_1\le t_2)
+\]
+for an absolute constant $K>1$. For $2\le t\le\sqrt Q$ put $s=\log Q/\log t$.
+Then for any fixed $0<\varepsilon<1/8$,
+\begin{align*}
+ S(\mathcal A,t)&\ge X_0V(t)\bigl(f(s)-E\bigr)
+                 -C_\varepsilon\sum_{\substack{d\mid\Pi(t)\\d\le Q}}|r_d|,\\
+ S(\mathcal A,t)&\le X_0V(t)\bigl(F(s)+E\bigr)
+                 +C_\varepsilon\sum_{\substack{d\mid\Pi(t)\\d\le Q}}|r_d|.
+\end{align*}
+We may take $0\le E\ll\varepsilon+\varepsilon^{-8}e^K(\log Q)^{-1/3}$.
+With $\gamma$ denoting Euler's constant, the upper and lower sieve functions satisfy
+\begin{equation}\label{eq:linear}
+ \begin{aligned}
+    sF(s)&=2e^\gamma,\qquad sf(s)=0 &&(0<s\le2),\\
+    (sF(s))'&=f(s-1),\qquad (sf(s))'=F(s-1) &&(s>2).
+ \end{aligned}
+\end{equation}
+\end{lemma}
+Here $g(d)$ corresponds to $w(d)/d$ in the cited lemma.
+In equations~(2.4) and~(2.5) there, each remainder is a sum of finitely many terms, their number depending only on $\varepsilon$.
+Each weight is supported on $d\le Q$ and has absolute value at most one. Taking absolute values term by term gives the bounds above.
+
+\subsection{Local factors}
+
+Take $\mathcal P=\{\ell:\ell\nmid Nm\}$ and $g(\ell)=1/(\ell-1)$.
+Since $N$ is even, $2\notin\mathcal P$.
+Restoring all odd primes excluded by the condition on $Nm$ can only increase $V(t_1)/V(t_2)$.
+For odd primes,
+\[
+           1-\frac1{\ell-1}
+              =\left(1-\frac1\ell\right)\left(1-\frac1{(\ell-1)^2}\right).
+\]
+The product of the reciprocals of the second factors over $\ell\ge t_1$ is $1+O(1/t_1)$.
+Together with Mertens' product formula
+\begin{equation}\label{eq:mertens}
+       \prod_{\ell<t}(1-1/\ell)
+          =\frac{e^{-\gamma}}{\log t}\left(1+O(1/\log t)\right)
+\end{equation}
+this gives the product bound required in Lemma~\ref{lem:linear}.
+For $t\ge N^{0.07}$, inserting the remaining local factors at $\ell\mid Nm,\ \ell\ge t$ changes the product by a relative error $O(L/t)$ at most.
+Consequently, uniformly in this range,
+\begin{equation}\label{eq:density}
+ \frac{V(t)}{\varphi(m)}
+   =(1+o(1))\frac{e^{-\gamma}\mathfrak S(Nm)}{\varphi(m)\log t}
+   =(1+o(1))\frac{e^{-\gamma}\mathfrak S(N)}{R_m\log t}.
+\end{equation}
+In the last step each $\ell\mid m,\ \ell\nmid N$ contributes a factor $(\ell-1)/(\ell-2)$ to $\mathfrak S(Nm)/\mathfrak S(N)$.
+The exponents of the prime powers in the modulus already enter through $\varphi(m)$.
+
+To identify the constant in~\eqref{eq:mertens}, apply~\eqref{eq:twist} with modulus one and $N$ equal to the upper endpoint, then use partial summation.
+This gives $\sum_{p\le x}1/p=\log\log x+B_1+O(1/\log x)$.
+The terms of degree at least two in the logarithmic expansion converge absolutely, with tail $O(e^{-v})$, so
+\[
+  H(v)=\sum_{p\le e^v}-\log(1-1/p)=\log v+B_2+O(1/v)\qquad(v\to\infty).
+\]
+As $\sigma\downarrow0$,
+\[
+ \sigma\int_0^\infty H(v)e^{-\sigma v}\,dv
+       =\log\zeta(1+\sigma)+o(1)=-\log\sigma+o(1).
+\]
+For the first equality, the linear terms agree and the difference of the higher-order terms tends to zero by absolute convergence.
+Substituting the asymptotic formula for $H$ into the integral gives the constant term $B_2+\int_0^\infty e^{-v}\log v\,dv=B_2-\gamma$.
+One can evaluate this last integral by replacing $e^{-v}$ by $(1-v/j)_+^j$ and passing to the limit.
+The integral with this replacement is $j(\log j-\sum_{i=1}^{j+1}1/i)/(j+1)$.
+Thus $B_2=\gamma$, which gives~\eqref{eq:mertens}.
+
+\subsection{Congruence conditions before and after switching}
+
+Put $D=N^h,\ z_0=\lfloor z\rfloor+1$ and
+\[
+ X_J=\int_J\frac{dx}{\log x}=(1+o(1))\frac{|I|N}{L}.
+\]
+We treat the terms in the weight of Lemma~\ref{lem:row} in three groups.
+
+\paragraph{The original sequence.}
+For the primes $P$ in~\eqref{eq:base} form the sequence $\mathcal A$ of integers $k=N-P$.
+For squarefree $d$ composed only of sieving primes, the condition $d\mid k$ gives the pair of congruences
+\[
+                   P\equiv b_0\pmod m,\qquad P\equiv N\pmod d .
+\]
+Since $\gcd(d,Nm)=1$, the two congruences combine into one reduced class modulo $md$.
+The main term is $X_J/\varphi(md)=X_Jg(d)/\varphi(m)$.
+Apply the lower sieve at level $D$ with cutoff $z_0$. Since $\gcd(k,Nm)=1$ and the sieve in Lemma~\ref{lem:linear} removes primes strictly below the cutoff,
+the surviving terms are exactly those with $P^-(k)>z$.
+
+\paragraph{A single marked prime.}
+Expand $j(k)$ as a sum over $z<\ell\le y,\ \ell\nmid Nm$ dividing $k$.
+Fix $\ell$ and sieve $k$ again in $\mathcal A_\ell$, excluding $\ell$ from the sieving primes.
+Since $\ell\ge z_0$, removing it leaves $V$ unchanged at all cutoffs used below.
+The main term for $\ell d\mid k$ is $X_Jg(\ell)g(d)/\varphi(m)$.
+We need an upper bound for this deduction and take
+\begin{equation}\label{eq:mark-cut}
+        Q_\ell=D/\ell,\qquad t_\ell=\min\{z_0,\sqrt{D/\ell}\}.
+\end{equation}
+Fixing $\ell$ uses part of the available modulus, so the level must decrease.
+When $\sqrt{D/\ell}<z_0$, relaxing the roughness condition can only increase the upper bound for the deduction.
+Each $d$ in the remainder contains only primes below $z_0$.
+Thus $d'=\ell d\le D$ has exactly one prime factor at least $z_0$ and determines $\ell,d$ uniquely.
+A single application of~\eqref{eq:summed} bounds the sum of the absolute errors over all marked primes.
+
+\paragraph{Sieving the complement of a product of primes.}
+For each $\mathcal D=\mathcal T_1,\mathcal T_0,\mathcal B$ in the table, take all prime tuples whose product $w$ satisfies $w\equiv N-b_0\pmod m$.
+Form the sequence $\mathcal A(\mathcal D)$ of integers $P=N-w$, without yet requiring $P$ to be prime.
+The condition $d\mid P$ leads to the congruences
+\[
+                    w\equiv N-b_0\pmod m,\qquad w\equiv N\pmod d.
+\]
+These again define one reduced class modulo $md$, now using the other half of the admissibility condition.
+Interpreting the regions in the table in real coordinates gives the main term $V_{\mathcal D}g(d)/\varphi(m)$.
+Sieve $P$ from above at level $D$ up to $\sqrt D$. Every prime $P\in J$ exceeds the cutoff.
+Any composites that survive because we omitted the primes dividing $Nm$ can only increase the upper bound.
+
+This step explains the need for switching. In $\mathcal T_1$, for instance, fixing $\ell u$ first and then imposing $\ell u\mid N-P$
+may already exhaust the entire level $D$.
+Starting with the full region for $\ell u v$ fixes only the ranges of these primes. The only extra modulus is the $d$ needed to sieve $P$.
+Proposition~\ref{prop:dist} applies to the whole region with its product and order conditions intact.
+
+\subsection{Uniformity of the remainders}
+
+All three groups of sequences admit $\eta=0.09$. Each parameter choice satisfies $h+\delta<1/2$, so~\eqref{eq:summed} gives a total remainder $o(\mathcal M)$.
+All cutoffs are at least $N^{(0.4731-0.302)/2}>N^{0.07}$, and $2\alpha<h$.
+Thus both~\eqref{eq:density} and the cutoff conditions in Lemma~\ref{lem:linear} apply.
+For the original and marked sequences $X_0$ is at least a constant times $N^{1-\beta-\delta}/L$.
+The next section gives $V_{\mathcal D}\asymp_I N/L$, so $X_0>1$ for the switched sequences as well.
+
+We now measure all counts in units of $\mathcal M$. First let $N\to\infty$ with $\varepsilon$ fixed, then let $\varepsilon\downarrow0$.
+Since $\sum_{z<\ell\le y}1/(\ell-1)=O(1)$, the errors in the sieve functions for the marked sequences still total
+$O_I(\varepsilon)+o_{I,\varepsilon}(1)$ after summation. The same estimate holds for the other sequences.
+Only the leading coefficients therefore enter the final uniform lower limit.
+
+\section{Leading coefficients and quantitative lower bounds}\label{sec:coeff}
+
+\subsection{Subtracting the marked upper sieve from the original lower sieve}
+
+Put $s=h/\alpha$. All three parameter choices satisfy $4<s<6$ and $(h-\beta)/\alpha<3$.
+To retain the correction from the sieve functions in the subtraction, define
+\[
+  B(v)=\begin{cases}
+       0,&v\le3,\\
+       \displaystyle\int_3^v\frac{\log(u-2)}{u-1}\,du,& v>3.
+       \end{cases}
+\]
+By~\eqref{eq:linear}, $vF(v)=2e^\gamma$ up to $v=3$.
+Then $(vf(v))'=F(v-1)$ gives $vf(v)=2e^\gamma\log(v-1)$ for $2\le v\le4$.
+Further integration yields
+\[
+ \begin{aligned}
+      vF(v)&=2e^\gamma(1+B(v)) &&(0<v\le5),\\
+      sf(s)&=2e^\gamma\left(\log(s-1)+\int_3^{s-1}\frac{B(v)}v\,dv\right).
+ \end{aligned}
+\]
+
+By~\eqref{eq:density}, the lower sieve for $S(\mathcal A,z_0)$ has leading coefficient $e^{-\gamma}f(s)/\alpha$ in units of $\mathcal M$.
+For a marked prime put $t=\log\ell/L$. With the cutoff in~\eqref{eq:mark-cut}, the coefficient of the half-unit deduction from this mark is
+\[
+       g(\ell)\left(\frac{1+B((h-t)/\alpha)}{h-t}+o(1)\right),
+\]
+where the $o(1)$ is uniform in the marked prime.
+Indeed, for $(h-t)/\alpha<2$ we sieve up to $\sqrt{D/\ell}$.
+The parameter is then two, so $F(2)=e^\gamma$ gives exactly the coefficient above with $B=0$.
+Replacing $\log z_0$ by $\log z$ gives a relative error tending uniformly to zero, and the two expressions agree at the transition.
+By partial summation of prime reciprocals, $g(\ell)=1/\ell+O(1/\ell^2)$ gives the measure $dt/t$ in logarithmic coordinates.
+Omitting $\ell\mid Nm$ costs $O(L/z)$. Thus the combined coefficient for the marked primes is
+\begin{equation}\label{eq:single}
+          \int_\alpha^\beta \frac{1+B((h-t)/\alpha)}{t(h-t)}\,dt .
+\end{equation}
+
+Subtract~\eqref{eq:single} from the lower sieve coefficient.
+For the constant terms use $1/(t(h-t))=(1/t+1/(h-t))/h$.
+In the terms involving $B$, the substitution $v=(h-t)/\alpha$ gives
+\[
+         \frac1h\int_3^{s-1} B(v)\left(\frac1v-\frac1{s-v}\right)\,dv.
+\]
+The expression in parentheses is the derivative of $\log(v(s-v)/(s-1))$, and this logarithm vanishes at the right endpoint.
+After integration by parts, the net coefficient from these two direct sieve terms is
+\begin{equation}\label{eq:direct}
+ D_0=\frac1h\left(
+      \log\frac{(s-1)(h-\beta)}{\beta}
+       -\int_3^{s-1}\frac{\log(v-2)}{v-1}
+                    \log\frac{v(s-v)}{s-1}\,dv\right).
+\end{equation}
+The integral is positive throughout our parameter range. Omitting it would overestimate the lower bound.
+
+\subsection{Two types of triple products and balanced semiprimes}
+
+In $V_{\mathcal T_1},V_{\mathcal T_0}$ denote the three real variables by $l,u,v$.
+Put $x=\log l/L,\ t=\log u/L,\ w=luv,\ r=\log w/L$.
+The change of variables gives
+\[
+        \frac{dl\,du\,dv}{\log l\log u\log v}
+          =\frac{dw}{L}\frac{dx\,dt}{x t(r-x-t)} .
+\]
+Since $w\in J^*$, we have $1-O(1/L)\le r<1$.
+The condition $u<v$ gives $t<(r-x)/2$ and $r-x-t>t>\beta$.
+Thus replacing the last denominator by $1-x-t$ costs at most a factor $1+O(1/L)$, and we may increase the upper limit for $t$ to $(1-x)/2$.
+The lower limit is $\beta$ in $\mathcal T_1$ and $x$ in $\mathcal T_0$. The inner integral is
+\[
+      \int_a^{(1-x)/2}\frac{dt}{t(1-x-t)}
+              =\frac{1}{1-x}\log\frac{1-x-a}{a}.
+\]
+Substituting the two lower limits gives the volume bounds
+\begin{equation}\label{eq:triple}
+\begin{aligned}
+     A&=\int_\alpha^\beta \frac{\log((1-x-\beta)/\beta)}{x(1-x)}\,dx,
+    & V_{\mathcal T_1}&\le(1+o(1))\frac{|I|N}{L}A,\\
+     B_0&=\int_\beta^{1/3}\frac{\log((1-2x)/x)}{x(1-x)}\,dx,
+    & V_{\mathcal T_0}&\le(1+o(1))\frac{|I|N}{L}B_0.
+\end{aligned}
+\end{equation}
+The factors in these integrals are in increasing order, so each product is counted once.
+\resultfigure{Regions of integration for the two triple products. The axes give the logarithmic exponents of the two smallest prime factors in increasing order. Ordering the last two factors gives the line $x+2t=1$. The remaining deduction per product is half a unit on the left and one unit on the right.}{fig:triple}
+
+For $\mathcal B$ we have $w=lv$, and the volume element is $dw\,dx/(Lx(r-x))$.
+Since $\lambda<x<1/2$ and $r-x\ge1/2-O(1/L)$,
+\begin{equation}\label{eq:balanced}
+            V_{\mathcal B}\le(1+o(1))\frac{|I|N}L C,\qquad
+            C=\frac{1/2-\lambda}{\lambda/2}.
+\end{equation}
+All three volumes are also $\gg_I N/L$. Indeed, for sufficiently large $N$ the first two regions contain fixed neighborhoods of
+$(x,t)=(0.15,0.36),(0.31,0.32)$, respectively, and the third contains a fixed neighborhood of $x=0.499995$.
+These neighborhoods work uniformly for $w\in J^*$.
+
+The upper sieve on the switched sequences has parameter two. By $F(2)=e^\gamma$ and~\eqref{eq:density}, the upper sieve coefficient is $2/h$.
+In units of $\mathcal M$, the leading coefficient of the half-unit deduction for $\mathcal T_1$ is at most $A/h$.
+The corresponding bounds for the full deductions for $\mathcal T_0,\mathcal B$ are $2B_0/h,2C/h$, respectively.
+Combining Lemma~\ref{lem:row}, Corollary~\ref{cor:sum} and~\eqref{eq:direct}, we obtain
+\begin{equation}\label{eq:liminf}
+ \liminf_{\substack{N\to\infty\\2\mid N}}
+ \ \min_{\substack{m\le N^\delta,\ b\bmod m\\\gcd(b(N-b),m)=1}}
+        \frac{\min(T_+,T_-)}{\mathcal M}
+        \ \ge\ D_0-\frac Ah-\frac{2B_0}h-\frac{2C}h.
+\end{equation}
+The lower limit is taken through even $N$. For each $N$, we minimize over all admissible parameters before taking this limit.
+
+\subsection{Finite bounds for the integrals and completion of the proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:chen}]
+The table gives rational bounds for the terms on the right of~\eqref{eq:liminf}. The last column comes from subtracting the three upper bounds from the first lower bound.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$h$ & $D_0$ lower & $A/h$ upper & $2B_0/h$ upper & $2C/h$ upper & Net lower\\
+\midrule
+$0.4731$ & $1.678401$ & $1.591982$ & $0.084616$ & $0.000339$ & $0.001464$\\
+$0.4799$ & $1.760762$ & $1.569424$ & $0.083417$ & $0.000334$ & $0.107587$\\
+$0.4990$ & $1.956448$ & $1.509352$ & $0.080224$ & $0.000321$ & $0.366551$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+We describe how to reproduce each column using rational arithmetic.
+Divide the integral in~\eqref{eq:direct} and the two in~\eqref{eq:triple} into $4096$ equal subintervals each.
+The integrands for $A,B_0$ are nonnegative and decreasing, so we use the left endpoint on each subinterval.
+For the correction in~\eqref{eq:direct}, an upper bound for the integrand on each subinterval $[x,y]$ is
+\[
+          \frac{\log(y-2)}{x-1}\log\frac{x(s-x)}{s-1}
+\]
+since the second logarithm decreases for $x\ge3>s/2$ and remains nonnegative throughout the interval.
+
+Every logarithm has argument $w\ge1$. Put $u=(w-1)/(w+1)$ and integrate the geometric series for $2/(1-u^2)$ from zero to $u$ to obtain
+\begin{equation}\label{eq:logs}
+      0\le\log w-2\sum_{i=0}^{15}\frac{u^{2i+1}}{2i+1}
+                       \le\frac{2u^{33}}{33(1-u^2)} .
+\end{equation}
+Round each term down to a multiple of $10^{-14}$. For an upper bound, add back sixteen such units and add the tail bound rounded up.
+Multiply the upper bound on each subinterval by its length and round up to the same unit.
+For the direct term, use a lower bound for the first logarithm, subtract the upper integral bound, divide by $h$ and round down to six decimal places.
+Round the remaining three terms up to six decimal places. This gives the entries in the table.
+The three differences strictly exceed $0.001,0.10,0.35$, respectively.
+Equation~\eqref{eq:liminf} now proves the claim for all sufficiently large even integers.
+\end{proof}
+
+\section{Quadrature checks and scope of the formal proof}\label{sec:lean}
+
+\subsection{Checking the leading coefficients with forty-eight subintervals}
+
+A second rational computation uses only $n=48$ equal subintervals and can be evaluated directly by the Lean kernel.
+It gives bounds in the same directions by exploiting the convexity and concavity of the integrands.
+
+For the integral in~\eqref{eq:direct}, write
+\[
+  a(v)=\frac{\log(v-2)}{v-1},\qquad r(v)=\log\frac{v(s-v)}{s-1}.
+\]
+Both functions are nonnegative on $3\le v\le s-1$, and
+\[
+   a'(v)=\frac{(v-1)/(v-2)-\log(v-2)}{(v-1)^2}.
+\]
+Since $v-2\le s-3<2.31<e$, the numerator is positive and decreasing. Thus $a'>0,\ a''<0$.
+Also $r'\le0,\ r''<0$. It follows that $(ar)''\le0$, so the midpoint value times the subinterval length gives an upper bound.
+
+In~\eqref{eq:triple} write $w(x)=1/(x(1-x))$ and denote the corresponding logarithm by $a(x)$.
+Then $w''>0,\ a\ge0$.
+On the interval for $A$, the expression $2a'w'+a''w$ has the same sign as
+\[
+       2(1-\beta-x)(1-2x)-x(1-x)
+           \ge 2(1-2\beta)^2-\beta(1-\beta)>0
+\]
+On the interval for $B_0$ the corresponding expression has the same sign as $(1-3x)(3-4x)\ge0$.
+Both integrands are therefore convex. The mean of the endpoint values times the subinterval length gives an upper bound.
+
+Take $S_0=10^{10}$ and $H=10000h$.
+For $A,B_0$ use nodes with common denominator $1500n$, initial numerators $141n,453n$ and increments $312,47$, respectively.
+For the correction in~\eqref{eq:direct}, take the midpoints
+\[
+          v_i=3+\frac{(H-3760)(2i+1)}{1880n},\qquad 0\le i<n.
+\]
+Together with $s=H/940$, these formulas make all the arguments of the logarithms rational.
+For all three values of $H$ the arguments satisfy $1\le w\le37/13$, so $0\le u\le12/25$ in~\eqref{eq:logs}.
+Multiply each of the first sixteen terms by $S_0$ and take its integer part.
+Adding $17$ units suffices for an upper bound. Sixteen units cover rounding and one covers $2S_0 u^{33}/(1-u^2)<1$.
+Round the function values at the nodes and the weighted integrals up to multiples of $1/S_0$.
+Finally round $D_0$ down and the three deductions up.
+Dividing the resulting four integers by $S_0$ implies the respective six-place bounds of the preceding section.
+
+\subsection{The external theorem on zeros}
+
+We cite the source revision of~\cite{erh} corresponding to the verification record published by Sutherland at MIT~\cite{verify}.
+The three relevant declarations have the following full names.
+\begin{itemize}
+\item \nolinkurl{OAI.NumberTheory.ERH.extended_riemann_hypothesis}
+\item \nolinkurl{OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis}
+\item \nolinkurl{OAI.NumberTheory.GRH.generalized_riemann_hypothesis}
+\end{itemize}
+The first concerns the open critical strip for number fields.
+The second excludes the negative even zeros and the pole of $\zeta$ from its assertion.
+The third asserts that the real part is $1/2$ for every zero outside the specified trivial zero set, for any positive modulus and any primitive Dirichlet character.
+That set contains only nonpositive integers. Taking the conductor of the inducing character as the modulus gives exactly what Lemma~\ref{lem:twist} needs for $\xi$.
+The file \nolinkurl{ComparatorChallenges/ExtendedRiemannHypothesis.json} in that revision matches the problem statements with the proofs.
+In the solution directory, see \nolinkurl{FormalConjectures.lean}, lines 59--155 and 176--208, for the cyclotomic specialization, and \nolinkurl{Main.lean}, lines 14--25, for the rational field.
+
+The verification in~\cite{verify} used Lean 4.34.1, compared statements and solutions by name and included an independent kernel check.
+The record concerns the listed upstream declarations. The accompanying development uses the Lean 4.36.0 port of the proof. It imports the primitive character theorem and passes to arbitrary characters in \nolinkurl{PrimeEstimates.dirichlet_line}. The omitted Euler factors are nonzero in the open right half-plane. The proof of the result below therefore has no hypothesis on zeros among its parameters.
+
+\subsection{The Mellin argument in the formal proof}
+
+The general regions of Proposition~\ref{prop:dist} allow order constraints. For the main theorem we can keep all permutations of the two unmarked primes in $\mathcal T_1$ and all six permutations in $\mathcal T_0$.
+The formal proof works with these larger boxes, imposing only the interval for the product before sieving.
+It restores the order when counting representations and estimating the volumes.
+For $\mathcal B$ it suffices to allow any second prime exceeding $N^\lambda$.
+These choices permit a single Mellin inversion for each endpoint.
+
+Write $H(t)=1+|t|$. For $0<e\le1/8$, a nonprincipal character $\chi\bmod Q$ and any real $t$, \nolinkurl{PrimeEstimates.prime_polynomial} gives
+\[
+ \left|\sum_{p\le X}\frac{\chi(p)}{p^{1/2+e+it}}\right|
+      \ll_e Q^e H(t)^e (X+1)^{3e}.
+\]
+Here $X$ is a nonnegative integer. The proof first applies the cutoff of width one to the von Mangoldt sum.
+Its kernel for $X>0$ is
+\[
+ K_X(z)=\frac{(X+1)^{z+1}-X^{z+1}}{z(z+1)} .
+\]
+At positive integer arguments the inverse transform equals $\mathbf1_{n\le X}$, by \nolinkurl{GoldbachSmoothing.mellinInv_kernel_eq} and \nolinkurl{PrimeEstimates.cutoff_nat}.
+With $s=1/2+e+it$ fixed, shift the contour for $-L'/L(s+z,\chi)$ from $\Re z=1$ to $\Re z=e$.
+The distance from the critical line controls the logarithmic derivative on the strip.
+The two bounds for the kernel interpolate to give
+\[
+ |K_X(\sigma+iu)|\ll_a (X+1)^{\sigma+d}H(u)^{-1-d}
+ \qquad(\sigma\ge a>0,\ 0\le d\le1).
+\]
+Taking $d=2e$ absorbs the height loss $H(u)^e$ in the logarithmic derivative.
+This yields the weighted bound in \nolinkurl{PrimeEstimates.weighted_bound}.
+The estimate $\psi(x)-\vartheta(x)\ll\sqrt{x}$ on dyadic intervals bounds the contribution of higher powers by $O_e(X^e)$ after weighting by $n^{-s}$.
+The lemma \nolinkurl{PrimeEstimates.higher_powers} gives this estimate, and partial summation removes $\log p$.
+
+Each coordinate interval is a difference of two initial segments.
+For $Q\le N$, the product of at most three such sums is
+$O_e((N+1)^{12e}H(t)^{3e})$.
+Now integrate this product against $K_X(s)$ on $\Re s=1/2+e$, with $X\le N$ an integer endpoint for the product.
+Taking $d=4e$ leaves the integrable weight $H(t)^{-1-e}$.
+For a real open interval $(A,B)$ the integer endpoints for subtraction are $\lfloor A\rfloor$ and $\lceil B\rceil-1$.
+The resulting bound is $O_e((N+1)^{1/2+17e})$.
+Taking $e=\min(\varepsilon/24,1/8)$ gives \nolinkurl{Chen.product_twists}, with bound $N^{1/2+\varepsilon}$ for sufficiently large $N$.
+For the principal character we count the omitted products directly.
+Each omitted product is divisible by a prime factor of $Q$ exceeding $N^{0.09}$, and each integer has bounded multiplicity in a box.
+Consequently \nolinkurl{Chen.class_distribution} gives, for each fixed $\theta<1/2$ and $B>0$,
+\[
+ \varphi(Q)\,\#\{i\in S:w_i\equiv a\bmod Q\}
+     =\# S+o(NL^{-B})\qquad(Q\le N^\theta,\ (a,Q)=1).
+\]
+Here $S$ is any of the four tuple sets and $w_i$ is the product of the coordinates. The main term is the actual cardinality. Its asymptotic estimate can thus be derived separately from the prime number theorem.
+
+\subsection{A direct proof of the sieve bounds in Lean}
+
+The formal proof uses the preceding distribution estimate to prove the sieve bounds it needs by Buchstab recursion.
+Write $H$ for the logarithm of the level, $R=H-\log d$ and $W(z)=\prod_{p<z}(1-1/p)^{-1}$.
+Divide the counts at $d$ by their local density, with a common normalization such that the unsifted mass $M$ lies in $[0,1]$.
+Let $A(d,z)$ be the normalized mass after sieving by primes below $z$. If the initial errors are bounded by $\xi$ for $\log d<H$, the lemma \nolinkurl{Chen.Sieve.Table.fundamental} gives
+\[
+ |A(d,z)-M V(z)|\le M V(z)\left(\frac{16 W(z)}R\right)^8+\xi W(z).
+\]
+Indeed, the one-prime recursion is $A(d,p+1)=A(d,p)-g(p)A(dp,p)$.
+The proof uses $\log p\le W(p)$ and the growth of $V(z)W(z)^8$ at each prime.
+When $16W(p)\ge R$, nonnegativity supplies the lower bound for the subtracted term.
+
+For $t>0$ put $z=\lceil\exp(tR)\rceil$ and denote the normalized upper and lower functions by
+$U(s)=e^{-\gamma}sF(s)$ and $D(s)=e^{-\gamma}sf(s)$.
+In Lean they are defined by the recursion~\eqref{eq:linear} after rescaling, with initial values two and zero.
+Their difference is nonnegative by the integral identity for the Dickman function.
+For the ordinary integers up to $\exp R$, the sifted proportion multiplied by $R$ converges to $(U(1/t)+D(1/t))/2$, locally uniformly for $0<t<1$.
+This is \nolinkurl{Chen.Sieve.roughMass_limit}, proved by induction from the prime number theorem.
+Comparison with this integer sequence cancels the common Euler product.
+Since $W(z)\asymp\log z$, the fundamental estimate gives initial one-sided errors $O(t^7)+o(1)$ for $R A(d,z)/\mathfrak S(Nm)$ relative to $M U(1/t)$ and $M D(1/t)$.
+The estimates hold for $R\ge\kappa H$ with any fixed $\kappa>0$, on compact ranges of $t$ within $(0,1/2]$.
+
+To improve the errors, bound them respectively by $E w_U(t)+o(1)$ and $E w_D(t)+o(1)$, where
+\[
+  w_U(t)=\min(t,1/3)^3,\qquad w_D(t)=7t^3/8 .
+\]
+Starting at a small fixed $x>0$, the next error involves the opposite weight under the operator
+\[
+  K_x w(t)=\int_x^t\frac{w(u/(1-u))}{u(1-u)}\,du .
+\]
+The lemmas \nolinkurl{upper_contraction} and \nolinkurl{lower_contraction} in \nolinkurl{Chen.Sieve} prove $K_x w_D(t)\le0.99 w_U(t)$ up to $1/3$ and $K_x w_U(t)\le0.99 w_D(t)$ up to $1/2$.
+Beyond those respective cutoffs monotonicity and nonnegativity suffice.
+Each step retains at least half the remaining logarithmic level. For any fixed number of steps the estimates are uniform.
+The error at the starting point can be made arbitrarily small by decreasing $x$.
+Iteration gives \nolinkurl{Chen.Sieve.Problem.linear_sieve}. The Chinese remainder theorem and the local factors in the modules \nolinkurl{Chen.Allowed} and \nolinkurl{Chen.LocalFactors} then give \nolinkurl{Chen.normalized_sieve}.
+
+\subsection{Counting positions and checking the conclusion}
+
+The last prime in a product is counted by the prime number theorem in a dilate of $I$ or its reflection.
+The other primes give the measure $dt/t$ on the logarithmic scale.
+The estimates \nolinkurl{Chen.triple_mass_upper} and \nolinkurl{Chen.balanced_mass_upper} give the required volumes.
+For an upper bound we may order the factors weakly, allowing equal primes. For an actual strictly ordered triple, \nolinkurl{Chen.arrangements_card} gives exactly two or six distinct permutations.
+An integer prime equal to the cutoff $N^{94/1000}$ would divide $N$ after taking the thousandth power and is therefore excluded by coprimality.
+This accounts for the strict roughness condition in \nolinkurl{Chen.single_card}.
+The lemma \nolinkurl{Chen.Sieve.direct_identity} retains the correction integral in~\eqref{eq:direct}.
+The estimates \nolinkurl{Chen.direct_bound} and \nolinkurl{Chen.switched_bounds} prove all four asymptotic inequalities.
+The pointwise inequality \nolinkurl{Chen.integerRow} and the square-factor estimate \nolinkurl{Chen.badRows_card_le} apply on restriction to the chosen interval.
+The quadrature theorem \nolinkurl{Chen.Quadrature.positive_integrals} gives the three strict margins in the kernel. The script \nolinkurl{checks/weights.py} repeats the numerical bounds with rational arithmetic.
+
+The three conclusions of Theorem~\ref{thm:chen} are
+\nolinkurl{Chen.all_moduli_in}, \nolinkurl{Chen.positive_proportion_in} and \nolinkurl{Chen.larger_margin_in}.
+Their argument \nolinkurl{Chen.Span} consists of real endpoints $1/3\le a<b\le1/2$.
+The width $b-a$ appears in the main term and is fixed before $N$ tends to infinity.
+The threshold can depend on these endpoints. We make no assertion for widths tending to zero with $N$.
+For the full interval the corresponding declarations are \nolinkurl{Chen.all_moduli}, \nolinkurl{Chen.positive_proportion} and \nolinkurl{Chen.larger_margin}.
+The axiom check for each of the six declarations gives only \nolinkurl{propext}, \nolinkurl{Classical.choice} and \nolinkurl{Quot.sound}.
+
+\clearpage
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{chen}
+J.~R. Chen.
+On the representation of a larger even integer as the sum of a prime and the product of at most two primes.
+\emph{Scientia Sinica} \textbf{16} (1973), 157--176.
+
+\bibitem{li}
+Runbo Li.
+\emph{Remarks on additive representations of natural numbers}.
+\href{https://arxiv.org/abs/2309.03218v7}{arXiv:2309.03218v7}, 19 August 2025.
+See Section~1, equations~(3) and~(13), Theorems~1.4 and~1.5, and Section~8.
+
+\bibitem{wu}
+Jie Wu.
+Chen's double sieve, Goldbach's conjecture and the twin prime problem.
+\emph{Acta Arithmetica} \textbf{114} (2004), 215--273.
+We use Lemma~2.2 and equations~(2.1)--(2.6) on pp.~5--6 of \href{https://arxiv.org/pdf/0705.1652v1\#page=5}{arXiv:0705.1652v1}.
+
+\bibitem{erh}
+OpenAI.
+\emph{The extended Riemann hypothesis for Dedekind zeta functions}.
+11 December 2026.
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/build/main.tex}{Theorem~1.1, Corollary~1.2 and their proofs},
+\href{https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis}{Lean solution}.
+Commit \nolinkurl{0a7d702ba75db81ba09de7600adeefcd637588c1}.
+
+\bibitem{verify}
+Andrew V. Sutherland.
+\emph{Verification files for a Lean proof of the Riemann Hypothesis for Dedekind zeta functions}.
+MIT, 12 December 2026. Records of isolated builds and verification added on 24 December.
+\url{https://math.mit.edu/~drew/erh/}.
+See also the \href{https://math.mit.edu/~drew/erh/logs/ExtendedRiemannHypothesis.targets.txt}{verification targets} and the
+\href{https://math.mit.edu/~drew/erh/logs/ExtendedRiemannHypothesis.olean-compare.log}{comparison log}.
+
+\end{thebibliography}

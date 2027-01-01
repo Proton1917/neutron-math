@@ -5,8 +5,28 @@ import Lean.Util.CollectAxioms
 
 #check Chen.all_moduli
 #print axioms Chen.all_moduli
+#check Chen.sieve_bounds
+#print axioms Chen.sieve_bounds
+#check Chen.product_twists
+#print axioms Chen.product_twists
+#check Chen.Sieve.Problem.linear_sieve
+#print axioms Chen.Sieve.Problem.linear_sieve
 #print Chen.SieveBounds
+#check Chen.all_moduli_in
+#print axioms Chen.all_moduli_in
+#check Chen.positive_proportion_in
+#print axioms Chen.positive_proportion_in
+#check Chen.larger_margin_in
+#print axioms Chen.larger_margin_in
+#print Chen.Span
+#print Chen.LocalConclusion
+#print Chen.localMain
+#print Chen.localRepresentations
+#print Chen.inWindow
+#print Chen.lowerEnd
+#print Chen.upperEnd
 #print Chen.Conclusion
+#print Chen.IsRepresentation
 #check Chen.Quadrature.positive_integrals
 #print axioms Chen.Quadrature.positive_integrals
 #check Chen.positive_proportion
@@ -32,12 +52,12 @@ run_cmd do
   let standard := [``propext, ``Classical.choice, ``Quot.sound]
   let mut count : Nat := 0
   for mod in env.header.moduleNames, data in env.header.moduleData do
-    unless (`Chen).isPrefixOf mod do continue
+    unless [`Chen, `OAI, `PEqualNP, `PrimeEstimates].any (·.isPrefixOf mod) do continue
     for name in data.constNames do
       let axioms ← collectAxioms name
       for ax in axioms do
         unless standard.contains ax do
           throwError "{name} depends on {ax}"
       count := count + 1
-  if count == 0 then throwError "No declarations found in Chen"
-  logInfo m!"Checked {count} declarations from Chen modules."
+  if count == 0 then throwError "No declarations found in the proof libraries"
+  logInfo m!"Checked {count} declarations from Chen and its analytic dependencies."

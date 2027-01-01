@@ -57,6 +57,7 @@ $0.00001$ & $0.4990$ & $0.35$\\
 \end{theorem}
 
 取整个区间时 $\mathcal M=N\mathfrak S(N)/(6R_mL^2)$。
+区间可以任意短，只须在 $N$ 趋于无穷之前固定。对每个这样的区间，起点关于 $m,b$ 一致。
 两个方向可以在不同的 $n$ 上实现。只有 $n,N-n$ 都是素数时，同一个 $n$ 才会同时计入两行。
 定理没有给出交集的下界。
 
@@ -714,56 +715,114 @@ $A,B_0$ 的被积函数非负递减，故在每段用左端值。
 有理数域的声明见 \nolinkurl{Main.lean} 第 14--25 行。
 
 文献\cite{verify}的核验使用 Lean 4.34.1，逐名比较题面与解答，并有独立的内核复核记录。
-该记录证明的是所列上游声明通过核验。本文将这些零点结论作为已知定理引用，未在本地重新编译上游库。
+该记录涵盖所列上游声明。本文所附工程使用适配 Lean 4.36.0 的证明，导入本原特征的结论。
+\nolinkurl{PrimeEstimates.dirichlet_line} 利用省略的欧拉因子在开右半平面无零点，推广到任意狄利克雷特征。
+下面的形式化主定理无需另加关于零点的假设。
 
-\subsection{本文所附的 Lean 证明}
+\subsection{形式证明中的 Mellin 积分}
 
-所附本地模块使用 Lean 4.36.0。以下按证明中用到的数学步骤说明范围。
+命题~\ref{prop:dist} 允许给乘积区域另加大小次序条件。证明主定理时，可以在 $\mathcal T_1$ 中保留两枚无标记素数的全部排列，在 $\mathcal T_0$ 中保留三枚素数的全部六种排列。
+形式证明先在扩大后的长方体中只对乘积加上区间条件，待计数表示和估计体积时再恢复次序。
+对 $\mathcal B$，第二枚素数只要求超过 $N^\lambda$ 即可。
+这样每个乘积端点只需用一次 Mellin 反演。
 
-\begin{itemize}
-\item \nolinkurl{Chen/Distribution.lean} 中的声明位于 \nolinkurl{Chen.Distribution}。
-\nolinkurl{disk_logDerivative} 与 \nolinkurl{strip_logDerivative}
-从全纯无零点和圆盘增长界推出对数导数界。
-\nolinkurl{classCount}、\nolinkurl{classCount_error} 证明特征正交与主、非主两项误差的合并。
-\nolinkurl{strictOrder}、\nolinkurl{weakOrder}、\nolinkurl{productCut}
-处理整数截点和次序的对数间隔。
-\nolinkurl{twoFactors}、\nolinkurl{threeFactors} 在频率固定后将单列界相乘。
-\nolinkurl{markedInjective} 证明合并标记的唯一性。
-\nolinkurl{uniformDistribution} 与 \nolinkurl{normalizedDistribution}
-从主、非主特征和的界推出筛模求和不等式及归一化误差趋零。
+记 $H(t)=1+|t|$。对 $0<e\le1/8$、非主特征 $\chi\bmod Q$ 和任意实数 $t$，\nolinkurl{PrimeEstimates.prime_polynomial} 给出
+\[
+ \left|\sum_{p\le X}\frac{\chi(p)}{p^{1/2+e+it}}\right|
+      \ll_e Q^e H(t)^e (X+1)^{3e}.
+\]
+这里 $X$ 是非负整数。先对冯·曼戈尔特和用宽度为一的截断函数，$X>0$ 时相应的核为
+\[
+ K_X(z)=\frac{(X+1)^{z+1}-X^{z+1}}{z(z+1)} .
+\]
+由 \nolinkurl{GoldbachSmoothing.mellinInv_kernel_eq} 和 \nolinkurl{PrimeEstimates.cutoff_nat}，其逆变换在正整数点恰为 $\mathbf1_{n\le X}$。
+固定 $s=1/2+e+it$，将 $-L'/L(s+z,\chi)$ 的积分线从 $\Re z=1$ 移到 $\Re z=e$。
+在这条带内用到临界线的距离控制对数导数。将核的两种估计插值可得
+\[
+ |K_X(\sigma+iu)|\ll_a (X+1)^{\sigma+d}H(u)^{-1-d}
+ \qquad(\sigma\ge a>0,\ 0\le d\le1).
+\]
+取 $d=2e$ 可吸收对数导数估计中高度产生的 $H(u)^e$。
+这给出 \nolinkurl{PrimeEstimates.weighted_bound} 的带权估计。
+在二进区间上用 $\psi(x)-\vartheta(x)\ll\sqrt{x}$，乘上 $n^{-s}$ 后指数至少为二的素数幂共贡献 $O_e(X^e)$。
+这一步见 \nolinkurl{PrimeEstimates.higher_powers}。再以分部求和去掉 $\log p$。
 
-\item \nolinkurl{Chen/Weights.lean} 中的 \nolinkurl{Chen.chen_row}、\nolinkurl{Chen.chen_sum}
-以递增的素因子对数指数列表为输入，证明逐行权不等式和有限和不等式。
-\nolinkurl{Chen/IntegerRows.lean} 在整个 $(1/3,1/2)$ 上从实际整数分解得到这一列表。
-条件 $\log N>100000\log 3$ 确保 $\log k/\log N>0.99999$。
-\nolinkurl{Chen.integerRow}、\nolinkurl{Chen.weightSum_le_card}
-把粗平方自由行上的权和控制在整数表示数以内。
-\nolinkurl{Chen.split_badRows}、\nolinkurl{Chen.rawWeightSum_le}
-将未删平方时的权和分开，并给出 $2N/z$ 的损失界。
-\nolinkurl{Chen.bothDirections_of_raw} 在两份原始权和都超过给定非负下界加 $2N/z$ 时，
-推出两个方向各自的计数与存在性。
+每个坐标区间都可写成两个初段之差。因 $Q\le N$，至多三份这样的和相乘后，绝对值为 $O_e((N+1)^{12e}H(t)^{3e})$。
+对乘积的整数端点 $X\le N$，在 $\Re s=1/2+e$ 上乘以 $K_X(s)$ 作积分。
+取 $d=4e$ 后，余下的高度权 $H(t)^{-1-e}$ 可积。
+实开区间 $(A,B)$ 的两个整数截点为 $\lfloor A\rfloor$ 和 $\lceil B\rceil-1$。
+所得估计为 $O_e((N+1)^{1/2+17e})$。
+取 $e=\min(\varepsilon/24,1/8)$ 就得到 \nolinkurl{Chen.product_twists}，即对充分大 $N$ 有上界 $N^{1/2+\varepsilon}$。
+主特征删去的乘积可以直接计数。
+每个被删的乘积都含有一枚整除 $Q$ 且大于 $N^{0.09}$ 的素因子，每个整数在一列中的重数有绝对上界。
+于是对任意固定的 $\theta<1/2$ 和 $B>0$，\nolinkurl{Chen.class_distribution} 给出
+\[
+ \varphi(Q)\,\#\{i\in S:w_i\equiv a\bmod Q\}
+     =\# S+o(NL^{-B})\qquad(Q\le N^\theta,\ (a,Q)=1).
+\]
+这里 $S$ 为四列中的任一元组集，$w_i$ 为坐标乘积。主项直接用元组数，故可另用素数定理估计它的渐近大小。
 
-\item 在 \nolinkurl{Chen.Quadrature} 中，
-\nolinkurl{log_enclosure} 证明定点对数的上下界，
-\nolinkurl{arguments} 与 \nolinkurl{table} 在内核中核验节点范围和整数表。
-\nolinkurl{encloses_of_nodes} 将实数节点和与各步取整后的有理数界相接。
-\nolinkurl{midpoint_sum} 和 \nolinkurl{trapezoid_sum} 在每一小段把函数值和关于中点的反射值相加，
-从凹凸性证明两种求积上界。
-\nolinkurl{first_convex}、\nolinkurl{second_convex} 和 \nolinkurl{correction_concave}
-核验这三个被积函数的导数和符号。
-\nolinkurl{integral_nodes} 把式~\eqref{eq:direct}、\eqref{eq:triple}、\eqref{eq:balanced}
-中的系数与节点表对应，\nolinkurl{positive_integrals} 直接证明三组实积分的不等式。
-\nolinkurl{checks/weights.py} 用分数运算复算两套界。
-\end{itemize}
+\subsection{直接用 Buchstab 递推证明筛界}
 
-从零点定理到圆盘假设、Perron 积分与素数幂处理、\eqref{eq:sine}的积分分离、
-主特征的逐坐标替换、线性筛的应用和各列的主项渐近均由正文给出。
-在入口 \nolinkurl{Chen.lean} 中，\nolinkurl{Chen.SieveBounds} 的前提是直接列与三项扣减
-分别满足正文给出的四个含实积分的渐近界。\nolinkurl{Chen.mainTerm_lower} 从欧拉积给出主项下界，
-\nolinkurl{Chen.transfer} 则用严格余量吸收平方因子和渐近误差。
-\nolinkurl{Chen.all_moduli}、\nolinkurl{Chen.positive_proportion} 和
-\nolinkurl{Chen.larger_margin} 分别对应定理的三组常数，均取 $I=(1/3,1/2)$，保留这一解析前提。
-任意固定子区间的情形由书面证明覆盖。
+形式证明从上述分布估计出发直接作 Buchstab 递推。
+记 $H$ 为筛水平的对数，$R=H-\log d$，$W(z)=\prod_{p<z}(1-1/p)^{-1}$。
+将各整除条件 $d$ 下的计数除以相应局部密度，再作共同的正规化，使未筛主量 $M$ 落在 $[0,1]$ 内。
+记 $A(d,z)$ 为筛去小于 $z$ 的素数后所得的正规化计数。
+若对 $\log d<H$，初始误差至多为 $\xi$，则 \nolinkurl{Chen.Sieve.Table.fundamental} 给出
+\[
+ |A(d,z)-M V(z)|\le M V(z)\left(\frac{16 W(z)}R\right)^8+\xi W(z).
+\]
+事实上逐个素数递推时有 $A(d,p+1)=A(d,p)-g(p)A(dp,p)$。
+证明用到 $\log p\le W(p)$ 以及 $V(z)W(z)^8$ 在每枚素数处的增量。
+当 $16W(p)\ge R$ 时，被减项的下界直接由非负性给出。
+
+对 $t>0$ 取 $z=\lceil\exp(tR)\rceil$，把上下筛函数分别正规化成
+$U(s)=e^{-\gamma}sF(s)$ 和 $D(s)=e^{-\gamma}sf(s)$。
+Lean 中按式~\eqref{eq:linear} 变换后的递推式定义这两条函数，初值分别为二和零。
+由 Dickman 函数的积分恒等式可知二者之差非负。
+对不超过 $\exp R$ 的全体正整数，筛后所占的比例乘以 $R$，在 $0<t<1$ 的每个紧子区间上一致趋于 $(U(1/t)+D(1/t))/2$。
+这是 \nolinkurl{Chen.Sieve.roughMass_limit} 的结论，证明从素数定理开始逐层递推。
+与这列整数比较后，共同的欧拉积消去。
+由 $W(z)\asymp\log z$，基本引理给出 $R A(d,z)/\mathfrak S(Nm)$ 相对于 $M U(1/t)$ 和 $M D(1/t)$ 的初始单边误差 $O(t^7)+o(1)$。
+对任意固定 $\kappa>0$，估计在 $R\ge\kappa H$、$t$ 属于 $(0,1/2]$ 的紧子区间时一致。
+
+要改进误差，分别用 $E w_U(t)+o(1)$ 和 $E w_D(t)+o(1)$ 控制上界和下界的偏差，其中
+\[
+  w_U(t)=\min(t,1/3)^3,\qquad w_D(t)=7t^3/8 .
+\]
+从固定的充分小的 $x>0$ 开始，递推一次后要估计另一侧的权经过下列算子的结果
+\[
+  K_x w(t)=\int_x^t\frac{w(u/(1-u))}{u(1-u)}\,du .
+\]
+\nolinkurl{Chen.Sieve} 中的 \nolinkurl{upper_contraction} 和 \nolinkurl{lower_contraction}
+分别证明 $t\le1/3$ 时 $K_x w_D(t)\le0.99 w_U(t)$，以及 $t\le1/2$ 时 $K_x w_U(t)\le0.99 w_D(t)$。
+超过相应截点后，分别用单调性和非负性即可。
+每步至少保留剩余对数水平的一半，故对任意固定步数仍可取一致估计。
+减小 $x$ 可令起点的误差任意小。迭代得到 \nolinkurl{Chen.Sieve.Problem.linear_sieve}。
+再用模块 \nolinkurl{Chen.Allowed} 和 \nolinkurl{Chen.LocalFactors} 中的中国剩余定理与局部因子，得到 \nolinkurl{Chen.normalized_sieve}。
+
+\subsection{按位置计数与主定理核验}
+
+乘积的最后一枚素数用素数定理在 $I$ 或反射区间的伸缩下计数，其他素数在对数坐标中给出 $dt/t$。
+\nolinkurl{Chen.triple_mass_upper} 和 \nolinkurl{Chen.balanced_mass_upper} 给出所需的体积上界。
+求上界时可用弱次序，允许两枚因子相等。换回实际严格排序的三元组时，\nolinkurl{Chen.arrangements_card} 给出恰好两种或六种不同排列。
+若素数恰等于筛限 $N^{94/1000}$，取千次幂可知它必整除 $N$，由互素性排除。
+这样 \nolinkurl{Chen.single_card} 保留严格的粗度条件。
+\nolinkurl{Chen.Sieve.direct_identity} 保留了式~\eqref{eq:direct} 的修正积分。
+\nolinkurl{Chen.direct_bound} 和 \nolinkurl{Chen.switched_bounds} 证明了所需的四项渐近估计。
+逐行不等式 \nolinkurl{Chen.integerRow} 和平方因子损失 \nolinkurl{Chen.badRows_card_le} 可直接限制到指定子区间。
+求积定理 \nolinkurl{Chen.Quadrature.positive_integrals} 在内核中验证三组严格余量。
+脚本 \nolinkurl{checks/weights.py} 另用有理运算复算数值界。
+
+定理~\ref{thm:chen} 的三组结论分别是
+\nolinkurl{Chen.all_moduli_in}、\nolinkurl{Chen.positive_proportion_in} 和 \nolinkurl{Chen.larger_margin_in}。
+参数 \nolinkurl{Chen.Span} 给出任意实端点 $1/3\le a<b\le1/2$。
+宽度 $b-a$ 出现在主项中，在 $N$ 趋于无穷之前固定。
+充分大的起点可依赖这两个端点。本文未处理宽度随 $N$ 趋于零的情形。
+取整个区间时，对应的声明是 \nolinkurl{Chen.all_moduli}、\nolinkurl{Chen.positive_proportion} 和 \nolinkurl{Chen.larger_margin}。
+六条声明的公理检查均只列出 \nolinkurl{propext}、\nolinkurl{Classical.choice} 和 \nolinkurl{Quot.sound}。
+
+\clearpage
 \begin{thebibliography}{9}
 \raggedright
 
